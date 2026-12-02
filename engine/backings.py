@@ -48,7 +48,7 @@ def observe(document, at=None, crop=None, dark=0.053, light=0.75, film_palette=N
             if film_palette is not None:
                 from film_view import FilmView
                 view = FilmView(engine, film_palette, actions[:stop], diffuse_crop=rect)
-            diffuse = view is not None or "light" in canvas
+            diffuse = view is not None or engine.current_light() is not None
             bare = engine.pixels(rect, albedo=diffuse)[2]
             for action in actions[:stop]:
                 engine.apply(action)
@@ -80,7 +80,8 @@ def observe(document, at=None, crop=None, dark=0.053, light=0.75, film_palette=N
             arms[label] = dict(bare=bare, coated=coated, code=code)
             if view:
                 arms[label]["coated_luminance"] = signal
-    return dict(config=config, revision=stop, crop=rect, arms=arms, amount=amount, donor=donor, state=state_id, film_palette=film_palette)
+    return dict(config=config, revision=stop, crop=rect, arms=arms, amount=amount, donor=donor,
+                state=state_id, film_palette=film_palette, diffuse=diffuse)
 
 
 def response(observations):
@@ -116,7 +117,7 @@ def write(path, observations, revision_id, dark, light):
         meta["film_palette_sha256"] = hashlib.sha256(palette).hexdigest()
         meta["film_model_sha256"] = FILM_ID
         meta["photometry"] = "Linear diffuse luminance of the film before RGB8 preview quantization"
-    if palette is not None or "light" in config["canvas"]:
+    if observations["diffuse"]:
         meta["illumination"] = "Uniform diffuse fill for backing measurements"
     for source in (config.get("charge_calibration", {}), config["canvas"].get("ground_map", {})):
         if "paint_unit_um" in source:

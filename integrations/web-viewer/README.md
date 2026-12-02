@@ -38,7 +38,7 @@ const displayed = viewer.applyUpdate(nextFrame)
 viewer.setCamera({ tilt: 14, azimuth: 90, zoom: 1 })
 viewer.setLight({ azimuth: 240.4, elevation: 46 })
 viewer.setDiagnostics({ flat: false, unlit: false })
-viewer.setAppearance('raking-v1', 'fresh-oil-v1')
+viewer.setAppearance('raking-v1', 'fresh-oil-v2')
 viewer.dispose()
 ```
 
@@ -53,7 +53,7 @@ displayed. On `ResyncRequired`, obtain a fresh full frame. Pass
 comes from an authoritative selection or reconnect. Drop queued messages
 from the previous stream when selecting a new epoch.
 
-The viewer opens with **Fresh oil · Studio**. A BRSL v2 snapshot carries the registered ground for a thickness-dependent finish. A v1 snapshot receives a uniform unvarnished finish at its recorded height. Choose **Raking** to inspect the same paint under a hard light. For an archived appearance use its original profile, such as `setAppearance('current-v1')`. Pass `'fresh-oil-v1'` as the second argument to use fresh oil under any named light.
+The viewer opens with **Fresh oil · Studio**. A BRSL v2 snapshot carries the registered ground for a thickness-dependent finish. A v1 snapshot receives a uniform unvarnished finish at its recorded height. Choose **Raking** to inspect the same paint under a hard light. For an archived appearance use its original profile, such as `setAppearance('current-v1')`. Pass `'fresh-oil-v2'` as the second argument for Fresh Oil under any named light. It keeps the full paint thickness and displays 4% of the registered ground relief, using the restored ground when available. The prior `'fresh-oil-v1'` finish keeps the full registered ground under the same light.
 [Matched motion test](../../outputs/paint-physics/Output-fidelity.md#soft-highlights-in-moving-close-ups)
 
 Camera tilt is in degrees away from top-down. Azimuth starts to the right and

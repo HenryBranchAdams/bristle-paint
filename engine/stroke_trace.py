@@ -68,6 +68,9 @@ def write_trace(path, engine, action, revision, digest, crop, sample_ms):
             if "ground_map" in engine.config["canvas"]:
                 meta["contact_states"] = {"0": "off surface", "1": "firm contact", "2": "liquid bridge only",
                                           "3": "immersed in mobile paint only", "-1": "shared film site"}
+            light = engine.current_light()
+            if light is not None:
+                meta["light"] = light
             archive.writestr(entry("metadata.json"), (encode(meta)+"\n").encode())
             archive.writestr(entry("appearance.png"), png(engine.pixels(rect)))
         os.replace(temp, path)

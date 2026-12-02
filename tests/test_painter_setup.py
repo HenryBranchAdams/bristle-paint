@@ -1,10 +1,14 @@
 import base64
 import json
+import sys
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
 from test_relief_replay import ROOT, cli
+
+sys.path.insert(0, str(ROOT / "engine"))
+from engine import default_surface_light
 
 
 def exchange(journal, *requests, options=()):
@@ -14,6 +18,46 @@ def exchange(journal, *requests, options=()):
 
 
 class PainterSetup(unittest.TestCase):
+    def test_blank_studios_save_the_default_lamp_and_keep_their_chosen_brushes(self):
+        custom = {"canvas": {"width": 20, "height": 16}, "brushes": {"flat": 8, "point": 4},
+                  "brush_heads": {"flat": "oil-flat-v3", "point": "round-v1"},
+                  "oil_film_response": "layered-coverage-v1"}
+        with TemporaryDirectory() as temp:
+            folder = Path(temp)
+            for name, options in (("plain", ()), ("fast", ("--oil-fast",)), ("leveling", ("--oil",)),
+                                  ("custom", ("--setup", json.dumps(custom)))):
+                with self.subTest(studio=name):
+                    journal, study = folder / f"{name}.sqlite", folder / f"{name}.json"
+                    created, = exchange(journal, options=options)
+                    cli("export", journal, study)
+                    saved = json.loads(study.read_bytes())
+                    self.assertEqual(saved["canvas"]["light"], default_surface_light())
+                    kit = custom if name == "custom" else {"brushes": {"flat": 60}}
+                    for key in ("brushes", "brush_heads", "oil_film_response"):
+                        self.assertEqual(saved.get(key), kit.get(key))
+                    reopened, = exchange(journal, options=options)
+                    self.assertEqual(reopened["revision_id"], created["revision_id"])
+
+    def test_explicit_setup_reopens_a_journal_without_a_saved_lamp(self):
+        with TemporaryDirectory() as temp:
+            folder = Path(temp)
+            setup = json.dumps({"canvas": {"width": 16, "height": 16}, "brushes": {"fine": 8},
+                                "brush_heads": {"fine": "oil-flat-v3"}, "oil_film_response": "layered-coverage-v1"})
+            exchange(folder / "new.sqlite", options=("--setup", setup))
+            study = folder / "previous.json"
+            cli("export", folder / "new.sqlite", study)
+            document = json.loads(study.read_bytes())
+            del document["canvas"]["light"]
+            study.write_text(json.dumps(document))
+            previous = folder / "previous.sqlite"
+            created, = exchange(previous, options=("--study", study))
+            reopened, = exchange(previous, options=("--setup", setup))
+            self.assertEqual(reopened["revision_id"], created["revision_id"])
+            cli("export", previous, study)
+            self.assertEqual(json.loads(study.read_bytes()), document)
+            changed = dict(json.loads(setup), brush_heads={"fine": "oil-flat-v2"})
+            self.assertNotEqual(cli("serve", previous, "--setup", json.dumps(changed), check=False).returncode, 0)
+
     def test_panel_preserves_scan_pitch_and_kit_and_resumes(self):
         setup = dict(canvas=dict(width=30, height=18, paper="#374440", origin=[597, 298]),
                      brushes={"wash":70,"detail":8}, brush_profiles={"wash":"compliant-dense-v1"},

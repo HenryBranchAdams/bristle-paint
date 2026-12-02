@@ -72,7 +72,7 @@ def reading_rejection(request, exc, config):
     if op in ("observe", "preview-stroke") and error.startswith("surface lighting needs"):
         return dict(reason="missing_prerequisite", field="light")
     if op in ("observe", "preview-stroke") and error.partition(" ")[0] in (
-        "azimuth_deg", "elevation_deg", "ambient", "model", "cast_shadow", *OIL_RELIEF_LIGHT_LIMITS,
+        "azimuth_deg", "elevation_deg", "ambient", "model", "cast_shadow", "ground_gain", *OIL_RELIEF_LIGHT_LIMITS,
     ):
         key = error.partition(" ")[0]
         return dict(reason="invalid_value" if key in request["light"] else "missing_field", field=f"light.{key}")

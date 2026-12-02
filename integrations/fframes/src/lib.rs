@@ -27,8 +27,9 @@ const TILE: usize = 160;
 #[serde(rename_all = "kebab-case")]
 pub enum Finish {
     Profile,
-    #[default]
     FreshOilV1,
+    #[default]
+    FreshOilV2,
 }
 
 #[derive(Deserialize)]
@@ -223,9 +224,7 @@ impl Archive {
                     let site = start + column;
                     let depth = *height - prepared.original[site];
                     rgb.extend_from_slice(&[0, finish.roughness_byte(depth), 0]);
-                    if let Some(restored) = &prepared.restored {
-                        *height = restored_height(*height, prepared.original[site], restored[site]);
-                    }
+                    *height = prepared.display_height(*height, site);
                 }
             }
             rgb
@@ -252,9 +251,9 @@ struct PaintTile {
     roughness: Option<Vec<u8>>,
 }
 
-fn restored_height(surface: f32, original: f32, replacement: f32) -> f32 {
+fn restored_height(surface: f32, original: f32, replacement: f64) -> f32 {
     // Keep the measured thickness until the single rounding to the output grid.
-    (f64::from(surface) - f64::from(original) + f64::from(replacement)) as f32
+    (f64::from(surface) - f64::from(original) + replacement) as f32
 }
 
 fn geometry(
@@ -318,8 +317,27 @@ pub struct Replay {
 struct PreparedOil {
     original: Vec<f32>,
     restored: Option<Vec<f32>>,
+    finish: Finish,
     map: RegisteredMap,
     delta_range: [f32; 2],
+}
+
+impl PreparedOil {
+    fn display_ground(&self, site: usize) -> f64 {
+        let ground = self.restored.as_deref().unwrap_or(&self.original)[site];
+        if self.finish == Finish::FreshOilV2 {
+            appearance::fresh_oil().ground_relief_fraction * f64::from(ground)
+        } else {
+            f64::from(ground)
+        }
+    }
+
+    fn display_height(&self, surface: f32, site: usize) -> f32 {
+        if self.finish == Finish::FreshOilV1 && self.restored.is_none() {
+            return surface;
+        }
+        restored_height(surface, self.original[site], self.display_ground(site))
+    }
 }
 
 fn archived_studio_ground(manifest: &Manifest, field: &Field) -> Result<Option<Vec<f32>>> {
@@ -386,7 +404,7 @@ impl Replay {
             return Ok(());
         }
         let manifest = &self.archive.manifest;
-        let oil = if finish == Finish::FreshOilV1
+        let oil = if finish != Finish::Profile
             && let Some(field) = &manifest.ground_f32le
         {
             let [w, h] = manifest.canvas_wh;
@@ -408,20 +426,19 @@ impl Replay {
                 Some(field) => Some(read_ground(field)?),
                 None => archived_studio_ground(manifest, field)?,
             };
-            let mut delta_range = [0_f32; 2];
-            if let Some(plane) = &restored {
-                for (new, old) in plane.iter().zip(&original) {
-                    let delta = new - old;
-                    delta_range[0] = delta_range[0].min(delta);
-                    delta_range[1] = delta_range[1].max(delta);
-                }
-            }
-            Some(PreparedOil {
+            let mut prepared = PreparedOil {
                 original,
                 restored,
-                delta_range,
+                finish,
+                delta_range: [0.; 2],
                 map: RegisteredMap::new([w, h], &manifest.regions, false),
-            })
+            };
+            for (site, old) in prepared.original.iter().enumerate() {
+                let delta = (prepared.display_ground(site) - f64::from(*old)) as f32;
+                prepared.delta_range[0] = prepared.delta_range[0].min(delta);
+                prepared.delta_range[1] = prepared.delta_range[1].max(delta);
+            }
+            Some(prepared)
         } else {
             None
         };
@@ -607,7 +624,7 @@ impl Replay {
         for (slot, (mesh, color)) in self.meshes.iter().zip(colors).enumerate() {
             let geometry = Arc::clone(&mesh.as_ref().expect("loaded replay mesh").1);
             let mut node = paint_mesh(geometry, color);
-            if self.finish == Finish::FreshOilV1 {
+            if self.finish != Finish::Profile {
                 let material = node.material_mut().expect("paint mesh");
                 material.clearcoat = 0.;
                 material.roughness = appearance::fresh_oil().unregistered_roughness;
@@ -643,9 +660,34 @@ mod tests {
         let height = restored_height(
             f32::from_bits(0x4240_0d55),
             f32::from_bits(0xc19b_212c),
-            f32::from_bits(0xc160_543d),
+            f64::from(f32::from_bits(0xc160_543d)),
         );
         assert_eq!(height.to_bits(), 0x4255_88dc);
+    }
+
+    #[test]
+    fn subdued_ground_preserves_each_recorded_paint_depth() {
+        let mut oil = PreparedOil {
+            original: vec![-100., -10., 10., 300.],
+            restored: None,
+            finish: Finish::FreshOilV2,
+            map: RegisteredMap::new([2, 2], &registered_regions([2, 2]), false),
+            delta_range: [0.; 2],
+        };
+        for (site, quiet) in [-4., -0.4, 0.4, 12.].into_iter().enumerate() {
+            let bare = oil.original[site];
+            assert_eq!(oil.display_height(bare, site), quiet);
+            assert_eq!(
+                oil.display_height(bare + 90., site),
+                (90. + f64::from(quiet)) as f32
+            );
+        }
+        oil.restored = Some(vec![20.; 4]);
+        assert_eq!(oil.display_height(-10., 0), 90.8);
+        oil.finish = Finish::FreshOilV1;
+        assert_eq!(oil.display_height(-10., 0), 110.);
+        oil.restored = None;
+        assert_eq!(oil.display_height(-10., 0), -10.);
     }
     use fframes::three_d::{Camera, Light, Renderer, ToneMapping};
 

@@ -4,7 +4,7 @@ Bristle Paint is a headless oil-brush engine for painting one stroke at a time. 
 
 ## Start with the oil flat
 
-From the repository root, start a journal with the 3 mm flat on prepared cotton. You need Python 3 and a C++17 compiler. The native renderer builds on first use.
+From the repository root, start a journal with the 3 mm oil flat on prepared cotton. Stroke previews, observations and ordinary PNG renders show raised brush marks and soft shadows on a subdued canvas weave. A study with its own lamp uses that light. You need Python 3 and a C++17 compiler. The native renderer builds on first use.
 
 ```sh
 mkdir -p work
@@ -38,7 +38,7 @@ mkdir -p work
 python3 paint.py render studies/studio-oil.json work/oil-flat.png
 ```
 
-![A flat lays down blue, wipes, then crosses it with red](outputs/paint-physics/evidence/studio-oil/flat.png)
+![Blue and red oil strokes under the default light](evaluation/evidence/studio-oil/native-finish.png)
 
 For a complete painting, follow a red ferry from the first dark channel to the last cut in the ice. The study includes the editable journal and a 40-second relief film. [First Crossing](paintings/first-crossing/README.md)
 

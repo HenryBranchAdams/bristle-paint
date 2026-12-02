@@ -81,7 +81,7 @@ python3 paint.py relief-replay capture my-painting.sqlite work/surface --journal
 python3 paint.py relief-replay render work/surface work/relief.mp4 --long-edge 1920
 ```
 
-The bounded `texture-replay` ZIP is also useful for material inspection and can be opened directly by the FFrames adapter. [FFrames setup and close-up recipe](../integrations/fframes/README.md) · [Native fields and Counterweight glints](../outputs/paint-physics/Surface-light.md#export-a-textured-passage)
+The bounded `texture-replay` ZIP includes unlit pigment, paint height and a directional image for each frame. On a mapped version 2 canvas, the directional image uses the saved lamp or the current oil finish with cast shadows. Pass `--light AZIMUTH ELEVATION AMBIENT` to inspect the same paint under another raking light. A full `render --film-palette` also lights the calibrated pigment layers. Use `backings --film-palette` for a diffuse measurement. [FFrames setup and close-up recipe](../integrations/fframes/README.md) · [Native fields and Counterweight glints](../outputs/paint-physics/Surface-light.md#export-a-textured-passage)
 
 ### Changing a gesture
 

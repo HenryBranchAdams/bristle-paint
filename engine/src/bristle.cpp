@@ -4154,9 +4154,16 @@ void bp_surface_light(const Engine *e, uint8_t *rgb, int x, int y, int w, int h,
         }
     }
 }
+static double render_height_um(const Cell &cell, double paint_unit_um, double ground_gain) {
+    return ground_gain * cell.ground_um + paint_unit_um * RidgeFlow::height(cell);
+}
+void bp_render_surface(const Engine *e, float *out, double paint_unit_um, double ground_gain) {
+    for (const Cell &cell : e->canvas)
+        *out++ = float(render_height_um(cell, paint_unit_um, ground_gain));
+}
 void bp_oil_relief_light(const Engine *e, uint8_t *rgb, int x, int y, int w, int h,
                          double pitch_um, double azimuth, double elevation, double ambient,
-                         double slope_gain, double wet_depth_um) {
+                         double slope_gain, double wet_depth_um, double paint_unit_um, double ground_gain) {
     if (ambient == 1 || slope_gain == 0) return;
     const double radians = std::acos(-1.) / 180.;
     const double elevation_radians = elevation * radians;
@@ -4165,13 +4172,13 @@ void bp_oil_relief_light(const Engine *e, uint8_t *rgb, int x, int y, int w, int
     const double ly = horizontal * std::sin(azimuth * radians);
     const double lz = std::sin(elevation_radians);
     const auto height = [&](int col, int row) {
-        return e->free_surface_um(e->canvas[size_t(row) * e->w + col]);
+        return render_height_um(e->canvas[size_t(row) * e->w + col], paint_unit_um, ground_gain);
     };
     for (int row = y; row < y + h; ++row) {
         int top = std::max(0, row - 1), bottom = std::min(e->h - 1, row + 1);
         for (int col = x; col < x + w; ++col, rgb += 3) {
             const Cell &cell = e->canvas[size_t(row) * e->w + col];
-            const double paint_um = e->free_surface_um(cell) - cell.ground_um;
+            const double paint_um = paint_unit_um * RidgeFlow::height(cell);
             if (paint_um <= 0) continue;
             int left = std::max(0, col - 1), right = std::min(e->w - 1, col + 1);
             double dx = slope_gain * (height(right, row) - height(left, row)) / (pitch_um * std::max(1, right - left));

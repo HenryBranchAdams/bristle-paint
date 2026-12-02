@@ -10,6 +10,7 @@ import subprocess
 import sys
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 from zipfile import ZipFile
 import zlib
 
@@ -42,6 +43,23 @@ def fields(stream, manifest, frame):
 
 
 class ReliefReplay(unittest.TestCase):
+    def test_older_installed_renderer_cannot_claim_the_new_default(self):
+        # The installed v1 binary reports the same wire protocol and its original feature.
+        sys.path.insert(0, str(ROOT / "engine"))
+        from relief_replay import renderer_command
+        paths = {"bristle-relief": "/bin/example-renderer", "cargo": "/bin/example-cargo"}
+
+        def probe(command, **_):
+            text = "bristle-relief-cli/2" if command[-1] == "--protocol-version" else "fresh-oil-restoration-v1"
+            return subprocess.CompletedProcess(command, 0, stdout=text)
+
+        with patch("relief_replay.shutil.which", side_effect=paths.get), patch("relief_replay.subprocess.run", side_effect=probe):
+            self.assertEqual(renderer_command(True, "fresh-oil-v1"), [paths["bristle-relief"]])
+            self.assertEqual(renderer_command(True, "fresh-oil-v2")[0], paths["cargo"])
+            del paths["cargo"]
+            with self.assertRaisesRegex(RuntimeError, "Rebuild the installed"):
+                renderer_command(True, "fresh-oil-v2")
+
     def test_legacy_repair_uses_the_whole_scan_before_cropping(self):
         with TemporaryDirectory() as temp:
             folder = Path(temp)
@@ -131,9 +149,24 @@ class ReliefReplay(unittest.TestCase):
 
             fallback, sides = fresh_sides("ambiguous.png")
             self.assertEqual(fallback["appearance"]["id"], "studio-v2")
-            self.assertEqual(fallback["finish"], "fresh-oil-v1")
+            self.assertEqual(fallback["finish"], "fresh-oil-v2")
             self.assertIsNone(fallback["ground_f32le_sha256"])
             self.assertEqual(sides[0], sides[1])
+
+            # A vintage capture might contain a real raised mark with no separate ground.
+            ridge = folder / "unregistered-ridge"
+            ridge.mkdir()
+            depth = [max(0., 80. - 12. * abs(x - 12)) for x in range(size)] * size
+            relief = color + struct.pack(f"<{len(depth)}f", *depth)
+            blob = zlib.compress(relief)
+            (ridge / "fields.bin").write_bytes(blob)
+            (ridge / "manifest.json").write_text(json.dumps(dict(manifest, max_um=80., fields=[
+                dict(offset=0, size=len(blob), sha256=sha256(relief).hexdigest())])))
+            for name, options in (("new", ()), ("previous", ("--finish", "fresh-oil-v1")), ("flat", ("--flat",))):
+                cli("relief-replay", "still", ridge, ridge / (name + ".png"), "--cpu", *options)
+            self.assertEqual((ridge / "new.png").read_bytes(), (ridge / "previous.png").read_bytes())
+            self.assertNotEqual((ridge / "new.png").read_bytes(), (ridge / "flat.png").read_bytes())
+
             ground = struct.pack("<" + "f" * size, *([0.] * (size // 2) + [-100.] * (size // 2))) * size
             ground_bytes = zlib.compress(ground)
             manifest["ground_f32le"] = dict(offset=len(packed), size=len(ground_bytes), sha256=sha256(ground).hexdigest())

@@ -74,6 +74,9 @@ def light_schema(description):
                             "fraction", 0, 1),
         "model": choice("Select the oil relief finish. Omit to use the standard raking light.",
                         (OIL_RELIEF_LIGHT_MODEL,)),
+        "ground_gain": quantity("Fraction of the ground height used to light the surface. The full paint "
+                                "thickness still forms its own ridges. An explicit oil lamp uses 1 when omitted.",
+                                "fraction", 0, 1),
         "slope_gain": quantity("Scale the measured surface slope for oil relief shading. Zero suppresses "
                                "the shading. Requires model oil-relief-v1.", "multiplier",
                                *OIL_RELIEF_LIGHT_LIMITS["slope_gain"]),
@@ -92,7 +95,7 @@ def light_schema(description):
     return object_schema(description, light, tuple(legacy), examples=[legacy, oil_relief], **{
         "if": {"required": ["model"]},
         "then": {"required": list(OIL_RELIEF_LIGHT_LIMITS)},
-        "else": {"properties": dict.fromkeys((*OIL_RELIEF_LIGHT_LIMITS, "cast_shadow"), False)},
+        "else": {"properties": dict.fromkeys((*OIL_RELIEF_LIGHT_LIMITS, "ground_gain", "cast_shadow"), False)},
     })
 
 
@@ -110,9 +113,11 @@ def canvas_schema():
                                      "brush and the pitch used for pressure sampling.", "pixels / material unit",
                                      1, 8, integer=True, default=1),
          "ground_map": ground_schema(),
-         "light": light_schema("Default raking light for viewing this mapped surface. Requires ground_map. "
-                               "Omit to use the standard view.")},
-        ("width", "height"), dependentRequired={"light": ["ground_map"]})
+         "light": light_schema("Save a viewing lamp. Current studies default to raised oil with cast shadows. "
+                               "Oil relief on an unmapped support uses the charge calibration or studio display "
+                               "scale (0.2 mm per length unit, 40 µm per paint unit). A raking lamp needs a ground map.")},
+        ("width", "height"), **{"if": {"not": {"required": ["ground_map"]}},
+                               "then": {"properties": {"light": {"required": ["model"]}}}})
 
 
 def calibration_schema():

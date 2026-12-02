@@ -27,7 +27,7 @@ Use the saved journal for *Lemon in Blue*, or recreate it from the published ges
 ```sh
 python3 paint.py relief-replay capture work/lemon.sqlite work/lemon-capture --journal --every-ms 100
 python3 paint.py relief-replay render work/lemon-capture work/lemon-fresh-oil.mp4 \
-  --long-edge 1080 --fps 30 --speed 4 --hold 2.5 \
+  --finish fresh-oil-v1 --long-edge 1080 --fps 30 --speed 4 --hold 2.5 \
   --light 225 50 --light-to 287 55 --move-last 2.25 --cpu
 ```
 

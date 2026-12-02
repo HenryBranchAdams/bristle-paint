@@ -260,7 +260,9 @@ impl View {
         });
         let id = options.profile.as_deref().unwrap_or(match finish {
             Finish::Profile => "current-v1",
-            Finish::FreshOilV1 => &bristle_relief::appearance::fresh_oil().studio,
+            Finish::FreshOilV1 | Finish::FreshOilV2 => {
+                &bristle_relief::appearance::fresh_oil().studio
+            }
         });
         let profile = catalog()
             .profiles
@@ -795,11 +797,11 @@ fn main() -> Result<()> {
         return Ok(());
     }
     if scratch == "--replay-features" {
-        println!("fresh-oil-restoration-v1");
+        println!("fresh-oil-restoration-v1\nfresh-oil-ground-v2");
         return Ok(());
     }
     if scratch == "--supported-finishes" {
-        println!("profile\nfresh-oil-v1");
+        println!("profile\nfresh-oil-v1\nfresh-oil-v2");
         return Ok(());
     }
     let command = serde_json::from_reader(std::io::stdin().lock())?;

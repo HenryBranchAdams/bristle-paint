@@ -145,8 +145,9 @@ def write_measurement(path, engine, revision, digest, crop=None, trace=None, opa
             metadata["fields"]["ridge_pressure"] = (
                 "Negative divergence of the normalized free-surface slope, in model depth per squared "
                 "lateral material unit. Multiply by surface tension and height_unit_m/length_unit_m^2 to get Pa.")
-    if "light" in engine.config["canvas"]:
-        metadata["light"] = engine.config["canvas"]["light"]
+    light = engine.current_light()
+    if light is not None:
+        metadata["light"] = light
     if "ground_map" in engine.config["canvas"]:
         ground = engine.config["canvas"]["ground_map"]
         metadata["ground_map"] = {key: value for key, value in ground.items() if key != "height_um_f32le"}

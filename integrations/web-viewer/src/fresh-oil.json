@@ -1,5 +1,6 @@
 {
   "studio": "studio-v2",
+  "ground_relief_fraction": 0.04,
   "primer_roughness": 0.85,
   "loaded_alpha": 0.1033,
   "loaded_depth_um": 80,

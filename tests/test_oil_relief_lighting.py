@@ -1,14 +1,17 @@
 """Relight native oil without changing its color or material state."""
 import ctypes as ct
+import base64
 import json
 import math
+import struct
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
 from test_brush_heads import Engine, coupon, dab
 from test_relief_replay import cli
-from paint import PRE_CAST_SHADOW_ENGINE, validate_saved_setup
+from engine import default_surface_light
+from paint import PRE_CAST_SHADOW_ENGINE, PRE_DEFAULT_FINISH_ENGINE, validate_saved_setup
 
 
 LAMP = {"model": "oil-relief-v1", "azimuth_deg": 275.6875, "elevation_deg": 59.75,
@@ -18,11 +21,56 @@ SHADOW = dict(azimuth_deg=230, azimuth_halfwidth_deg=0, elevation_low_deg=2.2,
 
 
 class OilReliefLighting(unittest.TestCase):
+    def test_studio_weave_and_paint_have_independent_height(self):
+        doc = coupon()
+        ground = doc["canvas"]["ground_map"]
+        ground.update(width=2, height=2, pitch_mm=[5, 4.5],
+                      height_um_f32le=base64.b64encode(struct.pack("<4f", -80, 80, 80, -80)).decode())
+        with Engine(doc) as engine:
+            for action in dab("stamp", 46, 42, 90) * 3:
+                engine.apply(action)
+            color = engine.pixels(albedo=True)
+            base = engine.surface("ground_um")
+            full = engine.surface("free_surface_um")
+            self.assertGreater(max(base) - min(base), 100)
+            self.assertGreater(max(h - g for h, g in zip(full, base)), 0)
+            display = (ct.c_float * len(full))()
+            for gain in (0., .04, 1.):
+                engine.lib.bp_render_surface(engine.handle, display, ground["paint_unit_um"], gain)
+                error = max(abs(view - (h - g + gain*g)) for view, h, g in zip(display, full, base))
+                self.assertLess(error, .0001)
+            engine.pixels()
+            self.assertEqual(engine.surface("free_surface_um"), full)
+            self.assertEqual(engine.pixels(albedo=True), color)
+
+    def test_default_finish_relights_a_deposit_on_mapped_and_unmapped_support(self):
+        for mapped in (False, True):
+            with self.subTest(mapped=mapped):
+                doc = coupon()
+                if not mapped:
+                    del doc["canvas"]["ground_map"]
+                with Engine(doc) as engine:
+                    for action in dab("stamp", 46, 42, 90) * 3:
+                        engine.apply(action)
+                    pigment = engine.pixels(albedo=True)
+                    depth = engine.surface("amount")
+                    finish = engine.pixels()
+                    self.assertEqual(finish, engine.pixels(light=default_surface_light()))
+                    self.assertNotEqual(finish, pigment)
+                    x, y, w, h = 33, 31, 25, 30
+                    full_width, _, rgb = finish
+                    expected = b"".join(rgb[3*(row*full_width+x):3*(row*full_width+x+w)]
+                                        for row in range(y, y+h))
+                    self.assertEqual(engine.pixels((x, y, w, h))[2], expected)
+                    self.assertEqual(engine.surface("amount"), depth)
+                    self.assertEqual(engine.pixels(albedo=True), pigment)
+
     def test_existing_journal_can_relight_but_cannot_claim_a_stored_cast_shadow(self):
         doc = coupon()
         doc["canvas"]["light"] = LAMP
         validate_saved_setup(doc, PRE_CAST_SHADOW_ENGINE)
         doc["canvas"]["light"] = dict(LAMP, cast_shadow=SHADOW)
+        validate_saved_setup(doc, PRE_DEFAULT_FINISH_ENGINE)
         with self.assertRaisesRegex(ValueError, "cast_shadow unavailable"):
             validate_saved_setup(doc, PRE_CAST_SHADOW_ENGINE)
 
