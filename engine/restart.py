@@ -1,6 +1,8 @@
 """Stream paint state at action boundaries and verify local disk checkpoints."""
 
-from contextlib import suppress
+from collections import deque
+from concurrent.futures import ThreadPoolExecutor
+from contextlib import contextmanager, suppress
 import ctypes as ct
 import gzip
 from hashlib import sha256
@@ -11,6 +13,8 @@ import shutil
 import stat
 import tempfile
 import zlib
+
+from archive_workers import compression_workers
 
 
 MIB = 1 << 20
@@ -74,6 +78,62 @@ class BudgetedPayload:
         self.stream.flush()
 
 
+class GzipMembers:
+    """Compress independent gzip members and write them in native stream order."""
+
+    def __init__(self, destination, pool, workers):
+        self.destination = destination
+        self.pool = pool
+        self.pending = deque()
+        self.max_pending = 2 * workers
+        self.buffer = bytearray()
+
+    def write_pending(self):
+        try:
+            packed = self.pending.popleft().result()
+        except RuntimeError as error:
+            raise OSError("checkpoint compression worker failed") from error
+        self.destination.write(packed)
+
+    def submit(self):
+        try:
+            member = self.pool.submit(gzip.compress, bytes(self.buffer), compresslevel=1, mtime=0)
+        except RuntimeError as error:
+            raise OSError("could not start a checkpoint compression worker") from error
+        self.pending.append(member)
+        self.buffer.clear()
+        if len(self.pending) >= self.max_pending:
+            self.write_pending()
+
+    def write(self, data):
+        self.buffer.extend(data)
+        if len(self.buffer) >= CHUNK:
+            self.submit()
+        return len(data)
+
+    def finish(self):
+        if not self.pending:
+            self.destination.write(gzip.compress(self.buffer, compresslevel=1, mtime=0))
+            return
+        if self.buffer:
+            self.submit()
+        while self.pending:
+            self.write_pending()
+
+
+@contextmanager
+def gzip_checkpoint(payload):
+    workers = compression_workers()
+    if workers < 2:
+        with gzip.GzipFile(filename="", fileobj=payload, mode="wb", compresslevel=1, mtime=0) as stream:
+            yield stream
+        return
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        stream = GzipMembers(payload, pool, workers)
+        yield stream
+        stream.finish()
+
+
 def save_checkpoint(path, engine, *, budget, binary, identity, root, revision, revision_id):
     capacity = min(budget, shutil.disk_usage(path.parent).free - DISK_RESERVE)
     if capacity <= HEADER_BYTES:
@@ -83,7 +143,7 @@ def save_checkpoint(path, engine, *, budget, binary, identity, root, revision, r
         try:
             stream.seek(HEADER_BYTES)
             payload = BudgetedPayload(stream, capacity - HEADER_BYTES)
-            with gzip.GzipFile(filename="", fileobj=payload, mode="wb", compresslevel=1, mtime=0) as compressed:
+            with gzip_checkpoint(payload) as compressed:
                 tracer_in_use = capture_paint_state(engine, compressed)
             metadata = dict(revision=revision, revision_id=revision_id, root=root, identity=identity,
                             binary=binary, tracer=tracer_in_use,

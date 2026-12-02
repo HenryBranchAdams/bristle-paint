@@ -218,6 +218,13 @@ def binding():
     for key, (result, args) in declarations.items():
         function = getattr(lib, key)
         function.restype, function.argtypes = result, args
+    if hasattr(lib, "bp_capture_fields"):
+        lib.bp_capture_fields.restype = None
+        lib.bp_capture_fields.argtypes = (ptr, ct.POINTER(ct.c_uint8), ct.POINTER(number),
+                                          integer, integer, integer, integer, integer)
+    if hasattr(lib, "bp_create_mapped"):
+        lib.bp_create_mapped.restype = ptr
+        lib.bp_create_mapped.argtypes = [integer, integer, u32, number, integer]
     if hasattr(lib, "bp_add_brayer"):
         lib.bp_add_brayer.restype = integer
         lib.bp_add_brayer.argtypes = [ptr, integer, integer, ct.c_double, ct.c_double, ct.c_double]
@@ -711,9 +718,14 @@ class Engine:
         self.width, self.height = c["canvas"]["width"], c["canvas"]["height"]
         self.lib = binding()
         self.pixels_per_unit = c["canvas"].get("pixels_per_unit", 1)
-        self.handle = self.lib.bp_create(self.width, self.height, c["seed"], color(c["canvas"]["paper"]),
-                                         c["open_seconds"], c["canvas"].get("support") == "primed_canvas",
-                                         self.pixels_per_unit)
+        # The measured ground initializes every site's support and contact bed.
+        if "ground_map" in c["canvas"] and hasattr(self.lib, "bp_create_mapped"):
+            self.handle = self.lib.bp_create_mapped(self.width, self.height, c["seed"], c["open_seconds"],
+                                                    self.pixels_per_unit)
+        else:
+            self.handle = self.lib.bp_create(self.width, self.height, c["seed"], color(c["canvas"]["paper"]),
+                                             c["open_seconds"], c["canvas"].get("support") == "primed_canvas",
+                                             self.pixels_per_unit)
         if not self.handle:
             raise MemoryError("could not allocate the canvas")
         if "oil_film_response" in c:
@@ -1224,6 +1236,23 @@ class Engine:
         else:
             self.lib.bp_image(self.handle, buf, *rect)
         return w, h, bytes(buf)
+
+    def relief_fields(self, crop):
+        """Prepare a registered color and height reader for an owned replay engine."""
+        rect = self.rectangle(crop)
+        if (not hasattr(self.lib, "bp_capture_fields") or sys.byteorder != "little"
+                or "leveling" in self.config):
+            return None
+
+        sites = rect[2] * rect[3]
+        rgb = (ct.c_uint8 * (3 * sites))()
+        depths = (ct.c_float * sites)()
+
+        def read(full):
+            self.lib.bp_capture_fields(self.handle, rgb, depths, *rect, int(full))
+            return bytes(rgb), bytes(depths)
+
+        return read
 
     def record_layers(self, crop=None):
         rect = self.rectangle(crop)

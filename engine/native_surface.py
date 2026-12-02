@@ -4,6 +4,7 @@ import json
 from math import isfinite
 import re
 import struct
+import sys
 
 from texture_replay import f32le, height_halo
 from replay_ground import restored_ground
@@ -167,17 +168,26 @@ def make_update(base, target):
         return target
     changed = []
     size = 0
-    for index in range(cols * rows):
-        region = _region(target.layout, index)
-        slices = [list(_rows(region, width, n)) for n in (3, 4)]
-        if all(old[span] == new[span]
-               for old, new, spans in zip((base.rgb, base.height), (target.rgb, target.height), slices)
-               for span in spans):
+    planes = ((base.rgb, target.rgb, 3), (base.height, target.height, 4))
+    for row in range(rows):
+        start = row * TILE * width
+        end = min((row + 1) * TILE, height) * width
+        # Brush edits usually touch a few rows of tiles. Skip unchanged
+        # stripes with contiguous byte comparisons before splitting tiles.
+        if all(old[start * channels:end * channels] == new[start * channels:end * channels]
+               for old, new, channels in planes):
             continue
-        rgb, depth = (b"".join(field[span] for span in spans)
-                      for field, spans in zip((target.rgb, target.height), slices))
-        changed.append((index, rgb, depth))
-        size += len(rgb) + len(depth)
+        for index in range(row * cols, (row + 1) * cols):
+            region = _region(target.layout, index)
+            slices = [list(_rows(region, width, channels)) for _, _, channels in planes]
+            if all(old[span] == new[span]
+                   for (old, new, _), spans in zip(planes, slices)
+                   for span in spans):
+                continue
+            rgb, depth = (b"".join(new[span] for span in spans)
+                          for (_, new, _), spans in zip(planes, slices))
+            changed.append((index, rgb, depth))
+            size += len(rgb) + len(depth)
     delta = Update(target.layout, target.stamp, base.stamp.sequence, tuple(changed))
     if size + len(_header(delta)) >= 7 * width * height + len(_header(target)):
         return target
@@ -256,9 +266,11 @@ def wire_header(frame):
 
 
 def _height(data):
-    # Inspect IEEE 754 exponent bits, without altering float32 payloads.
-    _require(not any(bits & 0x7f800000 == 0x7f800000 for (bits,) in struct.iter_unpack("<I", data)),
-             "nonfinite height")
+    # The sum of a bounded number of finite float32 sites fits in float64.
+    # A NaN or an infinity anywhere makes the sum nonfinite.
+    values = (memoryview(data).cast("f") if sys.byteorder == "little"
+              else (value for (value,) in struct.iter_unpack("<f", data)))
+    _require(isfinite(sum(values)), "nonfinite height")
 
 
 def encode(frame):

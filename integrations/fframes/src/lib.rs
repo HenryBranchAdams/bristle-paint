@@ -40,6 +40,13 @@ pub struct Sample {
     tiles: Vec<usize>,
 }
 
+impl Sample {
+    /// Compare the archived color and height tiles at every registered slot.
+    pub fn same_surface(&self, other: &Self) -> bool {
+        self.tiles == other.tiles
+    }
+}
+
 #[derive(Deserialize, PartialEq)]
 struct Region {
     vertices: Rect,

@@ -1,6 +1,8 @@
 """Check native tile registration and journal replay with the public command."""
 from base64 import b64decode, b64encode
+from concurrent.futures import ThreadPoolExecutor
 from hashlib import sha256
+from io import BytesIO
 import json
 from pathlib import Path
 import shutil
@@ -43,6 +45,53 @@ def fields(stream, manifest, frame):
 
 
 class ReliefReplay(unittest.TestCase):
+    def test_tile_compression_keeps_field_order_and_worker_fallback(self):
+        sys.path.insert(0, str(ROOT / "engine"))
+        from relief_replay import TileWriter
+
+        size = (161, 162)
+        heights = struct.pack("<f", -13.0) * (size[0] * size[1])
+
+        def archive(pool=None):
+            stream = BytesIO()
+            writer = TileWriter(stream, size, pool)
+            ground = writer.ground(heights)
+            for index, color in enumerate((32, 96, 32, 192, 64)):
+                rgb = bytes([color, 72, 21]) * (size[0] * size[1])
+                writer.frame(rgb, heights, dict(revision=index, phase="stroke-end"))
+            writer.flush_fields()
+            return stream.getvalue(), writer.manifest(ground_f32le=ground)
+
+        expected = archive()
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            self.assertEqual(archive(pool), expected)
+            submit = pool.submit
+            calls = []
+
+            def interrupted(function, *args):
+                if calls:
+                    raise RuntimeError("can't start new thread")
+                calls.append(True)
+                return submit(function, *args)
+
+            with patch.object(pool, "submit", side_effect=interrupted) as attempt:
+                self.assertEqual(archive(pool), expected)
+                self.assertEqual(attempt.call_count, 2)
+
+    def test_tile_extrema_and_nonfinite_heights(self):
+        sys.path.insert(0, str(ROOT / "engine"))
+        from relief_replay import TileWriter
+
+        writer = TileWriter(BytesIO(), (2, 2))
+        color = bytes(12)
+        writer.frame(color, struct.pack("<4f", -14.5, 8, 0, 6), {})
+        self.assertEqual((writer.low, writer.high), (-14.5, 8))
+        for invalid in (float("nan"), float("inf"), -float("inf")):
+            with self.subTest(invalid=invalid), self.assertRaisesRegex(ValueError, "nonfinite"):
+                writer.frame(color, struct.pack("<4f", 0, invalid, 1, 2), {})
+        self.assertEqual(len(writer.fields), 1)
+        self.assertEqual(len(writer.frames), 1)
+
     def test_older_installed_renderer_cannot_claim_the_new_default(self):
         # The installed v1 binary reports the same wire protocol and its original feature.
         sys.path.insert(0, str(ROOT / "engine"))
@@ -61,6 +110,10 @@ class ReliefReplay(unittest.TestCase):
                 renderer_command(True, "fresh-oil-v2")
 
     def test_legacy_repair_uses_the_whole_scan_before_cropping(self):
+        sys.path.insert(0, str(ROOT / "engine"))
+        from engine import Engine
+        from measurement import f32le
+
         with TemporaryDirectory() as temp:
             folder = Path(temp)
             old = json.loads((ROOT / "studies/prepared-oil-flat.json").read_bytes())
@@ -74,6 +127,10 @@ class ReliefReplay(unittest.TestCase):
             self.assertEqual(manifest["ground_f32le"]["sha256"], manifest["frames"][0]["surface_sha256"])
             replacement = manifest["restored_ground_f32le"]["sha256"]
             self.assertNotEqual(replacement, manifest["ground_f32le"]["sha256"])
+            studio = json.loads((ROOT / "studies" / "studio-oil.json").read_bytes())
+            with Engine(studio) as native:
+                expected = f32le(native.surface("ground_um", manifest["capture_xywh"]))
+            self.assertEqual(replacement, sha256(expected).hexdigest())
             bundle = folder / "oil.zip"
             cli("texture-replay", study, bundle, *options)
             with ZipFile(bundle) as archive:
@@ -203,9 +260,17 @@ class ReliefReplay(unittest.TestCase):
                 self.assertFalse((folder / "bad.mp4").exists())
 
     def test_crossing_registered_through_every_native_sample(self):
+        self.check_crossing_registration(leveling=True)
+
+    def test_incremental_brush_capture_matches_full_native_reads(self):
+        self.check_crossing_registration(leveling=False)
+
+    def check_crossing_registration(self, *, leveling):
         with TemporaryDirectory() as temp:
             folder = Path(temp)
             document = json.loads((ROOT / "studies" / "artist-flat.json").read_text())
+            if not leveling:
+                del document["leveling"]
             document["actions"].extend([dict(op="wait", seconds=.25),
                                         dict(op="stroke", points=[[0, 215, 123, .62, 42]])])
             study = folder / "crossing.json"

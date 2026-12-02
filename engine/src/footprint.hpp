@@ -73,7 +73,15 @@ struct EllipticFootprint {
                 if (left < cross && cross < right)
                     cuts[count++] = cross;
         }
-        std::sort(cuts, cuts+count);
+        for (int i = 1; i < count; ++i) {
+            const double cut = cuts[i];
+            int at = i;
+            while (at > 0 && cut < cuts[at - 1]) {
+                cuts[at] = cuts[at - 1];
+                --at;
+            }
+            cuts[at] = cut;
+        }
         constexpr double outer = .8611363115940526, inner = .3399810435848563;
         constexpr double w_outer = .3478548451374539, w_inner = .6521451548625461;
         double integral = 0;

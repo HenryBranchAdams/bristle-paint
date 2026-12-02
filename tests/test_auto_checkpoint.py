@@ -1,5 +1,8 @@
 """Checkpoint expensive interactive paint sessions on quit and EOF."""
+from concurrent.futures import ThreadPoolExecutor
 from contextlib import closing
+import gzip
+from io import BytesIO
 import json
 from pathlib import Path
 import shutil
@@ -7,12 +10,13 @@ import subprocess
 import sys
 from tempfile import TemporaryDirectory, TemporaryFile
 import unittest
+import zlib
 from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "engine"))
 import paint
-from restart import HEADER_BYTES, capture_paint_state, restore_paint_state
+from restart import CHUNK, GzipMembers, HEADER_BYTES, capture_paint_state, restore_paint_state
 
 LOAD = dict(op="load", brush="small", amount=.83, color="#992734")
 STROKE = dict(op="stroke", brush="small", points=[[0, 7, 18, .6, 80], [160, 37, 13, .68, 65]])
@@ -147,6 +151,35 @@ class AutomaticCheckpoint(unittest.TestCase):
         _, reopened, _ = self.serve([INVENTORY, QUIT])
         self.assertEqual(reopened.pop("checkpoint_status")["status"], "ignored")
         self.assertEqual(inventory, reopened)
+
+    def test_gzip_members_preserve_native_stream_order(self):
+        destination = BytesIO()
+        chunks = [bytes([index]) * CHUNK for index in range(1, 6)] + [b"tail"]
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            stream = GzipMembers(destination, pool, workers=2)
+            for chunk in chunks:
+                self.assertEqual(stream.write(chunk), len(chunk))
+            stream.finish()
+        encoded = destination.getvalue()
+        first_member = zlib.decompressobj(wbits=31)
+        self.assertEqual(first_member.decompress(encoded), chunks[0])
+        self.assertTrue(first_member.unused_data)
+        self.assertEqual(gzip.decompress(encoded), b"".join(chunks))
+
+    def test_checkpoint_worker_start_failure_keeps_journal_usable(self):
+        doc = json.loads(self.study.read_bytes())
+        doc["canvas"].update(width=192, height=120)
+        paint.new_session(self.journal, dict(doc, actions=[LOAD]))
+        with closing(paint.Session(self.journal, checkpoint_budget=16*paint.MIB)) as session:
+            before = session.handle(INVENTORY)
+            with (patch("restart.os.process_cpu_count", return_value=2, create=True),
+                  patch("restart.os.sched_getaffinity", return_value={0, 1}, create=True),
+                  patch("restart.ThreadPoolExecutor.submit", side_effect=RuntimeError("cannot start thread"))):
+                with self.assertRaisesRegex(OSError, "could not start a checkpoint compression worker"):
+                    session.checkpoint()
+            self.assertEqual(session.handle(INVENTORY), before)
+        self.assertFalse(self.cache.exists())
+        self.assertFalse(list(self.directory.glob(".bristle-checkpoint-*")))
 
     def test_exhausted_payload_budget_cleans_staging(self):
         self.serve([dict(LOAD, id="load"), QUIT], options=("--study", self.study))
