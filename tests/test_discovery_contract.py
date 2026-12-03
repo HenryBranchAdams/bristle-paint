@@ -381,7 +381,10 @@ class DiscoveryContract(unittest.TestCase):
         with TemporaryDirectory() as temp:
             folder = Path(temp)
             journal = folder / "painting.sqlite"
-            with painting(journal, *settings(folder, "renamed", renamed_study())) as (ready, send):
+            assets = folder / "viewer"
+            assets.mkdir()
+            (assets / "index.html").touch()
+            with painting(journal, *settings(folder, "renamed", renamed_study()), "--live-assets", assets) as (ready, send):
                 catalog = send(ready["discover"])
                 self.assertEqual(catalog["directory"].keys(), WITNESSES["operations"].keys())
                 self.assertEqual(catalog["implements"].keys(), {"reed", "linen", "foam", "edge", "press"})

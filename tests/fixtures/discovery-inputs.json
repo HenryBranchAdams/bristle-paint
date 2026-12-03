@@ -11,6 +11,7 @@
     "preview-stroke": {"required": ["op"], "optional": ["actions", "variants", "overlay", "crop", "light", "guard_crop", "if_revision", "if_revision_id"]},
     "keep-preview": {"required": ["op", "token"], "optional": []},
     "observe": {"required": ["op"], "optional": ["crop", "view_divisor", "light", "paint_summary"]},
+    "set-appearance": {"required": ["op", "appearance"], "optional": []},
     "measure": {"required": ["op"], "optional": ["crop", "opaque_pair", "layers"]},
     "inventory": {"required": ["op"], "optional": ["brush", "tool", "bins", "tip_profile"]},
     "weigh": {"required": ["op"], "optional": ["crop"]},
