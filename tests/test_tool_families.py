@@ -7,8 +7,8 @@ import unittest
 
 from test_relief_replay import ROOT, cli
 
-sys.path.insert(0, str(ROOT / "bench"))
-from blade_profiles import Engine, document
+sys.path.insert(0, str(ROOT / "engine"))
+from fixtures.blade_profiles import Engine, document
 
 
 def crossing():

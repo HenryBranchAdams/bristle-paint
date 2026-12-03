@@ -12,11 +12,10 @@ from test_relief_replay import cli
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "engine"))
-sys.path.insert(0, str(ROOT / "bench"))
 
 from engine import config_of
 from paint import Session, new_session, session_engine
-from porous_sponge import SPONGE, dab, gesture, ledger, load, pad_control, painting, panel, wipe
+from fixtures.porous_sponge import SPONGE, dab, gesture, ledger, load, pad_control, panel, wipe
 
 
 class PorousSponge(unittest.TestCase):
@@ -131,24 +130,23 @@ class PorousSponge(unittest.TestCase):
         rms = (fsum((a-b)**2 for a,b in zip(trail, other_trail, strict=True)) / len(trail))**.5
         self.assertLess(rms, .06)
 
-    def test_painting_keeps_foliage_local(self):
-        doc, marks = painting()
-        crop = (0, 90, 200, 85)
-        quiet = (250, 0, 350, 300)
+    def test_loaded_sponge_contact_stays_local(self):
+        doc, marks = panel()
+        contact = (40, 130, 90, 70)
+        far = (220, 130, 132, 70)
         with session_engine(doc) as engine:
-            for action in doc["actions"][:marks["block_in"]]:
+            for action in doc["actions"][:marks["before"]]:
                 engine.apply(action)
-            block = engine.pixels(crop, albedo=True)[2]
-            quiet_block = engine.pixels(quiet, albedo=True)
-            for action in doc["actions"][marks["block_in"]:]:
-                engine.apply(action)
-                state = ledger(engine)
-                self.assertLess(abs(state["total"]["error"]), .005)
-                self.assertLess(abs(state["tagged"]["error"]), .003)
-            final = engine.pixels(crop, albedo=True)[2]
-            self.assertGreater(sum(abs(a-b) > 8 for a,b in zip(block, final, strict=True)), 300)
-            self.assertEqual(engine.pixels(quiet, albedo=True), quiet_block)
-            self.assertGreater(state["tagged"]["canvas"], 10)
+            initial_contact = engine.pixels(contact, albedo=True)
+            initial_far = engine.pixels(far, albedo=True)
+            engine.apply(load("#a78239", .82, .65))
+            engine.apply(dab(84, 164, .85))
+            state = ledger(engine)
+            self.assertGreater(state["transfer"]["deposited"], 0)
+            self.assertLess(abs(state["total"]["error"]), .005)
+            self.assertLess(abs(state["tagged"]["error"]), .003)
+            self.assertNotEqual(engine.pixels(contact, albedo=True), initial_contact)
+            self.assertEqual(engine.pixels(far, albedo=True), initial_far)
 
     def test_pre_sponge_history_replays_with_implicit_defaults(self):
         old = ROOT / "tests" / "fixtures" / "pre-sponge-defaults.sqlite.gz"

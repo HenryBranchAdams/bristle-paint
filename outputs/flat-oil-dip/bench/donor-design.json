@@ -1,6 +1,0 @@
-{
-  "trigger": "The common fraction fit selected zero. Three of four donor images improved at 15 percent; the effect on the downstream signal had the opposite sign across marks.",
-  "test": "Allow the blue stripe preparation to depend on the donor observations alone. Keep the red brush at its previous setting. Select the donor fraction from the same grid using only the mean donor profile MSE on marks 2, 4, 8 and 10. Break ties toward zero. The receiver and both discharge settings stay frozen. Score the crossing on the four reserved red portions, then on the thirteen previously seen regression scans. Report wins and losses. This is a follow-up hypothesis on previously studied images.",
-  "intervention_control": 0.15,
-  "control_use": "Apply the selected donor fraction on donor only, receiver only, both, and neither. If the donor selection is zero, use the stated 0.15 for the factorial sensitivity experiment."
-}

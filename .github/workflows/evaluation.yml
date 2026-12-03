@@ -1,37 +1,22 @@
 name: Evaluation
 on:
   pull_request:
-    paths: &evaluation-paths
-      - 'engine/**'
-      - 'paint.py'
-      - 'evaluation/**'
-      - 'studies/**'
-      - 'outputs/**'
-      - 'tests/**'
-      - 'bench/**'
-      - 'integrations/**'
-      - '.github/workflows/**'
   push:
     branches: [main]
-    paths: *evaluation-paths
   workflow_dispatch:
     inputs:
-      tier:
-        description: Evaluation tier
-        type: choice
-        options: [smoke, advisory, companions, full, failure-drill]
-        default: smoke
+      fframes:
+        description: Build and test the FFrames renderer
+        type: boolean
+        default: false
 
 permissions:
   contents: read
 
 jobs:
   evaluate:
-    # The pinned FFrames Linux FFmpeg archive links the x264 ABI shipped in Jammy.
-    runs-on: ${{ inputs.tier == 'full' && 'ubuntu-22.04' || 'ubuntu-24.04' }}
-    timeout-minutes: 82
-    env:
-      TIER: ${{ inputs.tier || 'smoke' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v5
         with:
@@ -39,73 +24,49 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
+      - name: Verify the painting CLI and saved journals
+        run: |
+          python -m pip install 'jsonschema>=4.18,<5'
+          python -m unittest discover -s tests
+      - name: Verify native material invariants
+        run: |
+          mkdir -p work
+          c++ -std=c++17 -O2 tests/wet_rework.cpp -o work/wet-rework
+          work/wet-rework
       - uses: actions/setup-node@v5
         with:
           node-version: '22'
           cache: npm
           cache-dependency-path: integrations/web-viewer/package-lock.json
-      - name: Install evaluation test dependencies
-        run: python -m pip install 'jsonschema>=4.18,<5' numpy Pillow
-      - name: Prepare the Linux relief renderer
-        if: ${{ env.TIER == 'full' }}
-        timeout-minutes: 25
-        working-directory: integrations/fframes
-        run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends libx264-dev pkg-config clang nasm ffmpeg
-          pkg-config --modversion x264
-          nm -D --defined-only "$(pkg-config --variable=libdir x264)/libx264.so" | grep -w x264_encoder_open_163
-          setup_seconds=$SECONDS
-          cargo build --locked --release
-          renderer_dir="$PWD/target/release"
-          "$renderer_dir/bristle-relief" --protocol-version
-          echo "$renderer_dir" >> "$GITHUB_PATH"
-          echo "BRISTLE_RENDERER_SETUP_SECONDS=$setup_seconds" >> "$GITHUB_ENV"
-          echo "BRISTLE_RENDERER_BUILD_SECONDS=$((SECONDS - setup_seconds))" >> "$GITHUB_ENV"
-      - name: Prepare optional browser lanes
-        if: ${{ env.TIER == 'companions' || env.TIER == 'full' }}
-        timeout-minutes: 6
+      - name: Verify the live viewer
         run: |
           viewer=integrations/web-viewer
           npm --prefix "$viewer" ci --no-audit --no-fund
-          npm --prefix "$viewer" run build -- --mode receipt
-          echo "BRISTLE_VIEWER_PREPARED=1" >> "$GITHUB_ENV"
-          chrome="$(command -v google-chrome || command -v chromium || true)"
-          if [[ -n "$chrome" ]]; then
-            echo "CHROMIUM=$chrome" >> "$GITHUB_ENV"
-            echo "BRISTLE_CHROMIUM=$chrome" >> "$GITHUB_ENV"
-          fi
-      - name: Run evaluation and compare retained evidence
-        id: evaluation
-        timeout-minutes: ${{ env.TIER == 'full' && 48 || 14 }}
-        run: python evaluation/ci/lane.py "$TIER" work/ci
-      - name: Verify manual failure receipt
-        if: ${{ !cancelled() && env.TIER == 'failure-drill' }}
-        env:
-          EVALUATION_OUTCOME: ${{ steps.evaluation.outcome }}
-        run: |
-          test "$EVALUATION_OUTCOME" = failure
-          python evaluation/ci/verify_drill.py work/ci
-      - name: Run repository checks
-        if: ${{ !cancelled() && env.TIER != 'failure-drill' }}
-        timeout-minutes: 23
-        run: bash evaluation/ci/checks.sh "$TIER" work/ci/checks
-      - name: Retain raw evidence
-        id: evidence
-        if: always()
-        uses: actions/upload-artifact@v6
+          npm --prefix "$viewer" test
+          npm --prefix "$viewer" run build
+          python -m unittest discover -s "$viewer/live"
+
+  fframes:
+    if: ${{ inputs.fframes }}
+    # The pinned FFrames FFmpeg archive needs Ubuntu 22.04's x264 ABI 163.
+    runs-on: ubuntu-22.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
         with:
-          name: evaluation-${{ github.run_id }}-${{ github.run_attempt }}
-          path: work/ci/
-          retention-days: 14
-          if-no-files-found: error
-      - name: Publish job summary
-        if: always()
-        env:
-          ARTIFACT: ${{ steps.evidence.outputs.artifact-url }}
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Install renderer build dependencies
         run: |
-          {
-            echo "[Download raw evaluation evidence]($ARTIFACT)"
-            sed -E 's/\[([^]]+)\]\(([^)]+)\)/\1 (`\2`)/g' work/ci/summary.md || echo 'Evaluation incomplete before summary creation.'
-            cat work/ci/checks/checks.md || echo 'Repository checks unrun or incomplete.'
-          } >> "$GITHUB_STEP_SUMMARY"
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends libx264-dev pkg-config clang nasm ffmpeg
+      - name: Build and test the locked adapter
+        working-directory: integrations/fframes
+        run: |
+          cargo build --locked --release
+          cargo test --locked --release
+          echo "$PWD/target/release" >> "$GITHUB_PATH"
+      - name: Verify journal capture and export
+        run: python -m unittest discover -s tests -p test_relief_replay.py

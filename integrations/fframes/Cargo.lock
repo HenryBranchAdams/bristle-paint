@@ -253,7 +253,6 @@ dependencies = [
 name = "bristle-relief"
 version = "0.1.0"
 dependencies = [
- "base64",
  "fframes",
  "fframes-media",
  "fframes-media-dir-macro",

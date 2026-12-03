@@ -1,6 +1,0 @@
-interface:
-  display_name: "Evaluate Bristle Changes"
-  short_description: "Compare engine, renderer, and authoring changes"
-  default_prompt: "Use $bristle-evaluate to compare this change with a baseline."
-policy:
-  allow_implicit_invocation: false

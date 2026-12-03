@@ -11,8 +11,8 @@ from unittest.mock import patch
 
 from test_relief_replay import ROOT, cli, fields
 
-sys.path.insert(0, str(ROOT / "bench"))
-from brush_profiles import Engine, PROFILES, panel, run_panel, run_return, reversal, stroke, study
+sys.path.insert(0, str(ROOT / "engine"))
+from fixtures.brush_profiles import Engine, PROFILES, panel, run_panel, run_return, reversal, stroke, study
 from engine import BRUSH_PROFILES, HAIR_FIELDS, config_of
 from paint import Session, new_session, session_binding
 
@@ -63,7 +63,7 @@ class BrushProfiles(unittest.TestCase):
         capacities, pressure_ranges = [], []
         for profile in PROFILES:
             doc, labels = panel(profile)
-            row, _, _ = run_panel(doc, labels)
+            row = run_panel(doc, labels)
             capacities.append(row["capacity"]["internal"])
             stages = row["stages"]
             pressure_ranges.append(stages["pressure"]["sections"])
@@ -74,8 +74,8 @@ class BrushProfiles(unittest.TestCase):
             for name in ("first-print", "second-print"):
                 self.assertGreater(stages[name+"-fresh"]["tagged_deposition"], .2)
                 self.assertEqual(stages[name+"-set"]["tagged_deposition"], 0)
-            pressed, _ = run_return(reversal(profile, False))
-            lifted, _ = run_return(reversal(profile, True))
+            pressed = run_return(reversal(profile, False))
+            lifted = run_return(reversal(profile, True))
             pressed_pickup = pressed[1]["return_pickup"]["tagged"]
             lifted_pickup = lifted[1]["return_pickup"]["tagged"]
             self.assertGreater(lifted_pickup, 5 * pressed_pickup)

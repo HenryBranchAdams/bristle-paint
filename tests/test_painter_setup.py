@@ -5,6 +5,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
+from fixtures.oil import studio_study
 from test_relief_replay import ROOT, cli
 
 sys.path.insert(0, str(ROOT / "engine"))
@@ -62,7 +63,7 @@ class PainterSetup(unittest.TestCase):
         setup = dict(canvas=dict(width=30, height=18, paper="#374440", origin=[597, 298]),
                      brushes={"wash":70,"detail":8}, brush_profiles={"wash":"compliant-dense-v1"},
                      tools={"blade":dict(kind="knife", width=12, depth=6, capacity=8)})
-        source = json.loads((ROOT/"studies/studio-oil.json").read_bytes())["canvas"]["ground_map"]
+        source = studio_study()["canvas"]["ground_map"]
         with TemporaryDirectory() as temp:
             folder = Path(temp)
             path, config, study = folder/"paint.sqlite", folder/"kit.json", folder/"export.json"

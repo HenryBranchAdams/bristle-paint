@@ -1,12 +1,22 @@
 import assert from 'node:assert/strict'
+import { execFile } from 'node:child_process'
 import { createHash } from 'node:crypto'
-import { readFileSync } from 'node:fs'
+import { mkdtempSync, readFileSync, rmSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 import test from 'node:test'
+import { fileURLToPath } from 'node:url'
+import { promisify } from 'node:util'
 import { createGeometry, refreshRelief } from '../src/mesh'
 import { oilRoughnessByte } from '../src/appearance'
 import { decodeFrame, reconstruct, ResyncRequired } from '../src/surface'
 
-const fixture = (name: string) => readFileSync(new URL(`../fixtures/${name}.brsl`, import.meta.url))
+const folder = mkdtempSync(join(tmpdir(), 'bristle-surface-'))
+test.after(() => rmSync(folder, { recursive: true, force: true }))
+const generate = fileURLToPath(new URL('../../../tests/fixtures/wire_sample.py', import.meta.url))
+const { stdout } = await promisify(execFile)(process.env.PYTHON || 'python3', [generate, folder])
+const native = JSON.parse(stdout)
+const fixture = (name: string) => readFileSync(join(folder, `${name}.brsl`))
 const messages = ['ground', 'load', 'brush', 'knife', 'pad'].map(name => decodeFrame(fixture(name)))
 
 test('registered ground survives the patches, including the crop halo; old full frames retain their shape', () => {
@@ -28,7 +38,7 @@ test('registered ground survives the patches, including the crop halo; old full 
   assert.throws(() => decodeFrame(raw), /Nonfinite ground/)
 })
 
-test('reconstructs all five paired engine states and matches the contract receipt', () => {
+test('reconstructs all five paired states from the current engine', () => {
   const [ground, load, ...patches] = messages
   let state = reconstruct(undefined, ground)
   assert.deepEqual(state.layout.view, [12, 40, 110, 40])
@@ -42,8 +52,8 @@ test('reconstructs all five paired engine states and matches the contract receip
   assert.equal(state.stamp.nativeMs, 970)
   const heightBytes = Buffer.alloc(state.heights.length * 4)
   state.heights.forEach((height, i) => heightBytes.writeFloatLE(height, i * 4))
-  assert.equal(createHash('sha256').update(state.rgb).update(heightBytes).digest('hex'),
-    'c311a26e04ede1b12c9a69f95bacc904e7483c8eaddfe3de2cfb67f52accbe13')
+  assert.equal(createHash('sha256').update(state.rgb).digest('hex'), native[4].rgb_sha256)
+  assert.equal(createHash('sha256').update(heightBytes).digest('hex'), native[4].height_sha256)
 })
 
 test('Fresh Oil scales only registered ground and keeps the entire painted deposit at every update', () => {

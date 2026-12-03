@@ -1,0 +1,249 @@
+{
+  "format": "bristle-paint/2",
+  "seed": 2026,
+  "open_seconds": 60,
+  "canvas": {
+    "width": 600,
+    "height": 300,
+    "pixels_per_unit": 4,
+    "support": "primed_canvas",
+    "paper": "#f1e9d9"
+  },
+  "brushes": {
+    "flat": 60
+  },
+  "footprint": "cell_integral",
+  "brush_feed": {
+    "wet_length_widths": 1,
+    "recharge_seconds": 0.16
+  },
+  "bundle_contact": {
+    "drive": "previous_contact"
+  },
+  "wet_tip_shape": "exterior_fraction",
+  "wet_exchange": "coated_contact",
+  "wet_rework": {
+    "full_contact_depth": 0.75,
+    "pickup_layers": "workable",
+    "squeeze_depth": 0.25,
+    "squeeze_routing": "pressure",
+    "drying_clock": "deposition",
+    "contact_boundary": "lift_off"
+  },
+  "leveling": {
+    "capillary_rate": 0.003,
+    "yield_threshold": 0.025,
+    "curvature": "graph",
+    "step_control": "face_mobility"
+  },
+  "actions": [
+    {
+      "op": "load",
+      "brush": "flat",
+      "color": "#22499b",
+      "amount": 0.95,
+      "tracer": 1,
+      "tip_fraction": 1,
+      "coat_fraction": 0.15
+    },
+    {
+      "op": "stroke",
+      "brush": "flat",
+      "points": [
+        [
+          0,
+          112,
+          32,
+          0.35,
+          0
+        ],
+        [
+          55,
+          112,
+          51,
+          0.83,
+          0
+        ],
+        [
+          370,
+          112,
+          213,
+          0.83,
+          0
+        ],
+        [
+          455,
+          112,
+          252,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "op": "wipe",
+      "brush": "flat"
+    },
+    {
+      "op": "load",
+      "brush": "flat",
+      "color": "#ba4926",
+      "amount": 0.86,
+      "tracer": 0,
+      "tip_fraction": 1,
+      "coat_fraction": 0.15
+    },
+    {
+      "op": "stroke",
+      "brush": "flat",
+      "points": [
+        [
+          0,
+          24,
+          103,
+          0.35,
+          90
+        ],
+        [
+          50,
+          44,
+          103,
+          0.78,
+          90
+        ],
+        [
+          164.52873827984936,
+          105.22081646231948,
+          102.1670637216011,
+          0.78,
+          88.75059558240164
+        ],
+        [
+          325,
+          191,
+          101,
+          0.4082558030230242,
+          87
+        ],
+        [
+          465,
+          253,
+          79,
+          0.12317647683078309,
+          63
+        ],
+        [
+          535,
+          275,
+          61,
+          0,
+          36
+        ]
+      ]
+    },
+    {
+      "op": "stroke",
+      "brush": "flat",
+      "points": [
+        [
+          0,
+          306,
+          160,
+          0.22,
+          90
+        ],
+        [
+          48,
+          322,
+          160,
+          0.62,
+          90
+        ],
+        [
+          195,
+          394,
+          158,
+          0.56,
+          87
+        ],
+        [
+          265,
+          424,
+          152,
+          0,
+          78
+        ]
+      ]
+    },
+    {
+      "op": "stroke",
+      "brush": "flat",
+      "points": [
+        [
+          0,
+          454,
+          160,
+          0.22,
+          90
+        ],
+        [
+          48,
+          470,
+          160,
+          0.62,
+          90
+        ],
+        [
+          195,
+          542,
+          158,
+          0.56,
+          87
+        ],
+        [
+          265,
+          572,
+          152,
+          0,
+          78
+        ]
+      ]
+    },
+    {
+      "op": "stroke",
+      "brush": "flat",
+      "points": [
+        [
+          0,
+          219,
+          230,
+          0.15,
+          90
+        ],
+        [
+          65,
+          245,
+          230,
+          0.54,
+          90
+        ],
+        [
+          590,
+          514,
+          231,
+          0.54,
+          90
+        ],
+        [
+          710,
+          563,
+          221,
+          0,
+          68
+        ]
+      ]
+    }
+  ],
+  "optical_depth_scale": 2.0,
+  "pose_sampling": "contact_clock"
+}

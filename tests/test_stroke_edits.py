@@ -4,8 +4,9 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
+from fixtures.wire_sample import study as wire_study
 from test_painter_setup import exchange
-from test_relief_replay import ROOT, cli
+from test_relief_replay import cli
 
 
 class StrokeEdits(unittest.TestCase):
@@ -100,11 +101,13 @@ class StrokeEdits(unittest.TestCase):
             self.assertEqual(updated_actions[-1], actions[-1])
 
     def test_whole_study_resample_and_wet_tool_revision_keep_their_scope(self):
-        study = ROOT / "integrations/web-viewer/fixtures/study.json"
-        actions = json.loads(study.read_bytes())["actions"]
+        document = wire_study()
+        actions = document["actions"]
         knife = actions[2]
         with TemporaryDirectory() as temp:
             folder = Path(temp)
+            study = folder / "study.json"
+            study.write_text(json.dumps(document))
             prepared, source = folder / "prepared.json", folder / "source.sqlite"
             receipt = json.loads(cli("resample", study, prepared).stdout)
             self.assertEqual(receipt["hz"], 120)

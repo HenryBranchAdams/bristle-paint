@@ -3,7 +3,6 @@ mod albedo;
 pub mod appearance;
 
 use albedo::RegisteredMap;
-use base64::{Engine as _, engine::general_purpose::STANDARD};
 use fframes::{
     rayon::prelude::*,
     three_d::{Aabb, Background, Geometry, Material, Node, Rgb, Scene, Texture, vec2, vec3},
@@ -353,13 +352,8 @@ fn archived_studio_ground(manifest: &Manifest, field: &Field) -> Result<Option<V
     }
     // An older full capture may carry the original bare plane without a display replacement.
     // A cropped plane alone cannot distinguish other canvases that shared that patch.
-    let study: serde_json::Value =
-        serde_json::from_str(include_str!("../../../studies/studio-oil.json"))?;
-    let encoded = study["canvas"]["ground_map"]["height_um_f32le"]
-        .as_str()
-        .ok_or("missing studio ground")?;
-    let bytes = STANDARD.decode(encoded)?;
-    if bytes.len() != 600 * 300 * 4 || format!("{:x}", Sha256::digest(&bytes)) != oil.studio_scan {
+    let bytes = include_bytes!("../../../engine/materials/studio-ground.f32le");
+    if bytes.len() != 600 * 300 * 4 || format!("{:x}", Sha256::digest(bytes)) != oil.studio_scan {
         return Err("studio ground differs from the registered replay restoration".into());
     }
     Ok(Some(

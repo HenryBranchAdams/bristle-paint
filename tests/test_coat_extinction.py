@@ -13,12 +13,13 @@ sys.path.insert(0, str(ROOT / "engine"))
 from engine import Engine, config_of, encode, png
 import paint
 
+from fixtures.oil import legacy_study
 from test_relief_replay import cli
 
 
 class CoatExtinction(unittest.TestCase):
     def test_uniform_hiding_keeps_the_blue_edge_between_its_endpoints(self):
-        study = json.loads((ROOT / "studies/artist-flat.json").read_text())
+        study = legacy_study()
         actions = study["actions"][:2]
         rgb = bytes.fromhex(actions[0]["color"][1:])
         crop = (54, 75, 110, 30)
