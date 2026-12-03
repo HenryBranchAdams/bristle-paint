@@ -1,8 +1,9 @@
 # Bristle Paint
 
-For a new painting, choose the appearance called for by the brief before choosing a canvas or kit. Use [setup discovery](README.md#start-a-painting) to find suitable implements and [inspect a representative mark or passage](README.md#check-a-passage) before repeating its handling.
+Start original work from the brief and a blank journal. Choose the canvas, materials, composition, and marks for the painting at hand. Continue a supplied journal when the brief calls for it.
 
-For a saved painting, the journal’s opening response contains its `discover` request.
+Use the [CLI](README.md#start-a-painting) to inspect setup options. Open the journal and send its opening `discover` request for the operations available on that canvas.
+
 
 The simulator and its material data live in `engine/`. Put journals, captures, and renders in `work/`.
 
