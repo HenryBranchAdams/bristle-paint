@@ -1,20 +1,59 @@
 import { DataTexture, EquirectangularReflectionMapping, FloatType, LinearFilter, Vector3 } from 'three'
 import profiles from '../../../engine/materials/render-profiles.json'
 import oil from '../../../engine/materials/fresh-oil.json'
+import softLight from '../../../engine/materials/soft-light.json'
 
 export const appearanceCatalog = profiles
 export const freshOil = oil
 export type Finish = 'fresh-oil-v2' | 'fresh-oil-v1' | 'soft-oil-v1' | 'profile'
 
 // Display settings used by the soft-light oil render.
+const { azimuth, elevation, key, fill, ...softMaterial } = softLight
 export const softOil = {
-  light: { azimuth: 250, elevation: 64, key: 1.58, fill: 1.25 },
-  environmentStrength: 0.40, specularIntensity: 0.24, reliefFraction: 0.32,
+  light: { azimuth, elevation, key, fill },
+  ...softMaterial,
 } as const
 
-export function displayOilThickness(height: number, ground: number, finish: Finish) {
+const appearanceLimits = {
+  azimuth: [0, 360], elevation: [0, 90], key: [0, 20], fill: [0, 20],
+  environmentStrength: [0, 2], specularIntensity: [0, 1], reliefFraction: [0, 2], roughnessScale: [0, 2],
+} as const
+
+export type CustomViewerAppearance = Readonly<{
+  preset: 'custom'
+  name: string
+} & Record<keyof typeof appearanceLimits, number>>
+
+export type ViewerAppearance = Readonly<{ preset: 'soft-light' }> | CustomViewerAppearance
+
+export function parseViewerAppearance(input: unknown): ViewerAppearance {
+  if (!input || typeof input !== 'object' || Array.isArray(input)) throw new TypeError('Invalid viewer appearance')
+  const values = input as Record<string, unknown>
+  const keys = Object.keys(values)
+  if (values.preset === 'soft-light' && keys.length === 1 && Object.hasOwn(values, 'preset')) {
+    return { preset: 'soft-light' }
+  }
+  if (values.preset !== 'custom' || !Object.hasOwn(values, 'preset') || !Object.hasOwn(values, 'name')
+    || keys.some(key => key !== 'preset' && key !== 'name' && !Object.hasOwn(appearanceLimits, key))) {
+    throw new TypeError('Invalid viewer appearance preset or setting')
+  }
+  const name = typeof values.name === 'string' ? values.name : ''
+  if (!name.trim() || [...name].length > 60 || /(?! )[\p{C}\p{Z}]/u.test(name)) {
+    throw new TypeError('Custom appearance needs a printable name of 1 to 60 characters')
+  }
+  const controls = Object.fromEntries(Object.entries(appearanceLimits).map(([field, [min, max]]) => {
+    const value = values[field]
+    if (!Object.hasOwn(values, field) || typeof value !== 'number' || !Number.isFinite(value) || value < min || value > max) {
+      throw new RangeError(`Invalid viewer appearance setting: ${field}`)
+    }
+    return [field, value]
+  }))
+  return { preset: 'custom', name: name.trim(), ...controls } as CustomViewerAppearance
+}
+
+export function displayOilThickness(height: number, ground: number, finish: Finish, reliefFraction = softOil.reliefFraction) {
   return finish === 'soft-oil-v1'
-    ? Math.fround(ground + softOil.reliefFraction * (height - ground)) - ground
+    ? Math.fround(ground + reliefFraction * (height - ground)) - ground
     : height - ground
 }
 

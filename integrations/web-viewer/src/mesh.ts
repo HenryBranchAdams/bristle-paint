@@ -2,7 +2,8 @@ import { BufferAttribute, BufferGeometry, DynamicDrawUsage } from 'three'
 import { displayOilThickness, freshOil, type Finish } from './appearance'
 import type { Rect, Surface } from './surface'
 
-export function refreshRelief(geometry: BufferGeometry, surface: Surface, flat: boolean, dirty: Rect, finish: Finish = 'profile') {
+export function refreshRelief(geometry: BufferGeometry, surface: Surface, flat: boolean, dirty: Rect,
+  finish: Finish = 'profile', reliefFraction?: number) {
   const { view, capture, pitchUm } = surface.layout
   const [x, y, w, h] = view
   const [cx, cy, cw, ch] = capture
@@ -24,7 +25,7 @@ export function refreshRelief(geometry: BufferGeometry, surface: Surface, flat: 
   const fraction = reduceGround ? freshOil.ground_relief_fraction : 1
   const adjustGround = reduceGround || (finish === 'fresh-oil-v1' && restoredGround)
   const height = adjustGround && ground && displayGround
-    ? (site: number) => Math.fround(displayOilThickness(heights[site], ground[site], finish) + fraction * displayGround[site])
+    ? (site: number) => Math.fround(displayOilThickness(heights[site], ground[site], finish, reliefFraction) + fraction * displayGround[site])
     : (site: number) => heights[site]
   for (let j = top; j <= bottom; j++) {
     const sy = oy + Math.max(0, Math.min(h - 1, j - 1))
@@ -46,7 +47,7 @@ export function refreshRelief(geometry: BufferGeometry, surface: Surface, flat: 
   normals.needsUpdate = true
 }
 
-export function createGeometry(surface: Surface, flat: boolean, finish: Finish = 'profile') {
+export function createGeometry(surface: Surface, flat: boolean, finish: Finish = 'profile', reliefFraction?: number) {
   const { view, capture, pitchUm } = surface.layout
   const [x, y, w, h] = view
   const [cx, cy, cw, ch] = capture
@@ -84,6 +85,6 @@ export function createGeometry(surface: Surface, flat: boolean, finish: Finish =
   geometry.setAttribute('normal', new BufferAttribute(new Float32Array(vertices * 3), 3).setUsage(DynamicDrawUsage))
   geometry.setAttribute('uv', new BufferAttribute(uvs, 2))
   geometry.setIndex(new BufferAttribute(indices, 1))
-  refreshRelief(geometry, surface, flat, [0, 0, cw, ch], finish)
+  refreshRelief(geometry, surface, flat, [0, 0, cw, ch], finish, reliefFraction)
   return geometry
 }

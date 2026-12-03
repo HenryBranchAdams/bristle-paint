@@ -1049,6 +1049,7 @@ class Session:
         self.uncached_paint_seconds = 0.
         self.progress = progress
         self.on_commit = None
+        self.set_live_appearance = None
         self._live_writer = False
         self._engine = None
         self.revision = 0
@@ -1421,6 +1422,15 @@ class Session:
         if op == "capabilities":
             fields(message, ("op", "operation", "brush", "tool", "configuration", "field"), op)
             return capabilities(self.config, self.history_engine, **{k: v for k, v in message.items() if k != "op"})
+        if op == "set-appearance":
+            fields(message, ("op", "appearance"), op)
+            if self.set_live_appearance is None:
+                raise discovery.DiscoveryError("Start the session with serve --live-assets to set its appearance.",
+                                               "live_viewer_required", "op", discovery.lookup(operation=op))
+            if "appearance" not in message:
+                raise discovery.DiscoveryError("Supply an appearance object.", "missing_field", "appearance",
+                                               discovery.lookup(operation=op))
+            return dict(appearance=self.set_live_appearance(message["appearance"]))
         if op == "checkpoint":
             fields(message, ("op",), op)
             return self.checkpoint()
@@ -1980,6 +1990,7 @@ def serve(path, initial, oil=False, oil_fast=False, context=False, checkpoint_mi
             from publication import LiveSurface
             bridge = LiveSurface(session, live_assets, live_port, live_crop, metrics=live_metrics)
             session.on_commit = bridge.committed
+            session.set_live_appearance = bridge.set_appearance
             print(f"Live surface viewer: {bridge.url}?live=1", file=sys.stderr, flush=True)
         if context:
             ready = session.context()

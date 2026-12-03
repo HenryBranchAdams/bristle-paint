@@ -1,5 +1,6 @@
 """Run from the checkout root with python3 -m unittest discover -s integrations/web-viewer/live."""
 from http.client import HTTPConnection
+import json
 from pathlib import Path
 from socket import create_connection
 import struct
@@ -17,6 +18,8 @@ sys.path[:0] = [str(ROOT / "engine"), str(ROOT / "tests")]
 
 from fixtures.wire_sample import study
 
+from journal_discovery import DiscoveryError
+from live_appearance import SOFT_LIGHT
 from native_surface import Snapshot, Update, apply, decode
 from paint import Session, new_session, oil_starter
 from publication import LiveSurface, cursor, validate_live_view
@@ -96,6 +99,7 @@ class LiveTest(unittest.TestCase):
         self.session = self.open_session("study")
         self.bridge = LiveSurface(self.session, self.assets, 0, CROP)
         self.session.on_commit = self.bridge.committed
+        self.session.set_live_appearance = self.bridge.set_appearance
         self.addCleanup(self.bridge.close)
         self.port = urlsplit(self.bridge.url).port
 
@@ -106,12 +110,13 @@ class LiveTest(unittest.TestCase):
         self.addCleanup(session.close)
         return session
 
-    def request(self, path="/surface", method="GET", headers=None):
+    def request(self, path="/surface", method="GET", headers=None, *, include_headers=False):
         with_connection = HTTPConnection("127.0.0.1", self.port, timeout=2)
         try:
             with_connection.request(method, path, headers=headers or {})
             response = with_connection.getresponse()
-            return response.status, response.read()
+            result = response.status, response.read()
+            return (*result, response.headers) if include_headers else result
         finally:
             with_connection.close()
 
@@ -132,6 +137,64 @@ class LiveTest(unittest.TestCase):
         if action["op"] == "stroke":
             action["preview"] = False
         return self.session.handle(dict(id=f"fixture-{index}", **action))
+
+    def test_appearance_updates_without_publishing_or_saving_paint(self):
+        status, data, headers = self.request(include_headers=True)
+        self.assertEqual(status, 200)
+        self.assertEqual(json.loads(headers["X-Bristle-Appearance"]), {"preset": "soft-light"})
+        version = headers["X-Bristle-Appearance-Version"]
+        self.assertRegex(version, r"^[0-9a-f]{32}\.0$")
+        session = version.split(".", 1)[0]
+        frame = decode(data)
+        after = f"/surface?after={cursor(frame)}"
+        before = self.session.path.read_bytes()
+
+        def set_appearance(**appearance):
+            return self.session.handle(dict(op="set-appearance", appearance=appearance))["appearance"]
+
+        normalized = set_appearance(preset="custom", name="  Étude ✨  ", elevation=32)
+        self.assertEqual(normalized, {**SOFT_LIGHT, "preset": "custom", "name": "Étude ✨", "elevation": 32})
+        status, empty, headers = self.request(after, include_headers=True)
+        self.assertEqual((status, empty), (204, b""))
+        self.assertTrue(headers["X-Bristle-Appearance"].isascii())
+        self.assertEqual(json.loads(headers["X-Bristle-Appearance"]), normalized)
+        self.assertEqual(headers["X-Bristle-Appearance-Version"], f"{session}.1")
+        self.assertEqual(self.request(), (200, data))
+        self.assertEqual(self.session.path.read_bytes(), before)
+
+        for overrides, field in (({"name": "bad\r\nname"}, "name"), ({"name": " "}, "name"),
+                                 ({"name": "x" * 61}, "name"), ({"key": True}, "key"),
+                                 ({"fill": float("nan")}, "fill"), ({"azimuth": 361}, "azimuth"),
+                                 ({"shaderSource": "anything"}, "shaderSource")):
+            with self.subTest(field=field):
+                with self.assertRaises(DiscoveryError) as error:
+                    set_appearance(**{"preset": "custom", "name": "Test", **overrides})
+                self.assertEqual(error.exception.field, f"appearance.{field}")
+        _, _, headers = self.request(after, include_headers=True)
+        self.assertEqual(json.loads(headers["X-Bristle-Appearance"]), normalized)
+        self.assertEqual(headers["X-Bristle-Appearance-Version"], f"{session}.1")
+        self.assertEqual(set_appearance(**normalized), normalized)
+        _, _, headers = self.request(after, include_headers=True)
+        self.assertEqual(headers["X-Bristle-Appearance-Version"], f"{session}.2")
+        self.assertEqual(set_appearance(preset="soft-light"), {"preset": "soft-light"})
+        _, _, headers = self.request(after, include_headers=True)
+        self.assertEqual(json.loads(headers["X-Bristle-Appearance"]), {"preset": "soft-light"})
+        self.assertEqual(headers["X-Bristle-Appearance-Version"], f"{session}.3")
+
+        set_appearance(preset="custom", name="Transient")
+        self.bridge.close()
+        reopened = Session(self.session.path)
+        self.addCleanup(reopened.close)
+        bridge = LiveSurface(reopened, self.assets, 0, CROP)
+        self.addCleanup(bridge.close)
+        self.port = urlsplit(bridge.url).port
+        status, data, headers = self.request(include_headers=True)
+        self.assertEqual(status, 200)
+        self.assertEqual(decode(data).stamp, frame.stamp)
+        self.assertEqual(json.loads(headers["X-Bristle-Appearance"]), {"preset": "soft-light"})
+        reopened_version = headers["X-Bristle-Appearance-Version"]
+        self.assertRegex(reopened_version, r"^[0-9a-f]{32}\.0$")
+        self.assertNotEqual(reopened_version, version)
 
     def test_second_writer_is_excluded_until_live_owner_releases_journal(self):
         self.perform(0)

@@ -18,6 +18,8 @@ export interface LiveOptions {
    * stamp, including when ignoring a stale frame. Throw to request recovery.
    */
   apply(bytes: ArrayBuffer): LiveStamp;
+  /** A changed session look, carried on both populated and idle responses. */
+  appearance?(header: string | null): void;
   status(status: LiveStatus): void;
   intervalMs?: number;
 }
@@ -27,6 +29,8 @@ const REQUEST_TIMEOUT_MS = 3_000;
 /** Poll sequentially. Closing aborts the sole request and cancels any retry. */
 export function connectLiveSurface(options: LiveOptions): () => void {
   let displayed: LiveStamp | null = null;
+  let appearance: string | null = null;
+  let appearanceVersion: string | null = null;
   let needsFull = true;
   let closed = false;
   let request: AbortController | undefined;
@@ -61,6 +65,13 @@ export function connectLiveSurface(options: LiveOptions): () => void {
         displayed = options.apply(bytes);
       }
       if (closed) return;
+      const header = response.headers.get("X-Bristle-Appearance");
+      const version = response.headers.get("X-Bristle-Appearance-Version");
+      if (header !== appearance || version !== appearanceVersion) {
+        options.appearance?.(header);
+        appearance = header;
+        appearanceVersion = version;
+      }
       needsFull = false;
       report("current");
     } catch (error) {

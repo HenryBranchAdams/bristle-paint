@@ -56,22 +56,51 @@ test('live viewer displays a new journal and follows accepted actions', { timeou
 
   const canvas = page.locator('#surface canvas')
   const appearance = page.locator('#appearance')
+  const options = appearance.locator('option')
   const render = async () => {
     await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))))
     return canvas.screenshot()
   }
-  const studio = await render()
-  await appearance.selectOption('soft-oil-v1')
+  assert.deepEqual(await options.allTextContents(), ['Fresh oil · Soft light'])
+  assert.equal(await appearance.inputValue(), 'soft-light')
   assert.equal(await page.locator('#light').inputValue(), '250')
   const soft = await render()
-  assert.notDeepEqual(soft, studio)
-  await appearance.selectOption('fresh-oil-v2')
-  assert.deepEqual(await render(), studio)
 
-  await appearance.selectOption('soft-oil-v1')
+  const requestLook = '{"op":"set-appearance","appearance":{"preset":"custom","name":"Grazing satin · étude","azimuth":315,"elevation":20,"reliefFraction":0.8,"roughnessScale":1.2}}\n'
+  server.stdin.write(requestLook)
+  await page.waitForFunction(() => document.querySelector('#appearance').value === 'custom')
+  assert.deepEqual(await options.allTextContents(), ['Fresh oil · Soft light', 'Grazing satin · étude'])
+  assert.equal(await page.locator('#light').inputValue(), '315')
+  assert.match(await page.locator('#status').textContent(), /revision 2/)
+  const custom = await render()
+  assert.notDeepEqual(custom, soft)
+  await appearance.selectOption('soft-light')
+  await page.waitForResponse(response => response.url().includes('/surface?') && response.status() === 204)
+  assert.equal(await appearance.inputValue(), 'soft-light')
+  assert.deepEqual(await render(), soft)
+  await appearance.selectOption('custom')
+  assert.deepEqual(await render(), custom)
+
+  await appearance.selectOption('soft-light')
+  server.stdin.write(requestLook)
+  await page.waitForFunction(() => document.querySelector('#appearance').value === 'custom')
+
   server.stdin.write('{"op":"load","id":"second-load","color":"#3e5780","amount":0.65}\n')
   server.stdin.write('{"op":"stroke","id":"second-stroke","points":[[0,8,24,0.8,90],[120,22,24,0.8,90]],"preview":false}\n')
   await page.locator('#status').filter({ hasText: /revision 4/ }).waitFor()
-  assert.notDeepEqual(await render(), soft)
+  assert.notDeepEqual(await render(), custom)
+
+  await page.evaluate(() => {
+    window.dispatchEvent(new PageTransitionEvent('pagehide', { persisted: true }))
+    window.dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true }))
+  })
+  await page.waitForFunction(() => document.querySelector('#appearance').value === 'custom')
+  assert.deepEqual(await options.allTextContents(), ['Fresh oil · Soft light', 'Grazing satin · étude'])
+
+  server.stdin.write('{"op":"set-appearance","appearance":{"preset":"soft-light"}}\n')
+  await page.waitForFunction(() => document.querySelector('#appearance').options.length === 1)
+  assert.equal(await appearance.inputValue(), 'soft-light')
+  assert.equal(await page.locator('#light').inputValue(), '250')
+  assert.match(await page.locator('#status').textContent(), /revision 4/)
   assert.deepEqual(errors, [])
 })

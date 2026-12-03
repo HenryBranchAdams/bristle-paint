@@ -119,4 +119,11 @@ send a current full frame or compute a new patch from a confirmed base.
 delta would be at least as large. It needs no native dirty tracking.
 `apply` accepts frames from `decode` or trusted local builders.
 
+The live HTTP endpoint includes `X-Bristle-Appearance` as ASCII JSON on both
+`200` and `204` responses. `X-Bristle-Appearance-Version` combines a session token
+and a counter that starts at zero and increments for each accepted
+`set-appearance` command. Use it to apply an
+explicit repeated command while preserving a local selection during idle polls.
+These headers describe the session view separately from the native frame.
+
 The Python and TypeScript tests generate their wire samples from the current engine.

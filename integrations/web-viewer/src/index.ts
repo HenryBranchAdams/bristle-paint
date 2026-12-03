@@ -5,14 +5,17 @@ import {
   Vector3, WebGLRenderer, WebGLRenderTarget,
 } from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
-import { appearanceCatalog, displayOilThickness, freshOil, lightDirection, oilRoughnessByte, softOil, studioEnvironment } from './appearance'
-import type { Finish } from './appearance'
+import {
+  appearanceCatalog, displayOilThickness, freshOil, lightDirection, oilRoughnessByte,
+  parseViewerAppearance, softOil, studioEnvironment,
+} from './appearance'
+import type { CustomViewerAppearance, Finish, ViewerAppearance } from './appearance'
 import { createGeometry, refreshRelief } from './mesh'
 import { decodeFrame, reconstruct } from './surface'
 import type { BinaryFrame, Stamp, Surface } from './surface'
 import viewerBudgets from './viewer-budgets.json'
 
-export { appearanceCatalog } from './appearance'
+export { appearanceCatalog, parseViewerAppearance } from './appearance'
 export { ResyncRequired } from './surface'
 export const maxSurfaceVersion = 2
 export type { BinaryFrame, Stamp } from './surface'
@@ -36,7 +39,7 @@ type CameraPose = Omit<CameraState, 'version'>
 type CameraListener = (camera: CameraState) => void
 
 export type LightSettings = { azimuth?: number; elevation?: number; key?: number; fill?: number }
-export type { Finish } from './appearance'
+export type { CustomViewerAppearance, Finish, ViewerAppearance } from './appearance'
 export type ViewerOptions = { maxVertices?: number; maxTexels?: number; maxDisplayPixels?: number }
 type Vec3 = readonly [number, number, number]
 export type DisplayedStamp = Stamp & Readonly<{ epoch: string }>
@@ -51,6 +54,7 @@ export interface SurfaceViewer {
   onCameraChange(listener: CameraListener): () => void
   setLight(settings: LightSettings): void
   setAppearance(id: string, finish?: Finish): void
+  setSessionAppearance(appearance: ViewerAppearance): void
   setDiagnostics(settings: { flat?: boolean; unlit?: boolean }): void
   render(): void
   metrics(): {
@@ -124,6 +128,7 @@ export function createViewer(host: HTMLElement, options: ViewerOptions = {}): Su
   let color: DataTexture | undefined
   let roughness: DataTexture | undefined
   let finish: Finish = 'fresh-oil-v2'
+  let customAppearance: CustomViewerAppearance | undefined
   let flat = false
   let unlit = false
   let disposed = false
@@ -277,13 +282,18 @@ export function createViewer(host: HTMLElement, options: ViewerOptions = {}): Su
 
   function applyFinish() {
     const fresh = finish !== 'profile'
+    const unregisteredRoughness = Math.min(1, freshOil.unregistered_roughness * roughnessScale())
     lit.roughnessMap = fresh ? roughness ?? null : null
-    lit.roughness = fresh ? (roughness ? 1 : freshOil.unregistered_roughness) : appearanceCatalog.material.roughness
+    lit.roughness = fresh ? (roughness ? 1 : unregisteredRoughness) : appearanceCatalog.material.roughness
     lit.clearcoat = fresh ? 0 : appearanceCatalog.material.clearcoat
     lit.needsUpdate = true
   }
 
-  function setAppearance(id: string, material: Finish = 'profile') {
+  function roughnessScale() {
+    return finish === 'soft-oil-v1' ? customAppearance?.roughnessScale ?? softOil.roughnessScale : 1
+  }
+
+  function configureAppearance(id: string, material: Finish, custom?: CustomViewerAppearance) {
     alive()
     const selected = appearanceCatalog.profiles.find(p => p.id === id)
     if (!selected) throw new RangeError(`Unknown appearance profile: ${id}`)
@@ -302,36 +312,58 @@ export function createViewer(host: HTMLElement, options: ViewerOptions = {}): Su
     }
     appearance = selected
     const previousFinish = finish
+    const previousRelief = finish === 'soft-oil-v1' ? customAppearance?.reliefFraction ?? softOil.reliefFraction : 1
+    const previousRoughness = roughnessScale()
     finish = material
+    customAppearance = custom
     const soft = finish === 'soft-oil-v1'
-    if (previousFinish !== finish && state?.ground && mesh && color) {
+    const castsShadow = !soft && settings.shadow > 0
+    const relief = soft ? custom?.reliefFraction ?? softOil.reliefFraction : 1
+    const reliefChanged = previousRelief !== relief
+    if (state?.ground && mesh && color) {
       const rect = [0, 0, state.layout.capture[2], state.layout.capture[3]] as const
-      refreshRelief(mesh.geometry, state, flat, rect, finish)
-      if (soft || previousFinish === 'soft-oil-v1') uploadFields(color, roughness, state, rect)
+      if (previousFinish !== finish || reliefChanged) {
+        // The previous shadow pass can leave Three's geometry upload cached for the next draw.
+        if (key.castShadow && !castsShadow) {
+          const previousGeometry = mesh.geometry
+          mesh.geometry = createGeometry(state, flat, finish, relief)
+          previousGeometry.dispose()
+        } else {
+          refreshRelief(mesh.geometry, state, flat, rect, finish, relief)
+        }
+      }
+      if (reliefChanged || previousRoughness !== roughnessScale()) uploadFields(color, roughness, state, rect)
     }
     applyFinish()
     lit.clearcoatRoughness = selected.clearcoat_roughness ?? defaultClearcoatRoughness
     scene.environment = environment ? environments.get(environment)!.texture : null
-    scene.environmentIntensity = soft ? softOil.environmentStrength : selected.environment_strength
-    lit.specularIntensity = soft ? softOil.specularIntensity : 1
+    scene.environmentIntensity = soft ? custom?.environmentStrength ?? softOil.environmentStrength : selected.environment_strength
+    lit.specularIntensity = soft ? custom?.specularIntensity ?? softOil.specularIntensity : 1
     renderer.toneMapping = settings.tone_mapping === 'linear' ? LinearToneMapping : NoToneMapping
     renderer.toneMappingExposure = settings.exposure
-    key.castShadow = !soft && settings.shadow > 0
+    key.castShadow = castsShadow
     key.shadow.intensity = settings.shadow
     key.shadow.mapSize.set(512, 512)
     key.shadow.bias = -0.0001
     renderer.shadowMap.enabled = key.castShadow
     applyDisplay()
-    setLight(soft ? softOil.light : {
+    const nextLight = soft ? custom ?? softOil.light : {
       azimuth: settings.direction[0], elevation: settings.direction[1],
       key: settings.key, fill: settings.fill,
-    })
+    }
+    setLight({ azimuth: nextLight.azimuth, elevation: nextLight.elevation, key: nextLight.key, fill: nextLight.fill })
+  }
+
+  function setAppearance(id: string, material: Finish = 'profile') {
+    configureAppearance(id, material)
   }
 
   function uploadFields(texture: DataTexture, oil: DataTexture | undefined, next: Surface, [x, y, w, h]: readonly number[]) {
     const rgba = texture.image.data as Uint8Array
     const map = oil?.image.data as Uint8Array | undefined
     const stride = next.layout.capture[2]
+    const scale = roughnessScale()
+    const relief = customAppearance?.reliefFraction
     for (let j = y; j < y + h; j++) {
       for (let i = x; i < x + w; i++) {
         const p = j * stride + i
@@ -339,7 +371,10 @@ export function createViewer(host: HTMLElement, options: ViewerOptions = {}): Su
         rgba[p * 4 + 1] = next.rgb[p * 3 + 1]
         rgba[p * 4 + 2] = next.rgb[p * 3 + 2]
         rgba[p * 4 + 3] = 255
-        if (map && next.ground) map[p * 4 + 1] = oilRoughnessByte(displayOilThickness(next.heights[p], next.ground[p], finish))
+        if (map && next.ground) {
+          const thickness = displayOilThickness(next.heights[p], next.ground[p], finish, relief)
+          map[p * 4 + 1] = Math.min(255, Math.round(scale * oilRoughnessByte(thickness)))
+        }
       }
     }
     texture.needsUpdate = true
@@ -371,7 +406,7 @@ export function createViewer(host: HTMLElement, options: ViewerOptions = {}): Su
       }
       // Extreme wire pitches cannot be projected reliably as metres in WebGL.
       bounded(pitchUm, 0.000001, 1_000_000_000)
-      const geometry = createGeometry(next, flat, finish)
+      const geometry = createGeometry(next, flat, finish, customAppearance?.reliefFraction)
       const texture = nativeTexture(cw, ch)
       texture.colorSpace = SRGBColorSpace
       const oil = next.ground ? nativeTexture(cw, ch) : undefined
@@ -397,7 +432,7 @@ export function createViewer(host: HTMLElement, options: ViewerOptions = {}): Su
     } else {
       for (const { rect } of frame.blocks) {
         uploadFields(color!, roughness, next, rect)
-        if (!flat) refreshRelief(mesh!.geometry, next, false, rect, finish)
+        if (!flat) refreshRelief(mesh!.geometry, next, false, rect, finish, customAppearance?.reliefFraction)
       }
     }
     const resetCamera = !state || state.layout.source[3] !== next.layout.source[3]
@@ -457,11 +492,16 @@ export function createViewer(host: HTMLElement, options: ViewerOptions = {}): Su
     },
     setLight,
     setAppearance,
+    setSessionAppearance(appearance) {
+      const look = parseViewerAppearance(appearance)
+      configureAppearance(freshOil.studio, 'soft-oil-v1', look.preset === 'custom' ? look : undefined)
+    },
     setDiagnostics(settings) {
       alive()
       if (settings.flat !== undefined && settings.flat !== flat) {
         flat = settings.flat
-        if (state && mesh) refreshRelief(mesh.geometry, state, flat, [0, 0, state.layout.capture[2], state.layout.capture[3]], finish)
+        if (state && mesh) refreshRelief(mesh.geometry, state, flat,
+          [0, 0, state.layout.capture[2], state.layout.capture[3]], finish, customAppearance?.reliefFraction)
       }
       if (settings.unlit !== undefined) unlit = settings.unlit
       applyDisplay()

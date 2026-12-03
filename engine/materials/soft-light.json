@@ -1,0 +1,10 @@
+{
+  "azimuth": 250,
+  "elevation": 64,
+  "key": 1.58,
+  "fill": 1.25,
+  "environmentStrength": 0.4,
+  "specularIntensity": 0.24,
+  "reliefFraction": 0.32,
+  "roughnessScale": 1
+}
