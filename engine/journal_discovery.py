@@ -16,6 +16,8 @@ OPERATIONS = {
     "keep-preview": ("Commit the actions in a chosen trial.", "Use the keep request returned for that trial."),
     "inventory": ("Read retained paint on an implement.", ""),
     "observe": ("View the painting or a crop and optionally summarize its paint.", ""),
+    "set-appearance": ("Set the current live browser view's lighting and material appearance.",
+                       "Start the session with serve --live-assets."),
     "weigh": ("Measure wet paint mass on the canvas and implements.", "Requires saved charge_calibration."),
     "measure": ("Export native material fields at the current revision.", ""),
     "trace": ("Export bristle positions and material transfers for a saved stroke.", "Select a saved brush stroke."),
@@ -296,6 +298,14 @@ def session_detail(operation, config):
                                        tip_profiles="Brush names with explicit saved tip recession profiles.", settings="Saved study and tool settings.",
                                        recent_actions="Summaries of the last eight accepted actions.",
                                        selected_action="Requested complete action with its revision and parent, or null when omitted."))
+    if operation == "set-appearance":
+        from live_appearance import appearance_schema
+        return dict(example=dict(op=operation, appearance=dict(preset="custom", name="Raking light", elevation=24)),
+                    reset_example=dict(op=operation, appearance=dict(preset="soft-light")),
+                    input_schema=request_schema(operation, dict(appearance=appearance_schema()), ("appearance",)),
+                    effects="Changes the live browser appearance for this session. The journal and native paint are unchanged. "
+                            "Each custom look starts from the Soft Light settings and applies the supplied overrides.",
+                    result_fields=dict(appearance="Normalized appearance shown by the browser."))
     if operation == "wait":
         fields = dict(edit_fields(config["canvas"], preview_default=False),
                       seconds=dict(type="number", minimum=0, maximum=86400,

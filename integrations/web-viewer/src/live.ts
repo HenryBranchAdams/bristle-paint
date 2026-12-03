@@ -1,6 +1,6 @@
-import { appearanceCatalog, createViewer } from './index'
+import { createViewer, parseViewerAppearance, type CustomViewerAppearance, type ViewerAppearance } from './index'
 import { connectLiveSurface } from './live-client'
-import { freshOil } from './appearance'
+import { softOil } from './appearance'
 
 const field = <T extends HTMLElement>(id: string) => document.getElementById(id) as T
 const status = field<HTMLOutputElement>('status')
@@ -16,29 +16,41 @@ function start() {
   const overview = field<HTMLButtonElement>('overview')
   const closeup = field<HTMLButtonElement>('closeup')
   const displayControls = [overview, closeup, appearance, light, flat, unlit]
+  const soft: ViewerAppearance = { preset: 'soft-light' }
+  let custom: CustomViewerAppearance | undefined
+  const customOption = document.createElement('option')
+  customOption.value = 'custom'
 
-  function configure() {
-    viewer.setLight({ azimuth: light.valueAsNumber })
+  function configureDiagnostics() {
     viewer.setDiagnostics({ flat: flat.checked, unlit: unlit.checked })
   }
 
   overview.onclick = () => viewer.setCamera({ tilt: 14, azimuth: 90, zoom: 1, aim: undefined })
   closeup.onclick = () => viewer.setCamera({ tilt: 72, azimuth: 90, zoom: 2.6, aim: undefined })
-  function chooseAppearance() {
-    const choice = appearance.value
-    const studioOil = choice === 'fresh-oil-v1' || choice === 'fresh-oil-v2'
-    const id = studioOil ? freshOil.studio : choice
-    const profile = appearanceCatalog.profiles.find(p => p.id === id)!
-    const finish = studioOil ? choice : choice === 'raking-v1' ? 'fresh-oil-v2' : 'profile'
-    viewer.setAppearance(profile.id, finish)
-    light.value = String((profile.browser.direction[0] + 360) % 360)
-    configure()
+  function applyLook(look: ViewerAppearance) {
+    viewer.setSessionAppearance(look)
+    light.value = String(look.preset === 'custom' ? look.azimuth : softOil.light.azimuth)
   }
-  appearance.onchange = chooseAppearance
-  light.oninput = flat.onchange = unlit.onchange = configure
-  configure()
+  appearance.onchange = () => applyLook(appearance.value === 'custom' && custom ? custom : soft)
+  light.oninput = () => viewer.setLight({ azimuth: light.valueAsNumber })
+  flat.onchange = unlit.onchange = configureDiagnostics
+  applyLook(soft)
+  configureDiagnostics()
 
   const stopLive = connectLiveSurface({
+    appearance(header) {
+      const look = header === null ? soft : parseViewerAppearance(JSON.parse(header))
+      applyLook(look)
+      if (look.preset === 'custom') {
+        custom = look
+        customOption.textContent = look.name
+        if (!customOption.parentElement) appearance.append(customOption)
+      } else {
+        custom = undefined
+        customOption.remove()
+      }
+      appearance.value = look.preset
+    },
     apply(bytes) {
       const started = performance.now()
       const stamp = viewer.applyUpdate(bytes, { replaceEpoch: true })
@@ -58,6 +70,7 @@ function start() {
 
   return () => {
     stopLive()
+    customOption.remove()
     viewer.dispose()
   }
 }

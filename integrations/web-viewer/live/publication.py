@@ -16,6 +16,7 @@ from typing import Optional
 from urllib.parse import unquote, urlsplit
 from uuid import uuid4
 
+from live_appearance import normalize_appearance
 from native_surface import MAX_INT, MAX_SITES, PREFIX, Update, encode, extract, make_update, wire_header
 from replay_ground import restored_ground
 from texture_replay import f32le, height_halo
@@ -139,7 +140,7 @@ class Handler(BaseHTTPRequestHandler):
             if url.query and not re.fullmatch(r"after=[0-9a-f]{32}\.[0-9]{1,16}", url.query):
                 self.send_error(400)
                 return
-            publication, error = bridge.current()
+            publication, error, appearance, appearance_version = bridge.current()
             if error or publication is None:
                 self.send_error(503, "Surface unavailable")
                 return
@@ -147,6 +148,8 @@ class Handler(BaseHTTPRequestHandler):
             self.send_response(204 if data is None else 200)
             self.send_header("Cache-Control", "no-store")
             self.send_header("Vary", "Accept")
+            self.send_header("X-Bristle-Appearance", appearance)
+            self.send_header("X-Bristle-Appearance-Version", appearance_version)
             if data is not None:
                 self.send_header("Content-Type", "application/octet-stream")
                 self.send_header("Content-Length", str(len(data)))
@@ -189,6 +192,9 @@ class LiveSurface:
         self.closed = False
         self.capture_error = False
         self.encode_error = False
+        self.appearance = '{"preset":"soft-light"}'
+        self.appearance_session = uuid4().hex
+        self.appearance_version = 0
         self.pending = None
         self.latest = None
         self.owner_layout = None
@@ -298,9 +304,20 @@ class LiveSurface:
                     self.encode_error = True
                 self.record("encode-error", reason=exc)
 
+    def set_appearance(self, appearance):
+        normalized = normalize_appearance(appearance)
+        header = json.dumps(normalized, ensure_ascii=True, allow_nan=False, separators=(",", ":"))
+        with self.condition:
+            if self.closed:
+                raise ValueError("The live viewer has closed.")
+            self.appearance = header
+            self.appearance_version += 1
+        return normalized
+
     def current(self):
         with self.condition:
-            return self.latest, self.capture_error or self.encode_error
+            version = f"{self.appearance_session}.{self.appearance_version}"
+            return self.latest, self.capture_error or self.encode_error, self.appearance, version
 
     def close(self):
         with self.condition:

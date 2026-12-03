@@ -11,6 +11,20 @@ python3 paint.py serve work/painting.sqlite --live-assets integrations/web-viewe
 
 Open the local URL printed by `serve`. The view updates as actions are accepted.
 
+The live viewer starts with **Fresh oil · Soft light**. An agent can create one
+named custom appearance for the running session by sending `set-appearance` to
+`serve`. The viewer selects the custom look on receipt. Use the Appearance menu
+to switch between it and Soft light.
+
+```json
+{"op":"set-appearance","appearance":{"preset":"custom","name":"Grazing satin","azimuth":315,"elevation":25,"specularIntensity":0.18}}
+```
+
+Omitted settings use Soft light values. Send
+`{"op":"set-appearance","appearance":{"preset":"soft-light"}}`
+to clear the custom slot. The setting lives in memory for the running session.
+See `discover` for supported parameters.
+
 The default 600 × 300 panel fits the live viewer. For a larger canvas that exceeds
 the capture or viewer budgets, pass `--live-crop X Y W H` to `serve`. For example,
 on a 1024 × 1024 canvas, `--live-crop 0 0 772 772` shows the upper-left passage

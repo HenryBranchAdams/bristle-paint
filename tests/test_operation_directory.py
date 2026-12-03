@@ -11,7 +11,7 @@ from test_relief_replay import ROOT, cli
 # Public requests accepted by serve, including its outer session-exit handler.
 LIVE_OPERATIONS = {
     "capabilities", "context", "checkpoint", "quit", "load", "stroke", "wipe", "wait",
-    "preview-stroke", "keep-preview", "inventory", "observe", "measure", "weigh",
+    "preview-stroke", "keep-preview", "inventory", "observe", "set-appearance", "measure", "weigh",
     "trace", "carry", "backings", "capture-relief", "taper", "orient", "turn-lift",
     "shape-lift", "retime", "move-stroke", "set-pressure", "resample",
 }
@@ -48,6 +48,19 @@ class OperationDirectory(unittest.TestCase):
                     self.assertIn("--checkpoint-mib", help_text)
                 if name == "all":
                     self.assertIn("capabilities", help_text)
+
+    def test_appearance_discovery_requires_a_live_viewer(self):
+        with TemporaryDirectory() as folder:
+            journal = Path(folder) / "painting.sqlite"
+            _, description = serve(journal, dict(op="capabilities", operation="set-appearance"))
+            self.assertIn("--live-assets", description["prerequisites"][0])
+            self.assertEqual(description["input_schema"]["required"], ["op", "appearance"])
+            self.assertEqual(description["reset_example"]["appearance"], {"preset": "soft-light"})
+            ready, rejected, head = serve(journal, description["example"], dict(op="context"))
+            self.assertFalse(rejected["ok"])
+            self.assertEqual(rejected["reason"], "live_viewer_required")
+            self.assertEqual(rejected["recover"], dict(op="capabilities", operation="set-appearance"))
+            self.assertEqual(head["revision_id"], ready["revision_id"])
 
     def test_find_a_lifting_tool_and_read_its_retained_paint(self):
         with TemporaryDirectory() as folder:
