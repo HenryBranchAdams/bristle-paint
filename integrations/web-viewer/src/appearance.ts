@@ -4,7 +4,19 @@ import oil from '../../../engine/materials/fresh-oil.json'
 
 export const appearanceCatalog = profiles
 export const freshOil = oil
-export type Finish = 'fresh-oil-v2' | 'fresh-oil-v1' | 'profile'
+export type Finish = 'fresh-oil-v2' | 'fresh-oil-v1' | 'soft-oil-v1' | 'profile'
+
+// Display settings used by the soft-light oil render.
+export const softOil = {
+  light: { azimuth: 250, elevation: 64, key: 1.58, fill: 1.25 },
+  environmentStrength: 0.40, specularIntensity: 0.24, reliefFraction: 0.32,
+} as const
+
+export function displayOilThickness(height: number, ground: number, finish: Finish) {
+  return finish === 'soft-oil-v1'
+    ? Math.fround(ground + softOil.reliefFraction * (height - ground)) - ground
+    : height - ground
+}
 
 export function oilRoughnessByte(thicknessUm: number) {
   const t = Math.min(1, Math.max(0, thicknessUm / oil.loaded_depth_um))

@@ -1,5 +1,5 @@
 import { BufferAttribute, BufferGeometry, DynamicDrawUsage } from 'three'
-import { freshOil, type Finish } from './appearance'
+import { displayOilThickness, freshOil, type Finish } from './appearance'
 import type { Rect, Surface } from './surface'
 
 export function refreshRelief(geometry: BufferGeometry, surface: Surface, flat: boolean, dirty: Rect, finish: Finish = 'profile') {
@@ -20,10 +20,11 @@ export function refreshRelief(geometry: BufferGeometry, surface: Surface, flat: 
   const heights = surface.heights
   const { ground, restoredGround } = surface
   const displayGround = restoredGround ?? ground
-  const fraction = finish === 'fresh-oil-v2' ? freshOil.ground_relief_fraction : 1
-  const adjustGround = finish === 'fresh-oil-v2' || (finish === 'fresh-oil-v1' && restoredGround)
+  const reduceGround = finish === 'fresh-oil-v2' || finish === 'soft-oil-v1'
+  const fraction = reduceGround ? freshOil.ground_relief_fraction : 1
+  const adjustGround = reduceGround || (finish === 'fresh-oil-v1' && restoredGround)
   const height = adjustGround && ground && displayGround
-    ? (site: number) => Math.fround((heights[site] - ground[site]) + fraction * displayGround[site])
+    ? (site: number) => Math.fround(displayOilThickness(heights[site], ground[site], finish) + fraction * displayGround[site])
     : (site: number) => heights[site]
   for (let j = top; j <= bottom; j++) {
     const sy = oy + Math.max(0, Math.min(h - 1, j - 1))

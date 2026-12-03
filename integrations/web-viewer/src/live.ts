@@ -1,6 +1,6 @@
 import { appearanceCatalog, createViewer } from './index'
 import { connectLiveSurface } from './live-client'
-import { freshOil } from './appearance'
+import { freshOil, softOil } from './appearance'
 
 const field = <T extends HTMLElement>(id: string) => document.getElementById(id) as T
 const status = field<HTMLOutputElement>('status')
@@ -26,12 +26,13 @@ function start() {
   closeup.onclick = () => viewer.setCamera({ tilt: 72, azimuth: 90, zoom: 2.6, aim: undefined })
   function chooseAppearance() {
     const choice = appearance.value
-    const studioOil = choice === 'fresh-oil-v1' || choice === 'fresh-oil-v2'
+    const studioOil = choice === 'fresh-oil-v1' || choice === 'fresh-oil-v2' || choice === 'soft-oil-v1'
     const id = studioOil ? freshOil.studio : choice
     const profile = appearanceCatalog.profiles.find(p => p.id === id)!
     const finish = studioOil ? choice : choice === 'raking-v1' ? 'fresh-oil-v2' : 'profile'
     viewer.setAppearance(profile.id, finish)
-    light.value = String((profile.browser.direction[0] + 360) % 360)
+    const azimuth = choice === 'soft-oil-v1' ? softOil.light.azimuth : profile.browser.direction[0]
+    light.value = String((azimuth + 360) % 360)
     configure()
   }
   appearance.onchange = chooseAppearance

@@ -5,7 +5,7 @@ import {
   Vector3, WebGLRenderer, WebGLRenderTarget,
 } from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
-import { appearanceCatalog, freshOil, lightDirection, oilRoughnessByte, studioEnvironment } from './appearance'
+import { appearanceCatalog, displayOilThickness, freshOil, lightDirection, oilRoughnessByte, softOil, studioEnvironment } from './appearance'
 import type { Finish } from './appearance'
 import { createGeometry, refreshRelief } from './mesh'
 import { decodeFrame, reconstruct } from './surface'
@@ -287,7 +287,7 @@ export function createViewer(host: HTMLElement, options: ViewerOptions = {}): Su
     alive()
     const selected = appearanceCatalog.profiles.find(p => p.id === id)
     if (!selected) throw new RangeError(`Unknown appearance profile: ${id}`)
-    if (material !== 'profile' && material !== 'fresh-oil-v1' && material !== 'fresh-oil-v2') throw new RangeError('Unknown surface finish')
+    if (material !== 'profile' && material !== 'fresh-oil-v1' && material !== 'fresh-oil-v2' && material !== 'soft-oil-v1') throw new RangeError('Unknown surface finish')
     const { browser: settings, environment } = selected
     if (environment && !environments.has(environment)) {
       const recipe = appearanceCatalog.environments[environment as keyof typeof appearanceCatalog.environments]
@@ -301,23 +301,28 @@ export function createViewer(host: HTMLElement, options: ViewerOptions = {}): Su
       }
     }
     appearance = selected
-    if (finish !== material && state?.ground && mesh) {
-      refreshRelief(mesh.geometry, state, flat, [0, 0, state.layout.capture[2], state.layout.capture[3]], material)
-    }
+    const previousFinish = finish
     finish = material
+    const soft = finish === 'soft-oil-v1'
+    if (previousFinish !== finish && state?.ground && mesh && color) {
+      const rect = [0, 0, state.layout.capture[2], state.layout.capture[3]] as const
+      refreshRelief(mesh.geometry, state, flat, rect, finish)
+      if (soft || previousFinish === 'soft-oil-v1') uploadFields(color, roughness, state, rect)
+    }
     applyFinish()
     lit.clearcoatRoughness = selected.clearcoat_roughness ?? defaultClearcoatRoughness
     scene.environment = environment ? environments.get(environment)!.texture : null
-    scene.environmentIntensity = selected.environment_strength
+    scene.environmentIntensity = soft ? softOil.environmentStrength : selected.environment_strength
+    lit.specularIntensity = soft ? softOil.specularIntensity : 1
     renderer.toneMapping = settings.tone_mapping === 'linear' ? LinearToneMapping : NoToneMapping
     renderer.toneMappingExposure = settings.exposure
-    key.castShadow = settings.shadow > 0
+    key.castShadow = !soft && settings.shadow > 0
     key.shadow.intensity = settings.shadow
     key.shadow.mapSize.set(512, 512)
     key.shadow.bias = -0.0001
     renderer.shadowMap.enabled = key.castShadow
     applyDisplay()
-    setLight({
+    setLight(soft ? softOil.light : {
       azimuth: settings.direction[0], elevation: settings.direction[1],
       key: settings.key, fill: settings.fill,
     })
@@ -334,7 +339,7 @@ export function createViewer(host: HTMLElement, options: ViewerOptions = {}): Su
         rgba[p * 4 + 1] = next.rgb[p * 3 + 1]
         rgba[p * 4 + 2] = next.rgb[p * 3 + 2]
         rgba[p * 4 + 3] = 255
-        if (map && next.ground) map[p * 4 + 1] = oilRoughnessByte(next.heights[p] - next.ground[p])
+        if (map && next.ground) map[p * 4 + 1] = oilRoughnessByte(displayOilThickness(next.heights[p], next.ground[p], finish))
       }
     }
     texture.needsUpdate = true
