@@ -9,6 +9,7 @@ from tempfile import TemporaryDirectory
 from typing import Any
 import unittest
 
+from fixtures.oil import studio_study
 from test_painter_setup import exchange
 from test_relief_replay import ROOT, cli
 from test_setup_discovery import offline
@@ -556,7 +557,7 @@ class StudyDiscovery(unittest.TestCase):
         schema = card["input_schema"]
         Draft202012Validator.check_schema(schema)
         validator = Draft202012Validator(schema)
-        mapped = json.loads((ROOT / "studies/studio-oil.json").read_bytes())
+        mapped = studio_study()
         flat: dict[str, Any] = {"format": "bristle-paint/2", "canvas": {"width": 10, "height": 10}}
         calibrated = dict(flat, charge_calibration={"base_density_mg_per_mm3": 1, "mm_per_unit": 1, "paint_unit_um": 40})
         for doc in (card["example"], mapped, flat, dict(flat, format="bristle-paint/1"), calibrated,

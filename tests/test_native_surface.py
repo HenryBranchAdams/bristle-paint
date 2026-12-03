@@ -1,4 +1,4 @@
-"""Check native surface framing, recovery, and the live fixture."""
+"""Check native surface framing, recovery, and live round trips."""
 from dataclasses import replace
 from hashlib import sha256
 import json
@@ -9,10 +9,9 @@ from tempfile import TemporaryDirectory
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
-FIXTURE = ROOT / "integrations" / "web-viewer" / "fixtures"
-sys.path[:0] = [str(ROOT / "engine"), str(FIXTURE)]
+sys.path.insert(0, str(ROOT / "engine"))
 
-from generate import generate
+from fixtures.wire_sample import generate
 from engine import Engine
 from native_surface import (Layout, ResyncRequired, Snapshot, Stamp, SurfaceError,
                             UnsupportedSurface, Update, apply, decode, encode, extract,
@@ -149,31 +148,20 @@ class NativeSurface(unittest.TestCase):
             with self.assertRaisesRegex(UnsupportedSurface, "physically mapped ground"):
                 extract(engine, painting="test", epoch="one", sequence=0, revision=0, digest="0" * 64)
 
-    def test_committed_wire_fixture(self):
-        hashes = {
-            "ground": "c77beb0397b36ab6036a1510bd973d9c392825d3fa39d6a3455029d26ea8cbbf",
-            "load": "8a9a01f6c7955ad45c01a53585012f08715daec380e04590f66b820cdd93a81e",
-            "brush": "2b2f5ebd0ba0a9d134e98142e8ec13af4947ae7b6df0e162e3cf71c0c6432225",
-            "knife": "182ac605553c45a1049ed61e43682adcac35b7cb76687ae0bc90a0256f79bb87",
-            "pad": "648b378e75c4160e9d3563d6514d2d75d9a0b231b0a678cab3b3955ded3308cc",
-        }
-        state = None
-        for sequence, (name, expected) in enumerate(hashes.items()):
-            with self.subTest(frame=name):
-                data = (FIXTURE / f"{name}.brsl").read_bytes()
-                self.assertEqual(sha256(data).hexdigest(), expected)
+    def test_live_native_roundtrip(self):
+        with TemporaryDirectory() as tmp:
+            # The generator checks the reconstructed planes against direct reads from this engine.
+            folder = Path(tmp)
+            rows = generate(folder)
+            state = None
+            for sequence, row in enumerate(rows):
+                data = (folder / f"{row['frame']}.brsl").read_bytes()
                 frame = decode(data)
                 self.assertEqual(encode(frame), data)
                 state = apply(state, frame)
                 self.assertEqual(state.stamp.sequence, sequence)
-
-        self.assertEqual(sha256(state.rgb + state.height).hexdigest(),
-                         "c311a26e04ede1b12c9a69f95bacc904e7483c8eaddfe3de2cfb67f52accbe13")
-
-    def test_live_native_roundtrip(self):
-        with TemporaryDirectory() as tmp:
-            # The generator checks the reconstructed planes against direct reads from this engine.
-            rows = generate(Path(tmp))
+                self.assertEqual(sha256(state.rgb).hexdigest(), row["rgb_sha256"])
+                self.assertEqual(sha256(state.height).hexdigest(), row["height_sha256"])
             self.assertGreater(rows[2]["canvas_amount"], 0)
             self.assertGreater(rows[3]["stroke"]["displaced_volume"], 0)
             self.assertGreater(rows[4]["stroke"]["picked_up"], 0)

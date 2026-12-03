@@ -1,0 +1,56 @@
+{
+  "format": "bristle-paint/2",
+  "seed": 2026,
+  "open_seconds": 60,
+  "canvas": {
+    "width": 600,
+    "height": 300,
+    "pixels_per_unit": 4,
+    "support": "primed_canvas",
+    "paper": "#f1e9d9",
+    "ground_map": {
+      "sample_id": "Prepared cotton / 0.10 mm crown opening before priming",
+      "width": 600,
+      "height": 300,
+      "pitch_mm": [
+        0.05,
+        0.05
+      ],
+      "mm_per_unit": 0.2,
+      "datum_um": 0,
+      "full_indent_um": 500,
+      "paint_unit_um": 40,
+      "tuft_surface": "firm_at_touchdown",
+      "contact_sampling": "source_area",
+      "tip_transfer": "local_relief",
+      "surface_response": "local_relief"
+    }
+  },
+  "brushes": {
+    "flat": 60
+  },
+  "footprint": "cell_integral",
+  "brush_feed": {
+    "wet_length_widths": 1,
+    "recharge_seconds": 0.16,
+    "light_contact": "local"
+  },
+  "bundle_contact": {
+    "drive": "previous_contact"
+  },
+  "wet_tip_shape": "exterior_fraction",
+  "wet_exchange": "shared_receding_contact",
+  "wet_rework": {
+    "full_contact_depth": 0.75,
+    "pickup_layers": "workable",
+    "squeeze_depth": 0.25,
+    "squeeze_routing": "pressure",
+    "drying_clock": "deposition",
+    "contact_boundary": "lift_off",
+    "pressure_solver": "fast",
+    "buried_optics": "ordered",
+    "swept_pressure_um": "cell"
+  },
+  "optical_depth_scale": 2.0,
+  "pose_sampling": "contact_clock"
+}

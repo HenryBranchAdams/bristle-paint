@@ -12,7 +12,7 @@ from film_view import FilmView
 
 PAD = (30, 30, 40, 35)
 FILL = dict(azimuth_deg=0, elevation_deg=60, ambient=1)
-PALETTE = ROOT / "outputs/paint-physics/evidence/track-ground/blue-film.json"
+PALETTE = ROOT / "tests/fixtures/film-palette.json"
 
 
 def blue_dab():

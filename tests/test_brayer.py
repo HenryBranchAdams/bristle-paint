@@ -12,8 +12,7 @@ import unittest
 from test_relief_replay import ROOT, cli
 
 sys.path.insert(0, str(ROOT / "engine"))
-sys.path.insert(0, str(ROOT / "bench"))
-from blade_profiles import document
+from fixtures.blade_profiles import document
 from engine import Engine, config_of
 from restart import capture_paint_state, restore_paint_state
 

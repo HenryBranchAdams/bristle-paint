@@ -16,20 +16,20 @@ PROFILE_MARKS = {
     "card": "The card edge leaves a fuller band over set relief.",
     "compliant_edge": "The compliant edge lays a thinner film over set relief.",
 }
-BLEND_MARK = "Move workable paint along the stroke. A stationary brush or a passage with no workable paint leaves the paint in place."
+BLEND_MARK = "Blend contact moves workable paint during brush travel."
 BLEND_CHARGE = "This stroke uses paint on the canvas. The brush keeps its retained charge during the stroke."
-TINT_MARK = "Ease pressure across workable paint and lift to tint the brush's retained charge."
-TINT_CHARGE = "Load paint before tinting. The brush samples color without picking up canvas paint or its tracer."
+TINT_MARK = "A falling-pressure contact can tint the brush's retained charge with workable color."
+TINT_CHARGE = "Tint requires a retained charge. The brush samples color without picking up canvas paint or its tracer."
 CHARGE = {
-    "brush": "Load the selected ferrule range. Bristles retain paint in the tip, belly, outer coat and pockets. "
+    "brush": "Load targets a ferrule range. Bristles retain paint in the tip, belly, outer coat and pockets. "
             "A stroke releases paint and can pick up wet color. Wipe discards a fraction from the selected bristles.",
-    "knife": "Load the blade with one mixture. A stroke lays that paint or scrapes up wet paint from the canvas. "
+    "knife": "The blade holds one mixture. A stroke deposits that paint or scrapes up wet paint from the canvas. "
              "Wipe discards a fraction of the retained mixture.",
-    "pad": "Stroke the pad against workable paint on the canvas to pick up a charge. "
+    "pad": "The pad acquires a charge from workable paint on the canvas. "
            "Wipe discards a fraction of paint already held by the pad.",
-    "sponge": "Load the sponge or pick up wet paint from the canvas. Dab again to print its retained mixture "
-              "through the pores. Wipe discards a fraction of the mixture.",
-    "brayer": "Load angular sectors across the full axle width. Bins around the cylinder retain their own mixtures "
+    "sponge": "The sponge holds paint from a load or wet canvas contact. "
+              "Its pores transfer the retained mixture. Wipe discards a fraction of the mixture.",
+    "brayer": "Load fills sectors across the full axle width. Bins around the cylinder retain their own mixtures "
               "and release paint as they roll through contact. Wipe discards a fraction from every bin and preserves the phase.",
 }
 

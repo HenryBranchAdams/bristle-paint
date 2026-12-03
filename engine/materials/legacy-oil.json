@@ -1,0 +1,22 @@
+{
+  "ground_map": {
+    "sample_id": "Medium cotton / effective acrylic ground 01 / assumed preparation on Figure 5a relief",
+    "width": 600,
+    "height": 300,
+    "pitch_mm": [
+      0.05,
+      0.05
+    ],
+    "mm_per_unit": 0.2,
+    "datum_um": 0,
+    "full_indent_um": 500,
+    "paint_unit_um": 40,
+    "contact_sampling": "source_area"
+  },
+  "leveling": {
+    "capillary_rate": 0.003,
+    "yield_threshold": 0.025,
+    "curvature": "graph",
+    "step_control": "face_mobility"
+  }
+}

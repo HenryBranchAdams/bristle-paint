@@ -15,6 +15,9 @@ from zipfile import ZipFile
 import zlib
 
 
+from fixtures.oil import legacy_study
+
+
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -63,7 +66,7 @@ class ReliefReplay(unittest.TestCase):
     def test_legacy_repair_uses_the_whole_scan_before_cropping(self):
         with TemporaryDirectory() as temp:
             folder = Path(temp)
-            old = json.loads((ROOT / "studies/prepared-oil-flat.json").read_bytes())
+            old = legacy_study()
             old["actions"] = []
             study = folder / "study.json"
             study.write_text(json.dumps(old))
@@ -205,7 +208,7 @@ class ReliefReplay(unittest.TestCase):
     def test_crossing_registered_through_every_native_sample(self):
         with TemporaryDirectory() as temp:
             folder = Path(temp)
-            document = json.loads((ROOT / "studies" / "artist-flat.json").read_text())
+            document = legacy_study()
             document["actions"].extend([dict(op="wait", seconds=.25),
                                         dict(op="stroke", points=[[0, 215, 123, .62, 42]])])
             study = folder / "crossing.json"
