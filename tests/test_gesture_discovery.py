@@ -79,8 +79,11 @@ class GestureDiscovery(unittest.TestCase):
         path = dict(polyline=[[1, 5], [18, 4]], pressure=.8, duration_ms=25)
         fields = schema["properties"]["path"]["properties"]
         self.assertEqual(fields.keys(), {
-            "polyline", "cubic", "duration_ms", "pressure", "lean", "ferrule_deg", "ferrule_offset_deg",
+            "smooth", "polyline", "cubic", "duration_ms", "timing", "pressure", "lean", "ferrule_deg", "ferrule_offset_deg",
         })
+        smooth = card["path_example"]["path"]
+        self.assertGreater(len(smooth["smooth"]), 2)
+        self.assertGreater(len(smooth["timing"]), 2)
         good = [
             card["example"], card["path_example"],
             dict(points=[[0, -4096, 4137, 0, -36000, -1]]),
@@ -97,6 +100,8 @@ class GestureDiscovery(unittest.TestCase):
             dict(path=dict(cubic=[[0, 0], [2, 0], [3, 0], [1, 4138]], duration_ms=1, pressure=0)),
             dict(path=dict(path, duration_ms=0)), dict(path=dict(path, ferrule_deg=0, ferrule_offset_deg=1)),
             dict(path=dict(path, cubic=[[0, 0], [1, 1], [2, 2], [3, 3]])), dict(path=dict(path, tension=.5)),
+            dict(path=dict(smooth, polyline=path["polyline"])), dict(path=dict(smooth, smooth=[[0, 0]])),
+            dict(path=dict(smooth, timing=[[0, .1], [1, 1]])), dict(path=dict(smooth, timing=[[0, 0], [1, .8]])),
         ]
         for cases, accepted in ((good, True), (bad, False)):
             requests = [dict(case, op="stroke", brush="sable", id=f"mark-{accepted}-{i}", preview=False)
@@ -140,6 +145,14 @@ class GestureDiscovery(unittest.TestCase):
         ]
         for i, (points, valid) in enumerate(motions):
             action = dict(op="stroke", tool="pin", id=f"roll-{i}", points=points)
+            for contract in (generic, scoped):
+                self.assertEqual(contract.is_valid(action), valid)
+            _, result = serve(self.journal, action)
+            self.assertEqual(result["ok"], valid, result)
+        for i, (waypoints, valid) in enumerate((([[.1, 0], [.4, 0], [.7, 0]], True),
+                                                 ([[.1, 0], [.4, .1], [.7, 0]], False))):
+            action = dict(op="stroke", tool="pin", id=f"smooth-roll-{i}",
+                          path=dict(smooth=waypoints, duration_ms=300, pressure=.6, ferrule_deg=90))
             for contract in (generic, scoped):
                 self.assertEqual(contract.is_valid(action), valid)
             _, result = serve(self.journal, action)

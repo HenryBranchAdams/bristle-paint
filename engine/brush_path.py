@@ -1,7 +1,9 @@
 """Turn an artist-drawn centerline and pressure profile into native brush poses."""
 
 from bisect import bisect_right
-from math import atan2, degrees, hypot, isfinite, remainder
+from math import atan2, degrees, hypot, isfinite, remainder, sqrt, ulp
+
+MAX_PATH_POSES = 8192
 
 
 def cubic_centerline(controls, *, tolerance_px=0.3):
@@ -28,8 +30,34 @@ def cubic_centerline(controls, *, tolerance_px=0.3):
         split(middle, bcd, cd, d, depth + 1)
 
     split(*controls, 0)
-    if not 2 <= len(vertices) <= 8192:
+    if not 2 <= len(vertices) <= MAX_PATH_POSES:
         raise ValueError("curve must yield between two and 8192 positions")
+    return vertices
+
+
+def smooth_centerline(waypoints):
+    """Sample a centripetal Catmull–Rom spline through the painted gesture's waypoints."""
+    points = [tuple(point) for point in waypoints]
+    intervals = [sqrt(hypot(b[0] - a[0], b[1] - a[1])) for a, b in zip(points, points[1:])]
+    if any(not step for step in intervals):
+        raise ValueError("consecutive smooth waypoints must differ")
+
+    secants = [tuple((end - start) / step for start, end in zip(a, b))
+               for a, b, step in zip(points, points[1:], intervals)]
+    tangents = [secants[0]]
+    for left, right, before, after in zip(secants, secants[1:], intervals, intervals[1:]):
+        weight = before / (before + after)
+        tangents.append(tuple(a + (b - a) * weight for a, b in zip(left, right)))
+    tangents.append(secants[-1])
+
+    vertices = [points[0]]
+    for a, d, start, end, step in zip(points, points[1:], tangents, tangents[1:], intervals):
+        # Convert the endpoint derivatives to the two Bézier handles for this span.
+        b = tuple(x + v * step / 3 for x, v in zip(a, start))
+        c = tuple(x - v * step / 3 for x, v in zip(d, end))
+        vertices.extend(cubic_centerline((a, b, c, d))[1:])
+        if len(vertices) > MAX_PATH_POSES:
+            raise ValueError("smooth curve needs more than 8192 sampled positions")
     return vertices
 
 
@@ -48,17 +76,18 @@ def _chord_distance(point, start, end):
 
 
 def timed_path(centerline, *, duration_ms, pressure, ferrule_deg=None, ferrule_offset_deg=0, lean=0,
-               _legacy_following=False):
+               timing=None, _legacy_following=False):
     """Return [ms, x, y, pressure, angle, lean] for one moving brush gesture.
 
     Supply distinct consecutive (x, y) points in material pixels. Pressure
     knots are (fraction of travel, pressure) pairs from 0 to 1 in order.
-    The brush moves at constant speed and passes through every supplied
-    vertex. By default the broad face follows the path. A signed
+    The brush passes through every supplied vertex. It moves at constant
+    speed unless timing maps travel fractions to elapsed fractions.
+    By default the broad face follows the path. A signed
     ferrule_offset_deg rotates that following face toward a narrower
     contact. Heading comes from the centreline, independently of pressure
     sampling. A numeric ferrule_deg holds an absolute orientation instead.
-    Use explicit native poses for a dwell, variable speed, or a timed turn
+    Use explicit native poses for a dwell or a timed turn
     at a sharp reversal.
     """
     points = [(x, y) for x, y in centerline]
@@ -79,6 +108,12 @@ def timed_path(centerline, *, duration_ms, pressure, ferrule_deg=None, ferrule_o
             or any(not 0 <= value <= 1 for _, value in knots)
             or any(not a < b for (a, _), (b, _) in zip(knots, knots[1:]))):
         raise ValueError("pressure knots must progress from fraction 0 to 1 with values in [0, 1]")
+    if timing is not None:
+        if (len(timing) < 2 or tuple(timing[0]) != (0, 0) or tuple(timing[-1]) != (1, 1)
+                or any(not (a < b and t < u) for (a, t), (b, u) in zip(timing, timing[1:]))):
+            raise ValueError("timing knots must increase in travel and elapsed fractions from [0, 0] to [1, 1]")
+        travel, elapsed = zip(*timing)
+        times = [(value,) for value in elapsed]
 
     distances = [0.0]
     for (x0, y0), (x1, y1) in zip(points, points[1:]):
@@ -89,9 +124,30 @@ def timed_path(centerline, *, duration_ms, pressure, ferrule_deg=None, ferrule_o
     length = distances[-1]
     stations = [distance / length for distance in distances]
     fields = [fraction for fraction, _ in knots]
-    samples = sorted(set(stations + fields))
-    if len(samples) > 8192:
-        raise ValueError("path and pressure knots exceed the native pose limit")
+    controls = sorted(set(fields).union(travel)) if timing is not None else fields
+
+    def clock_time(fraction):
+        elapsed_fraction = fraction if timing is None else _interpolate(travel, times, fraction)[0]
+        return duration_ms * elapsed_fraction
+
+    # Summing segment lengths can move a vertex's travel fraction by a few
+    # floating-point steps per segment while mapping to the same time as a knot.
+    # Use the knot's station for that vertex and preserve distinct author knots.
+    roundoff_steps = max(2, len(stations))
+    for i in range(1, len(stations) - 1):
+        fraction = stations[i]
+        at = bisect_right(controls, fraction)
+        if controls[at - 1] == fraction:
+            continue
+        for knot in controls[at - 1:at + 1]:
+            if (abs(knot - fraction) <= roundoff_steps * ulp(fraction)
+                    and stations[i - 1] < knot < stations[i + 1]
+                    and clock_time(knot) == clock_time(fraction)):
+                stations[i] = knot
+                break
+    samples = sorted(set(stations).union(controls))
+    if len(samples) > MAX_PATH_POSES:
+        raise ValueError("path and control knots exceed the native pose limit")
 
     xy = [_interpolate(stations, points, fraction) for fraction in samples]
     if ferrule_deg is None:
@@ -112,7 +168,7 @@ def timed_path(centerline, *, duration_ms, pressure, ferrule_deg=None, ferrule_o
                 # atan2's branch cut, without accumulating unbounded angles.
                 angle = headings[j + 1] if q == 1 else headings[j] + remainder(headings[j + 1] - headings[j], 360) * q
         (force,) = _interpolate(fields, values, fraction)
-        time = duration_ms * fraction
+        time = clock_time(fraction)
         if poses and time <= poses[-1][0]:
             raise ValueError("consecutive pose times coincide at this duration")
         poses.append([time, x, y, force, angle, lean])

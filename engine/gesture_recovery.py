@@ -5,7 +5,7 @@ from pose_clock import MAX_POSES
 
 
 class GestureValueError(ValueError):
-    """A validator has the index of a rejected path coordinate or pressure knot."""
+    """A validator has located a rejected gesture field."""
     def __init__(self, message, field):
         super().__init__(message)
         self.field = field
@@ -47,10 +47,14 @@ def path_field(path, error):
         return "path"
     if error.startswith("unknown stroke path fields: "):
         return unknown_field(error, path, "path")
-    if error.startswith(("a stroke path needs one cubic", "give the stroke either")):
+    if error.startswith("give the stroke either"):
         return "path"
     if error.startswith(("pressure knot", "give 2 to 8192 pressure knots", "path pressure")):
         return "path.pressure"
+    if error.startswith("timing knot"):
+        return "path.timing"
+    if error.startswith("consecutive pose times") and "timing" in path:
+        return "path.timing"
     if error.startswith(("duration", "consecutive pose times")):
         return "path.duration_ms"
     if error.startswith(("ferrule offset", "ferrule_offset_deg", "select either a fixed angle")):
@@ -64,7 +68,7 @@ def path_field(path, error):
             return "path.ferrule_deg"
         if path.get("lean", 0) != 0:
             return "path.lean"
-    return "path.cubic" if "cubic" in path else "path.polyline"
+    return next((f"path.{shape}" for shape in ("cubic", "smooth", "polyline") if shape in path), "path")
 
 
 EDIT_ERROR_FIELDS = {
@@ -123,7 +127,7 @@ def gesture_rejection(request, exc, config):
                        "a pressure knot", "pose ", "time in ms ", "x must", "y must", "angle must",
                        "pressure ", "lean ", "stroke path", "unknown stroke path", "give the stroke",
                        "each path", "curve ", "path ", "give 2 to", "duration", "ferrule", "select either",
-                       "centerline ", "consecutive ", "expected a five-", "the stroke needs", "shape-lift needs",
+                       "centerline ", "consecutive ", "smooth curve ", "timing knot", "expected a five-", "the stroke needs", "shape-lift needs",
                        "an airborne path", "the tapered path", "the turned path", "the shaped lift", "retimed ")
     if not isinstance(exc, KeyError) and not error.startswith(geometry_errors):
         return result
