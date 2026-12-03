@@ -8,6 +8,7 @@ from tempfile import TemporaryDirectory
 from threading import Event
 from time import perf_counter, sleep
 import unittest
+from unittest.mock import Mock
 from urllib.parse import urlsplit
 
 VIEWER = Path(__file__).resolve().parents[1]
@@ -17,10 +18,69 @@ sys.path[:0] = [str(ROOT / "engine"), str(ROOT / "tests")]
 from fixtures.wire_sample import study
 
 from native_surface import Snapshot, Update, apply, decode
-from paint import Session, new_session
-from publication import LiveSurface, cursor
+from paint import Session, new_session, oil_starter
+from publication import LiveSurface, cursor, validate_live_view
 
 CROP = (12, 40, 110, 40)
+
+
+class ViewPreflight(unittest.TestCase):
+    def test_default_panel(self):
+        self.assertEqual(validate_live_view(oil_starter()["canvas"], None), (0, 0, 600, 300))
+
+    def test_oversized_view_is_rejected_before_publication(self):
+        with TemporaryDirectory() as temporary:
+            assets = Path(temporary)
+            (assets / "index.html").touch()
+            for width, height, limit in ((1024, 1024, "600,000"), (3840, 2160, "4,194,304")):
+                with self.subTest(width=width, height=height):
+                    canvas = dict(width=width, height=height)
+                    session = Mock(config=dict(canvas=canvas))
+                    with self.assertRaisesRegex(ValueError, rf"limit {limit}.*--live-crop") as error:
+                        LiveSurface(session, assets, 0)
+                    session.writer_access.assert_not_called()
+                    example = str(error.exception).split("--live-crop ")[1].rstrip(".")
+                    crop = tuple(map(int, example.split()))
+                    self.assertEqual(validate_live_view(canvas, crop), crop)
+                    with self.assertRaisesRegex(ValueError, rf"limit {limit}"):
+                        validate_live_view(canvas, (0, 0, width, height))
+
+    def test_out_of_bounds_crop_does_not_modify_existing_journal(self):
+        with TemporaryDirectory() as temporary:
+            folder = Path(temporary)
+            (folder / "index.html").touch()
+            path = folder / "painting.sqlite"
+            document = {**study(), "actions": []}
+            new_session(path, document)
+            before = path.read_bytes()
+            session = Session(path)
+            try:
+                with self.assertRaisesRegex(ValueError, "--live-crop must lie inside"):
+                    LiveSurface(session, folder, 0, (document["canvas"]["width"], 0, 1, 1))
+            finally:
+                session.close()
+            self.assertEqual(path.read_bytes(), before)
+            self.assertFalse(path.with_name(path.name + ".writer-lock").exists())
+
+    def test_geometry_border_counts_at_budget_boundary(self):
+        canvas = dict(width=1024, height=1024)
+        crop = (1, 1, 748, 798)
+        self.assertEqual(validate_live_view(canvas, crop), crop)  # 750 × 800 vertices
+        with self.assertRaisesRegex(ValueError, "600,800 viewer vertices.*--live-crop 1 1 749 772"):
+            validate_live_view(canvas, (1, 1, 749, 798))
+
+    def test_capture_halo_counts_against_texture_and_transport_budgets(self):
+        canvas = dict(width=2049, height=2049)
+        for span, at_limit, above_limit in (
+            (1023, "viewer vertices", "1,050,625 viewer texture texels"),
+            (2047, "viewer texture texels", "4,198,401 transport capture sites"),
+        ):
+            with self.subTest(span=span):
+                # The corner clips the halo on two edges. Moving in one site adds both back.
+                with self.assertRaisesRegex(ValueError, at_limit):
+                    validate_live_view(canvas, (0, 0, span, span))
+                with self.assertRaisesRegex(ValueError, above_limit):
+                    validate_live_view(canvas, (1, 1, span, span))
 
 
 class LiveTest(unittest.TestCase):

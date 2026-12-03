@@ -15,7 +15,7 @@ import sys
 import tempfile
 import uuid
 import zlib
-from contextlib import closing, contextmanager, suppress
+from contextlib import closing, contextmanager, nullcontext, suppress
 from itertools import islice
 from time import monotonic
 
@@ -786,11 +786,36 @@ def head(db):
     return db.execute("SELECT coalesce(max(rev),0) FROM events").fetchone()[0]
 
 
+def reject_json_constant(token):
+    raise ValueError(f"unexpected JSON constant {token}")
+
+
 def export_study(db, through):
-    config = json.loads(db.execute("SELECT config FROM meta").fetchone()[0])
-    end = head(db) if through is None else number(through, "revision", 0, head(db), True)
-    config["actions"] = [json.loads(r["action"]) for r in db.execute("SELECT action FROM events WHERE rev<=? ORDER BY rev", (end,))]
-    return config
+    with nullcontext() if db.in_transaction else db:
+        if not db.in_transaction:
+            db.execute("BEGIN")
+        meta = db.execute("SELECT config, engine FROM meta").fetchone()
+        config = json.loads(meta["config"])
+        latest = head(db)
+        end = latest if through is None else number(through, "revision", 0, latest, True)
+        if through is not None and end == 0:
+            return dict(config, actions=[])
+
+        # Use the journal's chain root even when its kernel cannot be replayed here.
+        root = revision_id(meta["engine"], encode(config))
+        rows = db.execute("SELECT rev,action,digest FROM events WHERE rev<=? ORDER BY rev", (end,))
+        actions = []
+        for row in verified_events(rows, 0, root):
+            try:
+                action = json.loads(row["action"], parse_constant=reject_json_constant)
+                if not isinstance(action, dict):
+                    raise ValueError("expected an action object")
+            except ValueError as error:
+                raise ValueError(f"invalid stored action JSON at revision {row['rev']}: {error}") from error
+            actions.append(action)
+        if len(actions) != end:
+            raise ValueError("stored gesture history failed its revision check")
+        return dict(config, actions=actions)
 
 
 def replay_input(source, from_journal, after, at):
@@ -2150,7 +2175,8 @@ def main():
     s.add_argument("--progress", action="store_true", help="report cold replay and checkpoint work on stderr")
     s.add_argument("--live-assets", type=Path, help="publish a read-only live surface with this viewer asset directory")
     s.add_argument("--live-port", type=int, default=0, help="localhost viewer port (default: choose a free port)")
-    s.add_argument("--live-crop", type=int, nargs=4, metavar=("X", "Y", "W", "H"))
+    s.add_argument("--live-crop", type=int, nargs=4, metavar=("X", "Y", "W", "H"),
+                   help="publish a rectangle in native canvas pixels when the full view exceeds live viewer limits")
     s.add_argument("--live-metrics", action="store_true", help="report live extraction, encoding and delivery on stderr")
     c = sub.add_parser("context", help="read saved setup, recent actions and one exact action without rendering")
     c.add_argument("session", type=Path)
@@ -2296,14 +2322,10 @@ def main():
             raise ValueError("session does not exist")
         if a.session.resolve()==a.study.resolve():
             raise ValueError("use a separate destination for the exported study")
-        db=connect(a.session)
-        try:
-            db.execute("BEGIN")
+        with closing(connect(a.session, read_only=True)) as db:
             doc=export_study(db,a.at)
-            write_study(a.study, json.dumps(doc, indent=2))
-            print(encode(dict(study=str(a.study.resolve()),revision=len(doc["actions"]))))
-        finally:
-            db.close()
+        write_study(a.study, json.dumps(doc, indent=2, allow_nan=False))
+        print(encode(dict(study=str(a.study.resolve()),revision=len(doc["actions"]))))
     else:
         path=ROOT/"bin"/native_name()
         compile_native(path)
