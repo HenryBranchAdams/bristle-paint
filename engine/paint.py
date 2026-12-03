@@ -38,6 +38,7 @@ import backings
 from film_view import FilmView
 from texture_replay import write_replay
 import relief_replay
+from replay_ground import MATERIALS, legacy_scan, studio_scan
 from brush_path import cubic_centerline, timed_path
 from studio_setup import apply_setup
 from configuration_help import ConfigurationError, configuration_request, setup_description
@@ -403,7 +404,7 @@ def load_meta(db):
     return config, row["engine"]
 
 
-TOOL_MAP_GUIDE = "Tool-capabilities.md"
+TOOL_MAP_GUIDE = "README.md"
 MAX_PREVIEW_VARIANTS = 4
 MAX_PREVIEW_COMPARISON_PIXELS = 4096 ** 2
 PREVIEW_DIVIDER_WIDTH = 2
@@ -1852,7 +1853,7 @@ def revise_strokes(source_path, destination, edits, crop, expected_head=None, *,
 
 
 def apply_prepared_peak_control(ground):
-    recipe = read(ROOT.parent / "studies/prepared-peak-control-v1.json")
+    recipe = read(MATERIALS / "legacy-peak-control.json")
     height = bytearray(base64.b64decode(ground["height_um_f32le"], validate=True))
     if hashlib.sha256(height).hexdigest() != recipe["source_sha256"]:
         raise ValueError("the peak-control recipe requires the original oil-fast ground")
@@ -1864,10 +1865,11 @@ def apply_prepared_peak_control(ground):
 
 
 def oil_starter(*, leveling=False, scumble=False):
-    document = read(ROOT.parent/"studies/studio-oil.json")
+    document = read(MATERIALS / "studio-oil.json")
+    document["canvas"]["ground_map"]["height_um_f32le"] = studio_scan()
     document["actions"] = []
     if leveling:
-        document["leveling"] = read(ROOT.parent/"studies/prepared-oil-flat.json")["leveling"]
+        document["leveling"] = read(MATERIALS / "legacy-oil.json")["leveling"]
         document["wet_rework"].pop("pressure_solver")
         document["wet_rework"].pop("buried_optics")
     if scumble:
@@ -1927,9 +1929,8 @@ def serve(path, initial, oil=False, oil_fast=False, context=False, checkpoint_mi
                 if session.config.get("wet_exchange") == "coated_contact":
                     # Explicitly reopening a pre-upgrade oil journal must verify its own starter.
                     ground = requested["canvas"]["ground_map"]
-                    original = read(ROOT.parent/"studies/prepared-oil-flat.json")["canvas"]["ground_map"]
-                    for key in ("height_um_f32le", "sample_id"):
-                        ground[key] = original[key]
+                    original = read(MATERIALS / "legacy-oil.json")["ground_map"]
+                    ground.update(height_um_f32le=legacy_scan(), sample_id=original["sample_id"])
                     if ground_peak_control:
                         apply_prepared_peak_control(ground)
                     requested["wet_exchange"] = "coated_contact"
@@ -2154,8 +2155,8 @@ def main():
     c = sub.add_parser("context", help="read saved setup, recent actions and one exact action without rendering")
     c.add_argument("session", type=Path)
     c.add_argument("--action", type=int, help="include the exact action and its parent at this revision")
-    caps = sub.add_parser("capabilities", help="find painting tools and techniques without replay",
-                          description=f"Read the tool map as JSON. See {TOOL_MAP_GUIDE} for mark choices and recipes.")
+    caps = sub.add_parser("capabilities", help="inspect materials, tools and operations without replay",
+                          description=f"Read the tool map as JSON. See {TOOL_MAP_GUIDE} for the CLI entry points.")
     caps.add_argument("session", type=Path, nargs="?", help="also show the setup of this existing journal")
     caps.add_argument("--operation", help="show the request and controls for one painting operation")
     implement = caps.add_mutually_exclusive_group()
@@ -2190,22 +2191,8 @@ def main():
     x.add_argument("study", type=Path, help="destination study, compressed when its name ends in .gz")
     x.add_argument("--at", type=int)
     sub.add_parser("build",help="compile the bundled C++ kernel for this computer")
-    rg=sub.add_parser("regress",help="report this build, wet-paint checks and decoded reference-pixel differences")
-    rg.add_argument("--strict-reference",action="store_true",help="also fail on any stored-reference RGB drift")
-    rg.add_argument("--performance",action="store_true",help="time a 1,024-stroke journal, fork and replay")
-    rg.add_argument("--failure-evidence",type=Path,help="preserve partial checks and working files on a regression failure in a fresh directory")
-    rg.add_argument("--output",type=Path,help="save the JSON regression report")
     a=p.parse_args()
-    if a.op=="regress":
-        sys.path.insert(0,str(ROOT.parent/"bench"))
-        from regression import run
-        result=run(a.strict_reference,a.performance,failure_evidence=a.failure_evidence)
-        if a.output:
-            atomic_write(a.output,(json.dumps(result,indent=2)+"\n").encode())
-        print(encode(result))
-        if not result["passed"]:
-            sys.exit(1)
-    elif a.op in BRUSH_STROKE_EDITORS:
+    if a.op in BRUSH_STROKE_EDITORS:
         if a.study.resolve() == a.output.resolve():
             raise ValueError("use a separate destination for the revised study")
         doc = read(a.study)

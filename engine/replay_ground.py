@@ -1,5 +1,5 @@
-"""Identify the two registered canvas scans used by the studio oil studies."""
-from base64 import b64decode
+"""Identify the registered grounds used by the studio and saved journals."""
+from base64 import b64decode, b64encode
 from functools import lru_cache
 from hashlib import sha256
 import json
@@ -9,12 +9,12 @@ from engine import Engine
 from measurement import f32le
 
 
-ROOT = Path(__file__).resolve().parents[1]
+MATERIALS = Path(__file__).resolve().parent / "materials"
 
 
 @lru_cache(maxsize=1)
 def registration():
-    return json.loads((ROOT / "integrations/web-viewer/src/fresh-oil.json").read_bytes())
+    return json.loads((MATERIALS / "fresh-oil.json").read_bytes())
 
 
 def registered(scan, digest):
@@ -25,11 +25,19 @@ def registered(scan, digest):
 
 @lru_cache(maxsize=1)
 def studio_scan():
-    path = ROOT / "studies" / "studio-oil.json"
-    scan = json.loads(path.read_bytes())["canvas"]["ground_map"]
-    if not registered(scan, registration()["studio_scan"]):
-        raise ValueError("studio ground differs from the registered replay restoration")
-    return scan["height_um_f32le"]
+    return _encoded_scan("studio")
+
+
+@lru_cache(maxsize=1)
+def legacy_scan():
+    return _encoded_scan("legacy")
+
+
+def _encoded_scan(name):
+    raw = (MATERIALS / f"{name}-ground.f32le").read_bytes()
+    if len(raw) != 600 * 300 * 4 or sha256(raw).hexdigest() != registration()[f"{name}_scan"]:
+        raise ValueError(f"{name} ground differs from the registered scan")
+    return b64encode(raw).decode("ascii")
 
 
 def restored_ground(brush, rect):

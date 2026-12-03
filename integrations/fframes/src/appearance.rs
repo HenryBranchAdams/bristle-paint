@@ -3,7 +3,7 @@ use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 use std::{collections::BTreeMap, f32::consts::TAU, sync::OnceLock};
 
-const CATALOG: &str = include_str!("../../web-viewer/src/render-profiles.json");
+const CATALOG: &str = include_str!("../../../engine/materials/render-profiles.json");
 pub const PANEL_MODEL: &str = "analytic-softboxes-v1";
 
 #[derive(Deserialize)]
@@ -21,7 +21,7 @@ pub struct FreshOil {
 pub fn fresh_oil() -> &'static FreshOil {
     static FINISH: OnceLock<FreshOil> = OnceLock::new();
     FINISH.get_or_init(|| {
-        serde_json::from_str(include_str!("../../web-viewer/src/fresh-oil.json"))
+        serde_json::from_str(include_str!("../../../engine/materials/fresh-oil.json"))
             .expect("bundled fresh-oil finish")
     })
 }

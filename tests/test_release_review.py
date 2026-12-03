@@ -16,13 +16,14 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "engine"))
 
 from engine import Engine, compile_native, png
+from fixtures.oil import legacy_study, studio_study
+from fixtures.wire_sample import study as wire_study
 from material_grid import regrid
 import relief_replay
 from paint import (PRE_PAD_ALLOCATION_ENGINE, Session, export_study, measure,
                    new_session, revise_stroke, revise_strokes)
 
 FIXTURE = ROOT / "tests/fixtures/pre-pad-allocation.sqlite.gz"
-VIEWER_STUDY = ROOT / "integrations/web-viewer/fixtures/study.json"
 
 
 class ReleaseReview(unittest.TestCase):
@@ -65,7 +66,7 @@ class ReleaseReview(unittest.TestCase):
                 self.assertIn("leveling", leveled.config)
                 self.assertNotIn("buried_optics", leveled.config["wet_rework"])
             self.assertNotEqual(a.root_digest, b.root_digest)
-        legacy = json.loads((ROOT/"studies/artist-flat.json").read_text())
+        legacy = legacy_study()
         legacy.pop("leveling")
         legacy["wet_rework"]["pressure_solver"] = "fast"
         legacy["brush_feed"]["light_contact"] = "local"
@@ -79,7 +80,7 @@ class ReleaseReview(unittest.TestCase):
         bare = cli("serve", previous, "--context")
         self.assertEqual(cli("serve", previous, "--oil-fast", "--context").stdout, bare.stdout)
         independent = self.root/"independent.sqlite"
-        studio = json.loads((ROOT/"studies/studio-oil.json").read_text())
+        studio = studio_study()
         studio["wet_rework"].pop("buried_optics")
         new_session(independent, dict(studio, wet_exchange="receding_contact", actions=[]))
         with closing(sqlite3.connect(independent)) as db:
@@ -89,8 +90,8 @@ class ReleaseReview(unittest.TestCase):
                          cli("serve", independent, "--context").stdout)
 
     def test_one_volume_dose_survives_a_rejected_load_and_three_pulls(self):
-        study = json.loads((ROOT/"studies/studio-oil.json").read_text())
-        actions = [json.loads(line) for line in (ROOT/"paintings/one-brushload/gestures.jsonl").read_text().splitlines()]
+        study = studio_study()
+        actions = json.loads((ROOT / "tests/fixtures/volume-drawdown.json").read_bytes())
         load, *pulls = actions
         journal = self.root/"charge.sqlite"
         new_session(journal, dict(study, actions=[]))
@@ -137,7 +138,7 @@ class ReleaseReview(unittest.TestCase):
                 unitless.apply(dict(mixture, volume_mm3=1))
 
     def test_unknown_observation_does_not_ask_for_an_edit_id(self):
-        study = json.loads(VIEWER_STUDY.read_text())
+        study = wire_study()
         path = self.root / "painting.sqlite"
         new_session(path, {**study, "actions": []})
         with closing(Session(path)) as session:
@@ -146,7 +147,7 @@ class ReleaseReview(unittest.TestCase):
             self.assertEqual(session.context()["revision"], 0)
 
     def test_receding_wet_contact_on_a_vertical_lift(self):
-        study = json.loads((ROOT/"studies/studio-oil.json").read_text())
+        study = studio_study()
         press = dict(op="stroke", points=[[0,100,80,0,90],[120,100,80,.75,90],
                                          [220,100,80,.75,90],[300,100,80,0,90]])
         deposited = []
@@ -168,7 +169,7 @@ class ReleaseReview(unittest.TestCase):
         self.assertLess(abs(deposited[1]-deposited[0]), .03*deposited[0])
 
     def test_live_relief_matches_a_cold_replay_without_reapplying_a_stroke(self):
-        doc = json.loads((ROOT/"studies/studio-oil.json").read_text())
+        doc = studio_study()
         doc["actions"] = doc["actions"][:2]
         journal = self.root/"wet.sqlite"
         new_session(journal, doc)
@@ -187,7 +188,7 @@ class ReleaseReview(unittest.TestCase):
             self.assertEqual((self.root/"live"/name).read_bytes(), (self.root/"cold"/name).read_bytes())
 
     def test_receipt_distinguishes_preview_failure_from_rollback(self):
-        study = json.loads(VIEWER_STUDY.read_text())
+        study = wire_study()
         path = self.root / "painting.sqlite"
         new_session(path, {**study, "actions": study["actions"][:1]})
         with closing(Session(path)) as session:
@@ -276,7 +277,7 @@ class ReleaseReview(unittest.TestCase):
         self.assertAlmostEqual(lower, 2.5, delta=1e-5)
 
     def test_mixed_tool_comparison_follows_selected_implement(self):
-        study = json.loads(VIEWER_STUDY.read_text())
+        study = wire_study()
         load, brush, knife, pad = study["actions"]
         study["actions"] = [load, brush, knife, pad, brush, knife, pad, knife]
         path = self.root / "mixed.sqlite"
@@ -299,7 +300,7 @@ class ReleaseReview(unittest.TestCase):
             self.assertEqual(saved.context()["revision_id"], report["revised_revision_id"])
 
     def test_group_revision_keeps_the_source_and_replays_mixed_gestures_together(self):
-        study = json.loads(VIEWER_STUDY.read_text())
+        study = wire_study()
         load, brush, knife, pad = study["actions"]
         study["actions"] = [load, brush, knife, pad, brush, knife, pad, knife, brush]
         journal = self.root / "original.sqlite"

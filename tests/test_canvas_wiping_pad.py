@@ -11,9 +11,8 @@ from test_relief_replay import cli
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "engine"))
-sys.path.insert(0, str(ROOT / "bench"))
 
-from canvas_wiping_pad import PAD, WINDOWS, panel, wipe_path
+from fixtures.canvas_wiping_pad import PAD, WINDOWS, panel, wipe_path
 from paint import Session, new_session, session_engine
 
 

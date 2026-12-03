@@ -7,16 +7,13 @@ import unittest
 
 from test_relief_replay import cli, ROOT
 
-sys.path.insert(0, str(ROOT / "bench"))
-from painting_knife import Engine, crop_summary, panel, return_control, run
+sys.path.insert(0, str(ROOT / "engine"))
+from fixtures.painting_knife import Engine, crop_summary, measure_panel, panel, return_control
 
 
 class PaintingKnife(unittest.TestCase):
     def test_native_panel(self):
-        with TemporaryDirectory() as temp:
-            out = Path(temp)
-            run(out)
-            data = json.loads((out / "measurements.json").read_text())["rows"]
+        data = measure_panel()
 
         face, edge = data["face"], data["light-edge"]
         self.assertGreater(edge["painted_pixels"], 0)

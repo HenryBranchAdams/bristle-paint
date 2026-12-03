@@ -1,6 +1,5 @@
 """Run from the checkout root with python3 -m unittest discover -s integrations/web-viewer/live."""
 from http.client import HTTPConnection
-import json
 from pathlib import Path
 from socket import create_connection
 import struct
@@ -12,7 +11,10 @@ import unittest
 from urllib.parse import urlsplit
 
 VIEWER = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(VIEWER.parents[1] / "engine"))
+ROOT = VIEWER.parents[1]
+sys.path[:0] = [str(ROOT / "engine"), str(ROOT / "tests")]
+
+from fixtures.wire_sample import study
 
 from native_surface import Snapshot, Update, apply, decode
 from paint import Session, new_session
@@ -29,7 +31,7 @@ class LiveTest(unittest.TestCase):
         self.assets = self.root / "assets"
         self.assets.mkdir()
         (self.assets / "index.html").write_text("live test")
-        self.study = json.loads((VIEWER / "fixtures/study.json").read_text())
+        self.study = study()
         self.study["leveling"] = dict(capillary_rate=.003, yield_threshold=0)
         self.session = self.open_session("study")
         self.bridge = LiveSurface(self.session, self.assets, 0, CROP)

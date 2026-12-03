@@ -8,8 +8,8 @@ import unittest
 
 from test_relief_replay import cli, ROOT
 
-sys.path.insert(0, str(ROOT / "bench"))
-from blade_profiles import Engine, SLOPE, heights, panel, run, stroke
+sys.path.insert(0, str(ROOT / "engine"))
+from fixtures.blade_profiles import Engine, SLOPE, heights, measure_profiles, panel, stroke
 from paint import BLADE_PROFILE_ENGINE, session_binding, session_engine
 
 
@@ -36,12 +36,9 @@ class BladeProfiles(unittest.TestCase):
             self.assertEqual(receipt["tools"]["blade"]["load"], 0)
 
     def test_matched_panel(self):
-        # Verify the library before the benchmark loads it in this process.
+        # Verify the library before running matched contact measurements.
         session_binding()
-        with TemporaryDirectory() as temp:
-            out = Path(temp)
-            run(out)
-            measurements = json.loads((out / "measurements.json").read_text())
+        measurements = measure_profiles()
         rows = measurements["profiles"]
         for profile, controls in measurements["controls"].items():
             for result in controls.values():

@@ -8,8 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "engine"))
 from pose_clock import retime_stroke, shape_lift
 
-sys.path.insert(0, str(ROOT / "bench"))
-from regression import cli
+from test_relief_replay import cli
 
 
 class LiftSpeed(unittest.TestCase):
@@ -53,11 +52,15 @@ class LiftSpeed(unittest.TestCase):
                         **self.config,"canvas":dict(self.config["canvas"],paper="#9a9082"),
                         "actions":[{"op":"load","brush":"flat","color":"#93644a","amount":.7},self.stroke]}
             study.write_text(json.dumps(document))
-            file_receipt = cli("shape-lift", study, edited, "--last-ms", "35", "--speed", ".5",
-                               "--exponent", ".5", "--hold-fraction", ".2")[0]
-            start, reply, context, *_ = cli("serve", journal, "--study", study, "--context", requests=[
+            file_receipt = json.loads(cli("shape-lift", study, edited, "--last-ms", "35", "--speed", ".5",
+                                          "--exponent", ".5", "--hold-fraction", ".2").stdout)
+            requests = [
                 dict(op="shape-lift",stroke=self.stroke,last_ms=35,speed=.5,exponent=.5,hold_fraction=.2),
-                dict(op="context"), dict(op="quit")])
+                dict(op="context"), dict(op="quit")]
+            result = cli("serve", journal, "--study", study, "--context",
+                         commands="".join(json.dumps(request) + "\n" for request in requests))
+            start, reply, context, closed = map(json.loads, result.stdout.splitlines())
+            self.assertTrue(all(row["ok"] for row in (start, reply, context, closed)))
             self.assertEqual(json.loads(edited.read_bytes())["actions"][-1], reply["stroke"])
             self.assertEqual(file_receipt["lift_off_ms"], reply["lift_off_ms"])
             self.assertEqual(file_receipt["release_start_ms"], reply["release_start_ms"])

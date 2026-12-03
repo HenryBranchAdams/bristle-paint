@@ -35,9 +35,18 @@ class Capabilities(unittest.TestCase):
             self.assertIn("not a database", invalid.stderr)
             self.assertEqual(journal.read_text(), "not a journal")
 
-    def test_oil_and_documented_trial(self):
-        guide = (ROOT / "Tool-capabilities.md").read_text()
-        trial = guide.split("```jsonl\n")[1].split("```")[0]
+    def test_oil_and_guarded_partial_charge(self):
+        requests = [
+            dict(op="load", id="load", if_revision=0, brush="flat", color="#cb945f",
+                 amount=.5, tip_fraction=1, range=[0, .5]),
+            dict(op="wipe", id="wipe", if_revision=1, brush="flat", fraction=.35, range=[0, .25]),
+            dict(op="stroke", id="stroke", if_revision=2, brush="flat", preview=False,
+                 points=[[0, 70, 100, 0, 75, -.4], [45, 80, 100, .35, 75, -.4],
+                         [215, 150, 102, .32, 75, -.4], [260, 164, 104, 0, 75, -.4]]),
+            dict(op="inventory", brush="flat", bins=8),
+            dict(op="observe", crop=[45, 55, 155, 90], paint_summary=True),
+        ]
+        trial = "".join(json.dumps(request) + "\n" for request in requests)
         with TemporaryDirectory() as temp:
             folder = Path(temp)
             journal = folder / "oil.sqlite"
@@ -105,8 +114,16 @@ class Capabilities(unittest.TestCase):
             self.assertIn("preview-stroke", error["error"])
 
     def test_configured_study_and_archived_kernel(self):
-        guide = (ROOT / "Tool-capabilities.md").read_text()
-        kit = json.loads(guide.split("```json\n")[1].split("```")[0])
+        kit = {
+            "canvas": {"width": 240, "height": 150},
+            "brushes": {"flat": 60},
+            "brush_profiles": {"flat": "firm-sparse-v1"},
+            "tools": {
+                "blade": dict(kind="knife", profile="card", width=48, depth=28, capacity=150),
+                "lift": dict(kind="pad", pickup_allocation="proportional", width=38, depth=22, capacity=95),
+                "dab": dict(kind="sponge", pattern_seed=29, width=38, depth=22, capacity=95),
+            },
+        }
         with TemporaryDirectory() as temp:
             folder = Path(temp)
             source, journal = folder / "alt.json", folder / "alt.sqlite"

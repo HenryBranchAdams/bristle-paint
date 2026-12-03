@@ -1,9 +1,0 @@
-{
-  "kernel": "f624e7e51c4c3749",
-  "method": "four-point boundary quadrature without the axis split",
-  "single_interval_full_narrow_circle_relative_error": -0.001589446162057695,
-  "landing_shape_tv": [
-    0.04029461831454177,
-    0.055519755359528536
-  ]
-}

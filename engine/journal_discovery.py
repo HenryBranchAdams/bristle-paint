@@ -178,20 +178,20 @@ COMMAND_HELP.update({name: f"python3 paint.py {name} --help" for name in (
 
 
 BRUSH_MARKS = {
-    "oil-flat": "Turn a loaded flat to choose its working edge. Press to engage its shoulders. Versions 2 and 3 open on a sideways pull. Version 3 seats gradually as pressure rises.",
-    "flat": "Lay color with the face or edge of a flat brush and drag workable paint.",
-    "round": "Touch down with a circular tuft or draw along the direction of travel.",
-    "liner": "Draw a fine oil line with a pointed tuft and ease pressure to taper the mark.",
-    "filbert": "Rotate a stationary oval dab or let the rounded face follow the stroke.",
-    "rake": "Lay parallel ridges with a row of bristle tufts that follows the stroke.",
-    "fan": "Use the broad face for a softer, continuous mark, or turn the fan edgewise for a narrower line.",
+    "oil-flat": "Flat tuft with pressure-dependent shoulder contact. Versions 2 and 3 spread during lateral travel. Version 3 seats gradually.",
+    "flat": "Flat tuft with a broad face and narrow edge.",
+    "round": "Circular tuft that follows the direction of travel.",
+    "liner": "Pointed tuft with a small contact area.",
+    "filbert": "Oval tuft with a rounded face that follows the stroke.",
+    "rake": "Row of bristle tufts that follows the stroke and deposits parallel ridges.",
+    "fan": "Spread tuft with a broad face and narrow edgewise contact.",
 }
 MARKS = {
     **BRUSH_MARKS,
-    "knife": "Lay a plane of paint, skim a ridge or scrape wet paint with the blade.",
-    "pad": "Lift a wet veil with a blot or drag. The pad acquires paint by touching the canvas.",
-    "sponge": "Pick up wet paint through the pores, dab or print the retained color.",
-    "brayer": "Roll out a broad film and print paint held around the cylinder.",
+    "knife": "Blade with pressure- and lean-dependent deposition and scraping.",
+    "pad": "Contact pad that lifts wet paint from the canvas.",
+    "sponge": "Porous contact that absorbs wet paint and releases a retained charge during a dab or drag.",
+    "brayer": "Cylinder that rolls and transfers paint held in angular sectors.",
 }
 
 
