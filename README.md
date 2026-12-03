@@ -18,4 +18,10 @@ Send one JSON object per line. The opening reply includes a `discover` request. 
 
 `python3 paint.py --help` lists the offline commands. Add `--help` to a command for its arguments.
 
+## Paint a continuous stroke
+
+Send `{"op":"capabilities","operation":"stroke"}` and adapt its `path_example`. Place `path.smooth` waypoints along the form from landing to lift. Use pressure knots to build and release contact through the pull. Optional `timing` knots allocate elapsed time along the same path. Both profiles use fractions from 0 to 1. Use a polyline for a deliberate corner.
+
+For a soft join, have the brush pass through both wet colors at a shallow angle. Compare a retained charge and a wiped brush with `preview-stroke`. Inspect the crop for carried color at the edge, then send the chosen trial’s `keep` request.
+
 Use the [FFrames adapter](integrations/fframes/README.md) for a relief still or movie.

@@ -66,7 +66,11 @@ def trial_examples(canvas, actions, lifting):
     crop = example_crop(canvas)
     view = dict(op="preview-stroke", crop=crop, guard_crop=[0, 0, max(1, w // 8), max(1, h // 8)])
     stroke = actions[-1]
-    lighter = dict(stroke, points=[[t, x, y, pressure / 2, *angle] for t, x, y, pressure, *angle in stroke["points"]])
+    if "path" in stroke:
+        path = stroke["path"]
+        lighter = dict(stroke, path=dict(path, pressure=[[s, pressure / 2] for s, pressure in path["pressure"]]))
+    else:
+        lighter = dict(stroke, points=[[t, x, y, pressure / 2, *angle] for t, x, y, pressure, *angle in stroke["points"]])
     result: dict = dict(single_example=dict(view, actions=actions),
                         example=dict(view, overlay=True, variants=[dict(label="trial", actions=actions),
                                      dict(label="lighter pressure", actions=[*actions[:-1], lighter])]))

@@ -14,7 +14,7 @@ from test_relief_replay import ROOT, cli
 from test_stroke_preview import rgb_rows
 
 sys.path.insert(0, str(ROOT / "engine"))
-from brush_path import cubic_centerline, timed_path
+from brush_path import cubic_centerline, smooth_centerline, timed_path
 
 
 def pose_at(poses, time):
@@ -27,6 +27,80 @@ def pose_at(poses, time):
 
 
 class FollowingPath(unittest.TestCase):
+    def test_smooth_path_passes_through_waypoints_and_distributes_the_turn(self):
+        anchors = [(12, 38), (32, 14), (53, 12), (82, 35)]
+        line = smooth_centerline(anchors)
+        indices = [line.index(anchor) for anchor in anchors]
+        self.assertEqual(indices, sorted(indices))
+        self.assertGreater(len(line), len(anchors))
+        pressure = [(0, .2), (.2, .6), (.7, .6), (1, 0)]
+        for centerline in (line, anchors):
+            poses = timed_path(centerline, duration_ms=300, pressure=pressure)
+            angle_step = max(abs(remainder(b[4] - a[4], 360)) for a, b in zip(poses, poses[1:]))
+            if centerline is line:
+                smooth_turn = angle_step
+            else:
+                self.assertLess(smooth_turn, angle_step / 2)
+        self.assertEqual(smooth_centerline(anchors[:2]), anchors[:2])
+        with self.assertRaisesRegex(ValueError, "consecutive smooth waypoints must differ"):
+            smooth_centerline([anchors[0]] * 2)
+
+    def test_timing_changes_elapsed_time_without_moving_pressure_knots(self):
+        poses = timed_path([(0, 0), (80, 0)], duration_ms=400,
+                           pressure=[(0, 0), (.5, .6), (1, 0)],
+                           timing=[(0, 0), (.25, .5), (1, 1)])
+        self.assertEqual([pose[1] for pose in poses], [0, 20, 40, 80])
+        self.assertEqual([pose[3] for pose in poses], [0, .3, .6, 0])
+        self.assertEqual(poses[1][0], 200)
+        self.assertAlmostEqual(poses[2][0], 400 * (2 / 3))
+        self.assertEqual(poses[-1][0], 400)
+
+    def test_timing_knot_can_land_on_a_waypoint_at_roundoff_distance(self):
+        cases = [
+            ([(5, 8), (6, 11), (8, 17)], 1 / 3),
+            ([(5 + 9 * i, 8 + 10 * i) for i in range(10)], 1 / 9),
+        ]
+        for waypoints, first_span in cases:
+            with self.subTest(waypoints=waypoints):
+                poses = timed_path(smooth_centerline(waypoints), duration_ms=100, pressure=[(0, 0), (1, 1)],
+                                   timing=[(0, 0), (first_span, .5), (1, 1)])
+                self.assertEqual([(x, y) for _, x, y, *_ in poses], waypoints)
+                self.assertEqual(poses[1][0], 50)
+
+    def test_smooth_timed_stroke_matches_preview_and_reopens_as_native_poses(self):
+        with TemporaryDirectory() as temp:
+            folder = Path(temp)
+            source, direct, trial = [folder / f"{name}.sqlite" for name in ("source", "direct", "trial")]
+            setup = json.dumps(dict(canvas=dict(width=96, height=64), brushes=dict(flat=10)))
+            exchange(source, dict(op="load", id="load", color="#e2c466", amount=.65),
+                     options=("--setup", setup, "--checkpoint-mib", "0"))
+            for journal in (direct, trial):
+                cli("fork", source, 1, journal)
+            path = dict(smooth=[[12, 38], [32, 14], [53, 12], [82, 35]], duration_ms=300,
+                        pressure=[[0, .2], [.2, .6], [.7, .6], [1, 0]],
+                        timing=[[0, 0], [.25, .4], [.7, .8], [1, 1]])
+            stroke = dict(op="stroke", path=path)
+            request = dict(stroke, id="arc")
+            _, saved, repeated = exchange(direct, request, request)
+            self.assertTrue(saved["ok"], saved)
+            self.assertTrue(repeated["repeated"], repeated)
+            _, preview, invalid = exchange(trial, dict(op="preview-stroke", actions=[stroke]),
+                dict(op="preview-stroke", actions=[dict(stroke, path=dict(path, timing=[[0, 0], [.2, 0], [1, 1]]))]))
+            self.assertTrue(preview["ok"], preview)
+            self.assertFalse(invalid["ok"], invalid)
+            self.assertEqual(invalid["field"], "actions[0].path.timing")
+            _, kept = exchange(trial, preview["keep"])
+            _, reopened = exchange(trial, dict(op="observe"), options=("--checkpoint-mib", "0"))
+            self.assertEqual(kept["revision_id"], saved["revision_id"])
+            self.assertEqual(reopened["revision_id"], saved["revision_id"])
+            self.assertEqual(rgb_rows(saved["image"]), rgb_rows(preview["image"]))
+            self.assertEqual(rgb_rows(saved["image"]), rgb_rows(reopened["image"]))
+            exported = folder / "study.json"
+            cli("export", trial, exported)
+            action = json.loads(exported.read_bytes())["actions"][-1]
+            self.assertEqual(action.keys(), {"op", "points"})
+            self.assertGreater(len(action["points"]), len(path["smooth"]))
+
     def test_pressure_sampling_preserves_following_motion(self):
         pressure = [(0, .2), (.2, .6), (.7, .6), (1, 0)]
         redundant = [*pressure[:2], (.4, .6), *pressure[2:]]

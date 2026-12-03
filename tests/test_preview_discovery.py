@@ -29,6 +29,7 @@ class PreviewDiscovery(unittest.TestCase):
         preview = self.detail(keep["trial_lookup"])
         request = preview["single_example"]
         self.assertEqual([action["op"] for action in request["actions"]], ["load", "stroke"])
+        self.assertIn("smooth", request["actions"][-1]["path"])
         _, trial, untouched = serve(self.journal, request, dict(op="context"))
         self.assertTrue(trial["ok"], trial)
         self.assertEqual((untouched["revision"], trial["revision_id"]), (0, ready["revision_id"]))
@@ -40,11 +41,12 @@ class PreviewDiscovery(unittest.TestCase):
         self.assertNotIn("example", keep)
         self.assertEqual(keep["input_schema"]["properties"].keys(), {"op", "token"})
         self.assertEqual(choice.keys(), {"op", "token"})
-        _, accepted, repeated, head = serve(self.journal, choice, choice, dict(op="context"))
+        _, accepted, repeated, head = serve(self.journal, choice, choice, dict(op="context", action_revision=2))
         self.assertTrue(accepted["ok"], accepted)
         self.assertEqual((accepted["revision"], repeated["revision"], head["revision"]), (2, 2, 2))
         self.assertEqual(repeated, dict(accepted, repeated=True))
         self.assertEqual([entry["op"] for entry in head["recent_actions"]], ["load", "stroke"])
+        self.assertIn("points", head["selected_action"]["action"])
 
     def test_named_pad_lifts_workable_paint_beside_its_guard(self):
         kit = self.journal.with_suffix(".json")
@@ -55,9 +57,10 @@ class PreviewDiscovery(unittest.TestCase):
         brush = self.detail(catalog["implements"]["sash"]["lookup"])
         wall = self.detail(brush["operations"]["preview-stroke"])
         passage = wall["single_example"]
-        # Begin the same brushstroke in the neighboring crop, then lay paint through the pad's working area.
-        stroke = passage["actions"][-1]
-        stroke["points"] = [[0, 3, 3, .8, 90], *[[ms + 120, *pose] for ms, *pose in stroke["points"]]]
+        # Begin in the neighboring crop, then lay paint through the pad's working area.
+        passage["actions"][-1] = dict(op="stroke", brush="sash", points=[
+            [0, 3, 3, .8, 90], [120, 24.25, 30.5, .6, 80], [320, 48.5, 30.5, .6, 90], [400, 72.75, 30.5, 0, 105],
+        ])
         _, donor = serve(self.journal, passage)
         _, prepared = serve(self.journal, donor["keep"])
         self.assertEqual(prepared["revision"], 2)

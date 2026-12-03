@@ -39,7 +39,7 @@ from film_view import FilmView
 from texture_replay import write_replay
 import relief_replay
 from replay_ground import MATERIALS, legacy_scan, studio_scan
-from brush_path import cubic_centerline, timed_path
+from brush_path import MAX_PATH_POSES, cubic_centerline, smooth_centerline, timed_path
 from studio_setup import apply_setup
 from configuration_help import ConfigurationError, configuration_request, setup_description
 from study_help import study_description
@@ -439,13 +439,16 @@ def expand_stroke_path(action, *, _legacy_following=False):
     if "points" in action:
         raise ValueError("give the stroke either a path or timed points")
     path = action["path"]
-    fields(path, ("polyline", "cubic", "duration_ms", "pressure", "ferrule_deg", "ferrule_offset_deg", "lean"), "stroke path")
-    if ("cubic" in path) == ("polyline" in path):
-        raise ValueError("a stroke path needs one cubic or polyline")
-    xy = path.get("cubic", path.get("polyline"))
-    if not isinstance(xy, list) or not 2 <= len(xy) <= 8192:
+    shapes = ("polyline", "cubic", "smooth")
+    fields(path, (*shapes, "duration_ms", "pressure", "ferrule_deg", "ferrule_offset_deg", "lean", "timing"),
+           "stroke path")
+    selected = [name for name in shapes if name in path]
+    if len(selected) != 1:
+        raise GestureValueError("a stroke path needs exactly one of polyline, cubic or smooth", "path")
+    (shape,) = selected
+    xy = path[shape]
+    if not isinstance(xy, list) or not 2 <= len(xy) <= MAX_PATH_POSES:
         raise ValueError("a stroke path needs 2 to 8192 positions")
-    shape = "cubic" if "cubic" in path else "polyline"
     for i, point in enumerate(xy):
         if not isinstance(point, list) or len(point) != 2:
             raise GestureValueError("each path position is [x, y]", f"path.{shape}[{i}]")
@@ -454,13 +457,18 @@ def expand_stroke_path(action, *, _legacy_following=False):
                 number(coordinate, "path coordinate", -8192, 8192)
             except ValueError as exc:
                 raise GestureValueError(str(exc), f"path.{shape}[{i}][{j}]") from exc
-    centerline = cubic_centerline(xy) if "cubic" in path else xy
+    if shape == "smooth":
+        centerline = smooth_centerline(xy)
+    elif shape == "cubic":
+        centerline = cubic_centerline(xy)
+    else:
+        centerline = xy
     pressure = path.get("pressure")
     if not isinstance(pressure, list):
         force = number(pressure, "path pressure", 0, 1)
         pressure = [(0, force), (1, force)]
     else:
-        if not 2 <= len(pressure) <= 8192:
+        if not 2 <= len(pressure) <= MAX_PATH_POSES:
             raise ValueError("give 2 to 8192 pressure knots from 0 to 1")
         for i, knot in enumerate(pressure):
             if not isinstance(knot, list) or len(knot) != 2:
@@ -470,11 +478,23 @@ def expand_stroke_path(action, *, _legacy_following=False):
                     number(knot[j], label, 0, 1)
                 except ValueError as exc:
                     raise GestureValueError(str(exc), f"path.pressure[{i}][{j}]") from exc
+    timing = path.get("timing")
+    if "timing" in path:
+        if not isinstance(timing, list) or not 2 <= len(timing) <= MAX_PATH_POSES:
+            raise GestureValueError("give 2 to 8192 timing knots", "path.timing")
+        for i, knot in enumerate(timing):
+            if not isinstance(knot, list) or len(knot) != 2:
+                raise GestureValueError("a timing knot is [fraction of travel, fraction of elapsed time]", f"path.timing[{i}]")
+            for j, label in enumerate(("fraction of travel", "fraction of elapsed time")):
+                try:
+                    number(knot[j], label, 0, 1)
+                except ValueError as exc:
+                    raise GestureValueError(str(exc), f"path.timing[{i}][{j}]") from exc
     angle = number(path["ferrule_deg"], "ferrule angle", -36000, 36000) if "ferrule_deg" in path else None
     points = timed_path(centerline, duration_ms=number(path.get("duration_ms"), "duration in ms", 0, 3600000),
                         pressure=pressure, ferrule_deg=angle, lean=number(path.get("lean", 0), "lean", -1, 1),
                         ferrule_offset_deg=number(path.get("ferrule_offset_deg", 0), "ferrule offset", -180, 180),
-                        _legacy_following=_legacy_following)
+                        timing=timing, _legacy_following=_legacy_following)
     return {**{key:value for key,value in action.items() if key != "path"}, "points":points}
 
 
@@ -511,6 +531,13 @@ def example_stroke(canvas):
     w, h = canvas["width"], canvas["height"]
     return dict(op="stroke", points=[[0, w*.25, h*.5, .6, 80], [200, w*.5, h*.5, .6, 90],
                                      [280, w*.75, h*.5, 0, 105]])
+
+
+def example_brush_path(canvas):
+    w, h = canvas["width"], canvas["height"]
+    return dict(op="stroke", path=dict(smooth=[[w*.2, h*.63], [w*.36, h*.46], [w*.6, h*.38], [w*.8, h*.46]],
+                                       duration_ms=350, timing=[[0, 0], [.2, .3], [.75, .72], [1, 1]],
+                                       pressure=[[0, 0], [.18, .6], [.7, .48], [1, 0]]))
 
 
 def brayer_example(operation, name, spec, canvas):
@@ -551,7 +578,6 @@ def proposed_stroke(config, selector):
 def painting_request(operation, config):
     """The original example fields, generated only for the requested operation."""
     canvas = config["canvas"]
-    w, h = canvas["width"], canvas["height"]
     if operation == "context":
         return dict(example=dict(op="context"),
                     returns="Canvas, brush sizes and recent edits. Set action_revision for one exact action.")
@@ -567,15 +593,16 @@ def painting_request(operation, config):
             card["calibrated_dose"] = "A brush can take mass_mg in place of amount."
         return card
     if operation == "stroke":
-        return dict(example=dict(example_stroke(canvas), id="stroke-1"),
+        return dict(path_example=dict(example_brush_path(canvas), id="curve-1"),
+                    example=dict(example_stroke(canvas), id="stroke-1"),
                     pose=["time_ms", "x_px", "y_px", "pressure", "ferrule_degrees", "optional_lean"],
                     pressure_range=[0, 1], lean_range=[-1, 1],
-                    path_example=dict(op="stroke", id="curve-1", path=dict(
-                        cubic=[[w*.2,h*.6],[w*.35,h*.3],[w*.6,h*.3],[w*.8,h*.5]],
-                        duration_ms=350, pressure=[[0,0],[.2,.6],[.8,.55],[1,0]])),
-                    path_controls="A path accepts a polyline or four cubic controls, duration_ms, and constant pressure "
-                                  "or [travel fraction, pressure] knots. The ferrule follows the path broadside. "
-                                  "Set ferrule_deg for a fixed angle, or ferrule_offset_deg and lean. The journal saves timed points.",
+                    path_controls="Start with path_example for a moving brush. Put smooth waypoints along the form "
+                                  "from landing to lift. Use cubic for four Bézier "
+                                  "controls or polyline for intentional corners. Give the path duration_ms and constant "
+                                  "pressure or [travel fraction, pressure] knots. Use timing to slow a turn or quicken a pull. "
+                                  "The ferrule follows broadside. Set ferrule_deg for a fixed angle, or ferrule_offset_deg "
+                                  "and lean to change the contact. The journal saves timed points.",
                     controls="Time starts at 0 and increases. Pixels run right and down. Zero pressure lifts "
                              "the brush. At 0 degrees the ferrule spans left to right. Positive lean bears "
                              "on the edge at ferrule range 1.")
@@ -624,7 +651,7 @@ def operation_detail(operation, config, selector):
                     gesture_discovery.BRAYER_MOTION if family == "brayer" else gesture_discovery.TOOL_LEAN[family])
                 if family == "brayer":
                     card["lean_range"] = [0, 0]
-                    card["path_controls"] = "Use a polyline or four cubic controls that expand to valid axle poses. " + card["controls"]
+                    card["path_controls"] = "Use a path that expands to valid axle poses. " + card["controls"]
             if "tool" in selector and operation == "load" and family != "brayer":
                 card["controls"] = "Choose a #rrggbb color, a fractional amount, optional tracer and replace or topup mode."
             if "tool" in selector:
@@ -659,7 +686,9 @@ def operation_detail(operation, config, selector):
     elif operation in ("load", "wipe"):
         card.update(charge_discovery.charge_detail(operation, config, selector))
     elif operation == "preview-stroke":
-        card.update(preview_discovery.preview_detail(config, selector, proposed_stroke(config, selector),
+        stroke = (proposed_stroke(config, selector) if "tool" in selector
+                  else dict(example_brush_path(config["canvas"]), **selector))
+        card.update(preview_discovery.preview_detail(config, selector, stroke,
                                                      MAX_PREVIEW_VARIANTS, MAX_PREVIEW_COMPARISON_PIXELS,
                                                      PREVIEW_DIVIDER_WIDTH))
     elif operation == "keep-preview":
@@ -1583,7 +1612,8 @@ class Session:
         elif not isinstance(preview, bool):
             raise ValueError("edit preview must be true, false, or [x,y,width,height]")
         result, stats = self._commit_actions([expand_stroke_path(action)], request_id, guard, parent_guard,
-                                            legacy_path=action if op == "stroke" and "path" in action else None)
+                                            legacy_path=action if op == "stroke" and "path" in action
+                                            and not ({"smooth", "timing"} & action["path"].keys()) else None)
         if preview is not False:
             crop = preview if isinstance(preview, list) else None
             try:

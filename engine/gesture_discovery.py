@@ -76,13 +76,25 @@ def path_schema(canvas, family):
                  contains={"prefixItems": [{"const": 1}]}, maxContains=1,
                  description="Start at fraction 0, strictly increase the travel fractions and end at 1. "
                              "Pressure interpolates linearly between knots.")
+    timing = tuple_schema([number_field("Fraction of total travel.", 0, 1),
+                           number_field("Fraction of total elapsed time.", 0, 1)],
+                          "[travel fraction, elapsed fraction]")
+    timing_limits = dict(prefixItems=[dict(prefixItems=[{"const": 0}, {"const": 0}])],
+                         items=dict(prefixItems=[{"exclusiveMinimum": 0}, {"exclusiveMinimum": 0}]))
     props = dict(
+        smooth=dict(type="array", minItems=2, maxItems=MAX_POSES, items=vertex,
+                    description="Pass a smooth curve through these waypoints in order. Consecutive positions must differ. "
+                                "Choose a polyline for deliberate corners."),
         polyline=dict(type="array", minItems=2, maxItems=MAX_POSES, items=vertex,
                       description="Travel through these vertices in order. Consecutive positions must differ."),
         cubic=tuple_schema([vertex, handle, handle, vertex], "Four cubic Bézier controls ordered from start through "
                            "outgoing and incoming handles to end. Each authored coordinate must also lie in [-8192, 8192]."),
         duration_ms=dict(type="number", exclusiveMinimum=0, maximum=3_600_000,
-                         description="Total travel time in milliseconds. The path moves at constant speed."),
+                         description="Total travel time in milliseconds. Omit timing to move at constant speed."),
+        timing=dict(type="array", minItems=2, maxItems=MAX_POSES, items=timing, allOf=[timing_limits],
+                    contains=dict(prefixItems=[{"const": 1}, {"const": 1}]), maxContains=1,
+                    description="Start at [0, 0] and end at [1, 1] with both fractions strictly increasing. "
+                                "Assign more elapsed time to the part of the path you want to take slowly."),
         pressure=dict(oneOf=[pressure, knots], description="Supply a constant pressure or a pressure profile along the path."),
         ferrule_deg=number_field("Hold this absolute angle in degrees. Omit to turn the broad face with the path.", -36_000, 36_000),
         ferrule_offset_deg=number_field("Signed degrees added to the path-following angle. A fixed angle permits only zero offset.",
@@ -94,9 +106,9 @@ def path_schema(canvas, family):
         props["ferrule_deg"] = dict(BRAYER_ANGLE, description="Set to 90°. Omit only if the path-following angle "
                                                               "equals exactly 90° at every generated pose.")
     return dict(type="object", properties=props, additionalProperties=False, required=["duration_ms", "pressure"],
-                oneOf=[{"required": ["polyline"]}, {"required": ["cubic"]}],
+                oneOf=[{"required": [shape]} for shape in ("smooth", "polyline", "cubic")],
                 **{"if": {"required": ["ferrule_deg"]}, "then": {"properties": {"ferrule_offset_deg": {"const": 0}}}},
-                description="A spatial path expands to timed poses. Its distinct centerline and pressure stations "
+                description="A spatial path expands to timed poses. Its distinct centerline, pressure and timing stations "
                             "must yield 2–8192 poses with increasing times inside the canvas-relative pose limits.")
 
 
@@ -140,7 +152,8 @@ def stroke_schema(config: dict, selector: dict | None = None, *, direct: bool = 
             limits = dict(points=dict(minItems=2, items=dict(prefixItems=[True, True, BRAYER_Y, True,
                                                                          BRAYER_ANGLE, BRAYER_LEAN])),
                           path=dict(properties=dict(ferrule_deg=BRAYER_ANGLE, lean=BRAYER_LEAN,
-                                                    polyline=dict(items=row), cubic=dict(prefixItems=[row, True, True, row]))))
+                                                    smooth=dict(items=row), polyline=dict(items=row),
+                                                    cubic=dict(prefixItems=[row, True, True, row]))))
             constraints["allOf"] = [{"if": {"required": ["tool"], "properties": {"tool": {"enum": rollers}}},
                                       "then": {"properties": limits, "description": BRAYER_MOTION}}]
     return request_schema("stroke", props, required, **constraints)
