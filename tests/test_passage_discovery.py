@@ -74,6 +74,27 @@ class PassageDiscovery(unittest.TestCase):
         png = Path(reading["image"]).read_bytes()
         self.assertEqual(struct.unpack(">II", png[16:24]), ((width + 1) // 2, (height + 1) // 2))
 
+    def test_compare_color_and_surface_lighting_at_the_same_revision(self):
+        for mapped in (False, True):
+            with self.subTest(mapped=mapped):
+                self.journal = self.folder / f"color-{mapped}.sqlite"
+                directory = self.open_study(mapped=mapped)
+                stroke = self.paint_passage()
+                card = self.card(directory, "observe")
+                settled = card["example"]
+                color = card["color_example"]
+                self.assertEqual({key: value for key, value in color.items() if key != "light"}, settled)
+                self.assertEqual(color["light"]["ambient"], 1)
+                self.assertNotIn("cast_shadow", color["light"])
+                _, lit_view, color_view, later_view, head = serve(
+                    self.journal, settled, color, settled, dict(op="context"))
+                self.assertTrue(all(reply["ok"] for reply in (lit_view, color_view, later_view, head)))
+                for reply in (lit_view, color_view, later_view, head):
+                    self.assertEqual(reply["revision_id"], stroke["revision_id"])
+                self.assertEqual(lit_view["paint_summary"], color_view["paint_summary"])
+                self.assertEqual(lit_view, later_view)
+                self.assertNotEqual(Path(lit_view["image"]).read_bytes(), Path(color_view["image"]).read_bytes())
+
     @unittest.skipUnless(find_spec("jsonschema"), "requires the evaluation environment's jsonschema")
     def test_oil_relief_observe_schema_agrees_with_light_validation(self):
         from jsonschema import Draft202012Validator

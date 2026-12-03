@@ -752,6 +752,7 @@ def capabilities(config=None, history_engine=None, *, operation=None, brush=None
             studio_setup=dict(command="serve work/painting.sqlite --setup FILE", units="native canvas pixels",
                               describe=configuration_request("setup"),
                               describe_command="python3 paint.py capabilities --configuration setup",
+                              example_purpose="Illustrates setup fields. Choose the canvas, ground and implements for the intended painting.",
                               native_scale="20 px per millimetre on the starter cotton. A 420 × 300 panel is 21 × 15 mm.",
                               brush_width_px=[4 * runtime.MIN_BRUSH_WIDTH_UNITS, 1024],
                               wet_tool_width_and_depth_px=[4, 1024],
@@ -2160,7 +2161,7 @@ def main():
     start=s.add_mutually_exclusive_group()
     start.add_argument("--study",type=Path,help="start with a saved study and its strokes")
     start.add_argument("--oil",action="store_true",help="start a blank oil panel with resting capillary leveling")
-    start.add_argument("--oil-fast",action="store_true",help="use the standard oil flat, also the default for a new journal")
+    start.add_argument("--oil-fast",action="store_true",help="select the stock blank setup with resting capillary leveling disabled (default)")
     s.add_argument("--setup", metavar="JSON_OR_FILE",
                    help="choose a blank studio canvas, named brushes, brush_heads, brush_profiles, brush_blend, brush_tint or tools")
     s.add_argument("--ground-peak-control", action="store_true",

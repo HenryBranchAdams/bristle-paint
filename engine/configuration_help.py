@@ -227,8 +227,9 @@ def setup_schema(starter):
          "origin": origin}, default={})
     families = tool_schemas(scale)
     return object_schema(
-        "Choose the starting canvas and named implements with --setup. All settings are fixed at journal "
-        "creation. Omit the object or use {} for the standard blank kit. Supply whole-number fields as JSON integers.",
+        "Choose the starting canvas, ground color and named implements for the intended painting with --setup. "
+        "The example illustrates the fields and units. All settings are fixed at journal creation. "
+        "Omit the object or use {} for the stock blank kit. Supply whole-number fields as JSON integers.",
         {"canvas": panel,
          "brushes": named_map("Set the widths of 1 to 64 named brushes. Names use 1 to 64 ASCII letters, "
                               "digits, dashes or underscores. The default brush is the one named 'flat' if present, otherwise "
