@@ -1,7 +1,10 @@
 """Read-only local publication of committed native surfaces."""
 from dataclasses import dataclass, replace
 from http.server import BaseHTTPRequestHandler, HTTPServer
+import json
+from math import isqrt
 from mimetypes import guess_type
+from pathlib import Path
 import re
 import shutil
 from socket import SHUT_RDWR
@@ -13,9 +16,39 @@ from typing import Optional
 from urllib.parse import unquote, urlsplit
 from uuid import uuid4
 
-from native_surface import MAX_INT, PREFIX, Update, encode, extract, make_update, wire_header
+from native_surface import MAX_INT, MAX_SITES, PREFIX, Update, encode, extract, make_update, wire_header
 from replay_ground import restored_ground
-from texture_replay import f32le
+from texture_replay import f32le, height_halo
+
+
+VIEWER_BUDGETS = json.loads((Path(__file__).resolve().parents[1] / "src/viewer-budgets.json").read_text())
+
+
+def validate_live_view(canvas, crop):
+    width, height = canvas["width"], canvas["height"]
+    view = (0, 0, width, height) if crop is None else tuple(crop)
+    if len(view) != 4 or any(type(value) is not int for value in view):
+        raise ValueError("--live-crop needs four integer coordinates X Y W H")
+    x, y, w, h = view
+    if x < 0 or y < 0 or w <= 0 or h <= 0 or x + w > width or y + h > height:
+        raise ValueError(f"--live-crop must lie inside the {width} × {height} native canvas")
+    _, _, cw, ch = height_halo(view, width, height)
+    max_texels = VIEWER_BUDGETS["maxTexels"]
+    max_vertices = VIEWER_BUDGETS["maxVertices"]
+    for size, limit, label in (
+        (cw * ch, MAX_SITES, "transport capture sites including the halo"),
+        (cw * ch, max_texels, "viewer texture texels including the halo"),
+        ((w + 2) * (h + 2), max_vertices, "viewer vertices including the geometry border"),
+    ):
+        if size > limit:
+            # Allow up to two halo sites or border vertices per axis.
+            side = isqrt(min(MAX_SITES, max_texels, max_vertices)) - 2
+            raise ValueError(
+                f"Native live view {w} × {h} on a {width} × {height} canvas needs "
+                f"{size:,} {label} (limit {limit:,}). "
+                f"Try --live-crop {x} {y} {min(w, side)} {min(h, side)}."
+            )
+    return view
 
 
 @dataclass(frozen=True)
@@ -150,7 +183,7 @@ class LiveSurface:
         self.assets = assets.resolve()
         if not (self.assets / "index.html").is_file():
             raise ValueError("live viewer assets must contain index.html")
-        self.crop = crop
+        self.crop = validate_live_view(session.config["canvas"], crop)
         self.metrics = metrics
         self.condition = Condition()
         self.closed = False

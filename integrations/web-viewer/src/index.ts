@@ -10,6 +10,7 @@ import type { Finish } from './appearance'
 import { createGeometry, refreshRelief } from './mesh'
 import { decodeFrame, reconstruct } from './surface'
 import type { BinaryFrame, Stamp, Surface } from './surface'
+import viewerBudgets from './viewer-budgets.json'
 
 export { appearanceCatalog } from './appearance'
 export { ResyncRequired } from './surface'
@@ -85,8 +86,8 @@ function checkedAim(aim: CameraPose['aim']): CameraPose['aim'] {
 }
 
 export function createViewer(host: HTMLElement, options: ViewerOptions = {}): SurfaceViewer {
-  const maxVertices = bounded(options.maxVertices ?? 600_000, 9, Number.MAX_SAFE_INTEGER)
-  const maxTexels = bounded(options.maxTexels ?? 1_048_576, 1, Number.MAX_SAFE_INTEGER)
+  const maxVertices = bounded(options.maxVertices ?? viewerBudgets.maxVertices, 9, Number.MAX_SAFE_INTEGER)
+  const maxTexels = bounded(options.maxTexels ?? viewerBudgets.maxTexels, 1, Number.MAX_SAFE_INTEGER)
   const maxDisplayPixels = bounded(options.maxDisplayPixels ?? 2_073_600, 1, Number.MAX_SAFE_INTEGER)
   const canvas = document.createElement('canvas')
   canvas.setAttribute('aria-label', 'Native paint surface')
