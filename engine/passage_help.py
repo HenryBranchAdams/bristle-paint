@@ -49,8 +49,13 @@ def observe_detail(config):
     if "ground_map" in canvas:
         summary += " The mapped ground adds mean_thickness_um and peak_thickness_um."
     fields = observation_fields(canvas)
+    example = dict(op="observe", crop=example_crop(canvas), paint_summary=True)
+    color_light = default_surface_light()
+    color_light.update(ambient=1, slope_gain=0)
+    color_light.pop("cast_shadow", None)
     card = dict(input_schema=request_schema("observe", fields),
-                example=dict(op="observe", crop=example_crop(canvas), paint_summary=True),
+                example=example, color_example=dict(example, light=color_light),
+                color_example_purpose="View the same crop with surface shading and cast shadows suppressed.",
                 returns="A PNG of the current paint. A crop is [left, top, width, height] in native pixels.",
                 effects="Reads the current revision and writes or reuses a PNG in JOURNAL.images. A cold read "
                         "may restore a checkpoint or replay history. An existing verified view can serve an "

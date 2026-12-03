@@ -4,17 +4,34 @@ Bristle Paint is a headless oil-paint simulator. Brushes and other implements ho
 
 Requires Python 3.10+ and a C++17 compiler. The native kernel builds on first use.
 
+## Start a painting
+
+Use the brief to decide what should read at the intended viewing size and where tool marks or paint relief should be visible. Choose the canvas, ground color, and implement sizes for those effects.
+
 ```sh
-mkdir -p work
-python3 paint.py serve work/painting.sqlite --context
+python3 paint.py capabilities --configuration setup
 ```
 
-`serve` opens an existing journal or creates a blank panel. To inspect creation settings, run `python3 paint.py capabilities --configuration setup`. Pass a JSON object or file to `serve --setup` when creating a journal.
+The setup reply lists the available fields and a runnable syntax example. Put your choices in `KIT.json` or pass a JSON object to `--setup`.
 
-Send one JSON object per line. The opening reply includes a `discover` request. Send that request to inspect the journal’s tools, operation schemas, and request examples.
+```sh
+mkdir -p work
+python3 paint.py serve work/painting.sqlite --setup KIT.json --context
+```
 
-- `{"op":"observe"}` writes a PNG and returns its path in `image`.
-- `{"op":"quit"}` closes the journal.
+The stock blank panel and flat brush are the fallback when creating a journal with the bare `serve` command.
+
+To resume a saved painting, run `python3 paint.py serve JOURNAL --context`. Send one JSON object per line. The opening reply includes a `discover` request for the journal’s tools, operation schemas, and request examples. Close the journal with `{"op":"quit"}`.
+
+## Check a passage
+
+Try a representative mark or short passage before repeating its handling across the painting. `observe` returns a PNG path in `image`. Check the whole image at viewing size and use a native-pixel crop to see the edge, coverage, or texture of the mark.
+
+```sh
+python3 paint.py capabilities work/painting.sqlite --operation observe
+```
+
+Send the returned `example` and `color_example` to view the same crop under the journal’s light and with shading and cast shadows suppressed. If a band or ridge draws attention away from the intended form, compare the views to decide whether to adjust the paint, gesture, or light. Use `preview-stroke` to compare candidate marks on the same paint, and commit the chosen one with its returned `keep` request.
 
 `python3 paint.py --help` lists the offline commands. Add `--help` to a command for its arguments.
 
