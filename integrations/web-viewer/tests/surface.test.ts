@@ -99,6 +99,7 @@ test('rejects malformed frames before reconstructing', () => {
   assert.throws(() => decodeFrame(raw.subarray(0, -1)), /payload length/)
   assert.throws(() => decodeFrame(Buffer.concat([raw, Buffer.alloc(1)])), /payload length/)
   assert.throws(() => decodeFrame(edit(json => json.replace('"canvas":[160,150]', '"canvas":[16e1,150]'))), /Invalid canvas/)
+  assert.throws(() => decodeFrame(edit(json => json.replace('"target":[0,', '"target":[-0,'))), /Invalid target stamp/)
   assert.throws(() => decodeFrame(edit(json => json.replace('"phase":', '"phase":"committed","ph\\u0061se":'))), /Duplicate/)
   assert.throws(() => decodeFrame(edit(json => json.replace('"phase":', '"extra":0,"phase":'))), /Invalid metadata keys/)
   const badHeight = Buffer.from(raw)
@@ -160,5 +161,25 @@ test('incremental displacement and normals exactly match each complete mesh rebu
     const rebuilt = createGeometry(state, false)
     assert.deepEqual(geometry.getAttribute('position').array, rebuilt.getAttribute('position').array)
     assert.deepEqual(geometry.getAttribute('normal').array, rebuilt.getAttribute('normal').array)
+  }
+})
+
+test('normals use a one-sided slope at a canvas edge and zero on a one-site axis', () => {
+  const sample = reconstruct(undefined, messages[0])
+  const surface = {
+    ...sample,
+    layout: { ...sample.layout, canvas: [2, 1] as const, view: [0, 0, 2, 1] as const,
+      capture: [0, 0, 2, 1] as const, pitchUm: 100, datumUm: 500 },
+    heights: new Float32Array([-25, 75]),
+    rgb: new Uint8Array(6),
+  }
+  const geometry = createGeometry(surface, false)
+  const position = geometry.getAttribute('position')
+  const normal = geometry.getAttribute('normal')
+  for (const [index, height] of [[5, -25e-6], [6, 75e-6]]) {
+    assert.ok(Math.abs(position.getY(index) - height) < 1e-10)
+    assert.ok(Math.abs(normal.getX(index) + Math.SQRT1_2) < 1e-7)
+    assert.ok(Math.abs(normal.getY(index) - Math.SQRT1_2) < 1e-7)
+    assert.equal(Math.abs(normal.getZ(index)), 0)
   }
 })

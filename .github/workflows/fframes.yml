@@ -1,0 +1,45 @@
+name: FFrames replay
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/fframes.yml'
+      - 'Makefile'
+      - 'engine/**'
+      - 'integrations/fframes/**'
+      - 'paint.py'
+      - 'tests/fixtures/**'
+      - 'tests/test_relief_replay.py'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/fframes.yml'
+      - 'Makefile'
+      - 'engine/**'
+      - 'integrations/fframes/**'
+      - 'paint.py'
+      - 'tests/fixtures/**'
+      - 'tests/test_relief_replay.py'
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  fframes:
+    # The pinned FFrames FFmpeg archive needs Ubuntu 22.04's x264 ABI 163.
+    runs-on: ubuntu-22.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Install renderer build dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends libx264-dev pkg-config clang nasm ffmpeg
+      - name: Build and test the locked adapter, journal capture and export
+        run: make check-fframes

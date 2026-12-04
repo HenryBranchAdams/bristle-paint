@@ -10,7 +10,7 @@ import shutil
 from socket import SHUT_RDWR
 from socketserver import ThreadingMixIn
 import sys
-from threading import Condition, Lock, Thread
+from threading import Condition, Lock, Thread, current_thread
 from time import perf_counter
 from typing import Optional
 from urllib.parse import unquote, urlsplit
@@ -202,6 +202,7 @@ class LiveSurface:
         self.owner_restored = None
         self.owner_stamp = None
         self.previous = None
+        self.owner_thread = current_thread()
         self.lease = session.writer_access(live=True)
         self.lease.__enter__()
         try:
@@ -238,6 +239,8 @@ class LiveSurface:
                   file=sys.stderr, flush=True)
 
     def capture(self, session):
+        if current_thread() is not self.owner_thread:
+            raise RuntimeError("Only the live session owner can capture its native surface.")
         layout, stamp = self.owner_layout, self.owner_stamp
         exhausted = stamp is None or stamp.sequence == MAX_INT
         epoch = uuid4().hex if exhausted else layout.epoch

@@ -14,7 +14,9 @@ class Capabilities(unittest.TestCase):
         self.assertIsNone(catalog["saved_journal"])
         self.assertTrue((ROOT / catalog["guide"]).is_file())
         self.assertIn(catalog["guide"], cli("capabilities", "--help").stdout)
-        self.assertIn('"op":"capabilities"', cli("serve", "--help").stdout)
+        serve_help = cli("serve", "--help").stdout
+        self.assertIn('"op":"capabilities"', serve_help)
+        self.assertIn("discover request", " ".join(serve_help.split()))
         fresh = catalog["fresh_study"]
         self.assertEqual(fresh["format"], "bristle-paint/2")
         self.assertCountEqual(fresh["tool_kinds"], ["knife", "pad", "sponge", "brayer"])

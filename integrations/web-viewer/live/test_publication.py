@@ -1,4 +1,5 @@
 """Run from the checkout root with python3 -m unittest discover -s integrations/web-viewer/live."""
+from concurrent.futures import ThreadPoolExecutor
 from http.client import HTTPConnection
 import json
 from pathlib import Path
@@ -137,6 +138,15 @@ class LiveTest(unittest.TestCase):
         if action["op"] == "stroke":
             action["preview"] = False
         return self.session.handle(dict(id=f"fixture-{index}", **action))
+
+    def test_capture_is_restricted_to_the_session_owner(self):
+        before = self.committed_frame(0)
+        with ThreadPoolExecutor(max_workers=1) as worker:
+            other_capture = worker.submit(self.bridge.capture, self.session)
+            with self.assertRaisesRegex(RuntimeError, "session owner"):
+                other_capture.result(timeout=2)
+        self.assertEqual(self.committed_frame(0), before)
+        self.assertEqual(self.bridge.capture(self.session).height, before.height)
 
     def test_appearance_updates_without_publishing_or_saving_paint(self):
         status, data, headers = self.request(include_headers=True)

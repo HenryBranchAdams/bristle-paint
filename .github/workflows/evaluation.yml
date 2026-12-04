@@ -24,49 +24,23 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
-      - name: Verify the painting CLI and saved journals
+      - name: Verify the painting CLI, saved journals and native materials
         run: |
-          python -m pip install 'jsonschema>=4.18,<5'
-          python -m unittest discover -s tests
-      - name: Verify native material invariants
-        run: |
-          mkdir -p work
-          c++ -std=c++17 -O2 tests/wet_rework.cpp -o work/wet-rework
-          work/wet-rework
+          python -m pip install -r requirements-test.txt
+          make check-artifacts check-engine
       - uses: actions/setup-node@v5
         with:
           node-version: '22'
           cache: npm
           cache-dependency-path: integrations/web-viewer/package-lock.json
-      - name: Verify the live viewer
+      - name: Install the locked viewer and Chromium
+        working-directory: integrations/web-viewer
         run: |
-          viewer=integrations/web-viewer
-          npm --prefix "$viewer" ci --no-audit --no-fund
-          npm --prefix "$viewer" test
-          npm --prefix "$viewer" run build
-          python -m unittest discover -s "$viewer/live"
+          npm ci --no-audit --no-fund
+          npm exec -- playwright-core install --with-deps chromium
+      - name: Verify the live viewer and its browser behavior
+        run: make check-browser
 
   fframes:
     if: ${{ inputs.fframes }}
-    # The pinned FFrames FFmpeg archive needs Ubuntu 22.04's x264 ABI 163.
-    runs-on: ubuntu-22.04
-    timeout-minutes: 40
-    steps:
-      - uses: actions/checkout@v5
-        with:
-          persist-credentials: false
-      - uses: actions/setup-python@v6
-        with:
-          python-version: '3.12'
-      - name: Install renderer build dependencies
-        run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends libx264-dev pkg-config clang nasm ffmpeg
-      - name: Build and test the locked adapter
-        working-directory: integrations/fframes
-        run: |
-          cargo build --locked --release
-          cargo test --locked --release
-          echo "$PWD/target/release" >> "$GITHUB_PATH"
-      - name: Verify journal capture and export
-        run: python -m unittest discover -s tests -p test_relief_replay.py
+    uses: ./.github/workflows/fframes.yml

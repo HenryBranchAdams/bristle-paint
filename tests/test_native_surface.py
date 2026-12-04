@@ -75,6 +75,26 @@ class NativeSurface(unittest.TestCase):
             self.assertEqual((index, len(rgb), len(depth)), (2, 21, 28))
             self.assertEqual(apply(start, update), end)
 
+    def test_ground_planes_persist_through_patch_and_change_at_full_frame(self):
+        start, end = synthetic()
+        plane = struct.pack("<f", -12.5) * (len(start.height) // 4)
+        prepared = replace(start, ground=plane, restored_ground=start.height)
+        wire = encode(prepared)
+        self.assertEqual(struct.unpack_from("<4sI", wire), (b"BRSL", 2))
+        self.assertEqual(wire[-2 * len(plane):], plane + start.height)
+        self.assertEqual(decode(wire), prepared)
+
+        next_state = replace(end, ground=plane, restored_ground=start.height)
+        patch = encode(make_update(prepared, next_state))
+        self.assertEqual(struct.unpack_from("<4sI", patch), (b"BRSL", 1))
+        self.assertEqual(apply(prepared, decode(patch)), next_state)
+
+        moved_ground = replace(next_state, stamp=replace(end.stamp, sequence=10),
+                               restored_ground=None)
+        full = make_update(next_state, moved_ground)
+        self.assertIs(full, moved_ground)
+        self.assertEqual(apply(next_state, decode(encode(full))), moved_ground)
+
     def test_no_change_recovery_and_replacement(self):
         start, end = synthetic()
         patch = make_update(start, end)
@@ -133,6 +153,14 @@ class NativeSurface(unittest.TestCase):
         duplicate = b'{"phase":"committed",' + full[13:12 + meta_len]
         with self.assertRaisesRegex(SurfaceError, "duplicate metadata key"):
             decode(full[:8] + struct.pack("<I", len(duplicate)) + duplicate + full[12 + meta_len:])
+        header = full[12:12 + meta_len]
+        planes = full[12 + meta_len:]
+        signed_sequence = header.replace(b'"target":[5,', b'"target":[-0,')
+        with self.assertRaisesRegex(SurfaceError, "invalid sequence"):
+            decode(full[:8] + struct.pack("<I", len(signed_sequence)) + signed_sequence + planes)
+        signed_datum = header.replace(b'"datum_um":-21.5,', b'"datum_um":-0,')
+        self.assertEqual(decode(full[:8] + struct.pack("<I", len(signed_datum)) +
+                                signed_datum + planes).layout.datum_um, 0)
         with self.assertRaises(UnsupportedSurface):
             decode(full[:4] + struct.pack("<I", 3) + full[8:])
         with self.assertRaises(UnsupportedSurface):
