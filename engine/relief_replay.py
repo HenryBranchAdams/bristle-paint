@@ -367,7 +367,7 @@ def renderer_command(cpu, finish):
         features = ["--no-default-features"] if cpu else []
         return [cargo, "run", "--locked", "--release", *features, "--"]
     reason = "Rebuild the installed bristle-relief" if installed else "Install bristle-relief or the FFrames build tools"
-    raise RuntimeError(f"{reason} as described in integrations/fframes/README.md")
+    raise RuntimeError(f"{reason}. With Cargo, run cargo install --path integrations/fframes --locked")
 
 
 def render(args):

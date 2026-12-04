@@ -404,7 +404,7 @@ def load_meta(db):
     return config, row["engine"]
 
 
-TOOL_MAP_GUIDE = "README.md"
+TOOL_MAP_GUIDE = "paint.py"
 MAX_PREVIEW_VARIANTS = 4
 MAX_PREVIEW_COMPARISON_PIXELS = 4096 ** 2
 PREVIEW_DIVIDER_WIDTH = 2
@@ -2197,7 +2197,9 @@ def main():
     q.add_argument("output", type=Path)
     q.add_argument("--hz", type=float, default=120, help="sampling clock for timed handle poses")
     s=sub.add_parser("serve",help="receive artist actions on stdin as JSON lines",
-                     epilog='Send {"op":"capabilities"} for the saved tool setup and fresh-study choices.')
+                     epilog='Send one JSON request per line. With --context, use the opening discover request '
+                            'for journal-specific operations and examples. Send {"op":"capabilities"} for '
+                            'the saved tool setup and fresh-study choices.')
     s.add_argument("session",type=Path)
     start=s.add_mutually_exclusive_group()
     start.add_argument("--study",type=Path,help="start with a saved study and its strokes")
@@ -2224,7 +2226,7 @@ def main():
     c.add_argument("session", type=Path)
     c.add_argument("--action", type=int, help="include the exact action and its parent at this revision")
     caps = sub.add_parser("capabilities", help="inspect materials, tools and operations without replay",
-                          description=f"Read the tool map as JSON. See {TOOL_MAP_GUIDE} for the CLI entry points.")
+                          description=f"Read the tool map as JSON. Run python3 {TOOL_MAP_GUIDE} --help for CLI commands.")
     caps.add_argument("session", type=Path, nargs="?", help="also show the setup of this existing journal")
     caps.add_argument("--operation", help="show the request and controls for one painting operation")
     implement = caps.add_mutually_exclusive_group()

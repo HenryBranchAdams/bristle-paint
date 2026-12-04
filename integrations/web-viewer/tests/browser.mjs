@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { spawn } from 'node:child_process'
 import { once } from 'node:events'
-import { mkdtempSync, rmSync } from 'node:fs'
+import { existsSync, mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { createInterface } from 'node:readline'
@@ -40,7 +40,8 @@ test('live viewer displays a new journal and follows accepted actions', { timeou
   assert.ok(url, messages.join('\n'))
 
   const browser = await chromium.launch({
-    executablePath: process.env.CHROMIUM || '/usr/bin/chromium',
+    executablePath: process.env.CHROMIUM || (existsSync(chromium.executablePath())
+      ? chromium.executablePath() : '/usr/bin/chromium'),
     args: ['--enable-unsafe-swiftshader'],
   })
   t.after(() => browser.close())

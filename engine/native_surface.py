@@ -1,4 +1,4 @@
-"""Read and exchange committed native surfaces. See integrations/web-viewer/SURFACE.md."""
+"""BRSL frames transfer unlit sRGB and free-surface height from a committed canvas."""
 from dataclasses import dataclass
 import json
 from math import isfinite
@@ -39,8 +39,8 @@ class Layout:
     kernel: str
     painting: str
     epoch: str
-    canvas: tuple
-    view: tuple
+    canvas: tuple[int, int]
+    view: tuple[int, int, int, int]
     pitch_um: float
     datum_um: float
 
@@ -59,6 +59,12 @@ class Stamp:
 
 @dataclass(frozen=True)
 class Snapshot:
+    """Store captured planes in row-major order, including the view's one-site halo.
+
+    Heights are micrometers relative to the datum. Ground is already included in
+    height. A restored ground is a display substrate for the same paint thickness.
+    """
+
     layout: Layout
     stamp: Stamp
     rgb: bytes
@@ -72,7 +78,7 @@ class Update:
     layout: Layout
     stamp: Stamp
     base: int
-    tiles: tuple  # (tile index, RGB bytes, height bytes) in strictly increasing order
+    tiles: tuple[tuple[int, bytes, bytes], ...]  # (index, RGB, height), in index order
 
 
 def _require(condition, message):
@@ -194,7 +200,7 @@ def _successor(current, incoming):
 
 
 def apply(current, frame, *, replace_epoch=False):
-    """Apply a validated frame atomically, retaining current on stale delivery."""
+    """Apply a validated frame. Enable epoch replacement after selecting a new stream."""
     if current is not None and current.layout.epoch == frame.layout.epoch:
         if frame.stamp.sequence <= current.stamp.sequence:
             return current
@@ -290,6 +296,11 @@ def _object(pairs):
     return result
 
 
+def _json_integer(token):
+    # Keep signed zero valid in physical fields while rejecting it in unsigned fields.
+    return -0.0 if token == "-0" else int(token)
+
+
 def decode(data):
     """Validate one complete frame before copying any plane data."""
     _require(PREFIX.size <= len(data) <= MAX_FRAME, "invalid frame length")
@@ -300,7 +311,8 @@ def decode(data):
     offset = PREFIX.size + length
     _require(0 < length <= MAX_HEADER and offset <= len(data), "invalid metadata length")
     try:
-        meta = json.loads(bytes(data[PREFIX.size:offset]).decode("ascii"), object_pairs_hook=_object)
+        meta = json.loads(bytes(data[PREFIX.size:offset]).decode("ascii"),
+                          object_pairs_hook=_object, parse_int=_json_integer)
         required = {"source", "canvas", "view", "pitch_um", "datum_um", "target", "phase"}
         if version == 2 and "restored_ground" in meta:
             _require(meta["restored_ground"] is True, "invalid restored ground")
