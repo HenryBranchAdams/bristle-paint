@@ -1,3 +1,4 @@
+from array import array
 from contextlib import closing
 from pathlib import Path
 import subprocess
@@ -6,6 +7,7 @@ from tempfile import TemporaryDirectory
 import unittest
 
 from PIL import Image
+from png import Writer
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "engine"))
@@ -14,6 +16,32 @@ from paint import Session, new_session
 
 
 class PaintingRenderCheck(unittest.TestCase):
+    def test_16bit_rgb_and_alpha_must_match_at_full_precision(self):
+        with TemporaryDirectory() as directory:
+            journal = Path(directory) / "journal.sqlite"
+            submitted = Path(directory) / "export.png"
+            new_session(journal, studio_study())
+            with closing(Session(journal)) as session:
+                native = Path(session.handle({"op": "observe"})["image"])
+            with Image.open(native) as image:
+                width, height = image.size
+                rgba = image.convert("RGBA").tobytes()
+            writer = Writer(width, height, greyscale=False, alpha=True, bitdepth=16)
+            command = [sys.executable, ROOT / "scripts/check_painting_render.py", journal, submitted]
+            stride = 4 * width
+            rows = [array("H", (value * 257 for value in rgba[start:start + stride]))
+                    for start in range(0, len(rgba), stride)]
+            for channel, mask in ((0, 0), (3, 0xff), (0, 1)):
+                with self.subTest(channel=channel, mask=mask):
+                    rows[0][channel] ^= mask
+                    with submitted.open("wb") as output:
+                        writer.write(output, rows)
+                    rows[0][channel] ^= mask
+                    result = subprocess.run(command, capture_output=True, text=True)
+                    self.assertEqual(result.returncode, int(mask != 0), result.stderr)
+                    if mask:
+                        self.assertIn("differs from the default native view", result.stderr)
+
     def test_reencoded_native_view_passes_and_altered_export_fails(self):
         with TemporaryDirectory() as directory:
             journal = Path(directory) / "journal.sqlite"
