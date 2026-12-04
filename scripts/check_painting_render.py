@@ -14,9 +14,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "engine"))
 from paint import Session
 
 
-def matches_16bit(stream, expected):
-    # Pillow reduces multichannel 16-bit PNGs to eight bits. Read the stored samples directly.
+def matches_native_samples(stream, expected):
     width, height, rows, info = png.Reader(file=stream).read()
+    maximum = (1 << info["bitdepth"]) - 1
     colors = 1 if info["greyscale"] else 3
     for y, row in zip(range(height), rows, strict=True):
         if len(row) != width * info["planes"]:
@@ -24,11 +24,11 @@ def matches_16bit(stream, expected):
         for x in range(width):
             start = x * info["planes"]
             color = tuple(row[start:start + colors])
-            if color == info.get("transparent") or (info["alpha"] and row[start + colors] != 65535):
+            if color == info.get("transparent") or (info["alpha"] and row[start + colors] != maximum):
                 return False
             rgb = color * 3 if colors == 1 else color
             offset = 3 * (y * width + x)
-            if any(value != 257 * expected[offset + i] for i, value in enumerate(rgb)):
+            if any(value * 255 != expected[offset + i] * maximum for i, value in enumerate(rgb)):
                 return False
     return True
 
@@ -43,10 +43,12 @@ def matches(journal, png_path):
     with png_path.open("rb") as stream, Image.open(stream) as image:
         if image.format != "PNG" or image.size != (width, height) or image.n_frames != 1:
             return False
-        stream.seek(24)  # PNG IHDR bit depth, after the width and height.
-        if stream.read(1) == b"\x10":
+        stream.seek(24)  # IHDR bit depth and color type follow the width and height.
+        depth, color_type = stream.read(2)
+        # Pillow reduces 16-bit channels and expands packed gray before applying its transparency key.
+        if depth == 16 or (color_type == 0 and depth < 8):
             stream.seek(0)
-            return matches_16bit(stream, expected)
+            return matches_native_samples(stream, expected)
         rgba = image.convert("RGBA")
         return rgba.getchannel("A").getextrema() == (255, 255) and rgba.convert("RGB").tobytes() == expected
 
