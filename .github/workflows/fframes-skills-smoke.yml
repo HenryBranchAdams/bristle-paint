@@ -1,0 +1,68 @@
+name: Standalone FFrames smoke
+on:
+  push:
+    branches: [codex/bristle-fframes-skills]
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - name: Prepare and install
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends libx264-dev clang nasm pkg-config ffmpeg
+          rustc --version
+          make setup-fframes-video
+          make setup-fframes-video
+          git submodule status
+          test "$(git -C integrations/fframes-upstream rev-parse HEAD)" = b33f46b0e7b656a9bf2a143e4a86ebf36f6a7306
+          for ref in api audio 3d design captions; do test -s ".agents/skills/fframes-video/references/$ref.md"; done
+          python3 paint.py relief-replay capture --help
+          python3 paint.py relief-replay render --help
+      - name: Standalone CPU video project
+        working-directory: ${{ runner.temp }}
+        run: |
+          cargo fframes new bristle-video-smoke --backend cpu --fps 24 --yes
+          cd bristle-video-smoke
+          cat Cargo.toml
+          cargo run --release -- timeline
+          cargo run --release -- frame 1s
+          file frames/*.png
+          test -n "$(find frames -name '*.png' -size +0c -print -quit)"
+      - name: Discover both skills through Codex
+        if: ${{ !cancelled() }}
+        run: |
+          npm install --prefix "$RUNNER_TEMP/codex-test" @openai/codex
+          export PATH="$RUNNER_TEMP/codex-test/node_modules/.bin:$PATH"
+          codex --version
+          timeout 60s python3 - <<'PY'
+          import json, os, subprocess
+          cwd = os.getcwd()
+          proc = subprocess.Popen(['codex', '-c', f'projects."{cwd}".trust_level="trusted"', 'app-server'], stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True)
+          def send(msg):
+              proc.stdin.write(json.dumps(msg) + '\n')
+              proc.stdin.flush()
+          def rpc(i, method, params):
+              send(dict(id=i, method=method, params=params))
+              for line in proc.stdout:
+                  reply = json.loads(line)
+                  if reply.get('id') == i:
+                      print(reply, flush=True)
+                      return reply['result']
+              raise RuntimeError('unexpected exit')
+          try:
+              rpc(1, 'initialize', {'clientInfo': {'name':'skill-smoke','version':'1'}})
+              send({'method':'initialized','params':{}})
+              data = rpc(2, 'skills/list', {'cwds':[cwd], 'forceReload':True})['data'][0]
+              assert {'bristle-replay','fframes-video'} <= {s['name'] for s in data['skills'] if s['enabled']}
+          finally:
+              proc.terminate()
+          PY
