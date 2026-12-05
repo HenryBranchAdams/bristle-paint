@@ -609,9 +609,9 @@ dependencies = [
 
 [[package]]
 name = "fframes"
-version = "1.3.0"
+version = "1.4.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "24719b199dd9da6c5d8aed3fa50bd4bc89af1b3dc9e096a6472cf774634ee0c0"
+checksum = "8f75b2dbc29d814380ac2d37378dfd58720b4bbbef7408951c7a06f9009155a4"
 dependencies = [
  "colored",
  "fframes-media",
@@ -644,9 +644,9 @@ dependencies = [
 
 [[package]]
 name = "fframes-media"
-version = "1.3.0"
+version = "1.4.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "2f3a62d43801d70cc28c880c9394108405c15f1c19a11e06c66c3d2363c0846f"
+checksum = "52a21598f7aa5aaa982403731773921e5865f896c95b163346c9e7ccd286c959"
 dependencies = [
  "base64",
  "bytemuck",
@@ -655,6 +655,8 @@ dependencies = [
  "itoa",
  "libc",
  "log",
+ "serde",
+ "serde_json",
  "ttf-parser",
  "usvgr",
  "wasm-bindgen",
@@ -664,9 +666,9 @@ dependencies = [
 
 [[package]]
 name = "fframes-media-dir-macro"
-version = "1.3.0"
+version = "1.4.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "afa6d70f99856829586df8eaf4c7b76691b3bca6f1d70d664eab0440dd11e889"
+checksum = "116dbcddcdb9759d2e150d726629e5ef6222df00ff3f2868ba564136be9a4ecf"
 dependencies = [
  "base64",
  "bytemuck",
@@ -679,9 +681,9 @@ dependencies = [
 
 [[package]]
 name = "fframes_three_d"
-version = "1.3.0"
+version = "1.4.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4ba435c282248f167baa85a37cd2241ad34f270482742c847acce52e09926657"
+checksum = "4879fe1b2bfe7fce15a8d4de27bd4bea988d4cff837d91e041d761ef76b63033"
 dependencies = [
  "base64",
  "bytemuck",
@@ -2272,9 +2274,9 @@ dependencies = [
 
 [[package]]
 name = "svgr"
-version = "0.50.2"
+version = "0.50.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "77dd17415626548d1c5632ed29d6ca53b4c2357328048c93df312f2218559a95"
+checksum = "1c4ca5d70fab22333f7ea7de99b5a7e273cf4b29bd9d8b28e3977b3daac7fc8f"
 dependencies = [
  "bytemuck",
  "gif 0.13.3",
@@ -2289,9 +2291,9 @@ dependencies = [
 
 [[package]]
 name = "svgr-macro"
-version = "1.4.1"
+version = "1.4.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "8ae1171799e604fe00e07e6d5e25cf171887b138ee3f46734e73e7d64c84301c"
+checksum = "dd29970e4a6f24670ab4c5f9cbe0bbf16f247c6e32c645769a6601340c4a59d8"
 dependencies = [
  "lazy_static",
  "proc-macro-crate",
@@ -2305,9 +2307,9 @@ dependencies = [
 
 [[package]]
 name = "svgrtypes"
-version = "0.50.2"
+version = "0.50.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a0f9548deca93a15eac9ee428112a890d83483e1e17e9427ee9f2c36e0a50d24"
+checksum = "d01e129db840881357043393e2b2ec41ed2f0f012409d27c324e25346091f070"
 dependencies = [
  "kurbo",
  "proc-macro2",
@@ -2540,9 +2542,9 @@ checksum = "81e544489bf3d8ef66c953931f56617f423cd4b5494be343d9b9d3dda037b9a3"
 
 [[package]]
 name = "usvgr"
-version = "0.50.2"
+version = "0.50.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7e4e01e5fa513a3607babe625eb5e59d3064016124bb70782b20c30642132860"
+checksum = "157a8545c1764f266393e38b1b87450db31aac1edbe82ef32411c20a9c50731a"
 dependencies = [
  "ahash",
  "base64",
@@ -2692,9 +2694,9 @@ dependencies = [
 
 [[package]]
 name = "webvtt-parser"
-version = "1.4.1"
+version = "1.4.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "340c64883a37d53bb135dd227aaab048f06640866f377ac72820bd19ff1787f4"
+checksum = "4721062c28f7fe12f31b9f71ce6ba474cf2a0205fc05b681d47751913d00a6ac"
 dependencies = [
  "nom 7.1.3",
  "nom_locate",
