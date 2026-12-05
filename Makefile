@@ -27,3 +27,8 @@ check-browser: check-viewer
 check-fframes:
 	cd $(FFRAMES) && cargo build --locked --release && cargo test --locked --release
 	PATH="$$(pwd)/$(FFRAMES)/target/release:$$PATH" $(PYTHON) -m unittest discover -s tests -p test_relief_replay.py
+
+.PHONY: setup-fframes-video
+setup-fframes-video:
+	git submodule update --init --depth 1 -- integrations/fframes-upstream
+	cargo install --locked --version '=1.4.2' cargo-fframes
