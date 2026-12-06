@@ -3,10 +3,12 @@
 #include <array>
 #include <cmath>
 #include <cstdint>
+#include <cstdlib>
 #include <functional>
 #include <limits>
 #include <memory>
 #include <vector>
+#include <thread>
 #include <unordered_map>
 
 namespace {
@@ -24,6 +26,7 @@ struct TransferCurve {
     }
 };
 const TransferCurve srgb;
+#include "parallel_rows.hpp"
 #include "cast_shadow.hpp"
 
 constexpr float pi = 3.14159265358979323846f;
@@ -3635,7 +3638,8 @@ struct Engine {
             const Cell &c = canvas[size_t(std::clamp(iy, 0, h - 1)) * w + std::clamp(ix, 0, w - 1)];
             return 1.f - optics.exp_minus(.62f * (c.bound + c.exposed.amount + c.pass.amount + c.buried.amount));
         };
-        for (int row = y; row < y + height; ++row)
+        render_rows(y, height, width, [&](int row) {
+            auto *pixel = out + 3 * size_t(row - y) * width;
             for (int col = x; col < x + width; ++col) {
                 const Cell &c = canvas[size_t(row) * w + col];
                 const size_t index=size_t(row)*w+col;
@@ -3670,8 +3674,9 @@ struct Engine {
                     color = {unit(color.r + light), unit(color.g + light), unit(color.b + light)};
                 }
                 for (float v : {color.r, color.g, color.b})
-                    *out++ = uint8_t(std::lround(255.f * unit(v)));
+                    *pixel++ = uint8_t(std::lround(255.f * unit(v)));
             }
+        });
     }
 };
 } // namespace
@@ -4141,7 +4146,8 @@ void bp_surface_light(const Engine *e, uint8_t *rgb, int x, int y, int w, int h,
     auto height = [&](int col, int row) {
         return e->free_surface_um(e->canvas[size_t(row)*e->w+col]);
     };
-    for (int row=y; row<y+h; ++row) {
+    render_rows(y, h, w, [&](int row) {
+        auto *pixel = rgb + 3 * size_t(row - y) * w;
         int top=std::max(0,row-1), bottom=std::min(e->h-1,row+1);
         for (int col=x; col<x+w; ++col) {
             int left=std::max(0,col-1), right=std::min(e->w-1,col+1);
@@ -4149,17 +4155,20 @@ void bp_surface_light(const Engine *e, uint8_t *rgb, int x, int y, int w, int h,
             double dy=(height(col,bottom)-height(col,top))/(pitch_um*std::max(1,bottom-top));
             double cosine=(lz-lx*dx-ly*dy)/std::sqrt(1+dx*dx+dy*dy);
             double gain=ambient+(1-ambient)*std::max(0.,cosine);
-            for (int band=0; band<3; ++band, ++rgb)
-                *rgb=srgb.encode(srgb.decoded[*rgb]*gain);
+            for (int band=0; band<3; ++band, ++pixel)
+                *pixel=srgb.encode(srgb.decoded[*pixel]*gain);
         }
-    }
+    });
 }
 static double render_height_um(const Cell &cell, double paint_unit_um, double ground_gain) {
     return ground_gain * cell.ground_um + paint_unit_um * RidgeFlow::height(cell);
 }
 void bp_render_surface(const Engine *e, float *out, double paint_unit_um, double ground_gain) {
-    for (const Cell &cell : e->canvas)
-        *out++ = float(render_height_um(cell, paint_unit_um, ground_gain));
+    render_rows(0, e->h, e->w, [&](int row) {
+        const auto offset = size_t(row) * e->w;
+        for (int col = 0; col < e->w; ++col)
+            out[offset + col] = float(render_height_um(e->canvas[offset + col], paint_unit_um, ground_gain));
+    });
 }
 void bp_oil_relief_light(const Engine *e, uint8_t *rgb, int x, int y, int w, int h,
                          double pitch_um, double azimuth, double elevation, double ambient,
@@ -4174,9 +4183,10 @@ void bp_oil_relief_light(const Engine *e, uint8_t *rgb, int x, int y, int w, int
     const auto height = [&](int col, int row) {
         return render_height_um(e->canvas[size_t(row) * e->w + col], paint_unit_um, ground_gain);
     };
-    for (int row = y; row < y + h; ++row) {
+    render_rows(y, h, w, [&](int row) {
+        auto *pixel = rgb + 3 * size_t(row - y) * w;
         int top = std::max(0, row - 1), bottom = std::min(e->h - 1, row + 1);
-        for (int col = x; col < x + w; ++col, rgb += 3) {
+        for (int col = x; col < x + w; ++col, pixel += 3) {
             const Cell &cell = e->canvas[size_t(row) * e->w + col];
             const double paint_um = paint_unit_um * RidgeFlow::height(cell);
             if (paint_um <= 0) continue;
@@ -4189,9 +4199,9 @@ void bp_oil_relief_light(const Engine *e, uint8_t *rgb, int x, int y, int w, int
             const double oil = -std::expm1(-paint_um / wet_depth_um);
             const double offset = 255. * (1 - ambient) * oil * (std::max(0., incidence) - lz);
             for (int band = 0; band < 3; ++band)
-                rgb[band] = uint8_t(std::lround(std::clamp(rgb[band] + offset, 0., 255.)));
+                pixel[band] = uint8_t(std::lround(std::clamp(pixel[band] + offset, 0., 255.)));
         }
-    }
+    });
 }
 int bp_cast_shadow(const float *height, int width, int height_px, uint8_t *rgb,
                    int x, int y, int w, int h, double pitch, double azimuth,
@@ -4205,42 +4215,43 @@ int bp_cast_shadow(const float *height, int width, int height_px, uint8_t *rgb,
 // Same cells, layers and material units used by the solver. Observation is read-only.
 void bp_surface(const Engine *e, float *out, int plane, int x, int y, int w, int h) {
     float t = std::max(float(std::max(e->time, e->ridge.time)), e->last_sample_time);
-    for (int row = y; row < y + h; ++row) {
+    render_rows(y, h, w, [&](int row) {
+        auto *pixel = out + size_t(row - y) * w;
         for (int col = x; col < x + w; ++col) {
             const Cell &c = e->canvas[size_t(row) * e->w + col];
             if (plane == 0)
-                *out++ = (e->ridge.enabled() || e->full_rework_depth>0 || c.buried.amount>0)
+                *pixel++ = (e->ridge.enabled() || e->full_rework_depth>0 || c.buried.amount>0)
                          ? float(RidgeFlow::height(c)) :
                          c.bound + c.exposed.amount + c.pass.amount;
             else if (plane == 1)
-                *out++ = e->mobile_depth(c, t);
+                *pixel++ = e->mobile_depth(c, t);
             else if (plane == 2)
-                *out++ = c.tooth;
+                *pixel++ = c.tooth;
             else if (plane == 3)
-                *out++ = float(c.bound_tracer + RidgeFlow::upper(c) * c.pass.color.tracer +
+                *pixel++ = float(c.bound_tracer + RidgeFlow::upper(c) * c.pass.color.tracer +
                                RidgeFlow::lower(c) * c.exposed.color.tracer + RidgeFlow::undercoat(c)*c.buried.color.tracer);
             else if (plane == 4)
-                *out++ = c.bound;
+                *pixel++ = c.bound;
             else if (plane == 5)
-                *out++ = c.bound_tracer;
+                *pixel++ = c.bound_tracer;
             else if (plane == 6)
-                *out++ = c.ground_um;
+                *pixel++ = c.ground_um;
             else if (plane == 7)
-                *out++ = float(e->free_surface_um(c));
+                *pixel++ = float(e->free_surface_um(c));
             else if (plane == 8)
-                *out++ = float(e->firm_surface_um(c, t));
+                *pixel++ = float(e->firm_surface_um(c, t));
             else if (plane==10)
-                *out++ = float(RidgeFlow::undercoat(c));
+                *pixel++ = float(RidgeFlow::undercoat(c));
             else if (plane==11)
-                *out++ = float(RidgeFlow::undercoat(c)*c.buried.color.tracer);
+                *pixel++ = float(RidgeFlow::undercoat(c)*c.buried.color.tracer);
             else if (plane==12)
-                *out++ = float(RidgeFlow::available(c.buried,RidgeFlow::undercoat(c),c.buried_at,t,e->open_seconds)*c.buried.color.tracer+
+                *pixel++ = float(RidgeFlow::available(c.buried,RidgeFlow::undercoat(c),c.buried_at,t,e->open_seconds)*c.buried.color.tracer+
                                RidgeFlow::available(c.exposed,RidgeFlow::lower(c),c.exposed_at,t,e->open_seconds)*c.exposed.color.tracer+
                                RidgeFlow::available(c.pass,RidgeFlow::upper(c),c.pass_at,t,e->open_seconds)*c.pass.color.tracer);
             else
-                *out++ = float(e->ridge.pressure_at(e->canvas, col, row));
+                *pixel++ = float(e->ridge.pressure_at(e->canvas, col, row));
         }
-    }
+    });
 }
 void bp_transport_stats(const Engine *e, int tool, double *out) {
     double held = 0;
