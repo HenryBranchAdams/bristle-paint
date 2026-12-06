@@ -54,8 +54,8 @@ _KERNEL = b"\x00".join(p.read_bytes() for p in (SOURCE, SOURCE.parent / "ridge.h
                                                 SOURCE.parent / "squeeze.hpp", SOURCE.parent / "pressure_rim.hpp", SOURCE.parent / "contact_gap.hpp",
                                                 SOURCE.parent / "sliding_contact.hpp", SOURCE.parent / "pickup_rate.hpp",
                                                 SOURCE.parent / "checkpoint.hpp", SOURCE.parent / "wet_tools.hpp",
-                                                SOURCE.parent / "wet_tool_engine.inc"))
-for extra_source in ("knife_contact.inc", "pad_contact.inc", "sponge_contact.inc", "brayer_contact.inc", "cast_shadow.hpp"):
+                                                SOURCE.parent / "wet_tool_engine.inc", SOURCE.parent / "optical_render.inc"))
+for extra_source in ("knife_contact.inc", "pad_contact.inc", "sponge_contact.inc", "brayer_contact.inc", "cast_shadow.hpp", "parallel_rows.hpp"):
     path = SOURCE.parent / extra_source
     if path.is_file():
         _KERNEL += b"\x00" + extra_source.encode() + b"\x00" + path.read_bytes()
@@ -87,7 +87,7 @@ def compile_native(destination):
         if sys.platform == "darwin":
             linker = ["-dynamiclib", "-mmacosx-version-min=11.0", "-Wl,-install_name,@rpath/"+destination.name]
         subprocess.run([compiler, "-std=c++17", "-O3", "-fno-fast-math", "-ffp-contract=off",
-                        "-fPIC", *linker, str(SOURCE), "-o", name], check=True)
+                        "-fPIC", "-pthread", *linker, str(SOURCE), "-o", name], check=True)
         # All contenders built the same content-addressed kernel. Keep the
         # winner's inode stable for loaded engines and native checkpoints.
         try:
