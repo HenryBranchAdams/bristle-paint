@@ -1,0 +1,2 @@
+include Makefile
+include scripts/build_native.py
