@@ -11,6 +11,7 @@ import {
 } from './appearance'
 import type { CustomViewerAppearance, Finish, ViewerAppearance } from './appearance'
 import { createGeometry, refreshRelief } from './mesh'
+import { heightTexture, installTextureRelief, reliefQuad, writeReliefTexture } from './texture-relief'
 import { decodeFrame, reconstruct } from './surface'
 import type { BinaryFrame, Stamp, Surface } from './surface'
 import viewerBudgets from './viewer-budgets.json'
@@ -40,7 +41,7 @@ type CameraListener = (camera: CameraState) => void
 
 export type LightSettings = { azimuth?: number; elevation?: number; key?: number; fill?: number }
 export type { CustomViewerAppearance, Finish, ViewerAppearance } from './appearance'
-export type ViewerOptions = { maxVertices?: number; maxTexels?: number; maxDisplayPixels?: number }
+export type ViewerOptions = { maxVertices?: number; maxTexels?: number; maxDisplayPixels?: number; reliefGeometry?: 'displaced' | 'texture' }
 type Vec3 = readonly [number, number, number]
 export type DisplayedStamp = Stamp & Readonly<{ epoch: string }>
 type FrameOptions = { replaceEpoch?: boolean }
@@ -117,6 +118,8 @@ export function createViewer(host: HTMLElement, options: ViewerOptions = {}): Su
   const fill = new AmbientLight(0xffffff)
   scene.add(key, fill)
   const lit = new MeshPhysicalMaterial(appearanceCatalog.material)
+  const textureRelief = options.reliefGeometry === 'texture' ? installTextureRelief(lit) : undefined
+  let heightMap: DataTexture | undefined
   const shadowDepth = new MeshDepthMaterial()
   const defaultClearcoatRoughness = lit.clearcoatRoughness
   const environments = new Map<string, WebGLRenderTarget>()
@@ -317,14 +320,16 @@ export function createViewer(host: HTMLElement, options: ViewerOptions = {}): Su
     finish = material
     customAppearance = custom
     const soft = finish === 'soft-oil-v1'
-    const castsShadow = !soft && settings.shadow > 0
+    const castsShadow = !textureRelief && !soft && settings.shadow > 0
     const relief = soft ? custom?.reliefFraction ?? softOil.reliefFraction : 1
     const reliefChanged = previousRelief !== relief
     if (state?.ground && mesh && color) {
       const rect = [0, 0, state.layout.capture[2], state.layout.capture[3]] as const
       if (previousFinish !== finish || reliefChanged) {
         // The previous shadow pass can leave Three's geometry upload cached for the next draw.
-        if (key.castShadow && !castsShadow) {
+        if (heightMap) {
+          writeReliefTexture(heightMap, state, rect, finish, relief)
+        } else if (key.castShadow && !castsShadow) {
           const previousGeometry = mesh.geometry
           mesh.geometry = createGeometry(state, flat, finish, relief)
           previousGeometry.dispose()
@@ -401,12 +406,19 @@ export function createViewer(host: HTMLElement, options: ViewerOptions = {}): Su
       const { view, capture, pitchUm } = frame.layout
       const [, , cw, ch] = capture
       if (cw > renderer.capabilities.maxTextureSize || ch > renderer.capabilities.maxTextureSize
-        || cw * ch > maxTexels || (view[2] + 2) * (view[3] + 2) > maxVertices) {
+        || cw * ch > maxTexels || (!textureRelief && (view[2] + 2) * (view[3] + 2) > maxVertices)) {
         throw new Error('Surface exceeds the viewer geometry or texture budget')
       }
       // Extreme wire pitches cannot be projected reliably as metres in WebGL.
       bounded(pitchUm, 0.000001, 1_000_000_000)
-      const geometry = createGeometry(next, flat, finish, customAppearance?.reliefFraction)
+      const geometry = textureRelief ? reliefQuad(next) : createGeometry(next, flat, finish, customAppearance?.reliefFraction)
+      const previousHeight = heightMap
+      if (textureRelief) {
+        heightMap = heightTexture(cw, ch)
+        writeReliefTexture(heightMap, next, [0, 0, cw, ch], finish, customAppearance?.reliefFraction)
+        textureRelief.texture.value = heightMap
+        textureRelief.pitch.value = pitchUm
+      }
       const texture = nativeTexture(cw, ch)
       texture.colorSpace = SRGBColorSpace
       const oil = next.ground ? nativeTexture(cw, ch) : undefined
@@ -429,10 +441,12 @@ export function createViewer(host: HTMLElement, options: ViewerOptions = {}): Su
       previous?.geometry.dispose()
       previousColor?.dispose()
       previousRoughness?.dispose()
+      previousHeight?.dispose()
     } else {
       for (const { rect } of frame.blocks) {
         uploadFields(color!, roughness, next, rect)
-        if (!flat) refreshRelief(mesh!.geometry, next, false, rect, finish, customAppearance?.reliefFraction)
+        if (heightMap) writeReliefTexture(heightMap, next, rect, finish, customAppearance?.reliefFraction)
+        else if (!flat) refreshRelief(mesh!.geometry, next, false, rect, finish, customAppearance?.reliefFraction)
       }
     }
     const resetCamera = !state || state.layout.source[3] !== next.layout.source[3]
@@ -500,7 +514,8 @@ export function createViewer(host: HTMLElement, options: ViewerOptions = {}): Su
       alive()
       if (settings.flat !== undefined && settings.flat !== flat) {
         flat = settings.flat
-        if (state && mesh) refreshRelief(mesh.geometry, state, flat,
+        if (textureRelief) textureRelief.relief.value = !flat
+        else if (state && mesh) refreshRelief(mesh.geometry, state, flat,
           [0, 0, state.layout.capture[2], state.layout.capture[3]], finish, customAppearance?.reliefFraction)
       }
       if (settings.unlit !== undefined) unlit = settings.unlit
@@ -530,6 +545,7 @@ export function createViewer(host: HTMLElement, options: ViewerOptions = {}): Su
       mesh?.geometry.dispose()
       color?.dispose()
       roughness?.dispose()
+      heightMap?.dispose()
       lit.dispose()
       shadowDepth.dispose()
       unlitMaterial.dispose()

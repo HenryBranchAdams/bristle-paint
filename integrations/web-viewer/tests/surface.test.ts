@@ -8,6 +8,8 @@ import test from 'node:test'
 import { fileURLToPath } from 'node:url'
 import { promisify } from 'node:util'
 import { createGeometry, refreshRelief } from '../src/mesh'
+import { heightTexture, reliefQuad, writeReliefTexture } from '../src/texture-relief'
+
 import { oilRoughnessByte } from '../src/appearance'
 import { decodeFrame, reconstruct, ResyncRequired } from '../src/surface'
 
@@ -182,4 +184,28 @@ test('normals use a one-sided slope at a canvas edge and zero on a one-site axis
     assert.ok(Math.abs(normal.getY(index) - Math.SQRT1_2) < 1e-7)
     assert.equal(Math.abs(normal.getZ(index)), 0)
   }
+})
+
+test('overview uses two triangles and uploads the same finish height as the dense mesh', () => {
+  const surface = reconstruct(undefined, decodeFrame(fixture('ground-prepared')))
+  const [cx, cy, cw, ch] = surface.layout.capture
+  const [x, y, w, h] = surface.layout.view
+  const quad = reliefQuad(surface)
+  assert.equal(quad.getIndex()?.count, 6)
+  assert.equal(quad.getAttribute('position').count, 4)
+  const tex = heightTexture(cw, ch)
+  for (const finish of ['profile', 'fresh-oil-v1', 'fresh-oil-v2', 'soft-oil-v1'] as const) {
+    writeReliefTexture(tex, surface, [0, 0, cw, ch], finish)
+    const mesh = createGeometry(surface, false, finish)
+    for (let row = 0; row < h; row++) {
+      for (let col = 0; col < w; col++) {
+        const actual = mesh.getAttribute('position').getY((row + 1) * (w + 2) + col + 1)
+        const expected = (tex.image.data as Float32Array)[(row+y-cy)*cw+col+x-cx] * 1e-6
+        assert.ok(Math.abs(actual - expected) < 1e-9)
+      }
+    }
+    mesh.dispose()
+  }
+  tex.dispose()
+  quad.dispose()
 })

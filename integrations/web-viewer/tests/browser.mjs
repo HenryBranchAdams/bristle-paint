@@ -12,7 +12,8 @@ import { chromium } from 'playwright-core'
 const viewer = fileURLToPath(new URL('../', import.meta.url))
 const repo = fileURLToPath(new URL('../../../', import.meta.url))
 
-test('live viewer displays a new journal and follows accepted actions', { timeout: 40000 }, async t => {
+for (const relief of ['displaced', 'texture'])
+test(`live ${relief} viewer displays a new journal and follows accepted actions`, { timeout: 40000 }, async t => {
   const folder = mkdtempSync(join(tmpdir(), 'bristle-live-'))
   const server = spawn(process.env.PYTHON || 'python3', [
     'paint.py', 'serve', join(folder, 'paint.sqlite'), '--context',
@@ -48,7 +49,10 @@ test('live viewer displays a new journal and follows accepted actions', { timeou
   const page = await browser.newPage()
   const errors = []
   page.on('pageerror', error => errors.push(error))
-  await page.goto(url)
+  page.on('console', message => { if (/Shader Error/.test(message.text())) errors.push(message.text()) })
+  const endpoint = new URL(url)
+  endpoint.searchParams.set('relief', relief)
+  await page.goto(endpoint.href)
   await page.locator('#status').filter({ hasText: /revision 0/ }).waitFor()
   assert.equal(await page.locator('#surface canvas').count(), 1)
   server.stdin.write('{"op":"load","id":"load","color":"#96482c","amount":0.5}\n')

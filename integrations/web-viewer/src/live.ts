@@ -7,7 +7,9 @@ const status = field<HTMLOutputElement>('status')
 const query = new URLSearchParams(location.search)
 
 function start() {
-  const viewer = createViewer(field('surface'))
+  const viewer = createViewer(field('surface'), {
+    reliefGeometry: new URLSearchParams(location.search).get('relief') === 'texture' ? 'texture' : 'displaced',
+  })
 
   const appearance = field<HTMLSelectElement>('appearance')
   const light = field<HTMLInputElement>('light')
