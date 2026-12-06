@@ -14,3 +14,7 @@ bin/
 /painting.sqlite*
 /changed-lift.sqlite*
 /blank.sqlite*
+
+/build/
+/dist/
+/bristle_paint.egg-info/
