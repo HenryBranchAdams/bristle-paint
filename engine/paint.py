@@ -20,7 +20,7 @@ from itertools import islice
 from time import monotonic
 
 import engine as runtime
-from engine import Engine, ENGINE_ID, NATIVE_ID, atomic_write, compile_native, config_of, encode, fields, light_config, native_name, number, png, reduce_view, ROOT
+from engine import Engine, ENGINE_ID, LINEAR_OIL_RELIEF_LIGHT_MODEL, NATIVE_ID, atomic_write, compile_native, config_of, encode, fields, light_config, native_name, number, png, reduce_view, ROOT
 from material_grid import regrid
 from measurement import paint_summary, brush_inventory, trace_csv, weigh, write_measurement
 from oil_mixture import calibration, named_pair
@@ -59,6 +59,7 @@ PRE_PAD_ALLOCATION_ENGINE = "5eab7e9542fcae8c8134b83ac4b8156fcc1b7213a0be96ffe24
 # Versioned oil tools and lighting shipped before sampled brush tint.
 PRE_SETTLING_FLAT_ENGINE = "5496cc52b92a39d6fa999e3890e80df81bc3f516c220909109d3d85c4a3b7ed6"
 PRE_CAST_SHADOW_ENGINE = "8c0a5eaea96566a9ff67cf5eb124c9750797faa19960d6da82a7efb93659afd9"
+PRE_LINEAR_RELIEF_ENGINE = "7e8ede5e2d099d811aabc3964a46967293ceee1ef35309c6cd891b1df0f3cb8b"
 PRE_DEFAULT_FINISH_ENGINE = "05efbcd8cb5d4337fc7b3fbcd672d44138f340f59e1ca94c17d2a3345af86d4d"
 OIL_HEAD_JOURNAL_ENGINES = ("eccea26129979e3cc881d3b767b6670d299483ad65d2a3c6a31b836782f2a32b",)
 
@@ -343,6 +344,10 @@ def measure(document, path, through=None, crop=None, trace_ms=None, opaque_pair=
 
 def validate_saved_setup(config, saved_engine):
     if saved_engine == ENGINE_ID:
+        return
+    if config["canvas"].get("light", {}).get("model") == LINEAR_OIL_RELIEF_LIGHT_MODEL:
+        raise ValueError("session configuration uses linear oil relief unavailable in its saved kernel")
+    if saved_engine == PRE_LINEAR_RELIEF_ENGINE:
         return
     if "light" in config["canvas"] and "ground_map" not in config["canvas"]:
         raise ValueError("session configuration uses unmapped lighting unavailable in its saved kernel")
