@@ -117,7 +117,7 @@ def _stamp(stamp):
     _require(_finite(stamp.native_ms) and stamp.native_ms >= 0, "invalid native time")
 
 
-def extract(engine, *, painting, epoch, sequence, revision, digest, crop=None, include_ground=False, uhd=False):
+def describe(engine, *, painting, epoch, sequence, revision, digest, crop=None, uhd=False):
     """Call on the live engine's owning thread at a serialized committed boundary."""
     from engine import ENGINE_ID, NATIVE_ID
 
@@ -130,6 +130,15 @@ def extract(engine, *, painting, epoch, sequence, revision, digest, crop=None, i
     _layout(layout, uhd=uhd)
     stamp = Stamp(sequence, revision, digest, 1000 * engine.stats()["time_seconds"])
     _stamp(stamp)
+    return layout, stamp
+
+
+def extract(engine, *, include_ground=False, **metadata):
+    layout, stamp = describe(engine, **metadata)
+    return read_snapshot(engine, layout, stamp, include_ground=include_ground)
+
+
+def read_snapshot(engine, layout, stamp, *, include_ground=False):
     capture = layout.capture
     return Snapshot(layout, stamp, engine.pixels(capture, albedo=True)[2],
                     f32le(engine.surface("free_surface_um", capture)),
@@ -156,6 +165,27 @@ def _rows(region, width, channels):
     for row in range(y, y + h):
         start = channels * (row * width + x)
         yield slice(start, start + channels * w)
+
+
+def read_tile_update(engine, base, stamp, indices):
+    """Read proven candidates and omit tiles whose subscribed bytes did not change."""
+    layout = base.layout
+    cols, rows = _grid(layout)
+    # Each candidate needs two native reads and can materialize 7 KiB.
+    # Bound both per-tile call overhead and the fraction of a small crop.
+    if cols * rows > MAX_TILES or len(indices) > min(128, cols * rows // 4):
+        return None
+    ox, oy, width, _ = layout.capture
+    changed = []
+    for index in indices:
+        x, y, w, h = region = _region(layout, index)
+        native = (ox + x, oy + y, w, h)
+        rgb = engine.pixels(native, albedo=True)[2]
+        height = f32le(engine.surface("free_surface_um", native))
+        old_rgb = b"".join(base.rgb[row] for row in _rows(region, width, 3))
+        if rgb != old_rgb or height != b"".join(base.height[row] for row in _rows(region, width, 4)):
+            changed.append((index, rgb, height))
+    return Update(layout, stamp, base.stamp.sequence, tuple(changed))
 
 
 def make_update(base, target):

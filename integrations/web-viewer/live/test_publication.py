@@ -21,7 +21,7 @@ from fixtures.wire_sample import study
 
 from journal_discovery import DiscoveryError
 from live_appearance import SOFT_LIGHT
-from native_surface import Snapshot, Update, apply, decode, encode
+from native_surface import Snapshot, Update, apply, decode, encode, extract, make_update
 from paint import Session, new_session, oil_starter
 from publication import LiveSurface, cursor, validate_live_view
 
@@ -95,7 +95,13 @@ class ViewPreflight(unittest.TestCase):
                     validate_live_view(canvas, (1, 1, span, span))
 
 
-class LiveTest(unittest.TestCase):
+class LiveTestCase(unittest.TestCase):
+    crop = CROP
+    uhd = False
+
+    def document(self):
+        return dict(study(), leveling=dict(capillary_rate=.003, yield_threshold=0))
+
     def setUp(self):
         tmp = TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
@@ -103,10 +109,9 @@ class LiveTest(unittest.TestCase):
         self.assets = self.root / "assets"
         self.assets.mkdir()
         (self.assets / "index.html").write_text("live test")
-        self.study = study()
-        self.study["leveling"] = dict(capillary_rate=.003, yield_threshold=0)
+        self.study = self.document()
         self.session = self.open_session("study")
-        self.bridge = LiveSurface(self.session, self.assets, 0, CROP)
+        self.bridge = LiveSurface(self.session, self.assets, 0, self.crop, uhd=self.uhd)
         self.session.on_commit = self.bridge.committed
         self.session.set_live_appearance = self.bridge.set_appearance
         self.addCleanup(self.bridge.close)
@@ -129,11 +134,11 @@ class LiveTest(unittest.TestCase):
         finally:
             with_connection.close()
 
-    def committed_frame(self, revision, after=None):
+    def committed_frame(self, revision, after=None, *, prepared=False):
         path = "/surface" + (f"?after={cursor(after)}" if after else "")
         deadline = perf_counter() + 5
         while perf_counter() < deadline:
-            status, data = self.request(path)
+            status, data = self.request(path, headers={"Accept": "application/vnd.bristle.surface.v2"} if prepared else {})
             if status == 200:
                 frame = decode(data)
                 if frame.stamp.revision == revision:
@@ -147,6 +152,117 @@ class LiveTest(unittest.TestCase):
             action["preview"] = False
         return self.session.handle(dict(id=f"fixture-{index}", **action))
 
+
+class SparsePublication(LiveTestCase):
+    # An offset capture grid with a one-cell halo and partial edge tiles.
+    crop = (7, 9, 498, 239)
+    uhd = True
+
+    def document(self):
+        doc = study()
+        doc["canvas"].update(width=512, height=256, pixels_per_unit=1)
+        doc["canvas"]["ground_map"]["pitch_mm"] = [512 * .2 / 16, 256 * .2 / 15]
+        return doc
+
+    def oracle(self, frame):
+        return extract(self.session.engine, painting=self.session.identity, epoch=frame.layout.epoch,
+                       sequence=frame.stamp.sequence, revision=self.session.revision,
+                       digest=self.session.digest, crop=self.crop, include_ground=True, uhd=True)
+
+    def test_sparse_and_global_reads_reconstruct_all_planes(self):
+        def stroke(x, y, end_x, end_y):
+            return dict(op="stroke", points=[[0, x, y, .85, 90], [360, end_x, end_y, .85, 90]])
+
+        before = self.committed_frame(0, prepared=True)
+        steps = [
+            (self.study["actions"][0], False),
+            (stroke(1, 8, 98, 8), False),  # crosses the top crop halo
+            (stroke(10, 12, 110, 12), False),
+            (stroke(410, 223, 501, 240), False),
+            (dict(op="wait", seconds=6), True),
+            (self.study["actions"][2], True),  # untracked wet tool
+            (dict(op="stroke", points=[[0, 4, 16, .9, 90], [250, 501, 26, .9, 90],
+                                       [500, 4, 111, .9, 90], [750, 501, 182, .9, 90]]), True),
+        ]
+        for revision, (action, full_read) in enumerate(steps, 1):
+            with self.subTest(revision=revision):
+                engine = self.session.engine
+                with (patch.object(engine, "pixels", wraps=engine.pixels) as reads,
+                      patch.object(engine, "surface", wraps=engine.surface) as planes):
+                    self.session.handle(dict(action, id=str(revision), preview=False))
+                    delta = self.committed_frame(revision, before, prepared=True)
+                self.assertEqual(before.layout.capture in [c.args[0] for c in reads.call_args_list], full_read)
+                self.assertNotIn("ground_um", [c.args[0] for c in planes.call_args_list])
+                target = self.oracle(delta)
+                self.assertEqual(delta, make_update(before, target))
+                self.assertEqual(apply(before, delta), target)
+                self.assertEqual(self.committed_frame(revision, prepared=True), target)
+                if action["op"] == "stroke" and not full_read:
+                    self.assertTrue(delta.tiles)
+                if action["op"] == "wait":
+                    columns = [(index % 16) for index, *_ in delta.tiles]
+                    self.assertLess(min(columns), 4)
+                    self.assertGreater(max(columns), 12)
+                before = target
+
+    def test_ground_and_engine_replacement_invalidate_the_capture(self):
+        import ctypes as ct
+        from engine import color
+
+        initial = self.committed_frame(0, prepared=True)
+        engine = self.session.engine
+        heights = (ct.c_float * 4)(10, 25, 30, 55)
+        self.assertEqual(engine.lib.bp_set_ground(engine.handle, heights, 2, 2, 20, 500, 40,
+                                                  color("#e8dbca"), 0), 1)
+        self.perform(0)
+        replaced = self.committed_frame(1, initial, prepared=True)
+        self.assertIsInstance(replaced, Snapshot)
+        self.assertEqual(replaced, self.oracle(replaced))
+        self.assertNotEqual(initial.ground, replaced.ground)
+
+        # Recreate the engine at the same logical head using the saved setup.
+        self.session.reset()
+        self.session.sync()
+        self.bridge.committed(self.session)
+        fresh = self.committed_frame(1, replaced, prepared=True)
+        self.assertNotEqual(fresh.layout.epoch, replaced.layout.epoch)
+        self.assertEqual(fresh, self.oracle(fresh))
+        self.assertEqual(fresh.ground, initial.ground)
+
+    def test_coalesced_strokes_and_an_in_flight_patch(self):
+        self.perform(0)
+        base = self.committed_frame(1, prepared=True)
+        entered, release = Event(), Event()
+        publish = self.bridge.publish
+
+        def delayed(target):
+            if target.stamp.revision == 2:
+                entered.set()
+                if not release.wait(5):
+                    raise AssertionError("encoder timed out")
+            publish(target)
+
+        self.bridge.publish = delayed
+        try:
+            self.perform(1)
+            self.assertTrue(entered.wait(2))
+            first = extract(self.session.engine, painting=self.session.identity, epoch=base.layout.epoch,
+                            sequence=base.stamp.sequence + 1, revision=2, digest=self.session.digest,
+                            crop=self.crop, include_ground=True, uhd=True)
+            for x in (268, 375):
+                self.session.handle(dict(op="stroke", id=str(x), preview=False,
+                                         points=[[0, x, 92, .82, 90], [180, x + 44, 94, .78, 90]]))
+        finally:
+            release.set()
+        recovered = self.committed_frame(4, base, prepared=True)
+        self.assertIsInstance(recovered, Snapshot)
+        self.assertEqual(recovered, self.oracle(recovered))
+        delta = self.committed_frame(4, first, prepared=True)
+        self.assertEqual(delta, make_update(first, recovered))
+        self.assertEqual(apply(first, delta), recovered)
+
+
+class LiveTest(LiveTestCase):
     def test_patch_avoids_encoding_full_and_concurrent_recovery_shares_one_encode(self):
         before = self.committed_frame(0)
         after = f"/surface?after={cursor(before)}"

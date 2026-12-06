@@ -288,6 +288,7 @@ extern "C" int bp_checkpoint(Engine *engine, RestartIO io, int writing, uint64_t
     if (!engine || !io)
         return 0;
     try {
+        if (!writing) engine->surface_tiles.invalidate_ground();
         RestartStream stream{io, bool(writing)};
         std::array<uint64_t, 3> sizes;
         if (writing) {
