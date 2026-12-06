@@ -183,8 +183,10 @@ impl Archive {
         let length = fields.metadata()?.len();
         let [w, h] = manifest.canvas_wh;
         let view = manifest.view_xywh.unwrap_or([0, 0, w, h]);
-        if manifest.format != "bristle-native-tile-replay/1"
-            || !(2..=4096).contains(&w)
+        if !matches!(
+            manifest.format.as_str(),
+            "bristle-native-tile-replay/1" | "bristle-native-tile-replay/2"
+        ) || !(2..=4096).contains(&w)
             || !(2..=4096).contains(&h)
             || !contains([w, h], view)
             || manifest.capture_xywh.is_some_and(|[x, y, cw, ch]| {
@@ -234,6 +236,21 @@ impl Archive {
         {
             return Err("invalid native replay sample order or tile references".into());
         }
+        if manifest.format == "bristle-native-tile-replay/2" {
+            let mut field_shapes = vec![None; manifest.fields.len()];
+            for frame in frames {
+                for (&field, region) in frame.tiles.iter().zip(&manifest.regions) {
+                    let [_, _, sw, sh] = region.samples;
+                    let shape = [sw, sh];
+                    if field_shapes[field]
+                        .replace(shape)
+                        .is_some_and(|old| old != shape)
+                    {
+                        return Err("inconsistent v2 native tile geometry".into());
+                    }
+                }
+            }
+        }
         Ok(Self {
             manifest,
             fields,
@@ -241,13 +258,35 @@ impl Archive {
         })
     }
 
-    fn read_field(&self, entry: &Field, len: usize) -> Result<Vec<u8>> {
+    fn read_field(&self, entry: &Field, len: usize, rgb_bytes: usize) -> Result<Vec<u8>> {
         let mut compressed = vec![0; entry.size];
         read_at(&self.fields, &mut compressed, entry.offset)?;
         let mut data = Vec::with_capacity(len);
-        ZlibDecoder::new(compressed.as_slice())
-            .take(len as u64 + 1)
-            .read_to_end(&mut data)?;
+        if self.manifest.format == "bristle-native-tile-replay/2" {
+            if zstd::zstd_safe::find_frame_compressed_size(&compressed)
+                .map_err(|_| "invalid Zstandard frame")?
+                != compressed.len()
+            {
+                return Err("expected one Zstandard frame per native field".into());
+            }
+            let mut decoder = zstd::stream::read::Decoder::new(compressed.as_slice())?;
+            decoder.window_log_max(26)?;
+            decoder.take(len as u64 + 1).read_to_end(&mut data)?;
+            if data.len() == len {
+                let (rgb, shuffled) = data.split_at(rgb_bytes);
+                let samples = shuffled.len() / 4;
+                let mut canonical = Vec::with_capacity(len);
+                canonical.extend_from_slice(rgb);
+                for i in 0..samples {
+                    canonical.extend((0..4).map(|lane| shuffled[lane * samples + i]));
+                }
+                data = canonical;
+            }
+        } else {
+            ZlibDecoder::new(compressed.as_slice())
+                .take(len as u64 + 1)
+                .read_to_end(&mut data)?;
+        }
         if data.len() != len || format!("{:x}", Sha256::digest(&data)) != entry.sha256 {
             return Err("native field failed its size or hash check".into());
         }
@@ -266,7 +305,9 @@ impl Archive {
             return Ok(bytes);
         }
         // Do not hold a lock during reading, decompressing, or hashing.
-        let bytes = self.read_field(&self.manifest.fields[field], len)?.into();
+        let bytes = self
+            .read_field(&self.manifest.fields[field], len, sw * sh * 3)?
+            .into();
         self.tiles
             .lock()
             .map_err(|_| "tile cache unavailable")?
@@ -487,7 +528,7 @@ impl Replay {
         {
             let [w, h] = manifest.canvas_wh;
             let read_ground = |entry: &Field| -> Result<Vec<f32>> {
-                let data = self.archive.read_field(entry, w * h * 4)?;
+                let data = self.archive.read_field(entry, w * h * 4, 0)?;
                 let plane: Vec<_> = data
                     .as_chunks::<4>()
                     .0
@@ -795,7 +836,11 @@ mod tests {
         let count = sample.tiles.len().min(100);
         let decode = |slot: usize| {
             let [_, _, w, h] = archive.manifest.regions[slot].samples;
-            archive.read_field(&archive.manifest.fields[sample.tiles[slot]], w * h * 7)
+            archive.read_field(
+                &archive.manifest.fields[sample.tiles[slot]],
+                w * h * 7,
+                w * h * 3,
+            )
         };
         for slot in 0..count {
             let bytes = archive.read_tile(slot, sample.tiles[slot]).unwrap();

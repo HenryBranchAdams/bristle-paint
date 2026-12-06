@@ -797,7 +797,7 @@ fn main() -> Result<()> {
         return Ok(());
     }
     if scratch == "--replay-features" {
-        println!("fresh-oil-restoration-v1\nfresh-oil-ground-v2");
+        println!("fresh-oil-restoration-v1\nfresh-oil-ground-v2\nzstd-shuffle-v1");
         return Ok(());
     }
     if scratch == "--supported-finishes" {

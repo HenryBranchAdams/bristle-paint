@@ -42,4 +42,6 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y --no-install-recommends libx264-dev pkg-config clang nasm ffmpeg
       - name: Build and test the locked adapter, journal capture and export
-        run: make check-fframes
+        run: |
+          python -m pip install zstandard==0.26.0
+          make check-fframes
