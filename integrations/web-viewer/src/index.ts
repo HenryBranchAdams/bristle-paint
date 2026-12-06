@@ -14,6 +14,7 @@ import { createGeometry, refreshRelief } from './mesh'
 import { heightTexture, installTextureRelief, reliefQuad, writeReliefTexture } from './texture-relief'
 import { decodeFrame, standardSites, uhdSites, reconstruct } from './surface'
 import type { BinaryFrame, Stamp, Surface } from './surface'
+import { TextureUploads } from './texture-uploads'
 import viewerBudgets from './viewer-budgets.json'
 
 export { appearanceCatalog, parseViewerAppearance } from './appearance'
@@ -121,6 +122,7 @@ export function createViewer(host: HTMLElement, options: ViewerOptions = {}): Su
   scene.add(key, fill)
   const lit = new MeshPhysicalMaterial(appearanceCatalog.material)
   const textureRelief = options.reliefGeometry === 'texture' ? installTextureRelief(lit) : undefined
+  const uploads = uhd ? new TextureUploads() : undefined
   let heightMap: DataTexture | undefined
   const shadowDepth = new MeshDepthMaterial()
   const defaultClearcoatRoughness = lit.clearcoatRoughness
@@ -162,6 +164,8 @@ export function createViewer(host: HTMLElement, options: ViewerOptions = {}): Su
     renderCamera.projectionMatrix.copy(camera.projectionMatrix)
     renderCamera.projectionMatrixInverse.copy(camera.projectionMatrixInverse)
     renderCamera.lookAt(controls.target)
+    if (uploads && context!.isContextLost()) return
+    uploads?.flush(renderer, [heightMap, color, roughness])
     renderer.render(scene, renderCamera)
   }
 
@@ -234,7 +238,7 @@ export function createViewer(host: HTMLElement, options: ViewerOptions = {}): Su
   }
 
   function resize() {
-    if (disposed) return
+    if (disposed || (uhd && context!.isContextLost())) return
     const previous = getCamera()
     const w = Math.max(1, host.clientWidth)
     const h = Math.max(1, host.clientHeight)
@@ -298,13 +302,9 @@ export function createViewer(host: HTMLElement, options: ViewerOptions = {}): Su
     return finish === 'soft-oil-v1' ? customAppearance?.roughnessScale ?? softOil.roughnessScale : 1
   }
 
-  function configureAppearance(id: string, material: Finish, custom?: CustomViewerAppearance) {
-    alive()
-    const selected = appearanceCatalog.profiles.find(p => p.id === id)
-    if (!selected) throw new RangeError(`Unknown appearance profile: ${id}`)
-    if (material !== 'profile' && material !== 'fresh-oil-v1' && material !== 'fresh-oil-v2' && material !== 'soft-oil-v1') throw new RangeError('Unknown surface finish')
-    const { browser: settings, environment } = selected
-    if (environment && !environments.has(environment)) {
+  function environmentTexture(environment: string) {
+    if (uhd && context!.isContextLost()) return null
+    if (!environments.has(environment)) {
       const recipe = appearanceCatalog.environments[environment as keyof typeof appearanceCatalog.environments]
       const panorama = studioEnvironment(recipe)
       const generator = new PMREMGenerator(renderer)
@@ -315,6 +315,15 @@ export function createViewer(host: HTMLElement, options: ViewerOptions = {}): Su
         generator.dispose()
       }
     }
+    return environments.get(environment)!.texture
+  }
+
+  function configureAppearance(id: string, material: Finish, custom?: CustomViewerAppearance) {
+    alive()
+    const selected = appearanceCatalog.profiles.find(p => p.id === id)
+    if (!selected) throw new RangeError(`Unknown appearance profile: ${id}`)
+    if (material !== 'profile' && material !== 'fresh-oil-v1' && material !== 'fresh-oil-v2' && material !== 'soft-oil-v1') throw new RangeError('Unknown surface finish')
+    const { browser: settings, environment } = selected
     appearance = selected
     const previousFinish = finish
     const previousRelief = finish === 'soft-oil-v1' ? customAppearance?.reliefFraction ?? softOil.reliefFraction : 1
@@ -343,7 +352,7 @@ export function createViewer(host: HTMLElement, options: ViewerOptions = {}): Su
     }
     applyFinish()
     lit.clearcoatRoughness = selected.clearcoat_roughness ?? defaultClearcoatRoughness
-    scene.environment = environment ? environments.get(environment)!.texture : null
+    scene.environment = environment ? environmentTexture(environment) : null
     scene.environmentIntensity = soft ? custom?.environmentStrength ?? softOil.environmentStrength : selected.environment_strength
     lit.specularIntensity = soft ? custom?.specularIntensity ?? softOil.specularIntensity : 1
     renderer.toneMapping = settings.tone_mapping === 'linear' ? LinearToneMapping : NoToneMapping
@@ -365,7 +374,7 @@ export function createViewer(host: HTMLElement, options: ViewerOptions = {}): Su
     configureAppearance(id, material)
   }
 
-  function uploadFields(texture: DataTexture, oil: DataTexture | undefined, next: Surface, [x, y, w, h]: readonly number[]) {
+  function uploadFields(texture: DataTexture, oil: DataTexture | undefined, next: Surface, [x, y, w, h]: readonly number[], upload = true) {
     const rgba = texture.image.data as Uint8Array
     const map = oil?.image.data as Uint8Array | undefined
     const stride = next.layout.capture[2]
@@ -384,8 +393,10 @@ export function createViewer(host: HTMLElement, options: ViewerOptions = {}): Su
         }
       }
     }
-    texture.needsUpdate = true
-    if (oil) oil.needsUpdate = true
+    if (upload) {
+      texture.needsUpdate = true
+      if (oil) oil.needsUpdate = true
+    }
   }
 
   function nativeTexture(w: number, h: number) {
@@ -393,6 +404,7 @@ export function createViewer(host: HTMLElement, options: ViewerOptions = {}): Su
     texture.magFilter = LinearFilter
     texture.minFilter = LinearMipmapLinearFilter
     texture.generateMipmaps = true
+    uploads?.watch(texture)
     return texture
   }
 
@@ -414,9 +426,11 @@ export function createViewer(host: HTMLElement, options: ViewerOptions = {}): Su
       // Extreme wire pitches cannot be projected reliably as metres in WebGL.
       bounded(pitchUm, 0.000001, 1_000_000_000)
       const geometry = textureRelief ? reliefQuad(next) : createGeometry(next, flat, finish, customAppearance?.reliefFraction)
+      uploads?.clear()
       const previousHeight = heightMap
       if (textureRelief) {
         heightMap = heightTexture(cw, ch)
+        uploads?.watch(heightMap)
         writeReliefTexture(heightMap, next, [0, 0, cw, ch], finish, customAppearance?.reliefFraction)
         textureRelief.texture.value = heightMap
         textureRelief.pitch.value = pitchUm
@@ -446,8 +460,9 @@ export function createViewer(host: HTMLElement, options: ViewerOptions = {}): Su
       previousHeight?.dispose()
     } else {
       for (const { rect } of frame.blocks) {
-        uploadFields(color!, roughness, next, rect)
-        if (heightMap) writeReliefTexture(heightMap, next, rect, finish, customAppearance?.reliefFraction)
+        uploads?.include(rect)
+        uploadFields(color!, roughness, next, rect, !uploads)
+        if (heightMap) writeReliefTexture(heightMap, next, rect, finish, customAppearance?.reliefFraction, !uploads)
         else if (!flat) refreshRelief(mesh!.geometry, next, false, rect, finish, customAppearance?.reliefFraction)
       }
     }
@@ -464,6 +479,32 @@ export function createViewer(host: HTMLElement, options: ViewerOptions = {}): Su
     return displayed
   }
 
+  // Remove Three's per-resource disposal listeners while they still belong to
+  // this context. The CPU descriptors are reusable when WebGL comes back.
+  function releaseResources() {
+    mesh?.geometry.dispose()
+    color?.dispose()
+    roughness?.dispose()
+    heightMap?.dispose()
+    lit.dispose()
+    shadowDepth.dispose()
+    unlitMaterial.dispose()
+    for (const target of environments.values()) target.dispose()
+    environments.clear()
+  }
+
+  function restoreTextures() {
+    uploads!.contextRestored()
+    // Paint textures can be recreated from CPU images. The studio lighting
+    // lives in a render target and must be generated again after context loss.
+    scene.environment = appearance.environment ? environmentTexture(appearance.environment) : null
+    resize()
+  }
+
+  if (uploads) {
+    canvas.addEventListener('webglcontextlost', releaseResources)
+    canvas.addEventListener('webglcontextrestored', restoreTextures)
+  }
   const observer = new ResizeObserver(resize)
   observer.observe(host)
   controls.addEventListener('change', cameraMoved)
@@ -539,21 +580,15 @@ export function createViewer(host: HTMLElement, options: ViewerOptions = {}): Su
       cancelAnimationFrame(cameraRequest)
       cameraListeners.clear()
       observer.disconnect()
+      canvas.removeEventListener('webglcontextlost', releaseResources)
+      canvas.removeEventListener('webglcontextrestored', restoreTextures)
       controls.removeEventListener('change', cameraMoved)
       canvas.removeEventListener('pointermove', onPointerMove)
       canvas.removeEventListener('wheel', cameraMoved)
       controls.dispose()
       scene.clear()
-      mesh?.geometry.dispose()
-      color?.dispose()
-      roughness?.dispose()
-      heightMap?.dispose()
-      lit.dispose()
-      shadowDepth.dispose()
-      unlitMaterial.dispose()
+      releaseResources()
       lit.map = unlitMaterial.map = null
-      for (const target of environments.values()) target.dispose()
-      environments.clear()
       key.shadow.dispose()
       renderer.dispose()
       renderer.forceContextLoss()

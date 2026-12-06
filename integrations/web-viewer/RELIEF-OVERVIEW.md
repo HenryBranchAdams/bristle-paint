@@ -7,8 +7,8 @@ displaced mesh remains the default for silhouette, shadow and macro work.
 The overview draws two triangles. Its material uses four neighboring
 native heights to shade each fragment; the height field honors the chosen
 finish and registered ground. Patch updates change only the affected CPU
-height rows. The height texture is uploaded as one image per rendered batch
-(Three's partial upload path requires RGBA). The overview intentionally does
+height rows. The standard profile uploads the height texture as one image per rendered
+batch. The overview intentionally does
 not displace geometry or cast relief shadows. It is not pixel-identical to
 the displaced mesh.
 
@@ -48,5 +48,11 @@ Initial and full-only publications are still encoded eagerly. On one Mac run,
 the same 129,494-byte stroke patch encoding stage went from 632 ms with an
 eager fallback to 1.6 ms without it; native extraction and comparison still
 took 375 ms and 123 ms in that run, respectively. The test verifies a
-prepared-v2 recovery returns the same visual result. Textures still use full
-GPU uploads. This test does not demonstrate 60 fps.
+prepared-v2 recovery returns the same visual result. On the UHD profile, tile updates accepted between draws share a capture-local
+bounding rectangle. Each resident paint texture receives one rectangular
+upload, and each mipmapped texture regenerates its mipmaps once. The viewer
+uses a full upload for a new or globally invalidated texture, or when the
+rectangle covers over a quarter of the capture or over four times the total
+accepted tile area. Empty updates require no texture transfer. After WebGL
+context restoration the viewer rebuilds its textures and studio environment
+from retained state. This test does not demonstrate 60 fps.
