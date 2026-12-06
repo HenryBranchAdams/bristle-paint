@@ -311,9 +311,12 @@ PRE_OPTICAL_MODULE_ENGINE = "35f46c57bb2b67df0a77d0f31114bf838d8c75468087eaf0652
 PRE_SECTIONED_CHECKPOINT_ENGINE = "5765f3d55e27c7d2b18ec168d848f58c949c44718f0ec606ae767b9b640e267c"
 
 
+PRE_SURFACE_TILES_ENGINE = "26aaf3b3b56bdf1c9c96a7e6ea18b1ade39bebcf74d4ec2b5f528dc1743d88e8"
+
+
 def validate_saved_setup(config, saved_engine):
     if saved_engine in (ENGINE_ID, PRE_RENDER_ROWS_ENGINE, PRE_OPTICAL_MODULE_ENGINE,
-                        PRE_SECTIONED_CHECKPOINT_ENGINE):
+                        PRE_SECTIONED_CHECKPOINT_ENGINE, PRE_SURFACE_TILES_ENGINE):
         return
     if "light" in config["canvas"] and "ground_map" not in config["canvas"]:
         raise ValueError("session configuration uses unmapped lighting unavailable in its saved kernel")

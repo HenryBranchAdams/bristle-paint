@@ -126,6 +126,8 @@ def binding():
     ptr, number, integer, u32 = ct.c_void_p, ct.c_float, ct.c_int, ct.c_uint32
     declarations = {
         "bp_create": (ptr, [integer, integer, u32, u32, number, integer, integer]),
+        "bp_surface_tiles": (integer, [ptr, ct.POINTER(ct.c_uint64), integer, integer, integer, integer,
+                                       integer, ct.POINTER(ct.c_uint8), integer]),
         "bp_record_layers": (integer, [ptr, integer, integer, integer, integer]),
         "bp_read_layers": (ct.c_int64, [ptr, integer, integer, integer, integer, ct.POINTER(ct.c_uint64),
                                         ct.POINTER(ct.c_double), ct.POINTER(ct.c_double),
@@ -1210,6 +1212,21 @@ class Engine:
         else:
             self.lib.bp_surface_light(*settings)
         return bytes(buf)
+
+    def consume_surface_tiles(self, capture, side, generation):
+        """Return the new token, candidate tiles (None for full paint), and whether ground needs reading."""
+        x, y, w, h = self.rectangle(capture)
+        count = ((w + side - 1) // side) * ((h + side - 1) // side)
+        flags = (ct.c_uint8 * count)()
+        token = ct.c_uint64(generation)
+        status = self.lib.bp_surface_tiles(self.handle, ct.byref(token), x, y, w, h, side, flags, count)
+        indices = [i for i, flag in enumerate(flags) if flag] if status == 1 else None
+        return token.value, indices, status < 0
+
+    def stop_surface_tiles(self, generation):
+        if self.handle:
+            token = ct.c_uint64(generation)
+            self.lib.bp_surface_tiles(self.handle, ct.byref(token), 0, 0, 0, 0, 0, None, 0)
 
     def pixels(self, crop=None, *, albedo=False, light=None):
         rect = self.rectangle(crop)

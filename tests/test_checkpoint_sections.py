@@ -13,6 +13,27 @@ SECTION = struct.Struct("=IQ")
 
 
 class CheckpointSections(unittest.TestCase):
+    def test_surface_observation_is_transient_and_restore_invalidates_its_token(self):
+        document = {"format": "bristle-paint/2", "canvas": {"width": 64, "height": 32}}
+        with Engine(document) as engine:
+            capture = engine.rectangle()
+            original = BytesIO()
+            tracer = capture_paint_state(engine, original)
+            token, tiles, ground_dirty = engine.consume_surface_tiles(capture, 32, 0)
+            self.assertEqual((tiles, ground_dirty), (None, True))
+            next_token, tiles, ground_dirty = engine.consume_surface_tiles(capture, 32, token)
+            self.assertEqual((tiles, ground_dirty), ([], False))
+            engine.stop_surface_tiles(token)  # a retired reader cannot disable its successor
+            current, tiles, ground_dirty = engine.consume_surface_tiles(capture, 32, next_token)
+            self.assertEqual((tiles, ground_dirty), ([], False))
+            watched = BytesIO()
+            capture_paint_state(engine, watched)
+            self.assertEqual(watched.getvalue(), original.getvalue())
+            watched.seek(0)
+            restore_paint_state(engine, watched, tracer)
+            _, tiles, ground_dirty = engine.consume_surface_tiles(capture, 32, current)
+            self.assertEqual((tiles, ground_dirty), (None, True))
+
     def test_native_sections_and_legacy_layout(self):
         document = {"format": "bristle-paint/2", "seed": 12,
                     "canvas": {"width": 32, "height": 24},

@@ -521,7 +521,26 @@ struct FilmPixel {
 #include "contact_gap.hpp"
 #include "sliding_contact.hpp"
 #include "ground_contact.hpp"
+// Owner-thread observation only. Coordinates include the client's capture halo.
+struct SurfaceTiles {
+    std::array<int, 4> rect{};
+    int side = 0, columns = 0;
+    uint64_t generation = 0;
+    std::vector<uint8_t> marks;
+    bool ground_valid = false;
+
+    void invalidate() { marks.clear(); }
+    void invalidate_ground() { invalidate(); ground_valid = false; }
+    void mark(int x, int y) {
+        x -= rect[0];
+        y -= rect[1];
+        if (x >= 0 && x < rect[2] && y >= 0 && y < rect[3])
+            marks[size_t(y / side) * columns + x / side] = 1;
+    }
+};
+
 struct Engine {
+    SurfaceTiles surface_tiles;
     int w, h;
     // Hairs, their paint stores and the gesture clock use reference material units.
     // Each canvas cell stores volume per unit area at the requested sampling density.
@@ -1189,7 +1208,7 @@ struct Engine {
         at=t;
     }
     void settle_workable(Cell &c,float t) {
-        save_receiving_tile(c);
+        before_surface_write(c);
         if (ordered_aging) {
             age_coat(c,0,c.buried,c.buried_roundoff,c.buried_film,c.buried_at,t);
             age_coat(c,1,c.exposed,c.exposed_roundoff,c.exposed_film,c.exposed_at,t);
@@ -1805,7 +1824,7 @@ struct Engine {
         bool new_contact =
             c.contact != stroke_number || distance - c.last_touch > std::max(8.f, width * .45f);
         if (layered) settle_workable(c,t);
-        else save_receiving_tile(c);
+        else before_surface_write(c);
         if (new_contact) {
             size_t i=size_t(&c-canvas.data());
             auto fixed=curing.find(i);
@@ -3421,7 +3440,14 @@ struct Engine {
         receiving_tiles.assign(size_t(receiving_tiles_across)*rows,missing_receiving_tile);
         receiving_tile_heights.clear();
     }
-    void save_receiving_tile(const Cell &c) {
+    void before_surface_write(const Cell &c) {
+        // All brush receivers (including later tip and inter-hair deposits)
+        // expose or settle their destination first. Both BRSL planes are
+        // site-local. Lit RGB and mobile depth would need different tracking.
+        if (!surface_tiles.marks.empty()) {
+            size_t i = size_t(&c - canvas.data());
+            surface_tiles.mark(int(i % w), int(i / w));
+        }
         // Pressure and transfer both arrive here before changing the cell.
         // Keep the original height through every contact run in this gesture.
         if (receiving_tiles.empty()) return;
@@ -3442,6 +3468,7 @@ struct Engine {
                                      [(y%receiving_tile_side)*receiving_tile_side+x%receiving_tile_side];
     }
     void stroke(int tool, const Pose *poses, int count, Observer observe = nullptr, double interval = 0) {
+        if (ridge.enabled() || observe || trace) surface_tiles.invalidate();
         if (fill_relief) begin_receiving_snapshot();
         Brush &b = brushes[tool];
         contact_feed = b.feed;
@@ -3602,6 +3629,39 @@ struct Engine {
 #include "optical_render.inc"
 
 extern "C" {
+// Consume exactly one interval and arm the next. A different reader, capture
+// geometry, or substrate change needs all planes (-1). A global paint
+// mutation needs RGB and height (0). Otherwise return marked tiles (1).
+int bp_surface_tiles(Engine *e, uint64_t *token, int x, int y, int w, int h,
+                     int side, uint8_t *out, int count) {
+    auto &watch = e->surface_tiles;
+    if (!out) {
+        if (*token == watch.generation) watch.invalidate_ground();
+        return -1;
+    }
+    if (side <= 0 || side > 1024 || w <= 0 || h <= 0 || x < 0 || y < 0 ||
+        w > e->w || h > e->h || x > e->w-w || y > e->h-h) return -1;
+    const int columns = (w + side - 1) / side;
+    if (count != columns * ((h + side - 1) / side)) return -1;
+    const std::array<int,4> rect{x, y, w, h};
+    const bool same_ground = watch.ground_valid && *token && *token == watch.generation &&
+                             watch.rect == rect && side == watch.side;
+    const bool valid = same_ground && !watch.marks.empty();
+    if (valid) std::copy(watch.marks.begin(), watch.marks.end(), out);
+    try {
+        watch.marks.assign(count, 0);
+    } catch (const std::bad_alloc &) {
+        watch.invalidate_ground();
+        *token = 0;
+        return -1;
+    }
+    watch.rect = rect;
+    watch.side = side;
+    watch.columns = columns;
+    *token = ++watch.generation;
+    watch.ground_valid = true;
+    return same_ground ? int(valid) : -1;
+}
 int bp_record_layers(Engine *e, int x, int y, int w, int h) {
     if (!e || e->stroke_number!=0 || x<0 || y<0 || w<1 || h<1 ||
         w>e->w-x || h>e->h-y) return 0;
@@ -3622,6 +3682,7 @@ int bp_set_ground(Engine *e, const float *z, int nx, int ny, double datum, doubl
         size_t(nx)*ny > 8388608 || contact_sampling < 0 || contact_sampling > 2)
         return 0;
     try {
+        e->surface_tiles.invalidate_ground();
         e->set_ground(z, nx, ny, datum, indentation, thickness, paper, contact_sampling);
         return 1;
     } catch (...) {
@@ -3676,12 +3737,14 @@ void bp_shared_receding_contact(Engine *e, double unit_um) {
 // Optical prefixes can be folded into the backing once the brush has painted.
 int bp_set_optical_depth(Engine *e,float value) {
     if (!e || e->stroke_number || !std::isfinite(value) || value<=0) return 0;
+    e->surface_tiles.invalidate();
     e->optical_depth_scale=value;
     return 1;
 }
 int bp_local_film_response(Engine *e,double unit_um) {
     if (!e || e->stroke_number || !(unit_um>0.) || !std::isfinite(unit_um)) return 0;
     try {
+        e->surface_tiles.invalidate();
         e->film_backings.resize(e->canvas.size());
         e->film_unit_um=unit_um;
         for (size_t i=0;i<e->canvas.size();++i) e->film_backings[i].reset(e->canvas[i].base);
@@ -3690,6 +3753,7 @@ int bp_local_film_response(Engine *e,double unit_um) {
 }
 int bp_uniform_extinction(Engine *e) {
     if (!e || e->stroke_number) return 0;
+    e->surface_tiles.invalidate();
     e->uniform_extinction=true;
     return 1;
 }
@@ -3958,14 +4022,17 @@ void bp_wet_tool_stats(const Engine *e, int index, double *out) {
 }
 void bp_wet_tool_stroke(Engine *e, int index, const Pose *poses, int count, Observer observe,
                         double interval) {
+    e->surface_tiles.invalidate();
     e->wet_tool_stroke(e->wet_tools[index],poses,count,observe,interval);
 }
 void bp_wait(Engine *e, double seconds) {
+    e->surface_tiles.invalidate();
     e->ridge.advance(e->canvas, e->time + seconds, e->open_seconds);
     if (seconds>0) e->finish_wait(e->time + seconds);
 }
 void bp_observe_wait(Engine *e, double seconds, Observer observer, double interval_ms) {
     observer(0);
+    e->surface_tiles.invalidate();
     e->ridge.advance(e->canvas, e->time + seconds, e->open_seconds, observer, interval_ms);
     if (seconds>0) e->finish_wait(e->time + seconds);
     if (seconds > 0)
@@ -4101,6 +4168,7 @@ double bp_canvas_donor(const Engine *e) {
 // No recorded layer observation may share this temporary tracer channel.
 static int begin_origin(Engine *e, int x, int y, int w, int h, int tool, int store, int pigment_only) {
     if (e->tracking_origin || e->layers.width) return 0;
+    e->surface_tiles.invalidate();
     double brush_volume=0;
     for (size_t idx=0; idx<e->brushes.size(); ++idx) {
         for (auto &hair : e->brushes[idx].hairs) {

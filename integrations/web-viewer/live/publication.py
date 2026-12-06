@@ -17,7 +17,9 @@ from urllib.parse import unquote, urlsplit
 from uuid import uuid4
 
 from live_appearance import normalize_appearance
-from native_surface import MAX_INT, MAX_SITES, MAX_UHD_SITES, PREFIX, Snapshot, SurfaceError, Update, encode, extract, make_update, wire_header
+from native_surface import (MAX_INT, MAX_SITES, MAX_UHD_SITES, PREFIX, TILE, Snapshot,
+                            SurfaceError, Update, apply, describe, encode, make_update, read_snapshot,
+                            read_tile_update, wire_header)
 from replay_ground import restored_ground
 from texture_replay import f32le, height_halo
 
@@ -224,6 +226,8 @@ class LiveSurface:
         self.owner_ground = None
         self.owner_restored = None
         self.owner_stamp = None
+        self.watched_engine = None
+        self.tile_generation = 0
         self.previous = None
         self.owner_thread = current_thread()
         self.lease = session.writer_access(live=True)
@@ -231,6 +235,7 @@ class LiveSurface:
         try:
             self.start(session, port)
         except BaseException:
+            self.stop_watching()
             self.lease.__exit__(None, None, None)
             raise
 
@@ -267,19 +272,45 @@ class LiveSurface:
         layout, stamp = self.owner_layout, self.owner_stamp
         exhausted = stamp is None or stamp.sequence == MAX_INT
         epoch = uuid4().hex if exhausted else layout.epoch
-        target = extract(session.engine, painting=session.identity, epoch=epoch,
-                         sequence=0 if exhausted else stamp.sequence + 1,
-                         revision=session.revision, digest=session.digest, crop=self.crop, uhd=self.uhd)
-        if not exhausted and (layout != target.layout or target.stamp.revision < stamp.revision
-                              or target.stamp.native_ms < stamp.native_ms
-                              or (target.stamp.revision == stamp.revision and target.stamp.digest != stamp.digest)):
-            target = replace(target, layout=replace(target.layout, epoch=uuid4().hex),
-                             stamp=replace(target.stamp, sequence=0))
-        if self.owner_layout != target.layout:
-            self.owner_ground = f32le(session.engine.surface("ground_um", target.layout.capture))
-            self.owner_restored = restored_ground(session.engine, target.layout.capture)
-        self.owner_layout, self.owner_stamp = target.layout, target.stamp
-        return replace(target, ground=self.owner_ground, restored_ground=self.owner_restored)
+        engine = session.engine
+        layout_now, stamp_now = describe(engine, painting=session.identity, epoch=epoch,
+                                         sequence=0 if exhausted else stamp.sequence + 1,
+                                         revision=session.revision, digest=session.digest, crop=self.crop, uhd=self.uhd)
+        replaced_engine = self.uhd and engine is not self.watched_engine
+        if not exhausted and (replaced_engine or layout != layout_now or stamp_now.revision < stamp.revision
+                              or stamp_now.native_ms < stamp.native_ms
+                              or (stamp_now.revision == stamp.revision and stamp_now.digest != stamp.digest)):
+            layout_now = replace(layout_now, epoch=uuid4().hex)
+            stamp_now = replace(stamp_now, sequence=0)
+        target = None
+        refresh_ground = layout != layout_now
+        if self.uhd:
+            if replaced_engine:
+                self.stop_watching()
+                self.watched_engine = engine
+            self.tile_generation, indices, ground_dirty = engine.consume_surface_tiles(
+                layout_now.capture, TILE, self.tile_generation)
+            refresh_ground |= ground_dirty
+            # A coalesced capture can displace its unpublished base. Only read
+            # tiles if the encoder has already installed that exact baseline.
+            with self.condition:
+                base = self.previous
+            if indices is not None and base is not None and base.layout == layout_now and base.stamp == stamp:
+                target = read_tile_update(engine, base, stamp_now, indices)
+        if target is None:
+            target = read_snapshot(engine, layout_now, stamp_now)
+            if refresh_ground:
+                self.owner_ground = f32le(engine.surface("ground_um", layout_now.capture))
+                self.owner_restored = restored_ground(engine, layout_now.capture)
+            target = replace(target, ground=self.owner_ground, restored_ground=self.owner_restored)
+        self.owner_layout, self.owner_stamp = layout_now, stamp_now
+        return target
+
+    def stop_watching(self):
+        if self.watched_engine is not None:
+            self.watched_engine.stop_surface_tiles(self.tile_generation)
+            self.watched_engine = None
+            self.tile_generation = 0
 
     def committed(self, session):
         start = perf_counter()
@@ -299,7 +330,11 @@ class LiveSurface:
     def publish(self, target):
         previous = self.previous
         start = perf_counter()
-        update = make_update(previous, target)
+        if isinstance(target, Update):
+            update = target
+            target = apply(previous, update)
+        else:
+            update = make_update(previous, target)
         compare_ms = elapsed(start)
         start = perf_counter()
         # A patch only carries changed tiles. Validate their geometry and floats
@@ -332,7 +367,8 @@ class LiveSurface:
                     return
                 (target, extract_ms), self.pending = self.pending, None
             try:
-                self.record("extract", revision=target.stamp.revision, ms=extract_ms)
+                self.record("extract", revision=target.stamp.revision, ms=extract_ms,
+                            mode="tiles" if isinstance(target, Update) else "full")
                 self.publish(target)
             except Exception as exc:
                 with self.condition:
@@ -368,4 +404,5 @@ class LiveSurface:
             self.encoder.join()
             self.latest = self.previous = None
         finally:
+            self.stop_watching()
             self.lease.__exit__(None, None, None)
