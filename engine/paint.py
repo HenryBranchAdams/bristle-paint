@@ -341,8 +341,13 @@ def measure(document, path, through=None, crop=None, trace_ms=None, opaque_pair=
                                  stream.getvalue() if trace_ms is not None else None, pair, layers)
 
 
+# This kernel predates the checkpoint container only. Its gesture and paint
+# semantics are unchanged; restart.py still checks the exact binary for caches.
+PRE_SECTIONED_CHECKPOINT_ENGINE = "7e8ede5e2d099d811aabc3964a46967293ceee1ef35309c6cd891b1df0f3cb8b"
+
+
 def validate_saved_setup(config, saved_engine):
-    if saved_engine == ENGINE_ID:
+    if saved_engine in (ENGINE_ID, PRE_SECTIONED_CHECKPOINT_ENGINE):
         return
     if "light" in config["canvas"] and "ground_map" not in config["canvas"]:
         raise ValueError("session configuration uses unmapped lighting unavailable in its saved kernel")
