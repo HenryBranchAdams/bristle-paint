@@ -25,6 +25,8 @@ FORMAT = "bristle-paint/2"
 MIN_BRUSH_WIDTH_UNITS = 0.5
 KNIFE_PROFILES = {"card": (1, 0.), "compliant_edge": (2, 45.)}
 OIL_RELIEF_LIGHT_MODEL = "oil-relief-v1"
+LINEAR_OIL_RELIEF_LIGHT_MODEL = "oil-relief-linear-v1"
+OIL_RELIEF_LIGHT_MODELS = (OIL_RELIEF_LIGHT_MODEL, LINEAR_OIL_RELIEF_LIGHT_MODEL)
 OIL_RELIEF_LIGHT_LIMITS = {"slope_gain": (0, 32), "wet_depth_um": (.01, 1000)}
 CAST_SHADOW_LIMITS = {"azimuth_deg": (-360, 360), "azimuth_halfwidth_deg": (0, 180),
                       "elevation_low_deg": (0, 90), "elevation_high_deg": (0, 90),
@@ -202,6 +204,9 @@ def binding():
         "bp_oil_relief_light": (None, [ptr, ct.POINTER(ct.c_uint8), integer, integer, integer, integer,
                                       ct.c_double, ct.c_double, ct.c_double, ct.c_double,
                                       ct.c_double, ct.c_double, ct.c_double, ct.c_double]),
+        "bp_oil_relief_light_linear": (None, [ptr, ct.POINTER(ct.c_uint8), integer, integer, integer, integer,
+                                      ct.c_double, ct.c_double, ct.c_double, ct.c_double,
+                                      ct.c_double, ct.c_double, ct.c_double, ct.c_double]),
         "bp_render_surface": (None, [ptr, ct.POINTER(number), ct.c_double, ct.c_double]),
         "bp_surface": (None, [ptr, ct.POINTER(number), integer, integer, integer, integer, integer]),
         "bp_cast_shadow": (integer, [ct.POINTER(number), integer, integer, ct.POINTER(ct.c_uint8),
@@ -365,15 +370,15 @@ def default_surface_light():
 
 
 def light_config(light, canvas):
-    if "ground_map" not in canvas and isinstance(light, dict) and light.get("model") != OIL_RELIEF_LIGHT_MODEL:
+    if "ground_map" not in canvas and isinstance(light, dict) and light.get("model") not in OIL_RELIEF_LIGHT_MODELS:
         raise ValueError("surface lighting needs a ground_map with physical height and pitch")
     fields(light, ("azimuth_deg", "elevation_deg", "ambient", "model", *OIL_RELIEF_LIGHT_LIMITS, "ground_gain", "cast_shadow"), "light")
     setting = dict(azimuth_deg=number(light.get("azimuth_deg"), "azimuth_deg", -360, 360),
                    elevation_deg=number(light.get("elevation_deg"), "elevation_deg", 0, 90),
                    ambient=number(light.get("ambient"), "ambient", 0, 1))
     if "model" in light:
-        if light["model"] != OIL_RELIEF_LIGHT_MODEL:
-            raise ValueError(f"model must be {OIL_RELIEF_LIGHT_MODEL}")
+        if light["model"] not in OIL_RELIEF_LIGHT_MODELS:
+            raise ValueError(f"model must be one of {', '.join(OIL_RELIEF_LIGHT_MODELS)}")
         setting["model"] = light["model"]
         for key, (low, high) in OIL_RELIEF_LIGHT_LIMITS.items():
             setting[key] = number(light.get(key), key, low, high)
@@ -1194,10 +1199,12 @@ class Engine:
         pitch_um = 1000 * units.get("mm_per_unit", .2) / self.pixels_per_unit
         settings = (self.handle, buf, *rect, pitch_um,
                     light["azimuth_deg"], light["elevation_deg"], light["ambient"])
-        if light.get("model") == OIL_RELIEF_LIGHT_MODEL:
+        if light.get("model") in OIL_RELIEF_LIGHT_MODELS:
             paint_unit = units.get("paint_unit_um", 40.)
             ground_gain = light.get("ground_gain", 1.)
-            self.lib.bp_oil_relief_light(*settings, light["slope_gain"], light["wet_depth_um"], paint_unit, ground_gain)
+            shade = (self.lib.bp_oil_relief_light_linear if light["model"] == LINEAR_OIL_RELIEF_LIGHT_MODEL
+                     else self.lib.bp_oil_relief_light)
+            shade(*settings, light["slope_gain"], light["wet_depth_um"], paint_unit, ground_gain)
             shadow = light.get("cast_shadow")
             if shadow and shadow["direct_fraction"] > 0 and shadow["elevation_low_deg"] < 90:
                 plane = (ct.c_float * (self.width * self.height))()

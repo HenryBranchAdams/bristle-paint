@@ -4161,9 +4161,9 @@ void bp_render_surface(const Engine *e, float *out, double paint_unit_um, double
     for (const Cell &cell : e->canvas)
         *out++ = float(render_height_um(cell, paint_unit_um, ground_gain));
 }
-void bp_oil_relief_light(const Engine *e, uint8_t *rgb, int x, int y, int w, int h,
+static void oil_relief_light(const Engine *e, uint8_t *rgb, int x, int y, int w, int h,
                          double pitch_um, double azimuth, double elevation, double ambient,
-                         double slope_gain, double wet_depth_um, double paint_unit_um, double ground_gain) {
+                         double slope_gain, double wet_depth_um, double paint_unit_um, double ground_gain, bool linear) {
     if (ambient == 1 || slope_gain == 0) return;
     const double radians = std::acos(-1.) / 180.;
     const double elevation_radians = elevation * radians;
@@ -4187,11 +4187,35 @@ void bp_oil_relief_light(const Engine *e, uint8_t *rgb, int x, int y, int w, int
             // Compare to the same paint under a level normal. Thin deposits
             // approach their unlit color and unpainted cells keep their base.
             const double oil = -std::expm1(-paint_um / wet_depth_um);
+            if (linear) {
+                // Normalize the directional contribution against a level
+                // normal, then apply it to linear pigment, not encoded RGB.
+                const double level = ambient + (1 - ambient) * lz;
+                const double delta = (1 - ambient) * oil * (std::max(0., incidence) - lz);
+                // A horizontal lamp with no ambient has no level irradiance.
+                // In that limit retain a finite gain rather than dividing.
+                const double gain = 1 + delta / std::max(level, .1);
+                for (int band = 0; band < 3; ++band)
+                    rgb[band] = srgb.encode(srgb.decoded[rgb[band]] * gain);
+                continue;
+            }
             const double offset = 255. * (1 - ambient) * oil * (std::max(0., incidence) - lz);
             for (int band = 0; band < 3; ++band)
                 rgb[band] = uint8_t(std::lround(std::clamp(rgb[band] + offset, 0., 255.)));
         }
     }
+}
+void bp_oil_relief_light(const Engine *e, uint8_t *rgb, int x, int y, int w, int h,
+                         double pitch_um, double azimuth, double elevation, double ambient,
+                         double slope_gain, double wet_depth_um, double paint_unit_um, double ground_gain) {
+    oil_relief_light(e, rgb, x, y, w, h, pitch_um, azimuth, elevation, ambient,
+                     slope_gain, wet_depth_um, paint_unit_um, ground_gain, false);
+}
+void bp_oil_relief_light_linear(const Engine *e, uint8_t *rgb, int x, int y, int w, int h,
+                         double pitch_um, double azimuth, double elevation, double ambient,
+                         double slope_gain, double wet_depth_um, double paint_unit_um, double ground_gain) {
+    oil_relief_light(e, rgb, x, y, w, h, pitch_um, azimuth, elevation, ambient,
+                     slope_gain, wet_depth_um, paint_unit_um, ground_gain, true);
 }
 int bp_cast_shadow(const float *height, int width, int height_px, uint8_t *rgb,
                    int x, int y, int w, int h, double pitch, double azimuth,

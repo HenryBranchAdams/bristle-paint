@@ -13,8 +13,8 @@ from zipfile import ZipFile
 
 from test_brush_heads import Engine, coupon, dab
 from test_relief_replay import cli
-from engine import default_surface_light, png
-from paint import PRE_CAST_SHADOW_ENGINE, PRE_DEFAULT_FINISH_ENGINE, Session, new_session, validate_saved_setup
+from engine import default_surface_light, png, LINEAR_OIL_RELIEF_LIGHT_MODEL
+from paint import PRE_LINEAR_RELIEF_ENGINE, PRE_CAST_SHADOW_ENGINE, PRE_DEFAULT_FINISH_ENGINE, Session, new_session, validate_saved_setup
 from replay_ground import registration
 
 
@@ -25,6 +25,36 @@ SHADOW = dict(azimuth_deg=230, azimuth_halfwidth_deg=0, elevation_low_deg=2.2,
 
 
 class OilReliefLighting(unittest.TestCase):
+    def test_linear_diffuse_finish_keeps_black_and_does_not_touch_native_paint(self):
+        doc = coupon(scale=1)
+        linear = dict(LAMP, model=LINEAR_OIL_RELIEF_LIGHT_MODEL)
+        with Engine(doc) as engine:
+            for event in dab("stamp", 25, 22, 90, "#23191a"):
+                engine.apply(event)
+            albedo = engine.pixels(albedo=True)
+            surface = engine.surface("amount")
+            dark = bytes((16, 28, 43)) * (engine.width * engine.height)
+            legacy = engine.illuminate(dark, LAMP)
+            shaded = engine.illuminate(dark, linear)
+            self.assertNotEqual(legacy, shaded)
+            self.assertNotEqual(shaded, dark)
+            # Black receives no diffuse energy, even over a bright slope.
+            black = bytes(len(dark))
+            self.assertNotEqual(engine.illuminate(black, LAMP), black)
+            self.assertEqual(engine.illuminate(black, linear), black)
+            self.assertEqual(engine.illuminate(dark, dict(linear, slope_gain=0)), dark)
+            self.assertEqual(engine.pixels(albedo=True), albedo)
+            self.assertEqual(engine.surface("amount"), surface)
+
+    def test_existing_kernel_compatibility_does_not_admit_new_saved_model(self):
+        old_doc = coupon(scale=1)
+        old_doc["canvas"]["light"] = default_surface_light()
+        from engine import config_of
+        validate_saved_setup(config_of(old_doc), PRE_LINEAR_RELIEF_ENGINE)
+        old_doc["canvas"]["light"]["model"] = LINEAR_OIL_RELIEF_LIGHT_MODEL
+        with self.assertRaisesRegex(ValueError, "linear oil relief"):
+            validate_saved_setup(config_of(old_doc), PRE_LINEAR_RELIEF_ENGINE)
+
     def test_restored_history_preserves_material_backing_and_trace_archives(self):
         doc = coupon(scale=1)
         crop = [16, 13, 17, 15]
