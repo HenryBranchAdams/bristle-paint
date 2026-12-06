@@ -56,12 +56,14 @@ function metadata(bytes: Uint8Array) {
 
 /** Validate a complete frame before copying either field into owned storage. */
 export function decodeFrame(input: BinaryFrame, limits?: { maxSites: number; maxTextureSize: number }): Frame {
-  const bytes = ArrayBuffer.isView(input)
+  let bytes = ArrayBuffer.isView(input)
     ? new Uint8Array(input.buffer, input.byteOffset, input.byteLength)
     : new Uint8Array(input)
   const siteLimit = limits?.maxSites ?? standardSites
   requireWire(Number.isSafeInteger(siteLimit) && siteLimit > 0 && siteLimit <= uhdSites, 'Invalid site budget')
   requireWire(bytes.length >= 13 && bytes.length <= frameByteLimit(siteLimit), 'Invalid frame size')
+  // Another worker can change shared input between validation and decoding.
+  if (!(bytes.buffer instanceof ArrayBuffer)) bytes = bytes.slice()
   const wire = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength)
   const version = wire.getUint32(4, true)
   requireWire(wire.getUint32(0) === 0x4252534c && (version === 1 || version === 2), 'Unsupported BRSL frame')
@@ -156,6 +158,13 @@ function same(a: readonly unknown[], b: readonly unknown[]) {
 
 /** Reconstruct a complete state from a validated frame. Stale frames return the existing object. */
 export function reconstruct(current: Surface | undefined, frame: Frame, replaceEpoch = false): Surface {
+  return reconstructSurface(current, frame, replaceEpoch, false)
+}
+
+/** The viewer may reuse its private RGB and height planes after decodeFrame
+ * validates every block and the history checks below confirm the exact base. */
+export function reconstructSurface(current: Surface | undefined, frame: Frame, replaceEpoch: boolean,
+  reuseOwnedPlanes: boolean): Surface {
   const { layout, stamp, base, blocks } = frame
   if (current && current.layout.source[3] === layout.source[3]) {
     if (stamp.sequence <= current.stamp.sequence) return current
@@ -172,8 +181,9 @@ export function reconstruct(current: Surface | undefined, frame: Frame, replaceE
   if (base === undefined) return { layout, stamp, rgb: blocks[0].rgb, heights: blocks[0].heights,
     ground: frame.ground, restoredGround: frame.restoredGround }
   if (!current || base !== current.stamp.sequence) throw new ResyncRequired('Missing exact base sequence')
-  const rgb = blocks.length ? current.rgb.slice() : current.rgb
-  const heights = blocks.length ? current.heights.slice() : current.heights
+  const copyPlanes = blocks.length > 0 && !reuseOwnedPlanes
+  const rgb = copyPlanes ? current.rgb.slice() : current.rgb
+  const heights = copyPlanes ? current.heights.slice() : current.heights
   const stride = layout.capture[2]
   for (const block of blocks) {
     const [x, y, w, h] = block.rect
