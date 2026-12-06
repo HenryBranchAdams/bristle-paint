@@ -7,6 +7,8 @@
 #include <functional>
 #include <limits>
 #include <memory>
+#include <new>
+#include <system_error>
 #include <vector>
 #include <thread>
 #include <unordered_map>
