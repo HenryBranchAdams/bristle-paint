@@ -6,7 +6,7 @@ from unittest.mock import patch
 
 from test_brush_heads import Engine, coupon, dab
 from test_oil_relief_lighting import LAMP, SHADOW
-from paint import PRE_RENDER_ROWS_ENGINE, validate_saved_setup
+from paint import PRE_OPTICAL_MODULE_ENGINE, PRE_RENDER_ROWS_ENGINE, validate_saved_setup
 
 
 class ParallelRender(unittest.TestCase):
@@ -18,7 +18,8 @@ class ParallelRender(unittest.TestCase):
         doc["brush_heads"] = {"stamp": "oil-flat-v3"}
         doc["oil_film_response"] = "layered-coverage-v1"
         with Engine(doc) as engine:
-            validate_saved_setup(engine.config, PRE_RENDER_ROWS_ENGINE)
+            for previous in (PRE_RENDER_ROWS_ENGINE, PRE_OPTICAL_MODULE_ENGINE):
+                validate_saved_setup(engine.config, previous)
             for x, y in [(90, 62), (220, 170), (350, 277), (482, 435)]:
                 for action in dab("stamp", x, y, 90):
                     engine.apply(action)

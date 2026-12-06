@@ -54,7 +54,7 @@ _KERNEL = b"\x00".join(p.read_bytes() for p in (SOURCE, SOURCE.parent / "ridge.h
                                                 SOURCE.parent / "squeeze.hpp", SOURCE.parent / "pressure_rim.hpp", SOURCE.parent / "contact_gap.hpp",
                                                 SOURCE.parent / "sliding_contact.hpp", SOURCE.parent / "pickup_rate.hpp",
                                                 SOURCE.parent / "checkpoint.hpp", SOURCE.parent / "wet_tools.hpp",
-                                                SOURCE.parent / "wet_tool_engine.inc"))
+                                                SOURCE.parent / "wet_tool_engine.inc", SOURCE.parent / "optical_render.inc"))
 for extra_source in ("knife_contact.inc", "pad_contact.inc", "sponge_contact.inc", "brayer_contact.inc", "cast_shadow.hpp", "parallel_rows.hpp"):
     path = SOURCE.parent / extra_source
     if path.is_file():

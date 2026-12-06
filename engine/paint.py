@@ -341,13 +341,15 @@ def measure(document, path, through=None, crop=None, trace_ms=None, opaque_pair=
                                  stream.getvalue() if trace_ms is not None else None, pair, layers)
 
 
-# Native row partitioning only changes observation scheduling, not session
+# Native row partitioning and optical source extraction do not change session
 # state or floating-point arithmetic. Checkpoints still validate the binary ID.
 PRE_RENDER_ROWS_ENGINE = "7e8ede5e2d099d811aabc3964a46967293ceee1ef35309c6cd891b1df0f3cb8b"
 
+PRE_OPTICAL_MODULE_ENGINE = "35f46c57bb2b67df0a77d0f31114bf838d8c75468087eaf0652587428fffca12"
+
 
 def validate_saved_setup(config, saved_engine):
-    if saved_engine in (ENGINE_ID, PRE_RENDER_ROWS_ENGINE):
+    if saved_engine in (ENGINE_ID, PRE_RENDER_ROWS_ENGINE, PRE_OPTICAL_MODULE_ENGINE):
         return
     if "light" in config["canvas"] and "ground_map" not in config["canvas"]:
         raise ValueError("session configuration uses unmapped lighting unavailable in its saved kernel")
