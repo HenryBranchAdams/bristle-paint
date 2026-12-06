@@ -28,6 +28,14 @@ jobs:
         run: |
           python -m pip install -r requirements-test.txt
           make check-artifacts check-engine
+      - name: Smoke-test the installed headless wheel
+        run: |
+          smoke="$(mktemp -d)"
+          python -m pip wheel --no-deps --wheel-dir "$smoke" .
+          python -m venv "$smoke/venv"
+          "$smoke/venv/bin/python" -m pip install --no-deps "$smoke"/*.whl
+          cd "$smoke"
+          printf '{"op":"quit"}\n' | "$smoke/venv/bin/bristle-paint" serve smoke.sqlite --setup '{"canvas":{"width":40,"height":30}}'
       - uses: actions/setup-node@v5
         with:
           node-version: '22'

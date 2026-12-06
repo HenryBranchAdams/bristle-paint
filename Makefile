@@ -1,8 +1,12 @@
 PYTHON ?= python3
 VIEWER := integrations/web-viewer
 FFRAMES := integrations/fframes
+NATIVE_FP_FLAGS := -O3 -fno-fast-math -ffp-contract=off
 
-.PHONY: check check-artifacts check-engine check-viewer check-browser check-fframes
+.PHONY: build-native check check-artifacts check-engine check-viewer check-browser check-fframes
+
+build-native:
+	CXX="$(CXX)" $(PYTHON) scripts/build_native.py
 
 check: check-artifacts check-engine check-browser
 
@@ -12,7 +16,7 @@ check-artifacts:
 check-engine:
 	$(PYTHON) -m unittest discover -s tests
 	mkdir -p work
-	$(CXX) -std=c++17 -O2 tests/wet_rework.cpp -o work/wet-rework
+	$(CXX) -std=c++17 $(NATIVE_FP_FLAGS) tests/wet_rework.cpp -o work/wet-rework
 	work/wet-rework
 
 check-viewer:
