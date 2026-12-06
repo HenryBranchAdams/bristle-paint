@@ -42,5 +42,11 @@ roughly 182 MiB at this size (87 MiB committed planes plus 95 MiB for three
 texture source planes), before incoming buffers and GPU texture storage;
 restored ground and resynchronization raise the peak. These are single-session
 measurements on a synthetic journal, not general-purpose hardware minimums.
-The server still encodes a full fallback after every revision and the textures
-still use full GPU uploads. This test does not demonstrate 60 fps.
+The server encodes a full fallback only when a client misses the patch
+baseline, sharing one immutable cached full per revision across requests.
+Initial and full-only publications are still encoded eagerly. On one Mac run,
+the same 129,494-byte stroke patch encoding stage went from 632 ms with an
+eager fallback to 1.6 ms without it; native extraction and comparison still
+took 375 ms and 123 ms in that run, respectively. The test verifies a
+prepared-v2 recovery returns the same visual result. Textures still use full
+GPU uploads. This test does not demonstrate 60 fps.

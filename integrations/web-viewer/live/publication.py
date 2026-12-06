@@ -1,5 +1,5 @@
 """Read-only local publication of committed native surfaces."""
-from dataclasses import dataclass, replace
+from dataclasses import dataclass, field, replace
 from http.server import BaseHTTPRequestHandler, HTTPServer
 import json
 from math import isqrt
@@ -17,7 +17,7 @@ from urllib.parse import unquote, urlsplit
 from uuid import uuid4
 
 from live_appearance import normalize_appearance
-from native_surface import MAX_INT, MAX_SITES, MAX_UHD_SITES, PREFIX, Update, encode, extract, make_update, wire_header
+from native_surface import MAX_INT, MAX_SITES, MAX_UHD_SITES, PREFIX, Snapshot, SurfaceError, Update, encode, extract, make_update, wire_header
 from replay_ground import restored_ground
 from texture_replay import f32le, height_halo
 
@@ -58,25 +58,37 @@ def validate_live_view(canvas, crop, *, uhd=False):
 @dataclass(frozen=True)
 class Publication:
     target: str
-    full: bytes
+    snapshot: Snapshot
+    uhd: bool
     base: Optional[str] = None
     patch: Optional[bytes] = None
-    ground: Optional[bytes] = None
-    restored: Optional[bytes] = None
     prepared_header: Optional[bytes] = None
+    _full: Optional[bytes] = field(default=None, repr=False, compare=False)
+    _lock: Lock = field(default_factory=Lock, init=False, repr=False, compare=False)
+
+    def full(self):
+        # Only this publication is locked, never the owner's engine or bridge.
+        with self._lock:
+            data = self._full
+            if data is None:
+                data = encode(replace(self.snapshot, ground=None, restored_ground=None), uhd=self.uhd)
+                object.__setattr__(self, "_full", data)
+            return data
 
     def select(self, after, prepared=False):
         if after == self.target:
             return None
         if after == self.base and self.patch is not None:
-            return self.patch
-        if prepared and self.ground is not None:
-            # A v2 full snapshot appends the immutable ground on the same capture grid.
-            _, _, size = PREFIX.unpack_from(self.full)
+            return (self.patch,)
+        full = self.full()
+        if prepared and self.snapshot.ground is not None:
+            # Send v2 as segments to avoid allocating another full-sized packet
+            # per client. Ground and the cached payload are immutable.
+            _, _, size = PREFIX.unpack_from(full)
             end = PREFIX.size + size
-            return b"".join((self.prepared_header, memoryview(self.full)[end:],
-                             self.ground, self.restored or b""))
-        return self.full
+            return (self.prepared_header, memoryview(full)[end:],
+                    self.snapshot.ground, self.snapshot.restored_ground or b"")
+        return (full,)
 
 
 def cursor(snapshot):
@@ -147,7 +159,13 @@ class Handler(BaseHTTPRequestHandler):
             if error or publication is None:
                 self.send_error(503, "Surface unavailable")
                 return
-            data = publication.select(after, self.headers.get("Accept") == "application/vnd.bristle.surface.v2")
+            try:
+                data = publication.select(after, self.headers.get("Accept") == "application/vnd.bristle.surface.v2")
+            except SurfaceError as exc:
+                bridge.record("recovery-encode-error", reason=exc)
+                self.send_error(503, "Surface unavailable")
+                return
+            length = 0 if data is None else sum(map(len, data))
             self.send_response(204 if data is None else 200)
             self.send_header("Cache-Control", "no-store")
             self.send_header("Vary", "Accept")
@@ -155,12 +173,13 @@ class Handler(BaseHTTPRequestHandler):
             self.send_header("X-Bristle-Appearance-Version", appearance_version)
             if data is not None:
                 self.send_header("Content-Type", "application/octet-stream")
-                self.send_header("Content-Length", str(len(data)))
+                self.send_header("Content-Length", str(length))
             self.end_headers()
             if data is not None:
                 start = perf_counter()
-                self.wfile.write(data)
-                bridge.record("delivery", bytes=len(data), ms=elapsed(start))
+                for segment in data:
+                    self.wfile.write(segment)
+                bridge.record("delivery", bytes=length, ms=elapsed(start))
             return
 
         relative = unquote(url.path).lstrip("/") or "index.html"
@@ -283,10 +302,19 @@ class LiveSurface:
         update = make_update(previous, target)
         compare_ms = elapsed(start)
         start = perf_counter()
-        full = encode(replace(target, ground=None, restored_ground=None), uhd=self.uhd)
+        # A patch only carries changed tiles. Validate their geometry and floats
+        # in encode(); all other paint bytes match the already validated base.
+        # Check total plane lengths here so trailing bytes cannot evade tiling.
+        _, _, width, height = target.layout.capture
+        sites = width * height
+        if len(target.rgb) != 3 * sites or len(target.height) != 4 * sites:
+            raise SurfaceError("invalid plane lengths")
         patch = encode(update, uhd=self.uhd) if isinstance(update, Update) else None
-        publication = Publication(cursor(target), full, cursor(previous) if patch is not None else None,
-                                  patch, target.ground, target.restored_ground, wire_header(target))
+        publication = Publication(cursor(target), target, self.uhd,
+                                  cursor(previous) if patch is not None else None, patch, wire_header(target))
+        # When recovery is the only route to this revision, preserve eager
+        # validation and keep startup/session error behavior unchanged.
+        full_len = len(publication.full()) if patch is None else 0
         with self.condition:
             self.latest = publication
             self.previous = target
@@ -294,7 +322,7 @@ class LiveSurface:
             if self.owner_stamp == target.stamp and self.owner_layout == target.layout:
                 self.capture_error = False
         self.record("encode", revision=target.stamp.revision, compare_ms=compare_ms, ms=elapsed(start),
-                    full_bytes=len(full), patch_bytes=len(patch) if patch is not None else 0)
+                    full_bytes=full_len, patch_bytes=len(patch) if patch is not None else 0)
 
     def encode_pending(self):
         while True:

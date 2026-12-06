@@ -10,7 +10,7 @@ from tempfile import TemporaryDirectory
 from threading import Event
 from time import perf_counter, sleep
 import unittest
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 from urllib.parse import urlsplit
 
 VIEWER = Path(__file__).resolve().parents[1]
@@ -21,7 +21,7 @@ from fixtures.wire_sample import study
 
 from journal_discovery import DiscoveryError
 from live_appearance import SOFT_LIGHT
-from native_surface import Snapshot, Update, apply, decode
+from native_surface import Snapshot, Update, apply, decode, encode
 from paint import Session, new_session, oil_starter
 from publication import LiveSurface, cursor, validate_live_view
 
@@ -146,6 +146,53 @@ class LiveTest(unittest.TestCase):
         if action["op"] == "stroke":
             action["preview"] = False
         return self.session.handle(dict(id=f"fixture-{index}", **action))
+
+    def test_patch_avoids_encoding_full_and_concurrent_recovery_shares_one_encode(self):
+        before = self.committed_frame(0)
+        after = f"/surface?after={cursor(before)}"
+        prepared = {"Accept": "application/vnd.bristle.surface.v2"}
+        recovering = Event()
+        resume = Event()
+
+        def track(frame, **options):
+            if isinstance(frame, Snapshot):
+                recovering.set()
+                if not resume.wait(2):
+                    raise AssertionError("recovery encode was not released")
+            return encode(frame, **options)
+
+        with patch("publication.encode", side_effect=track) as encoder:
+            # Update the paint, not just the brush's load.
+            for index in range(2):
+                self.perform(index)
+                delta = self.committed_frame(index + 1, after=before)
+                self.assertIsInstance(delta, Update)
+                before = apply(before, delta)
+                after = f"/surface?after={cursor(before)}"
+            self.assertEqual(encoder.call_count, 2)
+            self.assertFalse(recovering.is_set())
+            stale = "/surface?after=" + "0" * 32 + ".0"
+            with ThreadPoolExecutor(max_workers=2) as workers:
+                v1 = workers.submit(self.request, stale)
+                try:
+                    self.assertTrue(recovering.wait(2))
+                    v2 = workers.submit(self.request, stale, headers=prepared)
+                    # The already-current client does not use the recovery lock.
+                    self.assertEqual(self.request(after), (204, b""))
+                finally:
+                    resume.set()
+                status1, bytes1 = v1.result(timeout=2)
+                status2, bytes2 = v2.result(timeout=2)
+            self.assertEqual((status1, status2), (200, 200))
+            self.assertEqual(decode(bytes1), before)
+            complete = decode(bytes2)
+            self.assertIsNotNone(complete.ground)
+            self.assertEqual(complete.rgb, before.rgb)
+            self.assertEqual(complete.height, before.height)
+            self.assertEqual(complete.stamp, before.stamp)
+            self.assertEqual(encoder.call_count, 3)
+            self.assertEqual(self.request(stale, headers=prepared), (200, bytes2))
+            self.assertEqual(encoder.call_count, 3)
 
     def test_capture_is_restricted_to_the_session_owner(self):
         before = self.committed_frame(0)

@@ -168,6 +168,19 @@ test('UHD texture viewer displays a native 3840 × 2160 snapshot and accepts a p
     server.stdin.write('{"op":"stroke","id":"stroke","points":[[0,1800,1000,0.8,90],[120,1920,1080,0.8,90]],"preview":false}\n')
     await page.locator('#status').filter({ hasText: /Current · revision 2/ }).waitFor({ timeout: 45000 })
     assert.ok(receipts.at(-1).bytes < 3840 * 2160 * 7, 'expected a dirty-tile update')
-    assert.notDeepEqual(await canvas.screenshot(), before)
+    const after = await canvas.screenshot()
+    assert.notDeepEqual(after, before)
+    // Simulate a lost baseline and force the live client onto the lazy v2
+    // fallback without changing the selected revision or its displayed pixels.
+    const recovery = page.waitForResponse(response => response.url().endsWith('/surface') && response.status() === 200)
+    await page.route('**/surface?after=*', route =>
+      route.continue({ url: new URL('/surface', address).href }), { times: 1 })
+    await recovery
+    const limit = Date.now() + 10000
+    while (receipts.at(-1)?.bytes < 3840 * 2160 * 11 && Date.now() < limit)
+      await new Promise(resolve => setTimeout(resolve, 50))
+    assert.ok(receipts.at(-1).bytes > 3840 * 2160 * 11)
+    assert.equal(receipts.at(-1).revision, 2)
+    assert.deepEqual(await canvas.screenshot(), after)
     assert.deepEqual(errors, [])
   })
