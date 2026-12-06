@@ -1,0 +1,60 @@
+"""Check the explicit native checkpoint envelope and same-layout legacy payloads."""
+from io import BytesIO
+import struct
+import unittest
+
+from test_brush_heads import Engine
+from restart import capture_paint_state, restore_paint_state
+
+
+U32 = struct.Struct("=I")
+HEADER = struct.Struct("=III8I")
+SECTION = struct.Struct("=IQ")
+
+
+class CheckpointSections(unittest.TestCase):
+    def test_native_sections_and_legacy_layout(self):
+        document = {"format": "bristle-paint/2", "seed": 12,
+                    "canvas": {"width": 32, "height": 24},
+                    "brushes": {"flat": 8}}
+        with Engine(document) as original:
+            original.apply({"op": "load", "brush": "flat", "color": "#4d9a90",
+                            "tracer": 1, "amount": .73})
+            original.apply({"op": "stroke", "brush": "flat",
+                            "points": [[0, 8, 11, .5, 0], [100, 24, 13, .5, 0]]})
+            output = BytesIO()
+            tracer = capture_paint_state(original, output)
+            payload = output.getvalue()
+            expected_rgb = original.pixels(albedo=True)
+            expected_tracer = original.surface("tracer")
+        magic, version, features, *_ = HEADER.unpack_from(payload)
+        self.assertEqual((magic, version, features), (0x42525355, 1, 0))
+        position = HEADER.size
+        starts, bodies = [], []
+        for expected in (1, 2, 3):
+            starts.append(position)
+            kind, size = SECTION.unpack_from(payload, position)
+            self.assertEqual(kind, expected)
+            position += SECTION.size
+            self.assertGreater(size, 0)
+            bodies.append(payload[position:position + size])
+            position += size
+        self.assertEqual(position, len(payload))
+        legacy = U32.pack(0x42525354) + U32.pack(5) + payload[12:HEADER.size] + b"".join(bodies)
+        for data in (payload, legacy):
+            with Engine(document) as restored:
+                restore_paint_state(restored, BytesIO(data), tracer)
+                self.assertEqual(restored.pixels(albedo=True), expected_rgb)
+                self.assertEqual(restored.surface("tracer"), expected_tracer)
+        broken = [
+            ("version", payload[:4] + U32.pack(2) + payload[8:]),
+            ("flags", payload[:8] + U32.pack(8) + payload[12:]),
+            ("unknown section", payload[:starts[0]] + U32.pack(99) + payload[starts[0] + 4:]),
+            ("wrong size", payload[:starts[1]] + SECTION.pack(2, 1) + payload[starts[1] + SECTION.size:]),
+            ("overflow size", payload[:starts[1]] + SECTION.pack(2, 2**64-1) + payload[starts[1] + SECTION.size:]),
+            ("truncated", payload[:-1]), ("trailing", payload + b"!"),
+        ]
+        for reason, data in broken:
+            with self.subTest(reason=reason), Engine(document) as candidate:
+                with self.assertRaisesRegex(ValueError, "invalid native checkpoint"):
+                    restore_paint_state(candidate, BytesIO(data), tracer)
