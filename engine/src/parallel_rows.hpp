@@ -1,10 +1,10 @@
 // Output rows are disjoint. All state shared by the row callback must be
 // immutable for the duration of the call, and the callback must not throw.
 template<class Row>
-void render_rows(int first, int rows, int columns, const Row &row) {
+void render_rows(int first, int rows, int columns, const Row &row, unsigned min_sites = 131072u) {
     constexpr unsigned max_workers = 8;
     const unsigned sites = unsigned(rows) * unsigned(columns);
-    if (sites < 131072u || rows < 2) {
+    if (sites < min_sites || rows < 2) {
         for (int i = first; i < first + rows; ++i) row(i);
         return;
     }

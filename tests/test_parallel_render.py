@@ -12,9 +12,9 @@ from paint import PRE_RENDER_ROWS_ENGINE, validate_saved_setup
 class ParallelRender(unittest.TestCase):
     def test_cropped_parallel_observation_is_byte_exact(self):
         doc = coupon(scale=1)
-        doc["canvas"].update(width=548, height=518, paper="#617480")
+        doc["canvas"].update(width=1048, height=518, paper="#617480")
         crop = (7, 5, 533, 497)  # Uneven four-way partition, nonzero origin.
-        doc["canvas"]["ground_map"]["pitch_mm"] = [109.6, 103.6]
+        doc["canvas"]["ground_map"]["pitch_mm"] = [209.6, 103.6]
         doc["brush_heads"] = {"stamp": "oil-flat-v3"}
         doc["oil_film_response"] = "layered-coverage-v1"
         with Engine(doc) as engine:

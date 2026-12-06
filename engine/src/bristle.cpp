@@ -4168,7 +4168,7 @@ void bp_render_surface(const Engine *e, float *out, double paint_unit_um, double
         const auto offset = size_t(row) * e->w;
         for (int col = 0; col < e->w; ++col)
             out[offset + col] = float(render_height_um(e->canvas[offset + col], paint_unit_um, ground_gain));
-    });
+    }, 524288u); // Small height-only reads do not amortize worker startup.
 }
 void bp_oil_relief_light(const Engine *e, uint8_t *rgb, int x, int y, int w, int h,
                          double pitch_um, double azimuth, double elevation, double ambient,
