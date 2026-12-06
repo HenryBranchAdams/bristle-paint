@@ -15,7 +15,7 @@ import sys
 import tempfile
 import uuid
 import zlib
-from contextlib import closing, contextmanager, nullcontext, suppress
+from contextlib import closing, contextmanager, suppress
 from itertools import islice
 from time import monotonic
 
@@ -25,10 +25,11 @@ from material_grid import regrid
 from measurement import paint_summary, brush_inventory, trace_csv, weigh, write_measurement
 from oil_mixture import calibration, named_pair
 from stroke_trace import select_stroke, write_trace
-from orientation import orient_stroke, turn_lift_stroke
-from pose_clock import move_stroke, prepare_study, retime_stroke, set_pressure, shape_lift, taper_stroke
+from pose_clock import prepare_study
 import finite_film
 import journal_discovery as discovery
+from journal import (connect, export_study, head, new_database, reject_json_constant,
+                     revision_id, setup, verified_events)
 import charge_discovery
 import gesture_discovery
 import preview_discovery
@@ -39,7 +40,8 @@ from film_view import FilmView
 from texture_replay import write_replay
 import relief_replay
 from replay_ground import MATERIALS, legacy_scan, studio_scan
-from brush_path import MAX_PATH_POSES, cubic_centerline, smooth_centerline, timed_path
+from stroke_edit import (BRUSH_STROKE_EDITORS, STROKE_EDITS, STROKE_EDIT_EXAMPLES,
+                         calculate_stroke_edit, expand_stroke_path)
 from studio_setup import apply_setup
 from configuration_help import ConfigurationError, configuration_request, setup_description
 from study_help import study_description
@@ -217,49 +219,6 @@ def render(document, destination, frames=None, through=None, motion=None, fps=24
         return result
 
 
-@contextmanager
-def new_database(path):
-    path.parent.mkdir(parents=True, exist_ok=True)
-    fd, temporary = tempfile.mkstemp(dir=path.parent,prefix="."+path.name+".")
-    os.close(fd)
-    db = connect(temporary)
-    try:
-        db.execute("BEGIN IMMEDIATE")
-        yield db
-        db.commit()
-        db.close()
-        # Publish the complete closed database only if no other writer has claimed this path.
-        os.link(temporary,path)
-    finally:
-        db.close()
-        Path(temporary).unlink(missing_ok=True)
-
-
-def connect(path, *, read_only=False):
-    source = path.resolve().as_uri() + "?mode=ro" if read_only else str(path)
-    db = sqlite3.connect(source, timeout=30, isolation_level=None, uri=read_only)
-    db.row_factory = sqlite3.Row
-    return db
-
-
-def setup(db, document, history_engine=ENGINE_ID):
-    db.execute("CREATE TABLE meta (config TEXT NOT NULL, engine TEXT NOT NULL, identity TEXT NOT NULL)")
-    db.execute("CREATE TABLE events (rev INTEGER PRIMARY KEY, request TEXT UNIQUE NOT NULL, action TEXT NOT NULL, stats TEXT NOT NULL, digest TEXT NOT NULL)")
-    db.execute("INSERT INTO meta VALUES (?,?,?)", (encode(config_of(document)), history_engine, uuid.uuid4().hex))
-
-
-def revision_id(parent, content):
-    return hashlib.sha256((parent+"\n"+content).encode()).hexdigest()
-
-
-def verified_events(rows, start, digest):
-    for expected, row in enumerate(rows, start+1):
-        digest = revision_id(digest, row["action"])
-        if row["rev"] != expected or digest != row["digest"]:
-            raise ValueError("stored gesture history failed its revision check")
-        yield row
-
-
 def tool_inventory(engine, name, bins, tip_profile):
     if bins is not None or tip_profile is not False:
         raise ValueError("bins and tip profiles require a brush")
@@ -409,111 +368,6 @@ MAX_PREVIEW_VARIANTS = 4
 MAX_PREVIEW_COMPARISON_PIXELS = 4096 ** 2
 PREVIEW_DIVIDER_WIDTH = 2
 PREVIEW_DIVIDER = b"\x40\x40\x40" * PREVIEW_DIVIDER_WIDTH
-BRUSH_STROKE_EDITORS = {
-    "taper": (taper_stroke, ("widths",), ("from_pressure",)),
-    "orient": (orient_stroke, ("rotation_fraction",), ()),
-    "turn-lift": (turn_lift_stroke, ("widths", "degrees"), ()),
-    "shape-lift": (shape_lift, ("last_ms",), ("exponent", "hold_fraction", "speed")),
-    "retime": (retime_stroke, ("start_ms", "end_ms", "speed"), ()),
-    "move-stroke": (move_stroke, ("by_widths",), ()),
-    "set-pressure": (set_pressure, ("peak",), ()),
-}
-STROKE_EDITS = (*BRUSH_STROKE_EDITORS, "resample")
-# The released stroke editors and their example arguments.
-STROKE_EDIT_EXAMPLES = {
-    "shape-lift": dict(last_ms=75, exponent=2, speed=1.5),
-    "turn-lift": dict(widths=.5, degrees=35),
-    "taper": dict(widths=1),
-    "set-pressure": dict(peak=.3),
-    "retime": dict(start_ms=0, end_ms=200, speed=.75),
-    "move-stroke": dict(by_widths=[0, .5]),
-    "orient": dict(rotation_fraction=.5),
-    "resample": dict(hz=60),
-}
-
-
-def expand_stroke_path(action, *, _legacy_following=False):
-    """Resolve a journal author's spatial path to ordinary, replayable timed poses."""
-    if action.get("op") != "stroke" or "path" not in action:
-        return action
-    if "points" in action:
-        raise ValueError("give the stroke either a path or timed points")
-    path = action["path"]
-    shapes = ("polyline", "cubic", "smooth")
-    fields(path, (*shapes, "duration_ms", "pressure", "ferrule_deg", "ferrule_offset_deg", "lean", "timing"),
-           "stroke path")
-    selected = [name for name in shapes if name in path]
-    if len(selected) != 1:
-        raise GestureValueError("a stroke path needs exactly one of polyline, cubic or smooth", "path")
-    (shape,) = selected
-    xy = path[shape]
-    if not isinstance(xy, list) or not 2 <= len(xy) <= MAX_PATH_POSES:
-        raise ValueError("a stroke path needs 2 to 8192 positions")
-    for i, point in enumerate(xy):
-        if not isinstance(point, list) or len(point) != 2:
-            raise GestureValueError("each path position is [x, y]", f"path.{shape}[{i}]")
-        for j, coordinate in enumerate(point):
-            try:
-                number(coordinate, "path coordinate", -8192, 8192)
-            except ValueError as exc:
-                raise GestureValueError(str(exc), f"path.{shape}[{i}][{j}]") from exc
-    if shape == "smooth":
-        centerline = smooth_centerline(xy)
-    elif shape == "cubic":
-        centerline = cubic_centerline(xy)
-    else:
-        centerline = xy
-    pressure = path.get("pressure")
-    if not isinstance(pressure, list):
-        force = number(pressure, "path pressure", 0, 1)
-        pressure = [(0, force), (1, force)]
-    else:
-        if not 2 <= len(pressure) <= MAX_PATH_POSES:
-            raise ValueError("give 2 to 8192 pressure knots from 0 to 1")
-        for i, knot in enumerate(pressure):
-            if not isinstance(knot, list) or len(knot) != 2:
-                raise GestureValueError("a pressure knot is [fraction of travel, pressure]", f"path.pressure[{i}]")
-            for j, label in enumerate(("fraction of travel", "pressure")):
-                try:
-                    number(knot[j], label, 0, 1)
-                except ValueError as exc:
-                    raise GestureValueError(str(exc), f"path.pressure[{i}][{j}]") from exc
-    timing = path.get("timing")
-    if "timing" in path:
-        if not isinstance(timing, list) or not 2 <= len(timing) <= MAX_PATH_POSES:
-            raise GestureValueError("give 2 to 8192 timing knots", "path.timing")
-        for i, knot in enumerate(timing):
-            if not isinstance(knot, list) or len(knot) != 2:
-                raise GestureValueError("a timing knot is [fraction of travel, fraction of elapsed time]", f"path.timing[{i}]")
-            for j, label in enumerate(("fraction of travel", "fraction of elapsed time")):
-                try:
-                    number(knot[j], label, 0, 1)
-                except ValueError as exc:
-                    raise GestureValueError(str(exc), f"path.timing[{i}][{j}]") from exc
-    angle = number(path["ferrule_deg"], "ferrule angle", -36000, 36000) if "ferrule_deg" in path else None
-    points = timed_path(centerline, duration_ms=number(path.get("duration_ms"), "duration in ms", 0, 3600000),
-                        pressure=pressure, ferrule_deg=angle, lean=number(path.get("lean", 0), "lean", -1, 1),
-                        ferrule_offset_deg=number(path.get("ferrule_offset_deg", 0), "ferrule offset", -180, 180),
-                        timing=timing, _legacy_following=_legacy_following)
-    return {**{key:value for key,value in action.items() if key != "path"}, "points":points}
-
-
-def calculate_stroke_edit(stroke, config, request):
-    """Return the changed stroke and its readings without painting."""
-    op = request["op"]
-    if op == "resample":
-        fields(request, ("op", "stroke", "hz"), op)
-        if not isinstance(stroke, dict) or stroke.get("op") != "stroke":
-            raise ValueError("provide one proposed stroke to resample")
-        prepared, readings = prepare_study(dict(config, actions=[stroke]), request.get("hz", 120))
-        geometry = {key: value for key, value in readings["strokes"][0].items() if key != "revision"}
-        return prepared["actions"][0], dict(hz=readings["hz"], geometry=geometry)
-
-    transform, required, optional = BRUSH_STROKE_EDITORS[op]
-    fields(request, ("op", "stroke", *required, *optional), op)
-    # Forward only supplied optional arguments so each transform owns its defaults.
-    return transform(stroke, config, *(request.get(name) for name in required),
-                     **{name: request[name] for name in optional if name in request})
 
 
 def painting_operations(config):
@@ -810,42 +664,6 @@ def capabilities(config=None, history_engine=None, *, operation=None, brush=None
             brush_pressure_displacement="pressure_displacement",
         ),
     )
-
-
-def head(db):
-    return db.execute("SELECT coalesce(max(rev),0) FROM events").fetchone()[0]
-
-
-def reject_json_constant(token):
-    raise ValueError(f"unexpected JSON constant {token}")
-
-
-def export_study(db, through):
-    with nullcontext() if db.in_transaction else db:
-        if not db.in_transaction:
-            db.execute("BEGIN")
-        meta = db.execute("SELECT config, engine FROM meta").fetchone()
-        config = json.loads(meta["config"])
-        latest = head(db)
-        end = latest if through is None else number(through, "revision", 0, latest, True)
-        if through is not None and end == 0:
-            return dict(config, actions=[])
-
-        # Use the journal's chain root even when its kernel cannot be replayed here.
-        root = revision_id(meta["engine"], encode(config))
-        rows = db.execute("SELECT rev,action,digest FROM events WHERE rev<=? ORDER BY rev", (end,))
-        actions = []
-        for row in verified_events(rows, 0, root):
-            try:
-                action = json.loads(row["action"], parse_constant=reject_json_constant)
-                if not isinstance(action, dict):
-                    raise ValueError("expected an action object")
-            except ValueError as error:
-                raise ValueError(f"invalid stored action JSON at revision {row['rev']}: {error}") from error
-            actions.append(action)
-        if len(actions) != end:
-            raise ValueError("stored gesture history failed its revision check")
-        return dict(config, actions=actions)
 
 
 def replay_input(source, from_journal, after, at):
