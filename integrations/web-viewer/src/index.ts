@@ -12,7 +12,7 @@ import {
 import type { CustomViewerAppearance, Finish, ViewerAppearance } from './appearance'
 import { createGeometry, refreshRelief } from './mesh'
 import { heightTexture, installTextureRelief, reliefQuad, writeReliefTexture } from './texture-relief'
-import { decodeFrame, standardSites, uhdSites, reconstruct } from './surface'
+import { decodeFrame, standardSites, uhdSites, reconstructSurface } from './surface'
 import type { BinaryFrame, Stamp, Surface } from './surface'
 import { TextureUploads } from './texture-uploads'
 import viewerBudgets from './viewer-budgets.json'
@@ -413,7 +413,8 @@ export function createViewer(host: HTMLElement, options: ViewerOptions = {}): Su
     const frame = decodeFrame(input, { maxSites: maxTexels, maxTextureSize: renderer.capabilities.maxTextureSize })
     const full = frame.base === undefined
     if (snapshotOnly && !full) throw new Error('Expected a full snapshot')
-    const next = reconstruct(state, frame, replaceEpoch)
+    // Receipt hooks can retain a surface across updates and need stable planes.
+    const next = reconstructSurface(state, frame, replaceEpoch, uhd && import.meta.env?.MODE !== 'receipt')
     const displayed = { ...next.stamp, epoch: next.layout.source[3] }
     if (next === state) return displayed
     if (full) {

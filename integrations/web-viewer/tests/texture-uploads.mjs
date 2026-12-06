@@ -122,7 +122,41 @@ test('UHD tile batches use bounded WebGL uploads and match a prepared full snaps
 
   const initial = await batch('initial', [paint.full()])
   const across = paint.change([[31, 32, 0xb35119, 160], [32, 32, 0x134393, 310], [33, 63, 0x1a7099, 70]])
-  const boundary = await batch('across a tile boundary', [across])
+  const invalid = Buffer.from(across)
+  invalid.writeFloatLE(NaN, invalid.length - 4)
+  // The invalid height is in the last tile. A later relight rereads both
+  // backing planes, making any earlier partial write visible.
+  await assert.rejects(apply(actual, [invalid]), /Nonfinite height/)
+  const relight = { preset: 'custom', name: 'Check baseline', reliefFraction: 0.8,
+    azimuth: 315, elevation: 20, key: 1.4, fill: 1.1, environmentStrength: 0.5, specularIntensity: 0.4, roughnessScale: 1.2 }
+  for (const page of [actual, oracle]) {
+    await page.evaluate(look => { window.viewer.setSessionAppearance(look); window.viewer.render() }, relight)
+  }
+  await pixels('relit baseline after invalid last tile')
+  for (const page of [actual, oracle]) {
+    await page.evaluate(() => { window.viewer.setSessionAppearance({ preset: 'soft-light' }); window.viewer.render() })
+  }
+  // Count payload bytes cloned by typed-array slice during the first edit.
+  // The wire decoder also slices tile RGB, which fits inside the wire budget.
+  packets.set('/packet/local', across)
+  const local = await actual.evaluate(async () => {
+    const input = await (await fetch('/packet/local')).arrayBuffer()
+    const proto = Object.getPrototypeOf(Uint8Array.prototype)
+    const original = proto.slice
+    let bytes = 0
+    proto.slice = function (...args) {
+      const result = original.apply(this, args)
+      bytes += result.byteLength
+      return result
+    }
+    window.calls.length = 0
+    try { window.viewer.applyUpdate(input) } finally { proto.slice = original }
+    window.viewer.render()
+    return { bytes, calls: window.calls }
+  })
+  assert.ok(local.bytes <= across.length, `local update sliced ${local.bytes} bytes for a ${across.length}-byte patch`)
+  await apply(oracle, [paint.full()])
+  const boundary = { image: await pixels('across a tile boundary'), calls: local.calls }
   assert.ok(!initial.image.equals(boundary.image))
   expectUpload(boundary.calls, [0, 32, 64, 32])
   const overlap = await batch('coalesced and overlapping updates', [

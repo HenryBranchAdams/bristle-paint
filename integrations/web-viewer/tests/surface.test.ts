@@ -58,6 +58,24 @@ test('reconstructs all five paired states from the current engine', () => {
   assert.equal(createHash('sha256').update(heightBytes).digest('hex'), native[4].height_sha256)
 })
 
+test('decoded inputs and retained reconstruction reads stay independent across edits', () => {
+  const baselineBytes = fixture('ground-prepared')
+  const shared = new Uint8Array(new SharedArrayBuffer(baselineBytes.length))
+  shared.set(baselineBytes)
+  const baseline = reconstruct(undefined, decodeFrame(shared))
+  const rgb = baseline.rgb.slice(), heights = baseline.heights.slice()
+  const loaded = reconstruct(baseline, messages[1])
+  const paintBytes = fixture('brush')
+  const painted = reconstruct(loaded, decodeFrame(paintBytes))
+  shared.fill(0)
+  paintBytes.fill(0)
+  assert.deepEqual(baseline.rgb, rgb)
+  assert.deepEqual(baseline.heights, heights)
+  assert.notDeepEqual(painted.rgb, rgb)
+  assert.notDeepEqual(painted.heights, heights)
+  assert.equal(createHash('sha256').update(painted.rgb).digest('hex'), native[2].rgb_sha256)
+})
+
 test('Fresh Oil scales only registered ground and keeps the entire painted deposit at every update', () => {
   const frame = decodeFrame(fixture('ground-prepared'))
   for (const restored of [false, true]) {
