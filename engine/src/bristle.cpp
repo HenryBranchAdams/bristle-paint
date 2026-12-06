@@ -3,10 +3,14 @@
 #include <array>
 #include <cmath>
 #include <cstdint>
+#include <cstdlib>
 #include <functional>
 #include <limits>
 #include <memory>
+#include <new>
+#include <system_error>
 #include <vector>
+#include <thread>
 #include <unordered_map>
 
 namespace {
@@ -24,6 +28,7 @@ struct TransferCurve {
     }
 };
 const TransferCurve srgb;
+#include "parallel_rows.hpp"
 #include "cast_shadow.hpp"
 
 constexpr float pi = 3.14159265358979323846f;
@@ -3587,94 +3592,15 @@ struct Engine {
             a.foot = {};
         }
     }
-    Color surface_color(const Cell &c,size_t i) const {
-        return surface_color(c,i,c.base);
-    }
-    Color surface_color(const Cell &c,size_t i,Color base) const {
-        if (!curing.empty()) {
-            auto found=curing.find(i);
-            if (found!=curing.end()) {
-                const auto &coats=found->second.strata;
-                Color under=base;
-                if (found->second.buried) {
-                    for (const auto &layer : *found->second.buried) under=layer.render(coating(),under);
-                } else {
-                    under=coats[0].render(coating(),under,c.buried,c.buried_film);
-                }
-                under=coats[1].render(coating(),under,c.exposed,c.exposed_film);
-                return coats[2].render(coating(),under,c.pass,c.pass_film);
-            }
-        }
-        Color under=optics.coat(base,c.buried.color,c.buried.amount,c.buried_film,coating());
-        under=optics.coat(under,c.exposed.color,c.exposed.amount,c.exposed_film,coating());
-        return optics.coat(under,c.pass.color,c.pass.amount,c.pass_film,coating());
-    }
-    float film_coverage(const Cell &c, double height, double bound_film) const {
-        // Measured single-pigment response. Interior bins span one quarter octave
-        // in effective paint thickness; the end bins cover the tails.
-        static constexpr float coverage[] = {
-            0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f,
-            0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f,
-            0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f,
-            0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.04318749159574509f,
-            0.04318749159574509f, 0.24228402972221375f, 0.69276362657547f, 0.7321428656578064f, 0.9250159859657288f, 0.9568125605583191f,
-            0.9684744477272034f, 0.9684744477272034f, 0.9684744477272034f, 0.9684744477272034f, 0.9711185097694397f, 0.9711185097694397f,
-            0.9711185097694397f, 0.9711185097694397f, 0.9711185097694397f, 0.9711185097694397f, 0.9711185097694397f, 0.9711185097694397f,
-            0.9711185097694397f, 0.9711185097694397f, 0.9711185097694397f, 0.9971340894699097f, 1.0f, 1.0f,
-            1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f
-        };
-        const double thin = std::clamp((bound_film+c.pass_film+c.exposed_film+c.buried_film)/height,0.,1.);
-        const double effective_um = float(film_unit_um*height) * (1.+std::expm1(-1.)*thin);
-        if (!(effective_um >= 1./64.)) return coverage[0];
-        if (effective_um >= 128.) return coverage[53];
-        const int bin = int(std::floor(4.*(std::log2(effective_um)+6.)))+1;
-        return coverage[bin];
-    }
-    void image(uint8_t *out, int x, int y, int width, int height, bool depth_shading = true) const {
-        auto relief = [&](int ix, int iy) {
-            const Cell &c = canvas[size_t(std::clamp(iy, 0, h - 1)) * w + std::clamp(ix, 0, w - 1)];
-            return 1.f - optics.exp_minus(.62f * (c.bound + c.exposed.amount + c.pass.amount + c.buried.amount));
-        };
-        for (int row = y; row < y + height; ++row)
-            for (int col = x; col < x + width; ++col) {
-                const Cell &c = canvas[size_t(row) * w + col];
-                const size_t index=size_t(row)*w+col;
-                Color color=surface_color(c,index,c.base);
-                if (!film_backings.empty() && RidgeFlow::height(c)>0.) {
-                    const FilmBacking &backing=film_backings[index];
-                    const Color paper=backing.paper;
-                    const float opacity=film_coverage(c,RidgeFlow::height(c),backing.bound_film);
-                    if (opacity<=0.f) {
-                        color=paper;
-                    } else {
-                        const Color other=surface_color(c,index,backing.alternate);
-                        const Color alternate=FilmBacking::opposite(paper);
-                        // R(paper) = (1-T)*source + T*paper. Use the native layer order,
-                        // density space mixing and wavelength-specific transmission.
-                        auto reflectance=[](float actual,float shadow,float paper,float backing) {
-                            const double transmission=std::clamp((double(actual)-shadow)/(double(paper)-backing),0.,1.);
-                            const double coverage=1.-transmission;
-                            if (coverage<1.e-6) return paper;
-                            const double pigment=(double(actual)-paper*transmission)/coverage;
-                            return float(std::round(255.*std::clamp(pigment,0.,1.))/255.);
-                        };
-                        const Color pigment{reflectance(color.r,other.r,paper.r,alternate.r),
-                                            reflectance(color.g,other.g,paper.g,alternate.g),
-                                            reflectance(color.b,other.b,paper.b,alternate.b)};
-                        color=mix(paper,pigment,opacity);
-                    }
-                }
-                if (depth_shading && c.bound + c.exposed.amount + c.pass.amount + c.buried.amount > 0) {
-                    float light = .031f * (relief(col + pixels_per_unit, row + pixels_per_unit) -
-                                            relief(col - pixels_per_unit, row - pixels_per_unit));
-                    color = {unit(color.r + light), unit(color.g + light), unit(color.b + light)};
-                }
-                for (float v : {color.r, color.g, color.b})
-                    *out++ = uint8_t(std::lround(255.f * unit(v)));
-            }
-    }
+    Color surface_color(const Cell &c,size_t i) const;
+    Color surface_color(const Cell &c,size_t i,Color base) const;
+    float film_coverage(const Cell &c, double height, double bound_film) const;
+    void image(uint8_t *out, int x, int y, int width, int height, bool depth_shading = true) const;
 };
 } // namespace
+
+#include "optical_render.inc"
+
 extern "C" {
 int bp_record_layers(Engine *e, int x, int y, int w, int h) {
     if (!e || e->stroke_number!=0 || x<0 || y<0 || w<1 || h<1 ||
@@ -4103,144 +4029,6 @@ int bp_hair_states(const Engine *e, int tool, float *out, int capacity) {
         }
     }
     return n;
-}
-// Resolve an RGB8 view after all optical layers have been evaluated at material
-// resolution. A partial block at the edge has only its actual source samples.
-void bp_reduce_rgb(const uint8_t *src, int width, int height, int divisor, uint8_t *dst) {
-    for (int y = 0; y < height; y += divisor) {
-        int bottom = std::min(y + divisor, height);
-        for (int x = 0; x < width; x += divisor) {
-            int right = std::min(x + divisor, width);
-            double sum[3] = {};
-            for (int row = y; row < bottom; ++row) {
-                const uint8_t *pixel = src + 3 * (size_t(row) * width + x);
-                for (int col = x; col < right; ++col) {
-                    for (double &channel : sum) channel += srgb.decoded[*pixel++];
-                }
-            }
-            double count = (bottom - y) * (right - x);
-            for (double channel : sum) *dst++ = srgb.encode(channel / count);
-        }
-    }
-}
-void bp_image(const Engine *e, uint8_t *out, int x, int y, int w, int h) {
-    e->image(out, x, y, w, h);
-}
-void bp_albedo(const Engine *e, uint8_t *out, int x, int y, int w, int h) {
-    e->image(out, x, y, w, h, false);
-}
-// One diffuse directional source plus uniform fill, evaluated at material
-// resolution. Surface heights and horizontal distances share micrometre units.
-void bp_surface_light(const Engine *e, uint8_t *rgb, int x, int y, int w, int h,
-                      double pitch_um, double azimuth, double elevation, double ambient) {
-    if (ambient == 1) return;
-    double radians = std::acos(-1.) / 180.;
-    double lx = std::cos(elevation*radians)*std::cos(azimuth*radians);
-    double ly = std::cos(elevation*radians)*std::sin(azimuth*radians);
-    double lz = std::sin(elevation*radians);
-    auto height = [&](int col, int row) {
-        return e->free_surface_um(e->canvas[size_t(row)*e->w+col]);
-    };
-    for (int row=y; row<y+h; ++row) {
-        int top=std::max(0,row-1), bottom=std::min(e->h-1,row+1);
-        for (int col=x; col<x+w; ++col) {
-            int left=std::max(0,col-1), right=std::min(e->w-1,col+1);
-            double dx=(height(right,row)-height(left,row))/(pitch_um*std::max(1,right-left));
-            double dy=(height(col,bottom)-height(col,top))/(pitch_um*std::max(1,bottom-top));
-            double cosine=(lz-lx*dx-ly*dy)/std::sqrt(1+dx*dx+dy*dy);
-            double gain=ambient+(1-ambient)*std::max(0.,cosine);
-            for (int band=0; band<3; ++band, ++rgb)
-                *rgb=srgb.encode(srgb.decoded[*rgb]*gain);
-        }
-    }
-}
-static double render_height_um(const Cell &cell, double paint_unit_um, double ground_gain) {
-    return ground_gain * cell.ground_um + paint_unit_um * RidgeFlow::height(cell);
-}
-void bp_render_surface(const Engine *e, float *out, double paint_unit_um, double ground_gain) {
-    for (const Cell &cell : e->canvas)
-        *out++ = float(render_height_um(cell, paint_unit_um, ground_gain));
-}
-void bp_oil_relief_light(const Engine *e, uint8_t *rgb, int x, int y, int w, int h,
-                         double pitch_um, double azimuth, double elevation, double ambient,
-                         double slope_gain, double wet_depth_um, double paint_unit_um, double ground_gain) {
-    if (ambient == 1 || slope_gain == 0) return;
-    const double radians = std::acos(-1.) / 180.;
-    const double elevation_radians = elevation * radians;
-    const double horizontal = std::cos(elevation_radians);
-    const double lx = horizontal * std::cos(azimuth * radians);
-    const double ly = horizontal * std::sin(azimuth * radians);
-    const double lz = std::sin(elevation_radians);
-    const auto height = [&](int col, int row) {
-        return render_height_um(e->canvas[size_t(row) * e->w + col], paint_unit_um, ground_gain);
-    };
-    for (int row = y; row < y + h; ++row) {
-        int top = std::max(0, row - 1), bottom = std::min(e->h - 1, row + 1);
-        for (int col = x; col < x + w; ++col, rgb += 3) {
-            const Cell &cell = e->canvas[size_t(row) * e->w + col];
-            const double paint_um = paint_unit_um * RidgeFlow::height(cell);
-            if (paint_um <= 0) continue;
-            int left = std::max(0, col - 1), right = std::min(e->w - 1, col + 1);
-            double dx = slope_gain * (height(right, row) - height(left, row)) / (pitch_um * std::max(1, right - left));
-            double dy = slope_gain * (height(col, bottom) - height(col, top)) / (pitch_um * std::max(1, bottom - top));
-            const double incidence = (lz - lx * dx - ly * dy) / std::sqrt(1 + dx * dx + dy * dy);
-            // Compare to the same paint under a level normal. Thin deposits
-            // approach their unlit color and unpainted cells keep their base.
-            const double oil = -std::expm1(-paint_um / wet_depth_um);
-            const double offset = 255. * (1 - ambient) * oil * (std::max(0., incidence) - lz);
-            for (int band = 0; band < 3; ++band)
-                rgb[band] = uint8_t(std::lround(std::clamp(rgb[band] + offset, 0., 255.)));
-        }
-    }
-}
-int bp_cast_shadow(const float *height, int width, int height_px, uint8_t *rgb,
-                   int x, int y, int w, int h, double pitch, double azimuth,
-                   double halfwidth, double low, double high, double direct, double bias) {
-    try {
-        cast_oil_shadow(height, width, height_px, rgb, x, y, w, h, pitch, azimuth,
-                        halfwidth, low, high, direct, bias);
-        return 1;
-    } catch (const std::bad_alloc &) { return 0; }
-}
-// Same cells, layers and material units used by the solver. Observation is read-only.
-void bp_surface(const Engine *e, float *out, int plane, int x, int y, int w, int h) {
-    float t = std::max(float(std::max(e->time, e->ridge.time)), e->last_sample_time);
-    for (int row = y; row < y + h; ++row) {
-        for (int col = x; col < x + w; ++col) {
-            const Cell &c = e->canvas[size_t(row) * e->w + col];
-            if (plane == 0)
-                *out++ = (e->ridge.enabled() || e->full_rework_depth>0 || c.buried.amount>0)
-                         ? float(RidgeFlow::height(c)) :
-                         c.bound + c.exposed.amount + c.pass.amount;
-            else if (plane == 1)
-                *out++ = e->mobile_depth(c, t);
-            else if (plane == 2)
-                *out++ = c.tooth;
-            else if (plane == 3)
-                *out++ = float(c.bound_tracer + RidgeFlow::upper(c) * c.pass.color.tracer +
-                               RidgeFlow::lower(c) * c.exposed.color.tracer + RidgeFlow::undercoat(c)*c.buried.color.tracer);
-            else if (plane == 4)
-                *out++ = c.bound;
-            else if (plane == 5)
-                *out++ = c.bound_tracer;
-            else if (plane == 6)
-                *out++ = c.ground_um;
-            else if (plane == 7)
-                *out++ = float(e->free_surface_um(c));
-            else if (plane == 8)
-                *out++ = float(e->firm_surface_um(c, t));
-            else if (plane==10)
-                *out++ = float(RidgeFlow::undercoat(c));
-            else if (plane==11)
-                *out++ = float(RidgeFlow::undercoat(c)*c.buried.color.tracer);
-            else if (plane==12)
-                *out++ = float(RidgeFlow::available(c.buried,RidgeFlow::undercoat(c),c.buried_at,t,e->open_seconds)*c.buried.color.tracer+
-                               RidgeFlow::available(c.exposed,RidgeFlow::lower(c),c.exposed_at,t,e->open_seconds)*c.exposed.color.tracer+
-                               RidgeFlow::available(c.pass,RidgeFlow::upper(c),c.pass_at,t,e->open_seconds)*c.pass.color.tracer);
-            else
-                *out++ = float(e->ridge.pressure_at(e->canvas, col, row));
-        }
-    }
 }
 void bp_transport_stats(const Engine *e, int tool, double *out) {
     double held = 0;

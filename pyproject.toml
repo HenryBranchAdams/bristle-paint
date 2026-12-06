@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bristle-paint"
+version = "0.2.1"
+description = "Headless native oil-paint simulation and journal tools"
+readme = "README.md"
+requires-python = ">=3.10"
+
+[project.scripts]
+bristle-paint = "bristle_paint.paint:main"
+
+[tool.setuptools]
+packages = ["bristle_paint", "bristle_paint.engine"]
+package-dir = {"bristle_paint" = "."}
+include-package-data = false
+
+[tool.setuptools.package-data]
+bristle_paint = ["integrations/web-viewer/live/publication.py", "integrations/web-viewer/src/viewer-budgets.json"]
+"bristle_paint.engine" = ["src/*.cpp", "src/*.hpp", "src/*.inc", "materials/*.json", "materials/*.f32le"]
