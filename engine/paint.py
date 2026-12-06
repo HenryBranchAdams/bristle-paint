@@ -307,8 +307,13 @@ PRE_RENDER_ROWS_ENGINE = "7e8ede5e2d099d811aabc3964a46967293ceee1ef35309c6cd891b
 PRE_OPTICAL_MODULE_ENGINE = "35f46c57bb2b67df0a77d0f31114bf838d8c75468087eaf0652587428fffca12"
 
 
+# Sectioning only changes cached state bytes, not journal gestures.
+PRE_SECTIONED_CHECKPOINT_ENGINE = "5765f3d55e27c7d2b18ec168d848f58c949c44718f0ec606ae767b9b640e267c"
+
+
 def validate_saved_setup(config, saved_engine):
-    if saved_engine in (ENGINE_ID, PRE_RENDER_ROWS_ENGINE, PRE_OPTICAL_MODULE_ENGINE):
+    if saved_engine in (ENGINE_ID, PRE_RENDER_ROWS_ENGINE, PRE_OPTICAL_MODULE_ENGINE,
+                        PRE_SECTIONED_CHECKPOINT_ENGINE):
         return
     if "light" in config["canvas"] and "ground_map" not in config["canvas"]:
         raise ValueError("session configuration uses unmapped lighting unavailable in its saved kernel")
@@ -1769,8 +1774,10 @@ def oil_starter(*, leveling=False, scumble=False):
 
 
 def serve(path, initial, oil=False, oil_fast=False, context=False, checkpoint_mib=None, progress=False, *,
-          live_assets=None, live_port=0, live_crop=None, live_metrics=False,
+          live_assets=None, live_port=0, live_crop=None, live_metrics=False, live_uhd=False,
           ground_peak_control=False, scumble_relief=False, studio_setup=None):
+    if live_uhd and live_assets is None:
+        raise ValueError("--live-uhd requires --live-assets")
     automatic = checkpoint_mib is None
     mib = AUTO_CHECKPOINT_MIB if automatic else number(checkpoint_mib, "checkpoint budget in MiB", 0, 16384, True)
     budget = mib * MIB if mib else None
@@ -1844,10 +1851,11 @@ def serve(path, initial, oil=False, oil_fast=False, context=False, checkpoint_mi
         if live_assets is not None:
             sys.path.insert(0, str(ROOT.parent / "integrations/web-viewer/live"))
             from publication import LiveSurface
-            bridge = LiveSurface(session, live_assets, live_port, live_crop, metrics=live_metrics)
+            bridge = LiveSurface(session, live_assets, live_port, live_crop, metrics=live_metrics, uhd=live_uhd)
             session.on_commit = bridge.committed
             session.set_live_appearance = bridge.set_appearance
-            print(f"Live surface viewer: {bridge.url}?live=1", file=sys.stderr, flush=True)
+            profile = "&profile=uhd" if live_uhd else ""
+            print(f"Live surface viewer: {bridge.url}?live=1{profile}", file=sys.stderr, flush=True)
         if context:
             ready = session.context()
         else:
@@ -2046,6 +2054,8 @@ def main():
     s.add_argument("--live-port", type=int, default=0, help="localhost viewer port (default: choose a free port)")
     s.add_argument("--live-crop", type=int, nargs=4, metavar=("X", "Y", "W", "H"),
                    help="publish a rectangle in native canvas pixels when the full view exceeds live viewer limits")
+    s.add_argument("--live-uhd", action="store_true",
+                   help="opt in to an experimental texture-only live view up to 8,294,400 native sites")
     s.add_argument("--live-metrics", action="store_true", help="report live extraction, encoding and delivery on stderr")
     c = sub.add_parser("context", help="read saved setup, recent actions and one exact action without rendering")
     c.add_argument("session", type=Path)
@@ -2155,7 +2165,7 @@ def main():
                 raise ConfigurationError(str(error), "setup", configuration_request("setup")) from error
         try:
             serve(a.session,a.study,a.oil,a.oil_fast,a.context,a.checkpoint_mib,a.progress,
-                  live_assets=a.live_assets, live_port=a.live_port, live_crop=a.live_crop, live_metrics=a.live_metrics,
+                  live_assets=a.live_assets, live_port=a.live_port, live_crop=a.live_crop, live_metrics=a.live_metrics, live_uhd=a.live_uhd,
                   ground_peak_control=a.ground_peak_control, scumble_relief=a.scumble_relief, studio_setup=setup)
         except (KeyError, TypeError, ValueError) as error:
             if setup is not None:

@@ -1,5 +1,5 @@
 /** Transport for the session owner's read-only /surface endpoint. */
-import { maxFrameBytes } from "./surface.ts";
+import { maxFrameBytes, frameByteLimit, uhdSites } from "./surface.ts";
 export interface LiveStamp {
   epoch: string;
   sequence: number;
@@ -22,6 +22,7 @@ export interface LiveOptions {
   appearance?(header: string | null): void;
   status(status: LiveStatus): void;
   intervalMs?: number;
+  captureProfile?: "standard" | "uhd";
 }
 
 const REQUEST_TIMEOUT_MS = 3_000;
@@ -35,6 +36,7 @@ export function connectLiveSurface(options: LiveOptions): () => void {
   let closed = false;
   let request: AbortController | undefined;
   let nextPoll: ReturnType<typeof setTimeout> | undefined;
+  const frameLimit = options.captureProfile === "uhd" ? frameByteLimit(uhdSites) : maxFrameBytes;
   const interval = options.intervalMs ?? 200;
 
   function report(state: LiveStatus["state"], error?: string): void {
@@ -56,7 +58,7 @@ export function connectLiveSurface(options: LiveOptions): () => void {
       if (response.status !== 204 || !after) {
         if (response.status !== 200) throw new Error(`Surface HTTP ${response.status}`);
         const length = Number(response.headers.get("Content-Length"));
-        if (!Number.isSafeInteger(length) || length < 12 || length > maxFrameBytes) {
+        if (!Number.isSafeInteger(length) || length < 12 || length > frameLimit) {
           throw new Error("Invalid surface response size");
         }
         const bytes = await response.arrayBuffer();

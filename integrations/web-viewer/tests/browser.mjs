@@ -12,7 +12,8 @@ import { chromium } from 'playwright-core'
 const viewer = fileURLToPath(new URL('../', import.meta.url))
 const repo = fileURLToPath(new URL('../../../', import.meta.url))
 
-test('live viewer displays a new journal and follows accepted actions', { timeout: 40000 }, async t => {
+for (const relief of ['displaced', 'texture'])
+test(`live ${relief} viewer displays a new journal and follows accepted actions`, { timeout: 40000 }, async t => {
   const folder = mkdtempSync(join(tmpdir(), 'bristle-live-'))
   const server = spawn(process.env.PYTHON || 'python3', [
     'paint.py', 'serve', join(folder, 'paint.sqlite'), '--context',
@@ -48,7 +49,10 @@ test('live viewer displays a new journal and follows accepted actions', { timeou
   const page = await browser.newPage()
   const errors = []
   page.on('pageerror', error => errors.push(error))
-  await page.goto(url)
+  page.on('console', message => { if (/Shader Error/.test(message.text())) errors.push(message.text()) })
+  const endpoint = new URL(url)
+  endpoint.searchParams.set('relief', relief)
+  await page.goto(endpoint.href)
   await page.locator('#status').filter({ hasText: /revision 0/ }).waitFor()
   assert.equal(await page.locator('#surface canvas').count(), 1)
   server.stdin.write('{"op":"load","id":"load","color":"#96482c","amount":0.5}\n')
@@ -105,3 +109,78 @@ test('live viewer displays a new journal and follows accepted actions', { timeou
   assert.match(await page.locator('#status').textContent(), /revision 4/)
   assert.deepEqual(errors, [])
 })
+
+// Large native allocation and readback: explicitly opt in on a provisioned host.
+test('UHD texture viewer displays a native 3840 × 2160 snapshot and accepts a patch',
+  { timeout: 120000, skip: !process.env.BRISTLE_TEST_UHD }, async t => {
+    const folder = mkdtempSync(join(tmpdir(), 'bristle-live-uhd-'))
+    const command = ['paint.py', 'serve', join(folder, 'paint.sqlite'), '--context',
+      '--setup', '{"canvas":{"width":3840,"height":2160},"brushes":{"flat":8}}',
+      '--live-assets', join(viewer, 'dist'), '--live-uhd', '--live-metrics', '--checkpoint-mib', '0']
+    const timed = process.platform === 'darwin'
+    const python = process.env.PYTHON || 'python3'
+    const server = spawn(timed ? '/usr/bin/time' : python,
+      timed ? ['-l', python, ...command] : command, { cwd: repo, stdio: ['pipe', 'ignore', 'pipe'] })
+    const closed = once(server, 'close')
+    t.after(async () => {
+      server.stdin.end()
+      await closed
+      rmSync(folder, { recursive: true, force: true })
+    })
+    const prefix = 'Live surface viewer: '
+    let resolved
+    const ready = new Promise(resolve => { resolved = resolve })
+    const output = createInterface({ input: server.stderr })
+    output.on('line', line => {
+      if (line.startsWith(prefix)) resolved(line.slice(prefix.length))
+      else t.diagnostic(line)
+    })
+    const address = new URL(await Promise.race([
+      ready,
+      closed.then(([code, signal]) => { throw new Error(`UHD server exited: ${code ?? signal}`) }),
+    ]))
+    assert.equal(address.searchParams.get('profile'), 'uhd')
+    address.searchParams.set('metrics', '')
+    const browser = await chromium.launch({
+      executablePath: process.env.CHROMIUM || (existsSync(chromium.executablePath())
+        ? chromium.executablePath() : '/usr/bin/chromium'),
+      args: ['--enable-unsafe-swiftshader'],
+    })
+    t.after(() => browser.close())
+    const page = await browser.newPage()
+    const errors = []
+    const receipts = []
+    page.on('pageerror', error => errors.push(error))
+    page.on('console', message => {
+      if (/Shader Error|OUT_OF_MEMORY|CONTEXT_LOST/i.test(message.text())) errors.push(message.text())
+      if (message.text().startsWith('live-surface apply')) {
+        receipts.push(JSON.parse(message.text().slice('live-surface apply '.length)))
+        t.diagnostic(message.text())
+      }
+    })
+    await page.goto(address.href)
+    await page.locator('#status').filter({ hasText: /Current · revision 0/ }).waitFor({ timeout: 45000 })
+    assert.ok(receipts[0].bytes > 3840 * 2160 * 11)
+    const canvas = page.locator('#surface canvas')
+    const before = await canvas.screenshot()
+    server.stdin.write('{"op":"load","id":"load","color":"#96482c","amount":0.5}\n')
+    await page.locator('#status').filter({ hasText: /Current · revision 1/ }).waitFor({ timeout: 45000 })
+    server.stdin.write('{"op":"stroke","id":"stroke","points":[[0,1800,1000,0.8,90],[120,1920,1080,0.8,90]],"preview":false}\n')
+    await page.locator('#status').filter({ hasText: /Current · revision 2/ }).waitFor({ timeout: 45000 })
+    assert.ok(receipts.at(-1).bytes < 3840 * 2160 * 7, 'expected a dirty-tile update')
+    const after = await canvas.screenshot()
+    assert.notDeepEqual(after, before)
+    // Simulate a lost baseline and force the live client onto the lazy v2
+    // fallback without changing the selected revision or its displayed pixels.
+    const recovery = page.waitForResponse(response => response.url().endsWith('/surface') && response.status() === 200)
+    await page.route('**/surface?after=*', route =>
+      route.continue({ url: new URL('/surface', address).href }), { times: 1 })
+    await recovery
+    const limit = Date.now() + 10000
+    while (receipts.at(-1)?.bytes < 3840 * 2160 * 11 && Date.now() < limit)
+      await new Promise(resolve => setTimeout(resolve, 50))
+    assert.ok(receipts.at(-1).bytes > 3840 * 2160 * 11)
+    assert.equal(receipts.at(-1).revision, 2)
+    assert.deepEqual(await canvas.screenshot(), after)
+    assert.deepEqual(errors, [])
+  })
