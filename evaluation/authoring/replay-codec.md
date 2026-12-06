@@ -30,3 +30,16 @@ registered tile or ground shape, decode only up to the expected bytes plus
 one, bound decoder window memory, and checksum canonical bytes after
 unshuffle. Require matched rendered frames, malformed-frame rejection,
 and a changing multi-frame capture before considering a default switch.
+
+## Opt-in capture
+
+```sh
+python -m pip install zstandard
+python paint.py relief-replay capture STUDY ARCHIVE --codec zstd-shuffle
+```
+
+This writes v2; omitting the flag still writes v1, with no Python dependency
+required. Use a rebuilt FFrames adapter. Each v2 field has exactly one
+Zstandard frame; only the f32 height lanes are shuffled. The reader limits
+the decoder window and caps decompressed output at the registered size plus
+one byte, then validates canonical bytes against the original checksum.

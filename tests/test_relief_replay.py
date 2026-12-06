@@ -63,6 +63,75 @@ class ReliefReplay(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError, "Rebuild the installed"):
                 renderer_command(True, "fresh-oil-v2")
 
+    def test_opt_in_zstd_capture_keeps_canonical_fields(self):
+        try:
+            import zstandard
+        except ImportError:
+            self.skipTest("optional zstandard package unavailable")
+        with TemporaryDirectory() as temp:
+            folder = Path(temp)
+            study = folder / "study.json"
+            fixture = legacy_study()
+            fixture["actions"] = fixture["actions"][:2]
+            study.write_text(json.dumps(fixture))
+            folders = [folder / "v1", folder / "v2"]
+            for archive, codec in zip(folders, ("zlib", "zstd-shuffle"), strict=True):
+                cli("relief-replay", "capture", study, archive, "--crop", 85, 117, 5, 5, "--codec", codec)
+            records = [json.loads((archive / "manifest.json").read_bytes()) for archive in folders]
+            self.assertEqual([row["format"] for row in records],
+                             ["bristle-native-tile-replay/1", "bristle-native-tile-replay/2"])
+            self.assertEqual(records[0]["frames"], records[1]["frames"])
+            streams = [(archive / "fields.bin").read_bytes() for archive in folders]
+            pairs = zip(records[0]["fields"], records[1]["fields"], strict=True)
+            sizes = {}
+            for frame in records[0]["frames"]:
+                for reg, index in zip(records[0]["regions"], frame["tiles"], strict=True):
+                    sizes[index] = reg["samples"][2] * reg["samples"][3]
+            cases = [(old, new, sizes[i] * 3) for i, (old, new) in enumerate(pairs)]
+            for key in ("ground_f32le", "restored_ground_f32le"):
+                if key in records[0]:
+                    cases.append((records[0][key], records[1][key], 0))
+            for old, new, split in cases:
+                self.assertEqual(old["sha256"], new["sha256"])
+                raw = zlib.decompress(streams[0][old["offset"]:old["offset"]+old["size"]])
+                data = zstandard.ZstdDecompressor().decompress(
+                    streams[1][new["offset"]:new["offset"]+new["size"]], max_output_size=len(raw))
+                count = (len(data)-split)//4
+                unshuffled = bytearray(len(data)-split)
+                for lane in range(4):
+                    unshuffled[lane::4] = data[split+lane*count:split+(lane+1)*count]
+                self.assertEqual(raw, data[:split] + unshuffled)
+
+            renderer = shutil.which("bristle-relief")
+            if renderer:
+                def still(archive, output, *, check=True):
+                    return cli("relief-replay", "still", archive, output,
+                               "--cpu", "--profile", "neutral-v1", check=check)
+
+                for i, archive in enumerate(folders):
+                    still(archive, folder / f"{i}.png")
+                self.assertEqual((folder/"0.png").read_bytes(), (folder/"1.png").read_bytes())
+                field = records[1]["fields"][records[1]["frames"][-1]["tiles"][0]]
+                original_hash = field["sha256"]
+                field["sha256"] = "0" * 64
+                (folders[1] / "manifest.json").write_text(json.dumps(records[1]))
+                rejected = still(folders[1], folder/"bad.png", check=False)
+                self.assertNotEqual(rejected.returncode, 0)
+                self.assertIn("size or hash check", rejected.stderr)
+                field["sha256"] = original_hash
+                store = folders[1] / "fields.bin"
+                for replacement, message in [
+                    (zstandard.compress(b"x" * 5000), "size or hash check"),
+                    (streams[1][field["offset"]:field["offset"]+field["size"]] +
+                     zstandard.compress(b"extra frame"), "expected one Zstandard frame"),
+                ]:
+                    field.update(offset=len(streams[1]), size=len(replacement))
+                    store.write_bytes(streams[1] + replacement)
+                    (folders[1] / "manifest.json").write_text(json.dumps(records[1]))
+                    rejected = still(folders[1], folder/"bad.png", check=False)
+                    self.assertNotEqual(rejected.returncode, 0)
+                    self.assertIn(message, rejected.stderr)
+
     def test_legacy_repair_uses_the_whole_scan_before_cropping(self):
         with TemporaryDirectory() as temp:
             folder = Path(temp)

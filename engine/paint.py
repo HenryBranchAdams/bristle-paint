@@ -2301,7 +2301,7 @@ def main():
     elif a.op == "relief-replay":
         if a.relief_op == "capture":
             document, history = replay_input(a.source, a.journal, a.after, a.at)
-            print(encode(relief_replay.capture(document, history, a.output, a.crop, a.every_ms)))
+            print(encode(relief_replay.capture(document, history, a.output, a.crop, a.every_ms, codec=a.codec)))
         else:
             relief_replay.render(a)
     elif a.op == "measure":

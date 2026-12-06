@@ -38,7 +38,17 @@ def block(source, stride, offset, row_bytes, rows):
 
 
 class TileWriter:
-    def __init__(self, stream, size):
+    def __init__(self, stream, size, *, codec="zlib"):
+        if codec not in ("zlib", "zstd-shuffle"):
+            raise ValueError("unknown relief archive codec")
+        self.codec = codec
+        self.compressor = None
+        if codec == "zstd-shuffle":
+            try:
+                import zstandard
+            except ImportError as exc:
+                raise ValueError("zstd-shuffle needs the optional zstandard package: python -m pip install zstandard") from exc
+            self.compressor = zstandard.ZstdCompressor(level=3)
         self.stream = stream
         self.width, self.height = size
         self.regions = list(regions(*size))
@@ -48,10 +58,16 @@ class TileWriter:
         self.low = math.inf
         self.high = -math.inf
 
+    def pack(self, raw, rgb_bytes):
+        if self.compressor is None:
+            return zlib.compress(raw, 1)
+        heights = raw[rgb_bytes:]
+        return self.compressor.compress(raw[:rgb_bytes] + b"".join(heights[i::4] for i in range(4)))
+
     def ground(self, heights):
         if len(heights) != self.width * self.height * 4:
             raise ValueError("prepared ground must cover the captured surface")
-        packed = zlib.compress(heights, 1)
+        packed = self.pack(heights, 0)
         field = dict(offset=self.stream.tell(), size=len(packed), sha256=sha256(heights).hexdigest())
         self.stream.write(packed)
         return field
@@ -71,7 +87,8 @@ class TileWriter:
             depth = block(heights, self.width * 4, offset * 4, w * 4, h)
             raw = color + depth
             digest = sha256(raw).hexdigest()
-            if digest not in self.ids:
+            key = digest if self.codec == "zlib" else (digest, w, h)
+            if key not in self.ids:
                 z = array("f")
                 z.frombytes(depth)
                 if sys.byteorder != "little":
@@ -80,21 +97,21 @@ class TileWriter:
                     raise ValueError("Bristle produced nonfinite surface heights")
                 self.low = min(self.low, min(z))
                 self.high = max(self.high, max(z))
-                packed = zlib.compress(raw, 1)
-                self.ids[digest] = len(self.fields)
+                packed = self.pack(raw, len(color))
+                self.ids[key] = len(self.fields)
                 self.fields.append(dict(offset=self.stream.tell(), size=len(packed), sha256=digest))
                 self.stream.write(packed)
-            tiles.append(self.ids[digest])
+            tiles.append(self.ids[key])
         self.frames.append(dict(metadata, tiles=tiles, albedo_sha256=albedo_hash, surface_sha256=surface_hash))
 
     def manifest(self, **metadata):
-        return dict(format="bristle-native-tile-replay/1", canvas_wh=[self.width, self.height],
+        return dict(format="bristle-native-tile-replay/1" if self.codec == "zlib" else "bristle-native-tile-replay/2", canvas_wh=[self.width, self.height],
                     min_um=self.low, max_um=self.high, regions=self.regions, fields=self.fields,
                     frames=self.frames, strokes=sum(f["phase"] == "stroke-end" for f in self.frames),
                     **metadata)
 
 
-def write_archive(destination, size, record):
+def write_archive(destination, size, record, *, codec="zlib"):
     if destination.exists() or destination.is_symlink():
         raise FileExistsError(f"destination already exists: {destination}")
     destination.parent.mkdir(parents=True, exist_ok=True)
@@ -102,7 +119,7 @@ def write_archive(destination, size, record):
         folder = Path(temp) / "capture"
         folder.mkdir()
         with (folder / "fields.bin").open("wb") as stream:
-            writer = TileWriter(stream, size)
+            writer = TileWriter(stream, size, codec=codec)
             manifest = writer.manifest(**record(writer))
         (folder / "manifest.json").write_text(json.dumps(manifest, separators=(",", ":")) + "\n", encoding="utf-8")
         folder.rename(destination)
@@ -110,7 +127,7 @@ def write_archive(destination, size, record):
                 view_xywh=manifest["view_xywh"], pitch_um=manifest["pitch_um"], **manifest["source"]["history"])
 
 
-def capture(document, history, destination, crop, interval, *, current=None):
+def capture(document, history, destination, crop, interval, *, current=None, codec="zlib"):
     number(interval, "capture interval in ms", .1, 3600000)
     if current is not None and history["start_revision"] != history["end_revision"]:
         raise ValueError("a live relief capture needs a single committed revision")
@@ -167,7 +184,7 @@ def capture(document, history, destination, crop, interval, *, current=None):
                         datum_um=ground["datum_um"], pitch_um=1000 * ground["mm_per_unit"] / brush.pixels_per_unit,
                         start_time_ms=start_ms, interval_ms=interval)
 
-        return write_archive(destination, halo[2:], record)
+        return write_archive(destination, halo[2:], record, codec=codec)
 
 
 def read_entry(archive, name, limit):
@@ -303,6 +320,8 @@ def add_cli(sub):
     record.add_argument("--after", type=int, default=0, help="open on the state after this revision")
     record.add_argument("--at", type=int, help="capture through this revision")
     record.add_argument("--crop", type=int, nargs=4, metavar=("X", "Y", "W", "H"), help="capture this native rectangle")
+    record.add_argument("--codec", choices=("zlib", "zstd-shuffle"), default="zlib",
+                        help="archive codec (default: zlib; zstd-shuffle requires optional zstandard)")
     record.add_argument("--every-ms", type=float, default=100, help="native motion sampling interval (default: 100 ms)")
     for name, extension in (("render", "MP4"), ("still", "PNG")):
         render = operations.add_parser(name, help=f"render a saved native replay to {extension}")
@@ -348,7 +367,7 @@ def add_cli(sub):
                                 help="tag a relit sRGB still (default), preserve the legacy PNG, or write the unlit grid")
 
 
-def renderer_command(cpu, finish):
+def renderer_command(cpu, finish, *, zstd_archive=False):
     wrapper = shutil.which("fframes-cargo")
     if wrapper:
         return [wrapper, "run", "--locked", "--release", "--"]
@@ -356,11 +375,13 @@ def renderer_command(cpu, finish):
     if installed:
         probe = subprocess.run([installed, "--protocol-version"], input="", capture_output=True, text=True)
         if probe.returncode == 0 and probe.stdout.strip() == "bristle-relief-cli/2":
-            if finish == "profile":
+            if finish == "profile" and not zstd_archive:
                 return [installed]
             features = subprocess.run([installed, "--replay-features"], input="", capture_output=True, text=True)
             feature = "fresh-oil-ground-v2" if finish == "fresh-oil-v2" else "fresh-oil-restoration-v1"
-            if features.returncode == 0 and feature in features.stdout.splitlines():
+            advertised = features.stdout.splitlines()
+            if (features.returncode == 0 and (finish == "profile" or feature in advertised)
+                    and (not zstd_archive or "zstd-shuffle-v1" in advertised)):
                 return [installed]
     cargo = shutil.which("cargo")
     if cargo:
@@ -381,10 +402,16 @@ def render(args):
         raise FileExistsError(f"destination already exists: {args.output}")
 
     options["finish"] = args.finish or ("profile" if args.profile else "fresh-oil-v2")
-    driver = renderer_command(args.cpu, options["finish"])
     args.output.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=args.output.parent.resolve(), prefix=".bristle-relief-") as temp:
-        options["source"] = str(prepare_source(source, Path(temp)))
+        archive = prepare_source(source, Path(temp))
+        # Only the binary opens and validates the full manifest. Bound the probe
+        # to a small prefix, with fallback to its own format rejection.
+        with (archive / "manifest.json").open("rb") as manifest:
+            prefix = manifest.read(256)
+        driver = renderer_command(args.cpu, options["finish"],
+                                  zstd_archive=b'bristle-native-tile-replay/2' in prefix)
+        options["source"] = str(archive)
         run = subprocess.run([*driver, temp], cwd=ADAPTER, input=json.dumps(options), text=True)
         if run.returncode:
             raise RuntimeError(f"FFrames exited with status {run.returncode}")
