@@ -1,13 +1,13 @@
 import assert from 'node:assert/strict'
 import { spawn } from 'node:child_process'
 import { once } from 'node:events'
-import { existsSync, mkdtempSync, rmSync } from 'node:fs'
+import { mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { createInterface } from 'node:readline'
 import test from 'node:test'
 import { fileURLToPath } from 'node:url'
-import { chromium } from 'playwright-core'
+import { launchChromium } from './chromium.mjs'
 
 const viewer = fileURLToPath(new URL('../', import.meta.url))
 const repo = fileURLToPath(new URL('../../../', import.meta.url))
@@ -40,11 +40,7 @@ test(`live ${relief} viewer displays a new journal and follows accepted actions`
   }
   assert.ok(url, messages.join('\n'))
 
-  const browser = await chromium.launch({
-    executablePath: process.env.CHROMIUM || (existsSync(chromium.executablePath())
-      ? chromium.executablePath() : '/usr/bin/chromium'),
-    args: ['--enable-unsafe-swiftshader'],
-  })
+  const browser = await launchChromium()
   t.after(() => browser.close())
   const page = await browser.newPage()
   const errors = []
@@ -141,11 +137,7 @@ test('UHD texture viewer displays a native 3840 × 2160 snapshot and accepts a p
     ]))
     assert.equal(address.searchParams.get('profile'), 'uhd')
     address.searchParams.set('metrics', '')
-    const browser = await chromium.launch({
-      executablePath: process.env.CHROMIUM || (existsSync(chromium.executablePath())
-        ? chromium.executablePath() : '/usr/bin/chromium'),
-      args: ['--enable-unsafe-swiftshader'],
-    })
+    const browser = await launchChromium()
     t.after(() => browser.close())
     const page = await browser.newPage()
     const errors = []

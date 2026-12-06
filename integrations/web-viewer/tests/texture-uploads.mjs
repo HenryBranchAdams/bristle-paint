@@ -1,8 +1,7 @@
 import assert from 'node:assert/strict'
-import { existsSync } from 'node:fs'
 import test from 'node:test'
 import { fileURLToPath } from 'node:url'
-import { chromium } from 'playwright-core'
+import { launchChromium } from './chromium.mjs'
 import { createServer } from 'vite'
 
 // A nonzero crop origin, a one-site halo and short right/bottom tiles.
@@ -53,15 +52,12 @@ function painting() {
   }
 }
 
-test('UHD tile batches use bounded WebGL uploads and match a prepared full snapshot', async t => {
+test('UHD tile batches use bounded WebGL uploads and match a prepared full snapshot', { timeout: 60000 }, async t => {
   const root = fileURLToPath(new URL('../', import.meta.url))
   const server = await createServer({ root, logLevel: 'error', server: { host: '127.0.0.1', port: 0 } })
   await server.listen()
   t.after(() => server.close())
-  const browser = await chromium.launch({
-    executablePath: process.env.CHROMIUM || (existsSync(chromium.executablePath()) ? chromium.executablePath() : '/usr/bin/chromium'),
-    args: ['--enable-unsafe-swiftshader'],
-  })
+  const browser = await launchChromium()
   t.after(() => browser.close())
   const packets = new Map()
   const errors = []
