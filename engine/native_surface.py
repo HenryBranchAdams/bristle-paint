@@ -13,6 +13,7 @@ PREFIX = struct.Struct("<4sII")
 TILE = 32
 MAX_AXIS = 16384
 MAX_SITES = 4_194_304
+MAX_UHD_SITES = 3840 * 2160
 MAX_HEADER = 262_144
 MAX_FRAME = PREFIX.size + MAX_HEADER + 15 * MAX_SITES
 MAX_INT = (1 << 53) - 1
@@ -94,7 +95,7 @@ def _finite(value):
     return type(value) in (int, float) and abs(value) <= 1.7976931348623157e308 and isfinite(value)
 
 
-def _layout(layout):
+def _layout(layout, *, uhd=False):
     for token in (layout.engine, layout.kernel, layout.painting, layout.epoch):
         _require(isinstance(token, str) and TOKEN.fullmatch(token), "invalid identity")
     _require(type(layout.canvas) is tuple and len(layout.canvas) == 2
@@ -105,7 +106,7 @@ def _layout(layout):
     width, height = layout.canvas
     _require(w and h and x + w <= width and y + h <= height, "view outside canvas")
     _, _, cw, ch = layout.capture
-    _require(cw * ch <= MAX_SITES, "capture exceeds site limit")
+    _require(cw * ch <= (MAX_UHD_SITES if uhd else MAX_SITES), "capture exceeds site limit")
     _require(_finite(layout.pitch_um) and layout.pitch_um > 0 and _finite(layout.datum_um),
              "invalid physical calibration")
 
@@ -116,7 +117,7 @@ def _stamp(stamp):
     _require(_finite(stamp.native_ms) and stamp.native_ms >= 0, "invalid native time")
 
 
-def extract(engine, *, painting, epoch, sequence, revision, digest, crop=None, include_ground=False):
+def extract(engine, *, painting, epoch, sequence, revision, digest, crop=None, include_ground=False, uhd=False):
     """Call on the live engine's owning thread at a serialized committed boundary."""
     from engine import ENGINE_ID, NATIVE_ID
 
@@ -126,7 +127,7 @@ def extract(engine, *, painting, epoch, sequence, revision, digest, crop=None, i
     layout = Layout(ENGINE_ID, NATIVE_ID, painting, epoch, (engine.width, engine.height),
                     tuple(engine.rectangle(crop)), 1000 * ground["mm_per_unit"] / engine.pixels_per_unit,
                     ground["datum_um"])
-    _layout(layout)
+    _layout(layout, uhd=uhd)
     stamp = Stamp(sequence, revision, digest, 1000 * engine.stats()["time_seconds"])
     _stamp(stamp)
     capture = layout.capture
@@ -245,8 +246,8 @@ def _header(frame):
     return json.dumps(meta, separators=(",", ":"), allow_nan=False).encode("ascii")
 
 
-def _blocks(layout, stamp, base, indices):
-    _layout(layout)
+def _blocks(layout, stamp, base, indices, *, uhd=False):
+    _layout(layout, uhd=uhd)
     _stamp(stamp)
     if indices is None:
         _, _, w, h = layout.capture
@@ -276,13 +277,13 @@ def _height(data):
              "nonfinite height")
 
 
-def encode(frame):
+def encode(frame, *, uhd=False):
     """Encode one full snapshot or update, validating both planes."""
     if isinstance(frame, Snapshot):
-        counts = _blocks(frame.layout, frame.stamp, None, None)
+        counts = _blocks(frame.layout, frame.stamp, None, None, uhd=uhd)
         blocks = [(frame.rgb, frame.height)]
     else:
-        counts = _blocks(frame.layout, frame.stamp, frame.base, [i for i, _, _ in frame.tiles])
+        counts = _blocks(frame.layout, frame.stamp, frame.base, [i for i, _, _ in frame.tiles], uhd=uhd)
         blocks = [(rgb, depth) for _, rgb, depth in frame.tiles]
     for count, (rgb, depth) in zip(counts, blocks, strict=True):
         _require(type(rgb) is bytes and type(depth) is bytes and
@@ -310,9 +311,10 @@ def _json_integer(token):
     return -0.0 if token == "-0" else int(token)
 
 
-def decode(data):
+def decode(data, *, uhd=False):
     """Validate one complete frame before copying any plane data."""
-    _require(PREFIX.size <= len(data) <= MAX_FRAME, "invalid frame length")
+    max_frame = PREFIX.size + MAX_HEADER + 15 * MAX_UHD_SITES if uhd else MAX_FRAME
+    _require(PREFIX.size <= len(data) <= max_frame, "invalid frame length")
     magic, version, length = PREFIX.unpack_from(data)
     _require(magic == b"BRSL", "invalid surface magic")
     if version not in (1, 2):
@@ -341,7 +343,7 @@ def decode(data):
         raise SurfaceError("invalid metadata") from exc
     indices = meta.get("tiles")
     _require("tiles" not in meta or type(indices) is list, "invalid tile list")
-    counts = _blocks(layout, stamp, meta.get("base"), indices)
+    counts = _blocks(layout, stamp, meta.get("base"), indices, uhd=uhd)
     _require(version == 1 or indices is None, "prepared ground requires a snapshot")
     channels = 7 if version == 1 else (15 if "restored_ground" in meta else 11)
     _require(offset + channels * sum(counts) == len(data), "invalid payload length")

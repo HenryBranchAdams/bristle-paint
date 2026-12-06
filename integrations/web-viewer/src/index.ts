@@ -12,7 +12,7 @@ import {
 import type { CustomViewerAppearance, Finish, ViewerAppearance } from './appearance'
 import { createGeometry, refreshRelief } from './mesh'
 import { heightTexture, installTextureRelief, reliefQuad, writeReliefTexture } from './texture-relief'
-import { decodeFrame, reconstruct } from './surface'
+import { decodeFrame, standardSites, uhdSites, reconstruct } from './surface'
 import type { BinaryFrame, Stamp, Surface } from './surface'
 import viewerBudgets from './viewer-budgets.json'
 
@@ -41,7 +41,7 @@ type CameraListener = (camera: CameraState) => void
 
 export type LightSettings = { azimuth?: number; elevation?: number; key?: number; fill?: number }
 export type { CustomViewerAppearance, Finish, ViewerAppearance } from './appearance'
-export type ViewerOptions = { maxVertices?: number; maxTexels?: number; maxDisplayPixels?: number; reliefGeometry?: 'displaced' | 'texture' }
+export type ViewerOptions = { maxVertices?: number; maxTexels?: number; maxDisplayPixels?: number; reliefGeometry?: 'displaced' | 'texture'; captureProfile?: 'standard' | 'uhd' }
 type Vec3 = readonly [number, number, number]
 export type DisplayedStamp = Stamp & Readonly<{ epoch: string }>
 type FrameOptions = { replaceEpoch?: boolean }
@@ -91,8 +91,10 @@ function checkedAim(aim: CameraPose['aim']): CameraPose['aim'] {
 }
 
 export function createViewer(host: HTMLElement, options: ViewerOptions = {}): SurfaceViewer {
+  const uhd = options.captureProfile === 'uhd'
+  if (uhd && options.reliefGeometry !== 'texture') throw new RangeError('The UHD profile requires texture relief')
   const maxVertices = bounded(options.maxVertices ?? viewerBudgets.maxVertices, 9, Number.MAX_SAFE_INTEGER)
-  const maxTexels = bounded(options.maxTexels ?? viewerBudgets.maxTexels, 1, Number.MAX_SAFE_INTEGER)
+  const maxTexels = bounded(options.maxTexels ?? (uhd ? uhdSites : viewerBudgets.maxTexels), 1, uhd ? uhdSites : standardSites)
   const maxDisplayPixels = bounded(options.maxDisplayPixels ?? 2_073_600, 1, Number.MAX_SAFE_INTEGER)
   const canvas = document.createElement('canvas')
   canvas.setAttribute('aria-label', 'Native paint surface')
@@ -396,7 +398,7 @@ export function createViewer(host: HTMLElement, options: ViewerOptions = {}): Su
 
   function accept(input: BinaryFrame, snapshotOnly: boolean, replaceEpoch = false): DisplayedStamp {
     alive()
-    const frame = decodeFrame(input)
+    const frame = decodeFrame(input, { maxSites: maxTexels, maxTextureSize: renderer.capabilities.maxTextureSize })
     const full = frame.base === undefined
     if (snapshotOnly && !full) throw new Error('Expected a full snapshot')
     const next = reconstruct(state, frame, replaceEpoch)

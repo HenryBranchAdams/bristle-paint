@@ -17,7 +17,7 @@ from urllib.parse import unquote, urlsplit
 from uuid import uuid4
 
 from live_appearance import normalize_appearance
-from native_surface import MAX_INT, MAX_SITES, PREFIX, Update, encode, extract, make_update, wire_header
+from native_surface import MAX_INT, MAX_SITES, MAX_UHD_SITES, PREFIX, Update, encode, extract, make_update, wire_header
 from replay_ground import restored_ground
 from texture_replay import f32le, height_halo
 
@@ -25,7 +25,7 @@ from texture_replay import f32le, height_halo
 VIEWER_BUDGETS = json.loads((Path(__file__).resolve().parents[1] / "src/viewer-budgets.json").read_text())
 
 
-def validate_live_view(canvas, crop):
+def validate_live_view(canvas, crop, *, uhd=False):
     width, height = canvas["width"], canvas["height"]
     view = (0, 0, width, height) if crop is None else tuple(crop)
     if len(view) != 4 or any(type(value) is not int for value in view):
@@ -34,16 +34,19 @@ def validate_live_view(canvas, crop):
     if x < 0 or y < 0 or w <= 0 or h <= 0 or x + w > width or y + h > height:
         raise ValueError(f"--live-crop must lie inside the {width} × {height} native canvas")
     _, _, cw, ch = height_halo(view, width, height)
-    max_texels = VIEWER_BUDGETS["maxTexels"]
-    max_vertices = VIEWER_BUDGETS["maxVertices"]
-    for size, limit, label in (
-        (cw * ch, MAX_SITES, "transport capture sites including the halo"),
+    transport_cap = MAX_UHD_SITES if uhd else MAX_SITES
+    max_texels = MAX_UHD_SITES if uhd else VIEWER_BUDGETS["maxTexels"]
+    max_vertices = MAX_UHD_SITES if uhd else VIEWER_BUDGETS["maxVertices"]
+    budgets = [
+        (cw * ch, transport_cap, "transport capture sites including the halo"),
         (cw * ch, max_texels, "viewer texture texels including the halo"),
-        ((w + 2) * (h + 2), max_vertices, "viewer vertices including the geometry border"),
-    ):
+    ]
+    if not uhd:
+        budgets.append(((w + 2) * (h + 2), max_vertices, "viewer vertices including the geometry border"))
+    for size, limit, label in budgets:
         if size > limit:
             # Allow up to two halo sites or border vertices per axis.
-            side = isqrt(min(MAX_SITES, max_texels, max_vertices)) - 2
+            side = isqrt(min(transport_cap, max_texels, max_vertices)) - 2
             raise ValueError(
                 f"Native live view {w} × {h} on a {width} × {height} canvas needs "
                 f"{size:,} {label} (limit {limit:,}). "
@@ -182,11 +185,12 @@ def elapsed(start):
 
 
 class LiveSurface:
-    def __init__(self, session, assets, port, crop=None, *, metrics=False):
+    def __init__(self, session, assets, port, crop=None, *, metrics=False, uhd=False):
         self.assets = assets.resolve()
         if not (self.assets / "index.html").is_file():
             raise ValueError("live viewer assets must contain index.html")
-        self.crop = validate_live_view(session.config["canvas"], crop)
+        self.uhd = uhd
+        self.crop = validate_live_view(session.config["canvas"], crop, uhd=uhd)
         self.metrics = metrics
         self.condition = Condition()
         self.closed = False
@@ -246,7 +250,7 @@ class LiveSurface:
         epoch = uuid4().hex if exhausted else layout.epoch
         target = extract(session.engine, painting=session.identity, epoch=epoch,
                          sequence=0 if exhausted else stamp.sequence + 1,
-                         revision=session.revision, digest=session.digest, crop=self.crop)
+                         revision=session.revision, digest=session.digest, crop=self.crop, uhd=self.uhd)
         if not exhausted and (layout != target.layout or target.stamp.revision < stamp.revision
                               or target.stamp.native_ms < stamp.native_ms
                               or (target.stamp.revision == stamp.revision and target.stamp.digest != stamp.digest)):
@@ -279,8 +283,8 @@ class LiveSurface:
         update = make_update(previous, target)
         compare_ms = elapsed(start)
         start = perf_counter()
-        full = encode(replace(target, ground=None, restored_ground=None))
-        patch = encode(update) if isinstance(update, Update) else None
+        full = encode(replace(target, ground=None, restored_ground=None), uhd=self.uhd)
+        patch = encode(update, uhd=self.uhd) if isinstance(update, Update) else None
         publication = Publication(cursor(target), full, cursor(previous) if patch is not None else None,
                                   patch, target.ground, target.restored_ground, wire_header(target))
         with self.condition:

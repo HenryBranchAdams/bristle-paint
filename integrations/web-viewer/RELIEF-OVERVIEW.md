@@ -18,3 +18,29 @@ default texture budget is 1,048,576 sites, and BRSL is currently capped at
 
 Build with `npm run build`, then run `npm test` and
 `npm run test:browser` (set `CHROMIUM` if necessary).
+
+## Provisioned 4K live capture
+
+Pass `--live-uhd` alongside `--live-assets` and open the printed URL. The
+server validates at most 8,294,400 native sites including the crop halo, and
+the viewer selects texture relief automatically. For example, on a 3840 ×
+2160 journal: `python3 paint.py serve painting.sqlite --context --live-assets
+integrations/web-viewer/dist --live-uhd --live-metrics` (one command). Standard
+transport, vertex and default texture budgets are unchanged. This reuses
+BRSL v1/v2 byte layout; older readers still reject oversized captures, so
+rebuild the viewer assets from the matching checkout. This profile increases
+capture resolution, not the viewport's display pixel budget or canvas-axis
+limits.
+
+Run the native-engine-to-Chromium smoke with `BRISTLE_TEST_UHD=1 npm run
+test:browser` after `npm run build`. On one Mac run the new fixture rendered
+its initial 3840 × 2160 native capture and a 129,494-byte stroke patch. The
+prepared first response was 91,238,759 bytes (87.0 MiB) without restored ground.
+One run measured 1.77 GiB maximum RSS for the Python/native server (1.84 GiB
+peak footprint); Chrome is additional. Browser backing arrays alone are
+roughly 182 MiB at this size (87 MiB committed planes plus 95 MiB for three
+texture source planes), before incoming buffers and GPU texture storage;
+restored ground and resynchronization raise the peak. These are single-session
+measurements on a synthetic journal, not general-purpose hardware minimums.
+The server still encodes a full fallback after every revision and the textures
+still use full GPU uploads. This test does not demonstrate 60 fps.

@@ -32,6 +32,14 @@ class ViewPreflight(unittest.TestCase):
     def test_default_panel(self):
         self.assertEqual(validate_live_view(oil_starter()["canvas"], None), (0, 0, 600, 300))
 
+    def test_uhd_is_opt_in_and_checks_capture_halo(self):
+        canvas = dict(width=3840, height=2160)
+        with self.assertRaisesRegex(ValueError, "4,194,304"):
+            validate_live_view(canvas, None)
+        self.assertEqual(validate_live_view(canvas, None, uhd=True), (0, 0, 3840, 2160))
+        with self.assertRaisesRegex(ValueError, "8,294,400"):
+            validate_live_view(dict(width=3841, height=2160), (0, 0, 3840, 2160), uhd=True)
+
     def test_oversized_view_is_rejected_before_publication(self):
         with TemporaryDirectory() as temporary:
             assets = Path(temporary)

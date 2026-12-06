@@ -13,7 +13,10 @@ type Grounds = { ground?: Float32Array; restoredGround?: Float32Array }
 export type Frame = Grounds & { layout: Layout; stamp: Stamp; base?: number; blocks: Block[] }
 export type Surface = Grounds & { layout: Layout; stamp: Stamp; rgb: Uint8Array; heights: Float32Array }
 export type BinaryFrame = ArrayBuffer | ArrayBufferView
-export const maxFrameBytes = 12 + 262_144 + 15 * 4_194_304
+export const standardSites = 4_194_304
+export const uhdSites = 3840 * 2160
+export const frameByteLimit = (sites: number) => 12 + 262_144 + 15 * sites
+export const maxFrameBytes = frameByteLimit(standardSites)
 
 export class ResyncRequired extends Error {
   override name = 'ResyncRequired'
@@ -52,11 +55,13 @@ function metadata(bytes: Uint8Array) {
 }
 
 /** Validate a complete frame before copying either field into owned storage. */
-export function decodeFrame(input: BinaryFrame): Frame {
+export function decodeFrame(input: BinaryFrame, limits?: { maxSites: number; maxTextureSize: number }): Frame {
   const bytes = ArrayBuffer.isView(input)
     ? new Uint8Array(input.buffer, input.byteOffset, input.byteLength)
     : new Uint8Array(input)
-  requireWire(bytes.length >= 13 && bytes.length <= maxFrameBytes, 'Invalid frame size')
+  const siteLimit = limits?.maxSites ?? standardSites
+  requireWire(Number.isSafeInteger(siteLimit) && siteLimit > 0 && siteLimit <= uhdSites, 'Invalid site budget')
+  requireWire(bytes.length >= 13 && bytes.length <= frameByteLimit(siteLimit), 'Invalid frame size')
   const wire = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength)
   const version = wire.getUint32(4, true)
   requireWire(wire.getUint32(0) === 0x4252534c && (version === 1 || version === 2), 'Unsupported BRSL frame')
@@ -92,7 +97,7 @@ export function decodeFrame(input: BinaryFrame): Frame {
   const top = Math.max(0, y - 1)
   const cw = Math.min(canvas[0], x + width + 1) - left
   const ch = Math.min(canvas[1], y + height + 1) - top
-  requireWire(cw * ch <= 4_194_304, 'Capture too large')
+  requireWire(cw * ch <= siteLimit && Math.max(cw, ch) <= (limits?.maxTextureSize ?? 16384), 'Capture too large')
   const layout: Layout = { source: m.source as unknown as Layout['source'], canvas, view,
     capture: [left, top, cw, ch], pitchUm: m.pitch_um, datumUm: m.datum_um }
   let rects: Rect[] = [[0, 0, cw, ch]]

@@ -7,8 +7,10 @@ const status = field<HTMLOutputElement>('status')
 const query = new URLSearchParams(location.search)
 
 function start() {
+  const uhd = query.get('profile') === 'uhd'
   const viewer = createViewer(field('surface'), {
-    reliefGeometry: new URLSearchParams(location.search).get('relief') === 'texture' ? 'texture' : 'displaced',
+    captureProfile: uhd ? 'uhd' : 'standard',
+    reliefGeometry: uhd || query.get('relief') === 'texture' ? 'texture' : 'displaced',
   })
 
   const appearance = field<HTMLSelectElement>('appearance')
@@ -40,6 +42,7 @@ function start() {
   configureDiagnostics()
 
   const stopLive = connectLiveSurface({
+    captureProfile: uhd ? 'uhd' : 'standard',
     appearance(header) {
       const look = header === null ? soft : parseViewerAppearance(JSON.parse(header))
       applyLook(look)
