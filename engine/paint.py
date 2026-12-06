@@ -307,8 +307,13 @@ PRE_RENDER_ROWS_ENGINE = "7e8ede5e2d099d811aabc3964a46967293ceee1ef35309c6cd891b
 PRE_OPTICAL_MODULE_ENGINE = "35f46c57bb2b67df0a77d0f31114bf838d8c75468087eaf0652587428fffca12"
 
 
+# Sectioning only changes cached state bytes, not journal gestures.
+PRE_SECTIONED_CHECKPOINT_ENGINE = "5765f3d55e27c7d2b18ec168d848f58c949c44718f0ec606ae767b9b640e267c"
+
+
 def validate_saved_setup(config, saved_engine):
-    if saved_engine in (ENGINE_ID, PRE_RENDER_ROWS_ENGINE, PRE_OPTICAL_MODULE_ENGINE):
+    if saved_engine in (ENGINE_ID, PRE_RENDER_ROWS_ENGINE, PRE_OPTICAL_MODULE_ENGINE,
+                        PRE_SECTIONED_CHECKPOINT_ENGINE):
         return
     if "light" in config["canvas"] and "ground_map" not in config["canvas"]:
         raise ValueError("session configuration uses unmapped lighting unavailable in its saved kernel")

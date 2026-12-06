@@ -15,6 +15,29 @@ struct RestartStream {
     bool ok = true;
     std::array<unsigned char, 256 * 1024> buffer{};
     size_t begin = 0, end = 0, position = 0;
+    bool counting = false;
+    bool framed = false;
+    size_t section_end = size_t(-1);
+    const std::array<uint64_t, 3> *sizes = nullptr;
+
+    bool close_section() {
+        if (position != section_end && section_end != size_t(-1)) return false;
+        section_end = size_t(-1);
+        return ok;
+    }
+
+    // Three required sections, in order: state/planes, brushes/tools, curing.
+    // Unknown sections or flags fail closed instead of guessing the ABI layout.
+    bool section(uint32_t id) {
+        if (!close_section()) return false;
+        if (!framed) return true;
+        uint32_t kind = id;
+        uint64_t length = writing ? (*sizes)[id - 1] : 0;
+        fields(kind, length);
+        if (!ok || kind != id || length > size_t(-1) - position - 1) return false;
+        section_end = position + size_t(length);
+        return true;
+    }
 
     void flush() {
         if (end && io(buffer.data(), int(end)) != int(end))
@@ -23,6 +46,14 @@ struct RestartStream {
     }
 
     void bytes(void *data, size_t size) {
+        if (!ok || size > section_end - position) {
+            ok = false;
+            return;
+        }
+        if (counting) {
+            position += size;
+            return;
+        }
         auto *p = static_cast<unsigned char *>(data);
         while (ok && size) {
             if (writing) {
@@ -103,15 +134,33 @@ bool restart_payload(Engine &e, RestartStream &out, uint64_t *sections) {
                                        [](const WetTool &tool) { return tool.kind == brayer_kind; });
     const bool has_settling_flat = std::any_of(e.brushes.begin(), e.brushes.end(),
         [](const Brush &brush) { return brush.head == BrushHead::settling_flat; });
-    const uint32_t version = (has_brayer ? 6u : 5u) + (e.film_backings.empty() ? 0u : 8u)
+    const uint32_t legacy_version = (has_brayer ? 6u : 5u) + (e.film_backings.empty() ? 0u : 8u)
                            + (has_settling_flat ? 4u : 0u);
-    std::array<uint32_t, 10> expected = {0x42525354, version, uint32_t(e.w), uint32_t(e.h), e.seed,
+    // Distinct magic allows exact same-layout legacy streams to be decoded.
+    // ABI metadata remains mandatory; this is not a portable saved study.
+    constexpr uint32_t legacy_magic = 0x42525354, framed_magic = 0x42525355;
+    constexpr uint32_t format_version = 1;
+    enum : uint32_t { brayer = 1u, film = 2u, settling_flat = 4u, ordered_buried = 8u };
+    const uint32_t features = (has_brayer ? brayer : 0u) |
+        (e.film_backings.empty() ? 0u : film) | (has_settling_flat ? settling_flat : 0u) |
+        (e.ordered_buried_optics ? ordered_buried : 0u);
+    uint32_t magic = out.framed ? framed_magic : legacy_magic;
+    uint32_t version = out.framed ? format_version : legacy_version;
+    out.fields(magic, version);
+    if (!out.ok || (magic != framed_magic && magic != legacy_magic)) return false;
+    out.framed = magic == framed_magic;
+    if (version != (out.framed ? format_version : legacy_version)) return false;
+    if (out.framed) {
+        uint32_t flags = features;
+        out.fields(flags);
+        if (!out.ok || flags != features) return false;
+    }
+    const std::array<uint32_t, 8> expected = {uint32_t(e.w), uint32_t(e.h), e.seed,
         uint32_t(e.pixels_per_unit), uint32_t(e.brushes.size()), uint32_t(sizeof(Cell)),
         uint32_t(sizeof(Hair)), uint32_t(e.wet_tools.size())};
     auto header = expected;
     out.array(header.data(), header.size());
-    if (!out.ok || header != expected)
-        return false;
+    if (!out.ok || header != expected) return false;
     if (has_settling_flat) {
         for (const Brush &brush : e.brushes) {
             uint32_t head = uint32_t(brush.head);
@@ -119,6 +168,7 @@ bool restart_payload(Engine &e, RestartStream &out, uint64_t *sections) {
             if (!out.ok || head != uint32_t(brush.head)) return false;
         }
     }
+    if (!out.section(1)) return false;
     auto &r = e.ridge;
     if (sections) sections[0] = out.position;
     out.fields(r.x0, r.y0, r.x1, r.y1, r.time, r.moved, r.steps, r.limited_donors, r.maximum_face_sum);
@@ -139,6 +189,7 @@ bool restart_payload(Engine &e, RestartStream &out, uint64_t *sections) {
     }
     if (!out.ok)
         return false;
+    if (!out.section(2)) return false;
     if (sections) sections[1] = out.position;
     for (auto &brush : e.brushes) {
         uint32_t size = uint32_t(brush.hairs.size());
@@ -171,6 +222,7 @@ bool restart_payload(Engine &e, RestartStream &out, uint64_t *sections) {
             return false;
         }
     }
+    if (!out.section(3)) return false;
     if (sections) sections[2] = out.position;
     uint64_t count = e.curing.size();
     out.fields(count);
@@ -207,7 +259,7 @@ bool restart_payload(Engine &e, RestartStream &out, uint64_t *sections) {
         order.reserve(count);
         for (const auto &entry : e.curing)
             order.push_back(entry.first);
-        std::sort(order.begin(), order.end());
+        if (!out.counting) std::sort(order.begin(), order.end());
         for (uint64_t i : order) {
             out.fields(i);
             if (!transfer_coat(e.curing.at(i)))
@@ -228,7 +280,7 @@ bool restart_payload(Engine &e, RestartStream &out, uint64_t *sections) {
         }
     }
     if (sections) sections[4] = out.position;
-    return out.finish();
+    return out.close_section() && out.finish();
 }
 } // namespace
 
@@ -237,6 +289,18 @@ extern "C" int bp_checkpoint(Engine *engine, RestartIO io, int writing, uint64_t
         return 0;
     try {
         RestartStream stream{io, bool(writing)};
+        std::array<uint64_t, 3> sizes;
+        if (writing) {
+            // Count without copying large planes or sorting curing cells.
+            stream.counting = true;
+            uint64_t offsets[5]{};
+            if (!restart_payload(*engine, stream, offsets)) return 0;
+            sizes = {offsets[1] - offsets[0], offsets[2] - offsets[1], offsets[4] - offsets[2]};
+            stream.position = 0;
+            stream.counting = false;
+            stream.framed = true;
+            stream.sizes = &sizes;
+        }
         return restart_payload(*engine, stream, sections);
     } catch (...) {
         return 0;
