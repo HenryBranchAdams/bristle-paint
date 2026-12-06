@@ -11,9 +11,10 @@ use flate2::read::ZlibDecoder;
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 use std::{
+    collections::{BTreeMap, HashMap},
     error::Error,
     fs::File,
-    io::{BufReader, Read, Seek, SeekFrom},
+    io::{self, BufReader, Read},
     path::Path,
     sync::{Arc, Mutex},
 };
@@ -21,6 +22,9 @@ use std::{
 pub type Result<T> = std::result::Result<T, Box<dyn Error + Send + Sync>>;
 pub type Rect = [usize; 4];
 const TILE: usize = 160;
+// Decoded fields, not slot-specific geometry or finish maps. Ground fields are
+// intentionally excluded. This bound is independent of replay frame count.
+const TILE_CACHE_BYTES: usize = 64 * 1024 * 1024;
 
 #[derive(Clone, Copy, Default, Deserialize, Serialize, PartialEq)]
 #[serde(rename_all = "kebab-case")]
@@ -93,9 +97,82 @@ pub fn contains([w, h]: [usize; 2], [x, y, cw, ch]: Rect) -> bool {
     cw >= 2 && ch >= 2 && cw <= w && ch <= h && x <= w - cw && y <= h - ch
 }
 
+fn read_at(file: &File, output: &mut [u8], offset: u64) -> io::Result<()> {
+    #[cfg(unix)]
+    use std::os::unix::fs::FileExt;
+    #[cfg(windows)]
+    use std::os::windows::fs::FileExt;
+    let mut rest = output;
+    let mut at = offset;
+    while !rest.is_empty() {
+        #[cfg(unix)]
+        let result = file.read_at(rest, at);
+        #[cfg(windows)]
+        let result = file.seek_read(rest, at);
+        match result {
+            Ok(0) => return Err(io::ErrorKind::UnexpectedEof.into()),
+            Ok(n) => {
+                at += n as u64;
+                rest = &mut rest[n..];
+            }
+            Err(err) if err.kind() == io::ErrorKind::Interrupted => continue,
+            Err(err) => return Err(err),
+        }
+    }
+    Ok(())
+}
+
+type DecodedTile = Arc<[u8]>;
+
+#[derive(Default)]
+struct TileCache {
+    entries: HashMap<usize, (u64, DecodedTile)>,
+    order: BTreeMap<u64, usize>,
+    clock: u64,
+    bytes: usize,
+}
+
+impl TileCache {
+    fn get(&mut self, field: usize, len: usize) -> Result<Option<DecodedTile>> {
+        let Some((tick, bytes)) = self.entries.get_mut(&field) else {
+            return Ok(None);
+        };
+        // A repeated field in a different-shaped slot must not bypass the
+        // original decoded-size validation.
+        if bytes.len() != len {
+            return Err("native field failed its size or hash check".into());
+        }
+        self.order.remove(tick);
+        self.clock += 1;
+        *tick = self.clock;
+        self.order.insert(*tick, field);
+        Ok(Some(Arc::clone(bytes)))
+    }
+
+    fn insert(&mut self, field: usize, bytes: DecodedTile, limit: usize) -> Result<DecodedTile> {
+        // A second Rayon worker may have populated this field during decode.
+        if let Some(existing) = self.get(field, bytes.len())? {
+            return Ok(existing);
+        }
+        if bytes.len() <= limit {
+            while self.bytes > limit - bytes.len() {
+                let (_, stale) = self.order.pop_first().expect("cache order matches entries");
+                let (_, stale_bytes) = self.entries.remove(&stale).expect("known cache entry");
+                self.bytes -= stale_bytes.len();
+            }
+            self.bytes += bytes.len();
+            self.clock += 1;
+            self.order.insert(self.clock, field);
+            self.entries.insert(field, (self.clock, Arc::clone(&bytes)));
+        }
+        Ok(bytes)
+    }
+}
+
 struct Archive {
     manifest: Manifest,
-    fields: Mutex<File>,
+    fields: File,
+    tiles: Mutex<TileCache>,
 }
 
 impl Archive {
@@ -159,20 +236,14 @@ impl Archive {
         }
         Ok(Self {
             manifest,
-            fields: Mutex::new(fields),
+            fields,
+            tiles: Mutex::default(),
         })
     }
 
     fn read_field(&self, entry: &Field, len: usize) -> Result<Vec<u8>> {
         let mut compressed = vec![0; entry.size];
-        {
-            let mut stream = self
-                .fields
-                .lock()
-                .map_err(|_| "could not read tile archive")?;
-            stream.seek(SeekFrom::Start(entry.offset))?;
-            stream.read_exact(&mut compressed)?;
-        }
+        read_at(&self.fields, &mut compressed, entry.offset)?;
         let mut data = Vec::with_capacity(len);
         ZlibDecoder::new(compressed.as_slice())
             .take(len as u64 + 1)
@@ -183,9 +254,23 @@ impl Archive {
         Ok(data)
     }
 
-    fn read_tile(&self, slot: usize, field: usize) -> Result<Vec<u8>> {
+    fn read_tile(&self, slot: usize, field: usize) -> Result<DecodedTile> {
         let [_, _, sw, sh] = self.manifest.regions[slot].samples;
-        self.read_field(&self.manifest.fields[field], sw * sh * 7)
+        let len = sw * sh * 7;
+        if let Some(bytes) = self
+            .tiles
+            .lock()
+            .map_err(|_| "tile cache unavailable")?
+            .get(field, len)?
+        {
+            return Ok(bytes);
+        }
+        // Do not hold a lock during reading, decompressing, or hashing.
+        let bytes = self.read_field(&self.manifest.fields[field], len)?.into();
+        self.tiles
+            .lock()
+            .map_err(|_| "tile cache unavailable")?
+            .insert(field, bytes, TILE_CACHE_BYTES)
     }
 
     fn tile(
@@ -198,7 +283,7 @@ impl Archive {
         let region = &self.manifest.regions[slot];
         let [_, _, sw, sh] = region.samples;
         let pixels = sw * sh;
-        let mut data = self.read_tile(slot, field)?;
+        let data = self.read_tile(slot, field)?;
         // free_surface_um is already relative to the archived datum.
         let mut heights: Vec<_> = data[pixels * 3..]
             .as_chunks::<4>()
@@ -235,10 +320,9 @@ impl Archive {
             &heights,
             flat,
         );
-        data.truncate(pixels * 3);
         Ok(PaintTile {
             geometry: Arc::new(mesh),
-            color: data,
+            color: data[..pixels * 3].to_vec(),
             roughness,
         })
     }
@@ -647,6 +731,94 @@ fn paint_mesh(geometry: Arc<Geometry>, texture: Arc<Texture>) -> Node {
 mod tests {
     use super::albedo::{Patch, Raster};
     use super::*;
+
+    #[test]
+    fn decoded_cache_is_byte_bounded_and_evicts_least_recently_used() {
+        let mut cache = TileCache::default();
+        let tile = |byte| Arc::<[u8]>::from([byte; 7]);
+        let first = cache.insert(1, tile(1), 14).unwrap();
+        cache.insert(2, tile(2), 14).unwrap();
+        assert!(Arc::ptr_eq(&first, &cache.get(1, 7).unwrap().unwrap()));
+        assert!(cache.get(1, 14).is_err());
+        cache.insert(3, tile(3), 14).unwrap();
+        assert!(cache.get(2, 7).unwrap().is_none());
+        assert!(cache.get(1, 7).unwrap().is_some());
+        assert_eq!(cache.bytes, 14);
+        let held = cache.insert(4, Arc::from([0; 21]), 14).unwrap();
+        assert_eq!(held.len(), 21);
+        assert!(cache.get(4, 21).unwrap().is_none());
+        assert_eq!(cache.bytes, 14);
+    }
+
+    #[test]
+    fn positional_reads_share_a_file_without_moving_unix_cursor() {
+        let mut file = File::open(concat!(env!("CARGO_MANIFEST_DIR"), "/Cargo.toml")).unwrap();
+        let expected = std::fs::read(concat!(env!("CARGO_MANIFEST_DIR"), "/Cargo.toml")).unwrap();
+        #[cfg(unix)]
+        {
+            use std::io::Seek;
+            file.seek(io::SeekFrom::Start(23)).unwrap();
+        }
+        std::thread::scope(|scope| {
+            for offset in 0..16 {
+                let expected = &expected[offset..offset + 17];
+                let file = &file;
+                scope.spawn(move || {
+                    let mut bytes = [0; 17];
+                    read_at(file, &mut bytes, offset as u64).unwrap();
+                    assert_eq!(&bytes, expected);
+                });
+            }
+        });
+        #[cfg(unix)]
+        {
+            use std::io::Seek;
+            assert_eq!(file.stream_position().unwrap(), 23);
+        }
+        let mut past_end = [0; 2];
+        assert_eq!(
+            read_at(&file, &mut past_end, (expected.len() - 1) as u64)
+                .unwrap_err()
+                .kind(),
+            io::ErrorKind::UnexpectedEof
+        );
+    }
+
+    /// Run manually with BRISTLE_BENCH_ARCHIVE=/path/to/capture and
+    /// cargo test --release repeated_tile_decode -- --ignored --nocapture
+    #[test]
+    #[ignore = "requires a local relief tile archive directory"]
+    fn repeated_tile_decode() {
+        let folder = std::env::var_os("BRISTLE_BENCH_ARCHIVE").expect("archive directory");
+        let archive = Archive::open(Path::new(&folder)).unwrap();
+        let sample = &archive.manifest.frames[0];
+        let count = sample.tiles.len().min(100);
+        let decode = |slot: usize| {
+            let [_, _, w, h] = archive.manifest.regions[slot].samples;
+            archive.read_field(&archive.manifest.fields[sample.tiles[slot]], w * h * 7)
+        };
+        for slot in 0..count {
+            let bytes = archive.read_tile(slot, sample.tiles[slot]).unwrap();
+            assert_eq!(bytes.as_ref(), &decode(slot).unwrap());
+        }
+        let start = std::time::Instant::now();
+        for _ in 0..30 {
+            for slot in 0..count {
+                std::hint::black_box(decode(slot).unwrap());
+            }
+        }
+        let uncached = start.elapsed();
+        let start = std::time::Instant::now();
+        for _ in 0..30 {
+            for slot in 0..count {
+                std::hint::black_box(archive.read_tile(slot, sample.tiles[slot]).unwrap());
+            }
+        }
+        eprintln!(
+            "{count} tiles × 30, uncached positional decode {uncached:?}, warm cache {:?}",
+            start.elapsed()
+        );
+    }
 
     #[test]
     fn round_restored_height_once_on_the_native_grid() {
