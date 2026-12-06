@@ -174,8 +174,15 @@ test('UHD tile batches use bounded WebGL uploads and match a prepared full snaps
   assert.deepEqual(unchanged.calls, [])
   assert.ok(unchanged.image.equals(edge.image))
 
-  const broad = await batch('widely separated tiles', [paint.change([[4, 4, 0x429123, 160], [250, 183, 0x128476, 120]])])
-  expectUpload(broad.calls, [0, 0, width, height])
+  const scattered = await batch('widely separated tiles', [paint.change([[4, 4, 0x429123, 160], [250, 183, 0x128476, 120]])])
+  assert.equal(scattered.calls.filter(c => c === 'mipmap').length, 2)
+  const rects = scattered.calls.filter(c => c !== 'mipmap').map(c => c.rect)
+  assert.deepEqual(rects, Array.from({ length: 3 }, () => [[0, 0, 32, 32], [224, 160, 32, 31]]).flat())
+
+  const capped = await batch('five widely separated tiles exceed the batch limit', [paint.change(
+    [[2, 2], [98, 2], [194, 2], [2, 130], [194, 130]].map(([x, y]) => [x, y, 0xac1284, 420]),
+  )])
+  expectUpload(capped.calls, [0, 0, width, height])
   const epoch = 'replacement'
   const queued = paint.change([[100, 100, 0x158823, 310]])
   const fresh = paint.full(epoch)
