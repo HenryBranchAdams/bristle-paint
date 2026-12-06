@@ -27,7 +27,7 @@ export function heightTexture(w: number, h: number) {
 }
 
 export function writeReliefTexture(texture: DataTexture, surface: Surface, rect: Rect,
-  finish: Finish, reliefFraction?: number) {
+  finish: Finish, reliefFraction?: number, upload = true) {
   const [x, y, w, h] = rect
   const [, , stride] = surface.layout.capture
   const target = texture.image.data as Float32Array
@@ -45,7 +45,7 @@ export function writeReliefTexture(texture: DataTexture, surface: Surface, rect:
       target.set(heights.subarray(lo, lo + w), lo)
     }
   }
-  texture.needsUpdate = true
+  if (upload) texture.needsUpdate = true
 }
 
 export function installTextureRelief(material: MeshPhysicalMaterial) {
