@@ -129,8 +129,9 @@ inline void cast_oil_shadow(const float *height, int width, int height_px, uint8
             ray.offsets.push_back({ix, iy, dx * d - ix, dy * d - iy, d * pitch});
         }
     }
-    for (int row = y; row < y + h; ++row) {
-        for (int col = x; col < x + w; ++col, rgb += 3) {
+    render_rows(y, h, w, [&](int row) {
+        auto *pixel = rgb + 3 * size_t(row - y) * w;
+        for (int col = x; col < x + w; ++col, pixel += 3) {
             double blocked = 0;
             for (const auto &ray : rays) {
                 const double s = field.horizon(col, row, ray.offsets, bias, low_slope, high_slope);
@@ -144,7 +145,7 @@ inline void cast_oil_shadow(const float *height, int width, int height_px, uint8
             }
             if (blocked == 0) continue;
             const double gain = 1 - direct * blocked;
-            for (int k = 0; k < 3; ++k) rgb[k] = srgb.encode(srgb.decoded[rgb[k]] * gain);
+            for (int k = 0; k < 3; ++k) pixel[k] = srgb.encode(srgb.decoded[pixel[k]] * gain);
         }
-    }
+    });
 }
