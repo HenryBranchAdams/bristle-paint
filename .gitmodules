@@ -1,0 +1,4 @@
+[submodule "integrations/fframes-upstream"]
+	path = integrations/fframes-upstream
+	url = https://github.com/dmtrKovalenko/fframes.git
+	shallow = true
