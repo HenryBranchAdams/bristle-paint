@@ -75,6 +75,23 @@ class NativeSurface(unittest.TestCase):
             self.assertEqual((index, len(rgb), len(depth)), (2, 21, 28))
             self.assertEqual(apply(start, update), end)
 
+    def test_sparse_full_width_bands_preserve_tile_order_for_each_plane(self):
+        width, height = 97, 130
+        layout = Layout("engine", "kernel", "test", "epoch",
+                        (width, height), (0, 0, width, height), 50, 0)
+        start = Snapshot(layout, Stamp(0, 0, "0" * 64, 0),
+                         bytes(width * height * 3), bytes(width * height * 4))
+        rgb, depth = bytearray(start.rgb), bytearray(start.height)
+        # Separated vertical bands, with the final tile clipped on both axes.
+        rgb[(13 * width + 34) * 3] = 91
+        offset = ((height - 1) * width + width - 1) * 4
+        depth[offset:offset + 4] = struct.pack("<f", -3.25)
+        end = replace(start, stamp=replace(start.stamp, sequence=1),
+                      rgb=bytes(rgb), height=bytes(depth))
+        patch = decode(encode(make_update(start, end)))
+        self.assertEqual([tile[0] for tile in patch.tiles], [1, 19])
+        self.assertEqual(apply(start, patch), end)
+
     def test_ground_planes_persist_through_patch_and_change_at_full_frame(self):
         start, end = synthetic()
         plane = struct.pack("<f", -12.5) * (len(start.height) // 4)

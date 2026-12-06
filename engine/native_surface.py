@@ -173,17 +173,26 @@ def make_update(base, target):
         return target
     changed = []
     size = 0
-    for index in range(cols * rows):
-        region = _region(target.layout, index)
-        slices = [list(_rows(region, width, n)) for n in (3, 4)]
-        if all(old[span] == new[span]
-               for old, new, spans in zip((base.rgb, base.height), (target.rgb, target.height), slices)
-               for span in spans):
+    planes = ((base.rgb, target.rgb, 3), (base.height, target.height, 4))
+    for row in range(rows):
+        y0, y1 = row * TILE, min(height, (row + 1) * TILE)
+        # Unchanged full-width bands are common when editing a local passage.
+        # Check those in a few contiguous byte comparisons instead of slicing
+        # every row of every tile. Dirty bands still use exact tile comparison.
+        if all(old[y0 * width * n:y1 * width * n] == new[y0 * width * n:y1 * width * n]
+               for old, new, n in planes):
             continue
-        rgb, depth = (b"".join(field[span] for span in spans)
-                      for field, spans in zip((target.rgb, target.height), slices))
-        changed.append((index, rgb, depth))
-        size += len(rgb) + len(depth)
+        for index in range(row * cols, (row + 1) * cols):
+            region = _region(target.layout, index)
+            slices = [list(_rows(region, width, n)) for n in (3, 4)]
+            if all(old[span] == new[span]
+                   for (old, new, _), spans in zip(planes, slices)
+                   for span in spans):
+                continue
+            rgb, depth = (b"".join(new[span] for span in spans)
+                          for (_, new, _), spans in zip(planes, slices))
+            changed.append((index, rgb, depth))
+            size += len(rgb) + len(depth)
     delta = Update(target.layout, target.stamp, base.stamp.sequence, tuple(changed))
     if size + len(_header(delta)) >= 7 * width * height + len(_header(target)):
         return target
