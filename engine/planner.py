@@ -251,41 +251,39 @@ def tapered_stroke_poses(
 
 
 def _brush_stroke(eng, brush: str, poses: list[list[float]], color: str, amount: float,
-                  coat: float, *, carry: bool = False) -> None:
-    if not carry:
-        eng.apply({"op": "wipe", "brush": brush})
-    eng.apply({"op": "load", "brush": brush, "color": color, "amount": amount, "coat_fraction": coat})
+                  coat: float, *, topup: bool = False) -> None:
+    eng.apply({"op": "load", "brush": brush, "color": color, "amount": amount,
+               "coat_fraction": coat, "mode": "topup" if topup else "replace"})
     eng.apply({"op": "stroke", "brush": brush, "points": poses})
 
 
 def _knife_stroke(eng, tool: str, poses: list[list[float]], color: str, amount: float) -> None:
-    eng.apply({"op": "wipe", "tool": tool, "fraction": 1.0})
     eng.apply({"op": "load", "tool": tool, "color": color, "amount": amount})
     eng.apply({"op": "stroke", "tool": tool, "points": poses})
 
 
 @dataclass
 class _PaintRun:
-    """Keep a little wet color on the brush between nearby shades in one pass."""
+    """Use up to five strokes per dip. Compare with the last dip to limit drift."""
     brush: str
     is_knife: bool
     tolerance: float | None
-    previous: np.ndarray | None = None
-    carried: int = 0
+    loaded: np.ndarray | None = None
+    strokes: int = 0
 
     def apply(self, eng, target: np.ndarray, poses: list[list[float]], amount: float, coat: float) -> None:
-        color = _rgb_to_hex(target)
         if self.is_knife:
-            _knife_stroke(eng, self.brush, poses, color, amount)
+            _knife_stroke(eng, self.brush, poses, _rgb_to_hex(target), amount)
             return
-        carry = (self.tolerance is not None and self.previous is not None and self.carried < 4
-                 and float(np.linalg.norm(target - self.previous)) <= self.tolerance)
-        if carry:
-            amount = float(np.clip(amount * .72, .25, .92))
-            coat = float(np.clip(coat * 1.45, .08, .50))
-        _brush_stroke(eng, self.brush, poses, color, amount, coat, carry=carry)
-        self.carried = self.carried + 1 if carry else 0
-        self.previous = target
+        similar = (self.tolerance is not None and self.loaded is not None
+                   and float(np.linalg.norm(target - self.loaded)) <= self.tolerance)
+        if similar and self.strokes < 5:
+            eng.apply({"op": "stroke", "brush": self.brush, "points": poses})
+            self.strokes += 1
+        else:
+            _brush_stroke(eng, self.brush, poses, _rgb_to_hex(target), amount, coat, topup=similar)
+            self.loaded = target
+            self.strokes = 1
 
 
 def _current_albedo(eng, w: int, h: int) -> np.ndarray:
@@ -2649,7 +2647,7 @@ def specular_ribbon_pass(
     max_steps_half = max(4, int(round((max_len_px * 0.5) / max(1.0, step_px))))
     rng = np.random.default_rng(rng_seed)
     placed = 0
-    prev_col = None
+    run = _PaintRun(brush, False, 28.0)
 
     for idx in order:
         if placed >= max_strokes:
@@ -2721,7 +2719,6 @@ def specular_ribbon_pass(
             cur_cols = np.array([cur[int(py), int(px)] for px, py in path], dtype=np.float32)
             under_col = np.median(cur_cols, axis=0)
             target_col = np.array(mix_oil_subtractive(target_col, under_col, float(wet_knit_blend)), dtype=np.float32)
-        hex_col = _rgb_to_hex(target_col)
         eff_dur = max(68.0, arc_len * 3.6)
         smooth_path = _smooth_and_clamp_path(path, max_turn_rad=0.26, smooth_iters=2, min_chord_ratio=0.58)
         if smooth_path is None:
@@ -2731,11 +2728,7 @@ def specular_ribbon_pass(
             pose_path, duration_ms=eff_dur, p_peak=p_peak, p_end=0.13, taper_exp=1.30,
             ferrule_twist_deg=float(rng.uniform(-3.0, 3.0)),
         )
-        carry = prev_col is not None and float(np.linalg.norm(target_col - prev_col)) <= 28.0
-        charge = float(np.clip(amount * .78, .35, .94)) if carry else amount
-        fraction = float(np.clip(coat * 1.25, .06, .35)) if carry else coat
-        _brush_stroke(eng, brush, poses, hex_col, charge, fraction, carry=carry)
-        prev_col = target_col
+        run.apply(eng, target_col, poses, amount, coat)
         placed += 1
         if on_stroke:
             on_stroke(placed)

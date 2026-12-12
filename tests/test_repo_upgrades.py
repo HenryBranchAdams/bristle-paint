@@ -901,6 +901,30 @@ class RepoUpgradesTest(unittest.TestCase):
         print(f"\n[Iter69 Bench] Roughness DR: before={dr_before:.3f} -> after={dr_after:.3f} (glaze_max={glz_after.max():.1f} um)")
         self.assertGreater(dr_after, 0.25)
 
+    def test_wet_carry_transfers_the_first_load_to_the_next_stroke(self):
+        class TaggedBrush(Engine):
+            loads = 0
+
+            def apply(self, action, *args, **kwargs):
+                if action["op"] == "load":
+                    self.loads += 1
+                    action = dict(action, tracer=int(self.loads == 1))
+                return super().apply(action, *args, **kwargs)
+
+        ref = np.full((128, 128, 3), [180, 48, 22], dtype=np.float32)
+        edge, tx, ty = compute_edge_and_tangents(ref)
+        for carry, count, loads in ((False, 2, 2), (True, 2, 1), (True, 5, 1), (True, 6, 2)):
+            with self.subTest(carry=carry, count=count), TaggedBrush(_small_doc()) as eng:
+                placed = normalized_region_pass(
+                    eng, ref, edge, tx, ty, "chisel_8", np.ones(ref.shape[:2]),
+                    max_strokes=count, full_coverage=True, wet_carry=carry,
+                )
+                self.assertEqual(placed, count)
+                self.assertEqual(eng.loads, loads)
+                pigment = eng.stats()["tracer"]
+                self.assertEqual(pigment["last_deposited"] > 0, carry)
+                self.assertEqual(pigment["wiped"] == 0, carry)
+
     def test_wet_carry_and_focal_micro_detail_pass(self):
         """Verify wet_carry=True runs cleanly in normalized_region_pass/adaptive_residual_pass
         and focal_micro_detail_pass sharply cuts focal RMSE and improves focal_edge_coherence."""

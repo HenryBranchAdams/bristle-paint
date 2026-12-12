@@ -3,7 +3,7 @@
 Paint in oil, one gesture at a time. A journal saves the surface setup and
 each action. Open it again to keep painting, render a still or replay the marks.
 
-## Paint your first stroke
+## Paint two strokes from one load
 
 From a checkout with Python 3.10+ and a C++17 compiler, run this in a shell.
 The first run compiles the native engine.
@@ -12,12 +12,14 @@ The first run compiles the native engine.
 python3 paint.py serve work/first.sqlite --context --setup '{"canvas":{"width":336,"height":180},"brushes":{"flat":32}}' <<'PAINT'
 {"op":"load","id":"blue","color":"#164961"}
 {"op":"stroke","id":"arc","path":{"smooth":[[36,128],[116,58],[214,49],[300,112]],"duration_ms":420,"pressure":[[0,0],[0.32,0.8],[0.75,0.43],[1,0]]},"preview":false}
+{"op":"stroke","id":"return","path":{"smooth":[[254,139],[175,102],[94,118]],"duration_ms":240,"pressure":[[0,0],[0.4,0.5],[1,0]]},"preview":false}
 PAINT
 python3 paint.py render work/first.sqlite work/first.png
 ```
 
-Open `work/first.png`. The four points guide the curve. Pressure rises to
-0.8, then falls to zero as the brush lifts. To continue, run
+Open `work/first.png`. The second stroke uses blue left on the brush.
+To add paint without losing that color, load with `"mode":"topup"`.
+An ordinary load replaces it. To continue, run
 `python3 paint.py serve work/first.sqlite` and send one JSON object per line.
 Give each new edit a fresh `id`. Repeating the same request is safe.
 Use `{"op":"observe"}` to see the current paint and `{"op":"quit"}` to finish.
