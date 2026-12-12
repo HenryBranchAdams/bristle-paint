@@ -1,14 +1,26 @@
-"""Automated pre-export quality gate and RSI quantitative benchmark suite for Bristle Paint.
-
-Catches robotic scanlines / synthetic water ladder rungs (via 2D FFT anisotropy),
-starved semantic regions or exposed bare-ground gaps, and faint/invisible underdrawings,
-and computes quantitative RSI regression metrics (value-structure correlation, focal
-edge coherence, fat-over-lean impasto ratio, gloss/matte roughness range, breather-gap %).
-"""
+"""Measurements for controlled comparisons. None of these establishes artistic quality."""
 from __future__ import annotations
+
+from pathlib import Path
 
 import numpy as np
 from scipy.ndimage import gaussian_filter, sobel
+
+
+def _field(value: np.ndarray, shape: tuple[int, ...], name: str) -> np.ndarray:
+    field = np.asarray(value, dtype=np.float32)
+    if field.shape != shape or not field.size or not np.isfinite(field).all():
+        raise ValueError(f"{name} needs finite samples of shape {shape}")
+    return field
+
+
+def _repeats(rows: np.ndarray, selected: np.ndarray) -> bool:
+    # A lone edge is directional too. Look for at least three cycles in
+    # the changes between adjacent rows, ignoring edges of the mask.
+    delta = np.diff(rows, axis=0) * (selected[1:] & selected[:-1])
+    profile = delta.mean(axis=1)
+    power = abs(np.fft.rfft(profile * np.hanning(len(profile)))) ** 2
+    return bool(power[3:].max(initial=0) > .25 * power.sum())
 
 
 def check_scanline_periodicity(
@@ -17,24 +29,19 @@ def check_scanline_periodicity(
     ratio_threshold: float = 22.0,
 ) -> dict:
     """Detect periodic horizontal or vertical scanline / ladder-rung banding via 2D FFT."""
-    arr = np.asarray(img_rgb, dtype=np.float32)
+    h, w = img_rgb.shape[:2]
+    arr = _field(img_rgb, (h, w, 3), "image")
     lum = 0.299 * arr[..., 0] + 0.587 * arr[..., 1] + 0.114 * arr[..., 2]
-    if mask is not None:
-        m = np.asarray(mask, dtype=np.float32) > 0.35
-        ys, xs = np.where(m)
-        if len(xs) < 64:
-            return {"passed": True, "horiz_ratio": 1.0, "vert_ratio": 1.0, "note": "mask too small"}
-        y0, y1 = int(ys.min()), int(ys.max()) + 1
-        x0, x1 = int(xs.min()), int(xs.max()) + 1
-        patch = lum[y0:y1, x0:x1]
-    else:
-        patch = lum
-
+    selected = np.ones((h, w), bool) if mask is None else _field(mask, (h, w), "mask") > .35
+    ys = np.flatnonzero(selected.any(axis=1))
+    xs = np.flatnonzero(selected.any(axis=0))
+    if selected.sum() < 64 or np.ptp(ys) < 31 or np.ptp(xs) < 31:
+        return {"passed": None, "note": "insufficient area to measure repetition"}
+    box = np.s_[ys[0]:ys[-1]+1, xs[0]:xs[-1]+1]
+    selected = selected[box]
+    patch = lum[box]
     ph, pw = patch.shape
-    if ph < 32 or pw < 32:
-        return {"passed": True, "horiz_ratio": 1.0, "vert_ratio": 1.0, "note": "patch too small"}
-
-    patch = patch - float(patch.mean())
+    patch = np.where(selected, patch - patch[selected].mean(), 0.)
     wy = np.hanning(ph).astype(np.float32)
     wx = np.hanning(pw).astype(np.float32)
     win = patch * (wy[:, None] * wx[None, :])
@@ -42,7 +49,7 @@ def check_scanline_periodicity(
     spec = np.abs(np.fft.fftshift(np.fft.fft2(win))) ** 2
     fy = np.fft.fftshift(np.fft.fftfreq(ph))
     fx = np.fft.fftshift(np.fft.fftfreq(pw))
-    fyy, fxx = np.meshgrid(fy, fx, indexing="ij")
+    fyy, fxx = fy[:, None], fx[None, :]
     fr = np.hypot(fxx, fyy)
 
     band = (fr >= 0.025) & (fr <= 0.25)
@@ -53,7 +60,8 @@ def check_scanline_periodicity(
     diag_mean = float(spec[diag_band].mean()) + 1e-6
     horiz_ratio = float(spec[horiz_band].mean() / diag_mean) if horiz_band.any() else 1.0
     vert_ratio = float(spec[vert_band].mean() / diag_mean) if vert_band.any() else 1.0
-    passed = (horiz_ratio < ratio_threshold) and (vert_ratio < ratio_threshold)
+    passed = not ((horiz_ratio >= ratio_threshold and _repeats(patch, selected))
+                  or (vert_ratio >= ratio_threshold and _repeats(patch.T, selected.T)))
     return {
         "passed": passed,
         "horiz_ratio": round(horiz_ratio, 3),
@@ -71,17 +79,20 @@ def check_region_coverage(
     max_rmse: float = 30.0,
 ) -> dict:
     """Audit per-region RMSE and bare-panel percentage to catch starved hero zones."""
-    alb = np.asarray(albedo_u8, dtype=np.float32)
-    ref = np.asarray(ref_rgb, dtype=np.float32)
-    dep = np.asarray(depth_um, dtype=np.float32)
+    h, w = albedo_u8.shape[:2]
+    alb = _field(albedo_u8, (h, w, 3), "paint")
+    ref = _field(ref_rgb, alb.shape, "reference")
+    dep = _field(depth_um, (h, w), "depth")
     sq_err = np.mean((alb - ref) ** 2, axis=-1)
 
     report = {}
-    warnings = []
+    warnings = [] if regions else ["no regions supplied"]
     for name, mask in regions.items():
-        m = np.asarray(mask, dtype=np.float32) > 0.35
+        m = _field(mask, dep.shape, name) > 0.35
         n_pix = int(m.sum())
         if n_pix == 0:
+            report[name] = {"pixels": 0, "passed": False}
+            warnings.append(f"region '{name}' is empty")
             continue
         rmse = float(np.sqrt(sq_err[m].mean()))
         bare_pct = float(100.0 * np.mean(dep[m] < 1.0))
@@ -131,10 +142,11 @@ def benchmark_painting(
     roughness: np.ndarray | None = None,
     glaze_um: np.ndarray | None = None,
 ) -> dict:
-    """Quantitative RSI regression benchmark measuring painterly quality metrics."""
-    alb = np.asarray(albedo_u8, dtype=np.float32)
-    ref = np.asarray(ref_rgb, dtype=np.float32)
-    dep = np.asarray(depth_um, dtype=np.float32)
+    """Compare color, structure and paint thickness to a particular reference."""
+    h, w = albedo_u8.shape[:2]
+    alb = _field(albedo_u8, (h, w, 3), "paint")
+    ref = _field(ref_rgb, alb.shape, "reference")
+    dep = _field(depth_um, (h, w), "depth")
 
     global_rmse = float(np.sqrt(np.mean((alb - ref) ** 2)))
 
@@ -144,43 +156,46 @@ def benchmark_painting(
     # 1. Low-frequency value-structure Pearson correlation (big light/shadow architecture)
     la_lf = gaussian_filter(lum_a, sigma=6.0).ravel()
     lr_lf = gaussian_filter(lum_r, sigma=6.0).ravel()
+    value_corr = None
     if float(la_lf.std()) > 1e-4 and float(lr_lf.std()) > 1e-4:
-        value_corr = float(np.corrcoef(la_lf, lr_lf)[0, 1])
-    else:
-        value_corr = 1.0
+        value_corr = round(float(np.corrcoef(la_lf, lr_lf)[0, 1]), 4)
 
     # 2. High-frequency focal edge coherence (gradient vector cosine alignment on reference edges)
-    gxa = sobel(gaussian_filter(lum_a, 1.0), axis=1) / 8.0
-    gya = sobel(gaussian_filter(lum_a, 1.0), axis=0) / 8.0
-    gxr = sobel(gaussian_filter(lum_r, 1.0), axis=1) / 8.0
-    gyr = sobel(gaussian_filter(lum_r, 1.0), axis=0) / 8.0
+    def gradients(lum: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+        smooth = gaussian_filter(lum, 1.0)
+        return sobel(smooth, axis=1) / 8.0, sobel(smooth, axis=0) / 8.0
+
+    gxa, gya = gradients(lum_a)
+    gxr, gyr = gradients(lum_r)
     mag_r = np.hypot(gxr, gyr)
     mag_a = np.hypot(gxa, gya)
-    fm = (np.asarray(focal_mask, dtype=np.float32) > 0.35) if focal_mask is not None else np.ones_like(mag_r, dtype=bool)
-    edge_thr = float(np.percentile(mag_r[fm], 80)) if fm.any() else 5.0
+    fm = (_field(focal_mask, dep.shape, "focal mask") > 0.35) if focal_mask is not None else np.ones_like(mag_r, dtype=bool)
+    if not fm.any():
+        raise ValueError("focal mask is empty")
+    edge_thr = float(np.percentile(mag_r[fm], 80))
     em = fm & (mag_r >= max(edge_thr, 2.0))
     if em.any():
         cos_align = (gxa[em] * gxr[em] + gya[em] * gyr[em]) / (mag_a[em] * mag_r[em] + 1e-5)
-        edge_coherence = float(np.clip(cos_align.mean(), -1.0, 1.0))
+        edge_coherence = round(float(np.clip(cos_align.mean(), -1.0, 1.0)), 4)
     else:
-        edge_coherence = 0.0
+        edge_coherence = None
 
-    # 3. Impasto relief distribution & fat-over-lean ratio (highlights vs shadows)
+    # Compare film thickness in light and dark regions. This cannot measure oil content.
     p50_um, p90_um, p99_um = [float(x) for x in np.percentile(dep, [50, 90, 99])]
-    max_um = float(dep.max())
-    hi_mask = lum_r >= float(np.percentile(lum_r, 75))
-    lo_mask = lum_r <= float(np.percentile(lum_r, 25))
-    fat_over_lean = float(dep[hi_mask].mean() / max(1.0, float(dep[lo_mask].mean()))) if (hi_mask.any() and lo_mask.any()) else 1.0
-
-    # 4. Hero focal breather-gap percentage (thin/bare film < 18 um inside focal mask)
-    breather_gap_pct = float(100.0 * np.mean(dep[fm] < 18.0)) if fm.any() else 0.0
+    max_um = float(np.max(dep))
+    dark, light = np.percentile(lum_r, [25, 75])
+    shadow_depth = float(dep[lum_r <= dark].mean())
+    depth_ratio = None
+    if light > dark and shadow_depth > 0:
+        depth_ratio = round(float(dep[lum_r >= light].mean()) / shadow_depth, 2)
+    breather_gap_pct = float(100.0 * np.mean(dep[fm] < 18.0))
 
     # 5. Gloss-vs-matte micro-roughness dynamic range
     rgh_stats = {}
     if roughness is not None:
-        r_arr = np.asarray(roughness, dtype=np.float32)
+        r_arr = _field(roughness, dep.shape, "roughness")
         if glaze_um is not None:
-            g_arr = np.maximum(0.0, np.asarray(glaze_um, dtype=np.float32))
+            g_arr = np.maximum(0.0, _field(glaze_um, dep.shape, "glaze"))
             g_blend = 1.0 - np.exp(-g_arr / 18.0)
             r_arr = np.clip(r_arr * (1.0 - g_blend) + 0.05 * g_blend, 0.05, 0.55)
         p10_r, p50_r, p90_r = [float(x) for x in np.percentile(r_arr, [10, 50, 90])]
@@ -193,15 +208,15 @@ def benchmark_painting(
 
     return {
         "global_rmse": round(global_rmse, 2),
-        "value_structure_corr": round(value_corr, 4),
-        "focal_edge_coherence": round(edge_coherence, 4),
+        "value_structure_corr": value_corr,
+        "focal_edge_coherence": edge_coherence,
         "focal_breather_gap_pct": round(breather_gap_pct, 2),
         "impasto_um": {
             "p50": round(p50_um, 1),
             "p90": round(p90_um, 1),
             "p99": round(p99_um, 1),
             "max": round(max_um, 1),
-            "fat_over_lean_ratio": round(fat_over_lean, 2),
+            "highlight_to_shadow_depth_ratio": depth_ratio,
         },
         "roughness": rgh_stats,
     }
@@ -218,21 +233,23 @@ def audit_painting(
     roughness: np.ndarray | None = None,
     glaze_um: np.ndarray | None = None,
 ) -> dict:
-    """Run all automated quality gates and quantitative RSI benchmarks."""
+    """Check a reference-matching study for coverage, contrast and repetition."""
     scanline = check_scanline_periodicity(albedo_u8, mask=backdrop_mask)
     coverage = check_region_coverage(albedo_u8, depth_um, ref_rgb, regions)
     sketch = (
         check_sketch_legibility(sketch_pair[0], sketch_pair[1])
         if sketch_pair is not None
-        else {"passed": True, "skipped": True}
+        else {"passed": None, "skipped": True}
     )
     bench = benchmark_painting(albedo_u8, depth_um, ref_rgb, focal_mask=focal_mask, roughness=roughness, glaze_um=glaze_um)
     warnings = list(coverage["warnings"])
-    if not scanline["passed"]:
+    if scanline["passed"] is None:
+        warnings.append(scanline["note"])
+    elif not scanline["passed"]:
         warnings.append(
             f"periodic banding detected (horiz={scanline['horiz_ratio']}, vert={scanline['vert_ratio']})"
         )
-    if not sketch["passed"]:
+    if sketch["passed"] is False:
         warnings.append(
             f"Act 1 sketch too faint (changed={sketch.get('changed_pct')}%, p95_delta={sketch.get('p95_delta')})"
         )
@@ -251,104 +268,94 @@ def audit_replay_video(
     contact_sheet_path: str | Path | None = None,
     n_sheet_frames: int = 20,
 ) -> dict:
-    """Quantitative & visual replay quality audit using ffprobe/ffmpeg.
-
-    Checks the 5 core replay failure modes:
-      1. Stuttering / duplicate-frame slideshow (`unique_frame_ratio` in active painting window)
-      2. Dead air / frozen late acts (`dead_air_ratio` across evenly sampled painting intervals)
-      3. Violent un-crossfaded hard-cut teleports (`max_adjacent_frame_jump` at 15fps probe)
-      4. Container spec compliance (duration, resolution, fps, strictly silent)
-      5. Optional 20-frame contact sheet export for mandatory visual inspection.
-    """
+    """Check motion throughout a decoded clip. Sound and framing are creative choices."""
     import json
     import subprocess
-    from pathlib import Path
+    from fractions import Fraction
     from PIL import Image
 
-    mp4_path = Path(mp4_path)
-    probe = subprocess.run(
-        [
-            "ffprobe", "-v", "error", "-print_format", "json",
-            "-show_streams", "-show_format", str(mp4_path),
-        ],
-        capture_output=True, text=True, check=True,
-    )
-    info = json.loads(probe.stdout)
+    if contact_sheet_path is not None and n_sheet_frames < 1:
+        raise ValueError("a contact sheet needs at least one frame")
+    probe = subprocess.check_output([
+        "ffprobe", "-v", "error", "-of", "json", "-show_streams", "-show_format", str(mp4_path),
+    ])
+    info = json.loads(probe)
     streams = info.get("streams", [])
-    v_stream = next((s for s in streams if s.get("codec_type") == "video"), None)
-    a_stream = next((s for s in streams if s.get("codec_type") == "audio"), None)
-    if v_stream is None:
-        raise RuntimeError(f"No video stream in {mp4_path}")
+    video = next((s for s in streams if s.get("codec_type") == "video"), None)
+    if video is None:
+        raise ValueError(f"No video stream in {mp4_path}")
+    width, height = int(video["width"]), int(video["height"])
+    rate = video.get("avg_frame_rate")
+    fps = float(Fraction(rate if rate and rate != "0/0" else video["r_frame_rate"]))
+    duration = float(video.get("duration", info.get("format", {}).get("duration", 0)))
+    scale = min(1., 320 / max(width, height))
+    w, h = max(1, round(width * scale)), max(1, round(height * scale))
+    sheet = None
+    if contact_sheet_path is not None:
+        count = max(1, int(video.get("nb_frames", round(fps * duration))))
+        samples = min(count, n_sheet_frames)
+        positions = np.linspace(0, count - 1, samples).round().astype(int)
+        cols = min(5, samples)
+        sheet = Image.new("RGB", (cols * w, ((samples + cols - 1) // cols) * h))
+        cell = 0
 
-    width = int(v_stream["width"])
-    height = int(v_stream["height"])
-    num, den = (int(x) for x in v_stream.get("r_frame_rate", "60/1").split("/"))
-    fps = round(num / max(1, den), 2)
-    duration = float(info.get("format", {}).get("duration", v_stream.get("duration", 0.0)))
-    has_audio = a_stream is not None
+    # Preserve the encoded cadence. Resampling to 30 fps manufactures duplicates
+    # for slow clips and hides dropped frames in fast ones.
+    cmd = ["ffmpeg", "-v", "error", "-i", str(mp4_path), "-map", "0:v:0",
+           "-vf", f"scale={w}:{h}:flags=bilinear", "-fps_mode", "passthrough",
+           "-f", "rawvideo", "-pix_fmt", "rgb24", "-"]
+    previous = anchor = None
+    half_second = max(1, round(fps / 2))
+    # A few bristles can move clearly while the canvas-wide mean barely changes.
+    # Count a local signal only when several pixels move beyond codec noise.
+    def change(a: np.ndarray, b: np.ndarray) -> tuple[float, bool]:
+        delta = np.abs(a - b)
+        return float(delta.mean()), bool(np.count_nonzero(delta > 12) >= 12)
 
-    # Decode low-res 180x320 stream at 30 fps for fast motion/fluidity audit
-    pw, ph = 180, 320
-    raw = subprocess.run(
-        [
-            "ffmpeg", "-v", "error", "-i", str(mp4_path),
-            "-vf", f"fps=30,scale={pw}:{ph}:flags=bilinear",
-            "-f", "rawvideo", "-pix_fmt", "rgb24", "-",
-        ],
-        capture_output=True, check=True,
-    ).stdout
-    n_frames = len(raw) // (pw * ph * 3)
-    frames = np.frombuffer(raw[: n_frames * pw * ph * 3], dtype=np.uint8).reshape((n_frames, ph, pw, 3))
-
-    # Measure unique-frame fluidity in active painting body (skip first 1.5s hook & last 2.0s hold)
-    i0 = min(n_frames - 2, int(1.8 * 30))
-    i1 = max(i0 + 2, n_frames - int(2.5 * 30))
-    diffs = np.mean(np.abs(frames[i0 + 1 : i1].astype(np.float32) - frames[i0 : i1 - 1].astype(np.float32)), axis=(1, 2, 3))
-    unique_ratio = float(np.mean(diffs > 0.12)) if len(diffs) > 0 else 0.0
-    max_jump = float(np.max(diffs)) if len(diffs) > 0 else 0.0
-    p95_step = float(np.percentile(diffs, 95)) if len(diffs) > 0 else 0.0
-
-    # Measure dead air across 0.5s intervals in active painting acts
-    step_half = 15  # 0.5s at 30 fps
-    coarse = frames[i0:i1:step_half]
-    if len(coarse) >= 2:
-        c_diffs = np.mean(np.abs(coarse[1:].astype(np.float32) - coarse[:-1].astype(np.float32)), axis=(1, 2, 3))
-        dead_air_ratio = float(np.mean(c_diffs < 0.45))
-    else:
-        dead_air_ratio = 0.0
-
-    # Optional 20-frame visual contact sheet (5 cols x 4 rows)
-    if contact_sheet_path is not None and n_frames >= 4:
-        idxs = np.linspace(0, n_frames - 1, n_sheet_frames).round().astype(int)
-        cols = 5
-        rows = (n_sheet_frames + cols - 1) // cols
-        sheet = Image.new("RGB", (cols * pw, rows * ph), (12, 12, 14))
-        for k, fi in enumerate(idxs):
-            r, c = divmod(k, cols)
-            sheet.paste(Image.fromarray(frames[fi]), (c * pw, r * ph))
+    steps, coarse = [], []
+    n = 0
+    with subprocess.Popen(cmd, stdout=subprocess.PIPE) as proc:
+        assert proc.stdout is not None
+        while raw := proc.stdout.read(h * w * 3):
+            frame = np.frombuffer(raw, np.uint8).astype(np.int16)
+            if previous is not None:
+                steps.append(change(frame, previous))
+            if n % half_second == 0:
+                if anchor is not None:
+                    coarse.append(change(frame, anchor))
+                anchor = frame
+            if sheet is not None and cell < len(positions) and n == positions[cell]:
+                row, col = divmod(cell, cols)
+                sheet.paste(Image.frombytes("RGB", (w, h), raw), (col * w, row * h))
+                cell += 1
+            previous = frame
+            n += 1
+    if proc.returncode:
+        raise subprocess.CalledProcessError(proc.returncode, cmd)
+    if n == 0:
+        raise ValueError("no video frames decoded")
+    if sheet is not None and contact_sheet_path is not None:
         Path(contact_sheet_path).parent.mkdir(parents=True, exist_ok=True)
         sheet.save(contact_sheet_path)
 
+    diffs = [mean for mean, _ in steps]
+    unique_ratio = sum(mean > .12 or local for mean, local in steps) / max(1, len(steps))
+    dead_air_ratio = sum(mean < .45 and not local for mean, local in coarse) / max(1, len(coarse))
+    max_jump = max(diffs, default=0.)
     warnings = []
-    if has_audio:
-        warnings.append("Video contains an audio track (must be strictly silent)")
-    if unique_ratio < 0.72:
-        warnings.append(f"Stuttering slideshow detected (unique_frame_ratio={unique_ratio:.2f} < 0.72)")
-    if dead_air_ratio > 0.35:
-        warnings.append(f"Excessive dead air in painting acts (dead_air_ratio={dead_air_ratio:.2f} > 0.35)")
-    if max_jump > 38.0:
-        warnings.append(f"Harsh un-crossfaded visual jump detected (max_frame_jump={max_jump:.1f} > 38.0)")
-
+    if unique_ratio < .72:
+        warnings.append(f"Only {unique_ratio:.0%} of adjacent frames visibly change")
+    if dead_air_ratio > .35:
+        warnings.append(f"Little change across {dead_air_ratio:.0%} of half-second intervals")
+    if max_jump > 38:
+        warnings.append(f"Large change between adjacent frames ({max_jump:.1f} out of 255)")
     return {
-        "passed": len(warnings) == 0,
-        "warnings": warnings,
-        "width": width,
-        "height": height,
-        "fps": fps,
+        "passed": not warnings, "warnings": warnings,
+        "width": width, "height": height, "fps": round(fps, 2), "frames_checked": n,
         "duration_sec": round(duration, 2),
-        "has_audio": has_audio,
+        "has_audio": any(s.get("codec_type") == "audio" for s in streams),
         "unique_frame_ratio": round(unique_ratio, 3),
         "dead_air_ratio": round(dead_air_ratio, 3),
         "max_frame_jump": round(max_jump, 2),
-        "p95_frame_step": round(p95_step, 2),
+        "p95_frame_step": round(float(np.percentile(diffs, 95)), 2) if diffs else 0.,
     }

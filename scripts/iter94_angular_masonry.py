@@ -3,9 +3,9 @@
 from __future__ import annotations
 
 import argparse
-from pathlib import Path
 
-from iter93_architectural_beacon import ROOT, paint
+from study import ROOT
+from seascape import paint_storm
 
 
 if __name__ == "__main__":
@@ -15,7 +15,7 @@ if __name__ == "__main__":
     args = parser.parse_args()
     modes = ("rounded", "faceted") if args.mode == "both" else (args.mode,)
     for selected in modes:
-        paint(
+        paint_storm(
             args.width, "architectural",
             ROOT / "work" / "iter94-masonry" / str(args.width) / selected,
             crisp_masonry=selected == "faceted", iteration=94,

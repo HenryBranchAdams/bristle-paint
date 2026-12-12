@@ -7,10 +7,11 @@ from time import perf_counter
 import numpy as np
 from PIL import Image
 
-from iter93_architectural_beacon import (
-    Engine, GGXPanelRelighter, PlannerResolution, ROOT, breaking_water_pass,
-    check_scanline_periodicity, make_document, paint, rgb_from_engine,
-)
+from study import ROOT, albedo_rgb, crop_box, panel
+from seascape import breaking_water_pass, paint_storm
+from diagnostics import check_scanline_periodicity
+from oil_optics import GGXPanelRelighter
+from planner import PlannerResolution
 
 
 def headland(eng, s):
@@ -115,7 +116,7 @@ def render(width):
     out = ROOT / "work/iter96" / str(width)
     out.mkdir(parents=True, exist_ok=True)
     start = perf_counter()
-    with Engine(make_document(width, h, res)) as eng:
+    with panel(res) as eng:
         headland(eng, s)
         metrics = {"block_in_s": perf_counter()-start}
         for arm in ("control", "surge"):
@@ -130,7 +131,7 @@ def render(width):
                         impact_left=x > 300,
                     )
                 metrics.update(contact_s=perf_counter()-start, operations=strokes)
-            rgb = rgb_from_engine(eng, width, h)
+            rgb = albedo_rgb(eng)
             depth = np.asarray(eng.surface("free_surface_um"), np.float32).reshape(h, width)
             hero = GGXPanelRelighter(rgb, depth, 170.).render(132., 31.)
             image = Image.fromarray(hero)
@@ -138,7 +139,7 @@ def render(width):
             image.resize((540, 960), Image.Resampling.LANCZOS).save(out / f"{arm}-preview.png")
             for name, box in [("sky", (150, 42, 305, 166)), ("foot", (14, 650, 209, 835)),
                               ("sun", (220, 350, 405, 555))]:
-                image.crop(tuple(round(v*s) for v in box)).save(out / f"{arm}-{name}.png")
+                image.crop(crop_box(box, s)).save(out / f"{arm}-{name}.png")
             # Follow both original, straight rock cutoffs. Compare the two
             # strips just above and below each edge, avoiding the corners.
             jumps = []
@@ -169,7 +170,7 @@ if __name__ == "__main__":
     parser.add_argument("--storm", action="store_true", help="apply to the Iter 95 control")
     args = parser.parse_args()
     if args.storm:
-        paint(args.width, "architectural", ROOT / "work/iter96" / str(args.width) / "storm",
+        paint_storm(args.width, "architectural", ROOT / "work/iter96" / str(args.width) / "storm",
               polygonal_facets=True, breaking_water=True, iteration=96, title="Storm transfer")
     else:
         render(args.width)

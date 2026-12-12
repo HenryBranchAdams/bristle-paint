@@ -7,10 +7,11 @@ from time import perf_counter
 import numpy as np
 from PIL import Image
 
-from iter93_architectural_beacon import (
-    Engine, GGXPanelRelighter, PlannerResolution, ROOT, breaking_water_pass,
-    check_scanline_periodicity, make_document, paint, rgb_from_engine,
-)
+from study import ROOT, albedo_rgb, crop_box, panel
+from seascape import breaking_water_pass, paint_storm
+from diagnostics import check_scanline_periodicity
+from oil_optics import GGXPanelRelighter
+from planner import PlannerResolution
 
 
 def paint_cliff(eng, s):
@@ -102,7 +103,7 @@ def paint_cliff(eng, s):
         u = (np.sqrt(51**2+4*363*(y-265))-51)/(2*363)
         d = crust.uniform(-1, 1)
         x = 295-129*u+50*u*u+d*(14+34*u)
-        for j in range(crust.integers(3, 9)):
+        for _ in range(crust.integers(3, 9)):
             w = crust.uniform(2, 13)
             dx = crust.uniform(-1, 1)*w
             color = crust.choice(["#8a1b0c", "#c72804", "#ff5805"] if abs(d)>.59 else
@@ -161,7 +162,7 @@ def render(width, slope):
     out.mkdir(parents=True, exist_ok=True)
     arm = "control" if slope is None else "current"
     start = perf_counter()
-    with Engine(make_document(width, h, res)) as eng:
+    with panel(res) as eng:
         paint_cliff(eng, s)
         before = perf_counter()
         count = breaking_water_pass(
@@ -170,7 +171,7 @@ def render(width, slope):
             water_color="#362234", foam_color="#ffcb59", rng_seed=977, reflection_slope=slope,
         )
         end = perf_counter()
-        rgb = rgb_from_engine(eng, width, h)
+        rgb = albedo_rgb(eng)
         depth = np.asarray(eng.surface("free_surface_um")).reshape(h, width)
         hero = GGXPanelRelighter(rgb, depth, 170.).render(132., 31.)
     image = Image.fromarray(hero)
@@ -178,7 +179,7 @@ def render(width, slope):
     image.resize((540, 960), Image.Resampling.LANCZOS).save(out / f"{arm}-preview.png")
     for name, box in [("sky", (40, 54, 168, 165)), ("fall", (150, 325, 315, 510)),
                       ("sea", (120, 662, 310, 834))]:
-        image.crop(tuple(round(v*s) for v in box)).save(out / f"{arm}-{name}.png")
+        image.crop(crop_box(box, s)).save(out / f"{arm}-{name}.png")
     band = hero[round(670*s):round(858*s), round(128*s):round(319*s)].astype(float)
     metrics = dict(block_s=before-start, water_s=end-before, operations=count,
                    warmth=float(np.mean(band[..., 0]-band[..., 2])),
@@ -196,14 +197,14 @@ if __name__ == "__main__":
     args = parser.parse_args()
     if args.storm:
         out = ROOT / "work/iter97" / str(args.width) / "storm"
-        paint(args.width, "architectural", out,
+        paint_storm(args.width, "architectural", out,
               polygonal_facets=True, breaking_water=True, reflection_slope=-.25,
               iteration=97, title="Storm transfer")
         # Run Iteration 96 with --storm first for the matched control.
         for version in ("iter96", "iter97"):
             path = ROOT / "work" / version / str(args.width) / "storm/painting.png"
             if path.exists():
-                box = tuple(round(v*args.width/2160) for v in (1560, 3450, 2000, 3800))
+                box = crop_box((1560, 3450, 2000, 3800), args.width/2160)
                 with Image.open(path) as frame:
                     print(version, edge_metrics(np.asarray(frame.crop(box)), -.25))
     else:

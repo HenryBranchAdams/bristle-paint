@@ -6,26 +6,15 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
-import sys
 from time import perf_counter
 
 import numpy as np
-from PIL import Image, ImageDraw
-from scipy.ndimage import distance_transform_edt, sobel
+from scipy.ndimage import sobel
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "engine"))
-sys.path.insert(0, str(ROOT / "scripts"))
-
+from study import ROOT, albedo_rgb, panel, save_crop
+from seascape import constant_foam, crest, crest_path, crest_reference, sea, save_painting, tapered_foam
+from planner import PlannerResolution
 from diagnostics import check_scanline_periodicity
-from engine import Engine
-from oil_optics import GGXPanelRelighter
-from planner import PlannerResolution, connected_ribbon_fill_pass, curvature_tapered_foam_pass
-from iter89_breaker import foam as constant_foam
-from iter89_breaker import lip, make_document, rgb_from_engine, save_crop, sea
-
-
-FOAM_COLORS = ("#4e9293", "#80b9ae", "#bddecb", "#fff1c8", "#ffe7ba")
 
 
 def add_flare_and_rock(eng, scale: float) -> int:
@@ -85,43 +74,20 @@ def paint(width: int, mode: str, out: Path) -> dict:
     height = width * 16 // 9
     res = PlannerResolution(width, height)
     scale = res.scale
-    path = np.column_stack(lip(np.linspace(0.0, 1.0, 500))) * scale
-    line = Image.new("L", (width, height))
-    ImageDraw.Draw(line).line(list(map(tuple, path)), fill=1, width=1)
-    distance = distance_transform_edt(np.asarray(line) == 0) / scale
-    mask = distance < 19.0
+    path, distance = crest_path(res)
     started = perf_counter()
-    with Engine(make_document(width, height, res)) as eng:
+    with panel(res) as eng:
         sea(eng, scale)
-        underpaint = rgb_from_engine(eng, width, height)
-        ref = underpaint.astype(np.float32)
-        ref[mask] = np.array([225.0, 234.0, 207.0]) - distance[mask, None] * [5.0, 3.0, 2.0]
-        connected_ribbon_fill_pass(
-            eng, ref, "chisel_8", mask, brush_width_px=res.px(8.0), step_px=res.px(2.0),
-            min_len_px=res.px(28.0), min_elongation=1.15, edge_clearance=0.50,
-            lane_spacing=0.35, trace_curve=True,
-        )
+        crest(eng, res, *crest_reference(albedo_rgb(eng), distance))
         foam_started = perf_counter()
-        if mode == "constant":
-            constant_foam(eng, scale)
-            foam_count = 540
-        else:
-            foam_count = curvature_tapered_foam_pass(
-                eng, path, FOAM_COLORS, n_strokes=540,
-                width_px=res.px(9.0), length_px=res.px(22.0),
-                depth_um=115.0, opacity=0.81, tip_fraction=0.20,
-                curvature_gain=0.62, normal_jitter_px=res.px(13.0), rng_seed=891,
-            )
+        foam_count = constant_foam(eng, scale) if mode == "constant" else tapered_foam(eng, res, path)
         foam_seconds = perf_counter() - foam_started
         flare_count = add_flare_and_rock(eng, scale)
-        rgb = rgb_from_engine(eng, width, height)
+        rgb = albedo_rgb(eng)
         depth = np.asarray(eng.surface("free_surface_um"), dtype=np.float32).reshape(height, width)
     paint_seconds = perf_counter() - started
 
-    hero = GGXPanelRelighter(rgb, depth, 170.0).render(132.0, 31.0)
-    out.mkdir(parents=True, exist_ok=True)
-    Image.fromarray(hero).save(out / "painting.png")
-    Image.fromarray(hero).resize((540, 960), Image.Resampling.LANCZOS).save(out / "preview.png")
+    hero = save_painting(rgb, depth, out)
     save_crop(hero, out / "foam_tip.png", (0.24, 0.43, 0.52, 0.60))
     save_crop(hero, out / "flare.png", (0.39, 0.57, 0.65, 0.78))
     save_crop(hero, out / "sky.png", (0.05, 0.14, 0.33, 0.27))

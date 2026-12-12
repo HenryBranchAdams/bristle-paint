@@ -8,21 +8,16 @@ operation fixed.
 from __future__ import annotations
 
 import argparse
-from base64 import b64encode
 import json
 from pathlib import Path
-import sys
 import time
 
 import numpy as np
 from PIL import Image
 from scipy.ndimage import sobel
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "engine"))
-
-from diagnostics import audit_painting, benchmark_painting
-from engine import Engine
+from study import ROOT, albedo_rgb, panel, save_crop, segment_distance
+from diagnostics import audit_painting
 from oil_optics import GGXPanelRelighter
 from planner import (
     PlannerResolution,
@@ -33,13 +28,6 @@ from planner import (
     organic_backdrop_pass,
     planar_shape_pass,
 )
-import studio_setup
-
-
-def segment_distance(x, y, x0, y0, x1, y1):
-    dx, dy = x1 - x0, y1 - y0
-    t = np.clip(((x - x0) * dx + (y - y0) * dy) / (dx * dx + dy * dy), 0.0, 1.0)
-    return np.hypot(x - (x0 + t * dx), y - (y0 + t * dy))
 
 
 def make_reference(w: int, h: int):
@@ -118,40 +106,6 @@ def make_reference(w: int, h: int):
     }
 
 
-def make_document(w: int, h: int, res: PlannerResolution):
-    doc = json.loads((ROOT / "engine/materials/studio-oil.json").read_text())
-    doc["canvas"]["ground_map"]["height_um_f32le"] = b64encode(
-        (ROOT / "engine/materials/studio-ground.f32le").read_bytes()
-    ).decode("ascii")
-    brushes = res.brushes({
-        "wash_flat": 44.0, "chisel_16": 16.0, "chisel_8": 8.0,
-        "chisel_5": 5.0, "rigger_2": 2.0,
-    })
-    studio_setup.apply_setup(doc, {
-        "canvas": {"width": w, "height": h, "paper": "#09101c", "smooth_ground": True},
-        "brushes": brushes,
-        "brush_heads": {name: ("liner-v1" if name == "rigger_2" else "oil-flat-v3") for name in brushes},
-        "brush_profiles": {name: "compliant-dense-v1" for name in brushes},
-        "tools": {
-            "knife_detail": {
-                "kind": "knife", "width": res.px(8.0), "depth": res.px(16.0), "capacity": 450.0,
-            },
-        },
-    })
-    return doc
-
-
-def rgb_from_engine(eng, w, h):
-    _, _, raw = eng.pixels(albedo=True)
-    return np.frombuffer(raw, dtype=np.uint8).reshape(h, w, 3).copy()
-
-
-def save_crop(image, path, box):
-    h, w = image.shape[:2]
-    x0, y0, x1, y1 = box
-    Image.fromarray(image[int(y0*h):int(y1*h), int(x0*w):int(x1*w)]).save(path)
-
-
 def blade_ladder_energy(rgb: np.ndarray, mask: np.ndarray):
     lum = np.mean(rgb, axis=2).astype(np.float32)
     gx, gy = sobel(lum, axis=1) / 8.0, sobel(lum, axis=0) / 8.0
@@ -169,7 +123,7 @@ def paint_arm(w: int, h: int, out: Path, use_ribbons: bool):
     edge, tx, ty = compute_edge_and_tangents(ref)
     counts = {}
     started = time.perf_counter()
-    with Engine(make_document(w, h, res)) as eng:
+    with panel(res, "#09101c", wash=44) as eng:
         counts["ground"] = organic_backdrop_pass(
             eng, ref, "wash_flat", weight_map=masks["backdrop"], min_weight=0.10,
             fast_native=True, sweeping_curtain=True,
@@ -238,7 +192,7 @@ def paint_arm(w: int, h: int, out: Path, use_ribbons: bool):
             )
         counts["steam_scumble"] = 6
         counts["blade_impasto"] = impasto_crest_pass(
-            eng, ref, edge, tx, ty, masks["blade_core"], tool="knife_detail",
+            eng, ref, masks["blade_core"], tool="knife_detail",
             blade_width_px=res.px(8.0), n_rounds=1, strokes_per_round=30,
             min_len_px=res.px(16.0), max_len_px=res.px(72.0), step_px=res.px(2.2),
             min_depth_um=145.0, stack_passes=1, rng_seed=873,
@@ -254,7 +208,7 @@ def paint_arm(w: int, h: int, out: Path, use_ribbons: bool):
             )
         counts["sparks"] = 4
 
-        albedo = rgb_from_engine(eng, w, h)
+        albedo = albedo_rgb(eng)
         depth = np.asarray(eng.surface("free_surface_um"), dtype=np.float32).reshape(h, w)
         roughness = np.asarray(eng.surface("roughness"), dtype=np.float32).reshape(h, w)
 
@@ -275,10 +229,7 @@ def paint_arm(w: int, h: int, out: Path, use_ribbons: bool):
         "audit": audit_painting(
             albedo, depth, ref,
             {"trough": masks["trough"], "blade": masks["blade"], "hardware": masks["hardware"]},
-            backdrop_mask=masks["backdrop"],
-        ),
-        "benchmark": benchmark_painting(
-            albedo, depth, ref, focal_mask=masks["focal"], roughness=roughness,
+            backdrop_mask=masks["backdrop"], focal_mask=masks["focal"], roughness=roughness,
         ),
     }
     (out / "metrics.json").write_text(json.dumps(metrics, indent=2))

@@ -24,7 +24,6 @@ from diagnostics import audit_painting, audit_replay_video
 from engine import Engine
 from oil_optics import GGXPanelRelighter, extract_optical_fields
 from planner import (
-    ActTelemetryRecorder,
     anatomical_liner_pass,
     auto_maulstick_pass,
     compute_edge_and_tangents,
@@ -38,22 +37,17 @@ from planner import (
     velvet_skin_pass,
 )
 from replay_director import (
-    FluidFrameRecorder,
+    FluidFrameRecorder, Shot, write_manifest,
     write_act_clip,
     write_studio_lens_hook,
     write_studio_lens_reveal,
 )
 import studio_setup
+from study import albedo_rgb, segment_distance
 
 
 def ellipse(xx, yy, cx, cy, rx, ry):
     return ((xx - cx) / rx) ** 2 + ((yy - cy) / ry) ** 2 <= 1.0
-
-
-def segment_distance(xx, yy, x0, y0, x1, y1):
-    dx, dy = x1 - x0, y1 - y0
-    t = np.clip(((xx - x0) * dx + (yy - y0) * dy) / (dx * dx + dy * dy), 0.0, 1.0)
-    return np.hypot(xx - (x0 + t * dx), yy - (y0 + t * dy))
 
 
 def make_reference(w: int, h: int):
@@ -168,11 +162,6 @@ def make_document(w: int, h: int):
     return doc
 
 
-def rgb_from_engine(eng, w, h):
-    _, _, raw = eng.pixels(albedo=True)
-    return np.frombuffer(raw, dtype=np.uint8).reshape(h, w, 3)
-
-
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--width", type=int, default=540)
@@ -182,14 +171,18 @@ def main():
     args = parser.parse_args()
     out = args.output.resolve()
     media = out / "media"
-    media.mkdir(parents=True, exist_ok=True)
+    out.mkdir(parents=True, exist_ok=True)
+    if not args.skip_video:
+        media.mkdir(exist_ok=True)
 
     w, h = args.width, args.height
     ref, masks = make_reference(w, h)
     Image.fromarray(ref.astype(np.uint8)).save(out / "reference.png")
     edge, tx, ty = compute_edge_and_tangents(ref)
     doc = make_document(w, h)
-    telemetry = ActTelemetryRecorder(w, h)
+    opening = Shot("First look", "s0_hook.mp4", 1.4)
+    closing = Shot("Raking light", "s7_reveal.mp4", 4.2)
+    shots = [opening]
     counts = {}
 
     with Engine(doc) as eng:
@@ -197,8 +190,10 @@ def main():
             eng, w, h, cap_w=min(270, w), cap_h=min(480, h), relief_gain=0.92,
         )
 
-        def run_act(name, clip_name, duration, fn, stride=32):
-            telemetry.begin_act(name, clip_name, duration)
+        def run_act(name, clip_name, duration, fn, stride=32, end_scale=1.):
+            if args.skip_video:
+                counts[name] = int(fn(None))
+                return
             frames = [recorder.snap()]
             calls = 0
 
@@ -209,54 +204,56 @@ def main():
                     frames.append(recorder.snap())
 
             count = int(fn(capture))
-            frames.append(recorder.snap())
-            write_act_clip(frames, media / clip_name, target_sec=duration, vid_w=540, vid_h=960)
-            telemetry.end_act(duration)
+            if calls != count:
+                raise RuntimeError(f"{name} reported {count} marks but recorded {calls}")
+            if calls % stride:
+                frames.append(recorder.snap())
+            # A sparse passage should be brief. Limit interpolation to at most
+            # two output frames per recorded state, including the starting panel.
+            seconds = min(duration, 2 * len(frames) / 60)
+            write_act_clip(frames, media / clip_name, target_sec=seconds, vid_w=540, vid_h=960)
+            shots.append(Shot(name, clip_name, seconds, end_scale))
             counts[name] = count
 
         run_act("Atmospheric ground", "s1_ground.mp4", 2.8, lambda cb: organic_backdrop_pass(
             eng, ref, "wash_flat", fast_native=True, sweeping_curtain=True,
             native_width_px=88.0, native_depth_um=24.0, rng_seed=851,
-            telemetry=telemetry, on_stroke=cb,
-        ), stride=2)
+            on_stroke=cb,
+        ), stride=2, end_scale=1.02)
         run_act("Figure and steel", "s2_figure.mp4", 3.2, lambda cb: normalized_region_pass(
             eng, ref, edge, tx, ty, "chisel_14", np.ones((h, w), dtype=np.float32),
             brush_width_px=14.0, grid_step=11, max_steps=15, step_px=3.2,
             color_tol=36.0, norm_err_thresh=0.07, abs_err_floor=3.0,
             edge_stop=66.0, max_strokes=950, full_coverage=False,
-            rng_seed=852, telemetry=telemetry, on_stroke=cb,
-        ))
+            rng_seed=852, on_stroke=cb,
+        ), end_scale=1.03)
         run_act("Candlelit flesh", "s3_flesh.mp4", 3.3, lambda cb: velvet_skin_pass(
             eng, ref, edge, tx, ty, masks["skin"],
             brushes=("chisel_14", "chisel_8", "chisel_4"), mop_brush="chisel_8",
             edge_protect_mask=masks["protected"] > 0.35,
             counts=(260, 300, 220), mop_count=72, rng_seed=853,
-            telemetry=telemetry, on_stroke=cb,
-        ))
+            on_stroke=cb,
+        ), end_scale=1.04)
         run_act("Eyes hand and blade", "s4_detail.mp4", 3.3, lambda cb: focal_micro_detail_pass(
             eng, ref, edge, tx, ty, masks["focal"],
             planar_cover_brush="chisel_8", planar_cover_width_px=8.0, planar_max_strokes=300,
             micro_brush="sable_2", rigger_brush="rigger_1px", mid_brush="chisel_4",
             mid_rounds=2, mid_strokes_per_round=170, n_rounds=2, strokes_per_round=190,
             rigger_strokes=105, use_liner_contours=True, skin_polish_strokes=0,
-            miniature_mode=False, rng_seed=854, telemetry=telemetry, on_stroke=cb,
-        ))
+            miniature_mode=False, rng_seed=854, on_stroke=cb,
+        ), end_scale=1.05)
 
-        before_fusion = rgb_from_engine(eng, w, h).copy()
+        before_fusion = albedo_rgb(eng)
         run_act("Directional flesh fusion", "s5_fusion.mp4", 2.8, lambda cb: flesh_fusion_pass(
-            eng, ref, edge, tx, ty, masks["skin"], masks["protected"],
+            eng, ref, edge, masks["skin"], masks["protected"],
             n_rounds=2, strokes_per_round=200, radius_px=5.0,
             stroke_len_px=30.0, min_seam_score=1.2, rng_seed=855,
-            telemetry=telemetry, on_stroke=cb,
-        ), stride=12)
-        after_fusion = rgb_from_engine(eng, w, h).copy()
+            on_stroke=cb,
+        ), stride=12, end_scale=1.06)
+        after_fusion = albedo_rgb(eng)
         face_box = (int(w * .30), int(h * .13), int(w * .72), int(h * .50))
-        Image.fromarray(before_fusion).crop(face_box).resize(
-            (1200, 1600), Image.Resampling.NEAREST,
-        ).save(out / "fusion_before_macro.png")
-        Image.fromarray(after_fusion).crop(face_box).resize(
-            (1200, 1600), Image.Resampling.NEAREST,
-        ).save(out / "fusion_after_macro.png")
+        Image.fromarray(before_fusion).crop(face_box).save(out / "fusion_before_macro.png")
+        Image.fromarray(after_fusion).crop(face_box).save(out / "fusion_after_macro.png")
 
         def finish(cb):
             n = normalized_region_pass(
@@ -264,12 +261,12 @@ def main():
                 brush_width_px=4.0, grid_step=3, max_steps=13, step_px=1.5,
                 color_tol=25.0, norm_err_thresh=0.04, abs_err_floor=2.0,
                 edge_stop=92.0, max_strokes=180, full_coverage=True,
-                rng_seed=856, telemetry=telemetry, on_stroke=cb,
+                rng_seed=856, on_stroke=cb,
             )
             n += specular_ribbon_pass(
-                eng, ref, edge, tx, ty, masks["blade"], brush="chisel_4",
+                eng, ref, masks["blade"], brush="chisel_4",
                 min_lum_pct=58.0, min_len_px=18.0, max_strokes=80,
-                rng_seed=857, telemetry=telemetry, on_stroke=cb,
+                rng_seed=857, on_stroke=cb,
             )
             n += auto_maulstick_pass(
                 eng, ref, edge, tx, ty, brush="chisel_4",
@@ -278,42 +275,34 @@ def main():
                 min_len_px=max(22.0, h * 0.18), max_len_px=h * 0.95,
                 step_px=max(1.0, h / 480.0), color_tol=55.0,
                 amount=0.82, coat=0.06, max_strokes=12,
-                rng_seed=857, telemetry=telemetry, on_stroke=cb,
+                on_stroke=cb,
             )
             n += anatomical_liner_pass(
-                eng, ref, edge, tx, ty, masks["focal"], brush="sable_2",
-                max_dark_strokes=75, rng_seed=858, telemetry=telemetry, on_stroke=cb,
+                eng, ref, masks["focal"], brush="sable_2",
+                max_dark_strokes=75, rng_seed=858, on_stroke=cb,
             )
             n += impasto_crest_pass(
-                eng, ref, edge, tx, ty, masks["impasto"], tool="knife_detail",
+                eng, ref, masks["impasto"], tool="knife_detail",
                 n_rounds=1, strokes_per_round=30, stack_passes=2, amount=0.58,
                 p_peak=0.38, exclude_mask=masks["skin"], rng_seed=859,
-                telemetry=telemetry, on_stroke=cb,
+                on_stroke=cb,
             )
             n += selective_gloss_glaze_pass(
                 eng, ref, tx, ty, np.maximum(masks["blade"], masks["flame"]),
                 n_strokes=90, width_px=16.0, thickness_um=12.0,
-                rng_seed=860, telemetry=telemetry,
+                rng_seed=860, on_stroke=cb,
             )
             return n
 
         run_act("Steel flame and relief", "s6_finish.mp4", 3.5, finish, stride=12)
-        final = rgb_from_engine(eng, w, h).copy()
+        final = albedo_rgb(eng)
         depth = np.asarray(eng.surface("free_surface_um"), dtype=np.float32).reshape(h, w)
         optical = extract_optical_fields(eng)
-        relighter = GGXPanelRelighter(
-            final, depth, pitch_um=200.0, relief_gain=0.95,
-            roughness=optical["roughness"], glaze_um=optical["glaze_um"],
-            glaze_abs_rgb=optical["glaze_abs_rgb"],
-        )
-        lit = relighter.render(228.0, 27.0)
-        Image.fromarray(lit).resize((2160, 3840), Image.Resampling.LANCZOS).save(out / "final_4k.png")
-        Image.fromarray(lit).crop((int(w * .30), int(h * .13), int(w * .72), int(h * .50))).resize(
-            (1200, 1600), Image.Resampling.LANCZOS,
-        ).save(out / "macro_face.png")
-        Image.fromarray(lit).crop((int(w * .08), int(h * .56), int(w * .58), int(h * .88))).resize(
-            (1600, 1200), Image.Resampling.LANCZOS,
-        ).save(out / "macro_hand_flame.png")
+        relighter = GGXPanelRelighter(final, depth, pitch_um=200.0, relief_gain=0.95, **optical)
+        painting = Image.fromarray(relighter.render(228.0, 27.0))
+        painting.save(out / "painting.png")
+        painting.crop(face_box).save(out / "macro_face.png")
+        painting.crop((int(w * .08), int(h * .56), int(w * .58), int(h * .88))).save(out / "macro_hand_flame.png")
 
         regions = {name: masks[name] for name in ("backdrop", "face", "hand", "blade", "flame")}
         still_audit = audit_painting(
@@ -339,27 +328,22 @@ def main():
 
         if not args.skip_video:
             write_studio_lens_hook(
-                relighter, media / "s0_hook.mp4", duration_sec=1.4,
+                relighter, media / opening.clip, duration_sec=opening.seconds,
                 vid_w=540, vid_h=960, relight_stride=6,
             )
             write_studio_lens_reveal(
-                relighter, media / "s7_reveal.mp4", duration_sec=4.2,
+                relighter, media / closing.clip, duration_sec=closing.seconds,
                 vid_w=540, vid_h=960, relight_stride=6,
             )
 
     results = {"title": "The Furnace Oath", "native_size": [w, h], "counts": counts,
                "fusion": fusion, "still_audit": still_audit}
-    # Preserve the expensive still evidence even when an external renderer is
-    # unavailable or fails.  Iteration 85 originally lost these metrics after
-    # painting completed because `cargo` was missing from the host PATH.
+    # Preserve the measurements even if the optional video build fails.
     metrics_path = out / "metrics.json"
     metrics_path.write_text(json.dumps(results, indent=2))
     if not args.skip_video:
         manifest = out / "director_manifest.json"
-        telemetry.write_manifest(
-            manifest, hook_secs=1.4, reveal_secs=4.2, hero_image="final_4k.png",
-            bg_hex="#11131a", calm_framing=True, crossfade_sec=0.35,
-        )
+        write_manifest(manifest, [*shots, closing])
         replay = out / "iter85_replay.mp4"
         subprocess.run([
             "cargo", "run", "--locked", "--release", "--bin", "bristle_director", "--",
@@ -371,7 +355,6 @@ def main():
         metrics_path.write_text(json.dumps(results, indent=2))
         if not results["replay_audit"]["passed"]:
             raise RuntimeError("FFrames replay failed audit; inspect replay_contact_sheet.png")
-    metrics_path.write_text(json.dumps(results, indent=2))
     print(json.dumps(results, indent=2))
 
 
