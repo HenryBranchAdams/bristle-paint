@@ -159,8 +159,9 @@ class CoatExtinction(unittest.TestCase):
                 db.execute("UPDATE meta SET engine=?", ("0" * 64,))
             rejected = cli("capabilities", altered, check=False)
             self.assertEqual(rejected.returncode, 1)
-            self.assertIn("session belongs to another kernel build; export the gesture document to rerender",
-                          rejected.stderr)
+            self.assertIn("session belongs to another kernel build", rejected.stderr)
+            self.assertIn("0" * 64, rejected.stderr)
+            self.assertIn("the image may change", rejected.stderr)
 
     def test_unknown_response_is_rejected(self):
         with self.assertRaisesRegex(ValueError, "coat_extinction"):

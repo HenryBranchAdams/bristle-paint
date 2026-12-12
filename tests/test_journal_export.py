@@ -189,8 +189,11 @@ class JournalExport(unittest.TestCase):
                 parent = digest(parent, raw)
                 db.execute("UPDATE events SET action=?, digest=? WHERE rev=?", (raw, parent, revision))
         self.assert_rejected(cli("context", self.journal, check=False), "session belongs to another kernel build")
-        self.assert_rejected(cli("render", self.journal, self.folder / "unknown.png", check=False),
-                             "session belongs to another kernel build")
+        rejected = cli("render", self.journal, self.folder / "unknown.png", check=False)
+        self.assert_rejected(rejected, "session belongs to another kernel build")
+        self.assertIn(saved_engine, rejected.stderr)
+        self.assertIn("exact replay", rejected.stderr)
         report = json.loads(self.export().stdout)
         self.assertEqual(report["revision"], 3)
+        self.assertEqual(report["history_engine"], saved_engine)
         self.assertEqual(json.loads(self.destination.read_bytes()), dict(config, actions=actions))

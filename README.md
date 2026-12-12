@@ -25,6 +25,8 @@ Use `{"op":"observe"}` to see the current paint and `{"op":"quit"}` to finish.
 - Inspect the kit with `python3 paint.py capabilities work/first.sqlite`.
 - Render an earlier revision with `--at`, or [make a replay](.agents/skills/bristle-replay/SKILL.md).
 - For a portable copy, use `python3 paint.py export work/first.sqlite work/first.json.gz`.
+  Export saves gestures. For exact replay, keep the original journal and the
+  engine version shown as `history_engine` in the export receipt.
 
 ## Install the headless CLI
 

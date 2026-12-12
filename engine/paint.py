@@ -308,7 +308,8 @@ def validate_saved_setup(config, saved_engine):
         return
     if saved_engine not in (PRE_CAST_SHADOW_ENGINE, PRE_SETTLING_FLAT_ENGINE, *OIL_HEAD_JOURNAL_ENGINES, *BRAYER_JOURNAL_ENGINES,
                             *COAT_EXTINCTION_JOURNAL_ENGINES, *PRE_EXTINCTION_JOURNAL_ENGINES):
-        raise ValueError("session belongs to another kernel build; export the gesture document to rerender")
+        raise ValueError(f"session belongs to another kernel build {saved_engine!r}. "
+                         "Use that build for exact replay. Export preserves the gestures, but the image may change.")
     if "cast_shadow" in config["canvas"].get("light", {}):
         raise ValueError("session configuration uses cast_shadow unavailable in its saved kernel")
     if saved_engine == PRE_CAST_SHADOW_ENGINE:
@@ -2175,9 +2176,9 @@ def main():
         if a.session.resolve()==a.study.resolve():
             raise ValueError("use a separate destination for the exported study")
         with closing(connect(a.session, read_only=True)) as db:
-            doc=export_study(db,a.at)
-        write_study(a.study, json.dumps(doc, indent=2, allow_nan=False))
-        print(encode(dict(study=str(a.study.resolve()),revision=len(doc["actions"]))))
+            painting = read_history(db, a.at)
+        write_study(a.study, json.dumps(painting.document, indent=2, allow_nan=False))
+        print(encode(dict(study=str(a.study.resolve()), revision=painting.revision, history_engine=painting.engine)))
     else:
         path=ROOT/"bin"/native_name()
         compile_native(path)
