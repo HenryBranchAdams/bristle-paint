@@ -119,3 +119,46 @@ Keep the planner primitive and its native regression. Do not reuse this study re
 2. Make the periodicity audit orientation-aware so an intentional blade or mast is not confused with canvas-wide scanlines, while retaining sensitivity to repeated planner bands in backdrop and anatomy.
 3. Add the FFrames first-frame media-decode preflight before restarting replay work; fail before rendering if a dynamic source clip decodes to the background only.
 4. Apply connected ribbons to a curved organic form with `PlannerResolution` and re-test flesh fusion, requiring `>=15%` real-study excess-edge reduction and `<=1 LSB` protected-feature change.
+
+## Iteration 88 — pigment-aware wet fusion for connected ribbons
+
+`connected_ribbon_fill_pass` now varies lane pressure toward the edge, lays a
+few overlapping low-relief broad films sampled from the local reference, and
+finishes with a mask-safe badger-mop knit along the centerline. The fusion path
+is clipped by the distance transform using its actual radius, so neither the
+scumble nor the mop can cross the subject silhouette. In the 256×128 native
+capsule benchmark, fused ribbons reduced operations `90 -> 15`, transverse
+ladder energy `0.176 -> 0.109` (`-37.8%`), RMSE `58.30 -> 53.75` (`-7.8%`),
+and masked horizontal periodic energy `34604.5 -> 632.1` (`-98.2%`) versus the
+unfused lanes. No paint landed outside the mask, and the repeat was bit-identical.
+
+The original matched 1080×1920 molten-glass study *The Glassblower's Arc* held
+all other operations fixed. Fusion added eight physical operations (`282 ->
+290`), improved glass RMSE `55.93 -> 52.60` (`-6.0%`), global RMSE `24.77 ->
+24.45`, value correlation `0.8755 -> 0.8808`, and focal edge coherence `0.6808
+-> 0.7194`. The global periodicity gate passed (`horiz=2.175`, `vert=2.243`),
+and the macro shows a visibly broader, softer hot core rather than nine equally
+hard contour lanes. The simple curved-form comb ratio was essentially flat
+(`+0.1%`), however, and the still audit failed the furnace, glass, and hardware
+RMSE gates (`44.88`, `52.60`, `84.86`). The furnace is visibly scribbled, the
+inner glass edge develops gray scallops on the steep descent, and the scene is
+still a diagram rather than convincing glassblowing. Honest visual grade:
+**`3.8/10` candidate versus `3.5/10` control**. No replay score is awarded; this
+matched direct-engine study did not record a journal or act clips.
+
+Keep the fusion primitive and regression. Do not reuse this study recipe
+unchanged.
+
+## Next Experiments (Priority for Iteration 89)
+
+1. Replace the single PCA-axis centerline with skeleton/arc-length tracing for
+   strongly curved and S-shaped masks; eliminate the gray inner-edge scallops
+   while preserving zero silhouette spill and deterministic ordering.
+2. Make fusion width and opacity respond to local distance-transform width and
+   target chroma gradient so a molten core stays luminous without reintroducing
+   equal-width contour lanes.
+3. Rebuild the furnace and tools from connected architectural planes and require
+   the full original-study audit to pass before attempting a showcase or replay.
+4. Add the FFrames first-frame media-decode preflight before resuming replay
+   experiments, then revisit orientation-aware periodicity without weakening
+   sensitivity to planner-generated backdrop bands.
