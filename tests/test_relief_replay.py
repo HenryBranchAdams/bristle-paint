@@ -60,6 +60,8 @@ class ReliefReplay(unittest.TestCase):
         with patch("relief_replay.shutil.which", side_effect=paths.get), patch("relief_replay.subprocess.run", side_effect=probe):
             self.assertEqual(renderer_command(True, "fresh-oil-v1"), [paths["bristle-relief"]])
             self.assertEqual(renderer_command(True, "fresh-oil-v2")[0], paths["cargo"])
+            self.assertEqual(renderer_command(True, "profile", painting=True)[0], paths["cargo"])
+            self.assertEqual(renderer_command(True, "fresh-oil-v1", painting=True)[0], paths["cargo"])
             paths["fframes-cargo"] = "/bin/wrapper"
             self.assertEqual(renderer_command(True, "fresh-oil-v1"), [paths["bristle-relief"]])
             command = renderer_command(True, "fresh-oil-v2")
@@ -180,7 +182,7 @@ class ReliefReplay(unittest.TestCase):
             field = color + bytes(4 * size * size)
             packed = zlib.compress(field)
             rect = [0, 0, size, size]
-            states = [(10, "start", 0), (12, "stroke", 40), (12, "stroke-end", 100),
+            states = [(10, "start", 0), (12, "stroke-start", 0), (12, "stroke", 40), (12, "stroke-end", 100),
                       (13, "wait-end", 840100), (15, "stroke-end", 840100)]
             manifest: dict[str, object] = dict(format="bristle-native-tile-replay/1", canvas_wh=[size, size],
                             revision=16, strokes=2, pitch_um=50, datum_um=0, min_um=0, max_um=0,
@@ -192,18 +194,20 @@ class ReliefReplay(unittest.TestCase):
             still, video = folder / "still.png", folder / "replay.mp4"
             common = ["--cpu", "--profile", "neutral-v1"]
             photo = json.loads(cli("relief-replay", "still", folder, still, "--at", 16, *common).stdout)
-            self.assertEqual((photo["requested_revision"], photo["revision"], photo["sample"]), (16, 15, 4))
+            self.assertEqual((photo["requested_revision"], photo["revision"], photo["sample"]), (16, 15, 5))
             self.assertIn(b"sRGB", still.read_bytes())
             report = json.loads(cli("relief-replay", "render", folder, video, "--after", 11, "--at", 16,
                                     "--speed", 1, "--fps", 20, "--hold", .1, *common).stdout)
-            self.assertEqual((report["samples"], report["stroke_endings"], report["shortened_waits"]), (5, 2, 1))
-            self.assertEqual(report["frames"], 10)
+            self.assertEqual((report["samples"], report["stroke_endings"], report["shortened_waits"]), (6, 2, 1))
+            # Initial state, mid-stroke, release, dry state, two frames of final paint.
+            self.assertEqual(report["coalesced_contacts"], 1)
+            self.assertEqual(report["frames"], 6)
             stream = json.loads(subprocess.check_output([
                 "ffprobe", "-v", "error", "-select_streams", "v:0", "-count_frames", "-show_entries",
                 "stream=color_space,color_primaries,color_transfer,color_range,nb_read_frames", "-of", "json", video,
             ]))["streams"][0]
             self.assertEqual(stream, dict(color_space="bt709", color_primaries="bt709", color_range="tv",
-                                          color_transfer="iec61966-2-1", nb_read_frames="10"))
+                                          color_transfer="iec61966-2-1", nb_read_frames="6"))
             container = video.read_bytes()
             offset = container.index(b"colrnclx") + 8
             self.assertEqual(struct.unpack_from(">HHHB", container, offset), (1, 13, 1, 0))
@@ -298,7 +302,11 @@ class ReliefReplay(unittest.TestCase):
             other = folder / "other.mp4"
             passage = json.loads(cli("relief-replay", "render", folder, other, "--after", 12, "--at", 14,
                                      "--hold", 0, *common).stdout)
-            self.assertEqual((passage["from_sample"], passage["to_sample"], passage["stroke_endings"]), (2, 3, 0))
+            self.assertEqual((passage["from_sample"], passage["to_sample"], passage["stroke_endings"]), (3, 4, 0))
+            self.assertEqual(passage["frames"], 2)
+            native = json.loads(cli("relief-replay", "render", folder, folder / "native.mp4", "--at", 12,
+                                    "--timing", "native", "--fps", 20, "--speed", 1, "--hold", 0, *common).stdout)
+            self.assertEqual((native["frames"], native["coalesced_contacts"], native["stroke_endings"]), (4, 0, 1))
             for start, end in [(9, 10), (17, 17), (11, 10)]:
                 failed = cli("relief-replay", "render", folder, folder / "bad.mp4",
                              "--after", start, "--at", end, *common, check=False)
