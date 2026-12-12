@@ -77,7 +77,7 @@ def _small_doc(w=128, h=128):
 
 class RepoUpgradesTest(unittest.TestCase):
     def test_connected_ribbons_remove_ladder_marks_without_rmse_tradeoff(self):
-        """Iter 87: elongated forms use a few longitudinal, mask-safe strokes."""
+        """Iter 88: mask-safe wet fusion knits lanes without losing the Iter 87 gain."""
         from scipy.ndimage import sobel
 
         w, h = 256, 128
@@ -88,13 +88,13 @@ class RepoUpgradesTest(unittest.TestCase):
         ref[mask & (np.abs(yy - 64.0) < 7.0)] = [248.0, 177.0, 50.0]
         edge, tx, ty = compute_edge_and_tangents(ref)
 
-        def run(use_ribbons):
+        def run(mode):
             with Engine(_small_doc(w, h)) as eng:
-                if use_ribbons:
+                if mode != "grid":
                     count = connected_ribbon_fill_pass(
                         eng, ref, "chisel_8", mask.astype(np.float32),
                         brush_width_px=8.0, step_px=3.0, min_len_px=30.0,
-                        max_strokes=30,
+                        max_strokes=30, fuse_lanes=mode == "fused",
                     )
                 else:
                     count = normalized_region_pass(
@@ -111,21 +111,29 @@ class RepoUpgradesTest(unittest.TestCase):
             gy = np.abs(sobel(lum, axis=0) / 8.0)[mask]
             ladder = float(np.mean(gx) / (np.mean(gx) + np.mean(gy) + 1e-6))
             outside = int(np.count_nonzero(depth[~mask] > 1.0))
-            return count, rmse, ladder, outside, rgb
+            periodicity = check_scanline_periodicity(rgb, mask.astype(np.float32))
+            return count, rmse, ladder, outside, periodicity, rgb
 
-        old_count, old_rmse, old_ladder, _, _ = run(False)
-        new_count, new_rmse, new_ladder, new_outside, new_rgb = run(True)
-        repeat_count, _, _, repeat_outside, repeat_rgb = run(True)
+        old_count, old_rmse, old_ladder, _, _, _ = run("grid")
+        _, dry_rmse, _, dry_outside, dry_periodicity, _ = run("unfused")
+        new_count, new_rmse, new_ladder, new_outside, new_periodicity, new_rgb = run("fused")
+        repeat_count, _, _, repeat_outside, repeat_periodicity, repeat_rgb = run("fused")
         print(
-            f"\n[Iter87 Ribbon Bench] strokes={old_count}->{new_count}; "
+            f"\n[Iter88 Ribbon Fusion Bench] strokes={old_count}->{new_count}; "
             f"ladder={old_ladder:.3f}->{new_ladder:.3f} "
             f"({(new_ladder / old_ladder - 1.0):+.1%}); "
-            f"RMSE={old_rmse:.2f}->{new_rmse:.2f}; outside={new_outside}"
+            f"RMSE={old_rmse:.2f}->{new_rmse:.2f}; "
+            f"banding={dry_periodicity['horiz_ratio']:.1f}->{new_periodicity['horiz_ratio']:.1f}; "
+            f"outside={new_outside}"
         )
         self.assertLessEqual(new_count, 15)
         self.assertEqual(repeat_count, new_count)
         self.assertLess(new_ladder, old_ladder * 0.70)
         self.assertLess(new_rmse, old_rmse)
+        self.assertLess(new_rmse, dry_rmse)
+        self.assertLess(new_periodicity["horiz_ratio"], dry_periodicity["horiz_ratio"] * 0.10)
+        self.assertEqual(repeat_periodicity, new_periodicity)
+        self.assertEqual(dry_outside, 0)
         self.assertEqual(new_outside, 0)
         self.assertEqual(repeat_outside, 0)
         self.assertTrue(np.array_equal(new_rgb, repeat_rgb))

@@ -993,6 +993,12 @@ def connected_ribbon_fill_pass(
     coat: float = 0.12,
     p_peak: float = 0.48,
     edge_clearance: float = 0.26,
+    fuse_lanes: bool = True,
+    fusion_radius_scale: float = 1.45,
+    fusion_strength: float = 0.20,
+    fusion_ridge_leveling: float = 0.04,
+    fusion_scumble_opacity: float = 0.45,
+    fusion_scumble_depth_um: float = 12.0,
     telemetry: ActTelemetryRecorder | None = None,
     on_stroke=None,
 ) -> int:
@@ -1001,9 +1007,12 @@ def connected_ribbon_fill_pass(
     Grid-seeded residual painters can turn a narrow blade, billet, rope, or limb
     into a ladder of short transverse corrections.  This pass estimates a
     component's dominant axis, follows its locally binned centerline, and lays
-    parallel long strokes along that axis. Every pose keeps a configured
-    distance-transform clearance from the mask edge; native regression coverage
-    verifies that the deposited physical footprint stays on the form.
+    parallel long strokes along that axis. The fusion stage then lays
+    overlapping pigment-aware films and optically knits them with a badger mop
+    along the component centerline, so adjacent lanes read as one
+    painted mass rather than a mechanical comb. Every loaded stroke and fusion
+    path keeps a distance-transform clearance from the mask edge; native
+    regression coverage verifies that the physical footprint stays on the form.
 
     Compact or nearly isotropic components are intentionally ignored; their
     topology is better served by the general region and planar passes.
@@ -1018,12 +1027,19 @@ def connected_ribbon_fill_pass(
         raise ValueError("lane_spacing must be positive, min_elongation > 1 and max_strokes >= 1")
     if not 0.20 <= edge_clearance <= 0.50:
         raise ValueError("edge_clearance must be between 0.20 and 0.50")
+    if fusion_radius_scale <= 0.0 or not 0.0 <= fusion_strength <= 1.0:
+        raise ValueError("fusion radius must be positive and strength must be between 0 and 1")
+    if not 0.0 <= fusion_ridge_leveling <= 1.0:
+        raise ValueError("fusion_ridge_leveling must be between 0 and 1")
+    if not 0.0 <= fusion_scumble_opacity <= 1.0 or fusion_scumble_depth_um < 0.0:
+        raise ValueError("fusion scumble opacity must be between 0 and 1 and depth must be non-negative")
 
     h, w = mask.shape
     labels, n_components = label(mask)
     clearance_map = distance_transform_edt(mask)
     min_area = max(12, int(round(brush_width_px * min_len_px * 0.55)))
-    candidates: list[tuple[float, list[tuple[float, float]], np.ndarray]] = []
+    candidates: list[tuple[float, list[tuple[float, float]], np.ndarray, int, float]] = []
+    fusion_paths: dict[int, tuple[float, list[list[tuple[float, float]]]]] = {}
 
     for component_id in range(1, n_components + 1):
         ys, xs = np.where(labels == component_id)
@@ -1077,6 +1093,34 @@ def connected_ribbon_fill_pass(
         lane_count = max(1, 1 + 2 * int(math.floor(lane_span / spacing)))
         offsets = (np.arange(lane_count, dtype=np.float64) - 0.5 * (lane_count - 1)) * spacing
 
+        if fuse_lanes and lane_count > 1:
+            desired_radius = brush_width_px * fusion_radius_scale
+            available_radius = max(1.0, float(np.percentile(usable, 35)) - 0.75)
+            fusion_radius = min(desired_radius, available_radius)
+            fused_segments: list[list[tuple[float, float]]] = []
+            fused_segment: list[tuple[float, float]] = []
+            component = labels == component_id
+            for px, py in center_xy:
+                ix = int(np.clip(round(float(px)), 0, w - 1))
+                iy = int(np.clip(round(float(py)), 0, h - 1))
+                safe = component[iy, ix] and clearance_map[iy, ix] >= fusion_radius + 0.5
+                if safe:
+                    fused_segment.append((float(px), float(py)))
+                elif fused_segment:
+                    fused_segments.append(fused_segment)
+                    fused_segment = []
+            if fused_segment:
+                fused_segments.append(fused_segment)
+            fused_segments = [
+                path for path in fused_segments
+                if len(path) >= 3 and sum(
+                    math.hypot(path[i + 1][0] - path[i][0], path[i + 1][1] - path[i][1])
+                    for i in range(len(path) - 1)
+                ) >= min_len_px
+            ]
+            if fused_segments:
+                fusion_paths[component_id] = (fusion_radius, fused_segments)
+
         # Outer masses first, brightest/most central lane last.
         offsets = sorted(offsets, key=lambda value: (abs(value), value), reverse=True)
         component = labels == component_id
@@ -1119,14 +1163,17 @@ def connected_ribbon_fill_pass(
                     for px, py in path
                 ])
                 target = np.median(colors, axis=0)
-                candidates.append((arc_len, path, target))
+                lane_fraction = abs(float(offset)) / max(spacing, lane_span, 1.0)
+                candidates.append((arc_len, path, target, component_id, lane_fraction))
 
     candidates.sort(key=lambda item: (-item[0], item[1][0][1], item[1][0][0]))
     placed = 0
-    for arc_len, path, target in candidates[:max_strokes]:
+    painted_components: set[int] = set()
+    for arc_len, path, target, component_id, lane_fraction in candidates[:max_strokes]:
         lum = float(0.299 * target[0] + 0.587 * target[1] + 0.114 * target[2]) / 255.0
         stroke_amount = float(np.clip(amount * (0.80 + 0.34 * lum), 0.25, 0.96))
         stroke_coat = float(np.clip(coat * (1.70 - 0.95 * lum), 0.06, 0.44))
+        stroke_pressure = float(np.clip(p_peak * (1.02 - 0.16 * lane_fraction), 0.18, 0.78))
         duration = float(np.clip(arc_len * 3.8, 95.0, 2400.0))
         eng.apply({"op": "wipe", "brush": brush})
         eng.apply({
@@ -1135,9 +1182,10 @@ def connected_ribbon_fill_pass(
         })
         eng.apply({
             "op": "stroke", "brush": brush,
-            "points": tapered_stroke_poses(path, duration_ms=duration, p_peak=p_peak, p_end=0.10),
+            "points": tapered_stroke_poses(path, duration_ms=duration, p_peak=stroke_pressure, p_end=0.10),
         })
         placed += 1
+        painted_components.add(component_id)
         if telemetry:
             telemetry.record_stroke(
                 float(np.mean([p[0] for p in path])),
@@ -1146,7 +1194,66 @@ def connected_ribbon_fill_pass(
             )
         if on_stroke:
             on_stroke(placed)
-    return placed
+
+    fused = 0
+    if fuse_lanes:
+        for component_id in sorted(painted_components):
+            if component_id not in fusion_paths:
+                continue
+            radius, paths = fusion_paths[component_id]
+            for path in paths:
+                chunk_size = max(3, int(round(brush_width_px * 8.0 / step_px)))
+                start = 0
+                while start < len(path) - 1:
+                    stop = min(len(path), start + chunk_size)
+                    chunk = path[start:stop]
+                    if len(chunk) < 2:
+                        break
+                    colors = np.array([
+                        ref[int(np.clip(round(py), 0, h - 1)), int(np.clip(round(px), 0, w - 1))]
+                        for px, py in chunk
+                    ])
+                    target = np.median(colors, axis=0)
+                    if fusion_scumble_opacity > 0.0 and fusion_scumble_depth_um > 0.0:
+                        scumbled = eng.broad_wash_stroke(
+                            chunk,
+                            _rgb_to_hex(target),
+                            width_px=2.0 * radius * 0.96,
+                            depth_um=fusion_scumble_depth_um,
+                            opacity=fusion_scumble_opacity,
+                            bristle_rib_strength=0.0,
+                            seed=component_id * 1009 + start,
+                        )
+                        if scumbled > 0:
+                            fused += 1
+                            if telemetry:
+                                telemetry.record_stroke(
+                                    float(np.mean([p[0] for p in chunk])),
+                                    float(np.mean([p[1] for p in chunk])),
+                                    brush_width_px=2.0 * radius,
+                                )
+                            if on_stroke:
+                                on_stroke(placed + fused)
+                    if stop >= len(path):
+                        break
+                    start = stop - 1
+                if eng.soft_mop_stroke(
+                    path,
+                    radius_px=radius,
+                    strength=fusion_strength,
+                    ridge_leveling=fusion_ridge_leveling,
+                ) <= 0:
+                    continue
+                fused += 1
+                if telemetry:
+                    telemetry.record_stroke(
+                        float(np.mean([p[0] for p in path])),
+                        float(np.mean([p[1] for p in path])),
+                        brush_width_px=2.0 * radius,
+                    )
+                if on_stroke:
+                    on_stroke(placed + fused)
+    return placed + fused
 
 
 def adaptive_residual_pass(
