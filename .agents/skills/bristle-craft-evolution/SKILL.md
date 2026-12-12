@@ -504,3 +504,50 @@ scored for this direct-engine comparison.
    into the rock. Check the horizon and rim at 1:1 for leaks and stray dashes.
 3. Test first-frame FFrames decoding before a replay study, then audit the
    encoded video and inspect a 20-frame contact sheet.
+
+## Iteration 97 — The Ocean Takes the Fire
+
+Run `python scripts/iter97_lava_tide.py --width 2160` for both arms. Feed
+`breaking_water_pass` the local wave slope (dy/dx in image coordinates) to
+lay three bent, tapered films per reflected facet on the swell before foaming.
+The default still uses the Iteration 96 planes beneath the swell. Reuse their
+seeds for each group so the swell and foam paths stay fixed. The comparison
+tests the whole treatment, including paint load and layer order.
+
+The first stream looked like a stepped pipe. Broken rock and an irregular
+lip helped, but long hot strands passed at 540 and failed at 2160 (vertical
+ratios 43.94 and 42.85). Short crosswise strokes of cooling crust interrupted
+the comb. Straight pointed reflections looked like slashes, so the retained
+marks bow and feather with their thickness.
+
+At 2160×3840, pixels above row 2662 matched exactly. In the reflection crop
+(design x 128–319, y 670–858), the share of luma gradient magnitude following
+the −0.30 swell rose from 40.0% to 49.7%. Near-axis edges fell from 14.9% to
+11.5% and mean red minus blue rose from 30.67 to 36.36. Scanline ratios
+passed at 7.164/15.585 and 9.614/15.182. Water took 1.93 and 1.77 s for
+205 and 315 operations in overlapping runs. No speedup inferred. At 540×960
+the candidate took 0.09–0.12 s versus 0.06 s and repeated exactly in three
+runs (RGB SHA-256 `76064332…b7d21056`). Native tests cover pigment and height
+repeatability, reversal of reflected slope and unchanged upper foam.
+
+Run `scripts/iter96_breaking_water.py` and `scripts/iter97_lava_tide.py` with
+`--width 2160 --storm` in that order for the transfer. At 4K the lighthouse
+reflection lost the rectangular stack. Near-axis edges fell from 19.7% to
+15.2%, wave-aligned edges rose from 48.9% to 54.0%, and tower separation and
+lantern contrast held at 30.00 and 70.66. Rows above 3432 matched.
+
+The fall reads more forcefully than the sun in Iteration 96. At 1:1 the
+glints connect to the light source, but some look like polished needles,
+the sky shows parallel ribs, and a flat purple wedge survives under the
+foam. Provisional still 4.9/10 versus 4.6 control. Direct engine stills
+only. No replay recorded or scored.
+
+## Next experiments for Iteration 98
+
+1. Bend the trailing foam glints with the same current. In the positive
+   slope regression the reflection reverses, but the final glints still
+   bias the composite toward the original diagonal. Test both directions.
+2. Break up the opaque swell face with translucent directional scumble,
+   checking that the contact stays hidden and the reflected lights survive.
+3. Test a first-frame decode through the FFrames director before restarting
+   replay studies. Check source agreement and inspect a decoded contact sheet.

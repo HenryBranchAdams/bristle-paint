@@ -817,7 +817,7 @@ def polygonal_oil_plane_pass(
 def breaking_water_pass(
     eng, center_xy, width_px, reflected_colors, *,
     water_color="#194456", foam_color="#b5dbcb", rng_seed=96,
-    telemetry=None, on_stroke=None, impact_left=False,
+    telemetry=None, on_stroke=None, impact_left=False, reflection_slope=None,
 ) -> int:
     """Carry a silhouette down into chop, then turn a breaker across its foot.
 
@@ -826,6 +826,8 @@ def breaking_water_pass(
     Their broken reflections stay below contact, while the incoming water
     and foam deliberately overlap the object. Set impact_left to move the
     breaking shoulder to the left without reversing the reflected colors.
+    Set reflection_slope to the local wave dy/dx in image coordinates for
+    tapered, broken reflections on the swell. None retains the flat facets.
     """
     center = np.asarray(center_xy, dtype=float)
     colors = tuple(reflected_colors)
@@ -833,6 +835,8 @@ def breaking_water_pass(
         raise ValueError("center_xy must be a finite pair")
     if not colors or not math.isfinite(width_px) or width_px <= 0:
         raise ValueError("provide a positive width and reflected colors")
+    if reflection_slope is not None and not math.isfinite(reflection_slope):
+        raise ValueError("reflection_slope must be finite")
     rng = np.random.default_rng(rng_seed)
     rand = rng.uniform
     count = 0
@@ -847,6 +851,7 @@ def breaking_water_pass(
 
     # Keep dark and light facets aligned near shore, letting increasingly
     # large gaps open between the more distant ripples.
+    ripples = []
     y = 0.
     while y < .91:
         height = rand(.035, .095) * (1 + y)
@@ -856,13 +861,19 @@ def breaking_water_pass(
             left = i / len(colors) - .5 + shift
             right = left + 1 / len(colors)
             bottom = y + height * rand(.8, 1.18)
+            seed = int(rng.integers(2**31))
+            if reflection_slope is not None:
+                # Defer these marks until the wave face exists. Use the same
+                # per-facet seeds so changing geometry never rerolls the foam.
+                ripples.append((left, right, y, bottom, color, seed))
+                continue
             path = center + width_px * np.array([
                 (left, y), (right, y), (right + lean, bottom),
                 (left + lean, bottom + .012),
             ])
             if eng.polygonal_oil_plane(
                 path, color, depth_um=23 * (1 - .84*y), opacity=.58 * (1 - y),
-                edge_feather_px=max(.5, width_px * .045), seed=int(rng.integers(2**31)),
+                edge_feather_px=max(.5, width_px * .045), seed=seed,
             ):
                 record("reflection", path, width_px / len(colors))
         y += height * (.76 + 1.3*y)
@@ -890,6 +901,29 @@ def breaking_water_pass(
         x = np.linspace(-1.12, 1.12, 33)
         line = crest(x) + rand(.04, .21) + rand(-.08, .08)*x
         drag("swell", np.column_stack((x, line)), water_color, rand(.21, .33), 56, .85)
+    for left, right, top, bottom, color, seed in ripples:
+        local = np.random.default_rng(seed)
+        # Long pulled points follow the current. Shorter return strokes
+        # leave wedges of the underlying water visible between them.
+        for j in range(3):
+            mid = (left + right)/2 + local.uniform(-.38, .38)*(right-left)
+            span = min(.4, right-left)*local.uniform(.32, .92)
+            thickness = (bottom-top)*local.uniform(.22, .67)
+            slope = reflection_slope + local.uniform(-.16, .16)
+            t = np.linspace(-1., 1., 11)
+            x = mid + span*t
+            line = top + (bottom-top)*(j+.5)/3 + slope*(x-mid)
+            line += span*local.uniform(-.16, .09)*(1-t*t)
+            profile = thickness*(1-t*t)*(1+local.uniform(-.75, .75)*t)
+            x = np.r_[x, x[-2:0:-1]]
+            edge = np.r_[line-.54*profile, (line+.46*profile)[-2:0:-1]]
+            path = center + width_px*np.column_stack((x, np.maximum(0, edge)))
+            if eng.polygonal_oil_plane(
+                path, color, depth_um=34*(1-.60*top), opacity=.84-.47*top,
+                edge_feather_px=max(.5, width_px*thickness*.72),
+                seed=int(local.integers(2**31)),
+            ):
+                record("reflection", path, 2*span*width_px)
     for i in range(144):
         impact = i < 96
         u = rand(-.92, .84) if i % 3 else rng.normal(shoulder, .13)

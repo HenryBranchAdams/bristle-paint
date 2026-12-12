@@ -50,6 +50,7 @@ def beacon_metrics(rgb: np.ndarray, scale: float) -> dict:
 
 def paint(width: int, mode: str, out: Path, *, crisp_masonry: bool = False,
           polygonal_facets: bool = False, breaking_water: bool = False,
+          reflection_slope: float | None = None,
           iteration: int = 93, title: str = "The Watchtower in the Undertow") -> dict:
     height = width * 16 // 9
     res = PlannerResolution(width, height)
@@ -105,7 +106,8 @@ def paint(width: int, mode: str, out: Path, *, crisp_masonry: bool = False,
             )
         if breaking_water:
             breaking_water_pass(eng, np.array((444., 859.)) * scale, res.px(108.),
-                                ("#31515a", "#17313a", "#06131b"))
+                                ("#31515a", "#17313a", "#06131b"),
+                                reflection_slope=reflection_slope)
         rgb = rgb_from_engine(eng, width, height)
         depth = np.asarray(eng.surface("free_surface_um"), np.float32).reshape(height, width)
 

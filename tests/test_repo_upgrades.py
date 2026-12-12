@@ -82,6 +82,46 @@ def _small_doc(w=128, h=128):
 
 
 class RepoUpgradesTest(unittest.TestCase):
+    def test_reflection_follows_wave_without_rerolling_foam(self):
+        def render(slope):
+            with Engine(_small_doc(320, 270)) as eng:
+                reflected = None
+
+                def capture(label):
+                    nonlocal reflected
+                    # Sample before the rest of the fixed diagonal glints
+                    # obscure the direction of the underlying reflection.
+                    if label == "foam" and reflected is None:
+                        reflected = np.frombuffer(eng.pixels(albedo=True)[2], np.uint8)
+
+                breaking_water_pass(
+                    eng, (160, 96), 166, ("#a72311", "#ffe466", "#ff4715"),
+                    reflection_slope=slope, rng_seed=977, on_stroke=capture,
+                )
+                rgb = np.frombuffer(eng.pixels(albedo=True)[2], np.uint8).reshape(270, 320, 3)
+                relief = np.asarray(eng.surface("free_surface_um")).reshape(270, 320)
+                return rgb.copy(), relief.copy(), reflected.reshape(270, 320, 3)
+
+        def tilt(rgb):
+            # The gradient is normal to the reflected marks. Its cross term
+            # should change sign when the direction of the wave reverses.
+            dy, dx = np.gradient(rgb[111:235, 80:240].mean(axis=2))
+            return (dx*dy).sum() / (dx*dx+dy*dy).sum()
+
+        left, height, rising = render(-.4)
+        right, _, falling = render(.4)
+        control, _, _ = render(None)
+        again, repeat, _ = render(-.4)
+        np.testing.assert_array_equal(left, again)
+        np.testing.assert_array_equal(height, repeat)
+        np.testing.assert_array_equal(left[:90], control[:90])
+        np.testing.assert_array_equal(left[:90], right[:90])
+        self.assertGreater(tilt(rising), .1)
+        self.assertLess(tilt(falling), -.1)
+        self.assertGreater(tilt(left), tilt(right))
+        with self.assertRaises(ValueError):
+            render(float("nan"))
+
     def test_breaking_water_follows_contact_and_repeats(self):
         def render(left):
             labels = []
