@@ -80,6 +80,26 @@ def _small_doc(w=128, h=128):
 
 
 class RepoUpgradesTest(unittest.TestCase):
+    def test_crisp_beacon_edges_and_waterline_repeat(self):
+        def render():
+            labels = []
+            with Engine(_small_doc(180, 220)) as eng:
+                architectural_beacon_pass(
+                    eng, (92.0, 214.0), (96.0, 82.0),
+                    base_width_px=58.0, top_width_px=34.0,
+                    crisp_masonry=True, edge_brush="rigger_1px", rng_seed=940,
+                    on_plane=labels.append,
+                )
+                rgb = np.frombuffer(eng.pixels(albedo=True)[2], np.uint8).reshape(220, 180, 3).copy()
+            return labels, rgb
+
+        labels, rgb = render()
+        self.assertIn("edge_light", labels)
+        self.assertIn("facet_seam", labels)
+        self.assertIn("edge_shadow", labels)
+        self.assertEqual(labels.count("waterline"), 3)
+        np.testing.assert_array_equal(render()[1], rgb)
+
     def test_architectural_beacon_has_value_planes_and_repeats(self):
         def render():
             labels = []
