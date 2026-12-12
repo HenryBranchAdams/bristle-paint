@@ -283,31 +283,6 @@ class ReliefReplay(unittest.TestCase):
             self.assertLessEqual(max_rgb_error("bt709", "tv"), 2, "BT.709 limited-range decode")
             self.assertGreater(max_rgb_error("bt601", "tv"), 2, "wrong matrix control")
             self.assertGreater(max_rgb_error("bt709", "pc"), 2, "wrong input range control")
-            director = shutil.which("bristle_director")
-            if director:
-                # Two copies of the same blue frame must stay blue through the dissolve.
-                media = folder / "media"
-                media.mkdir()
-                shutil.copyfile(video, media / video.name)
-                shot = dict(name="panel", clip=video.name, clip_end_sec=.2, secs=.2,
-                            scale_start=1, scale_end=1, focus_x=720, focus_y=1280)
-                plan, movie = folder / "shots.json", folder / "directed.mp4"
-                plan.write_text(json.dumps(dict(shots=[shot, shot], crossfade_sec=.1)))
-                subprocess.run([director, media, plan, movie], check=True, capture_output=True)
-                samples = subprocess.check_output([
-                    "ffmpeg", "-v", "error", "-i", movie, "-vf", "crop=8:8,scale=1:1,format=rgb24",
-                    "-f", "rawvideo", "-",
-                ])
-                self.assertGreater(len(samples), 12 * 3)
-                for rgb in zip(samples[::3], samples[1::3], samples[2::3]):
-                    self.assertGreater(rgb[2] - rgb[0], 120, rgb)
-                    self.assertLessEqual(abs(rgb[2] - samples[2]), 5, rgb)
-                plan.write_text(json.dumps(dict(shots=[dict(shot, clip="missing.mp4")])))
-                missing = subprocess.run([director, media, plan, folder / "bad.mp4"],
-                                         check=False, capture_output=True)
-                self.assertNotEqual(missing.returncode, 0)
-                self.assertIn(b"missing.mp4", missing.stderr)
-                self.assertFalse((folder / "bad.mp4").exists())
             other = folder / "other.mp4"
             passage = json.loads(cli("relief-replay", "render", folder, other, "--after", 12, "--at", 14,
                                      "--hold", 0, *common).stdout)

@@ -77,3 +77,6 @@ make check-artifacts check-engine
 With `ruff` and `ty` installed, run `make check-static` for Python lint and type checks.
 Run `npm ci` in `integrations/web-viewer` before `make check-browser`.
 For the native replay renderer and its checks, use `make check-fframes`.
+
+The [source for studies 85–97](https://github.com/HenryBranchAdams/bristle-paint/tree/f8d35ee628a18737e69e9151006a114a3375b8e8)
+includes their reference planner, portrait film tools and original tests.
