@@ -104,3 +104,18 @@ Keep the reusable scaler and regression. Do not reuse this study recipe unchange
 2. Make stacked impasto crown offsets mask-relative: a thin 2× mask admitted fewer crown paths until stacking was disabled for the matched comparison. Require identical accepted crown counts at 1×/2× and no protected-mask incursions.
 3. Add the FFrames first-frame media-decode preflight before restarting replay work, then fail before an expensive render if a dynamic clip decodes to the background only.
 4. Re-test the Iteration 85 flesh fusion on connected anatomical planes only after the recipe uses `PlannerResolution`; keep the `>=15%` real-study edge-reduction and `<=1 LSB` protected-feature targets.
+
+## Iteration 87 — connected mask-clipped ribbon coverage
+
+`connected_ribbon_fill_pass` replaces a grid of short corrective dabs on elongated masks with a few PCA-aligned longitudinal lanes. It follows a locally binned centerline, rejects compact components, keeps every pose inside a distance-transform safety margin, and adds bounded deterministic wrist drift so lanes do not become a perfectly equidistant comb. The 256×128 native billet benchmark reduced strokes `90 -> 11`, transverse ladder energy `0.176 -> 0.059` (`-66.1%`), and RMSE `58.30 -> 56.77`, with zero painted pixels outside the mask and a bit-identical repeat.
+
+The matched original blade-quenching study *The Quench Below Midnight* held every other operation fixed at `540×960`. Connected ribbons reduced total strokes `390 -> 309`, blade RMSE `57.25 -> 41.69` (`-27.2%`), ladder energy `0.279 -> 0.220` (`-21.1%`), global RMSE `20.69 -> 18.89`, and runtime `7.08 s -> 6.76 s` (`-4.4%`). Value correlation improved `0.9227 -> 0.9307`, focal edge coherence `0.5585 -> 0.7209`, and the blade changed visibly from broken dashes into one readable incandescent form. The candidate still failed the blade region gate (`RMSE=41.69`) and the global periodicity gate (`vert_ratio=26.331`) because nine bright parallel lanes remain too graphic; the trough is simplified and the sword has no convincing steel facets. Honest visual grade: **`4.1/10`** versus **`3.2/10`** baseline. No replay score is awarded because the matched direct-engine study did not record a journal or act clips.
+
+Keep the planner primitive and its native regression. Do not reuse this study recipe unchanged.
+
+## Next Experiments (Priority for Iteration 88)
+
+1. Fuse adjacent ribbon lanes with pigment-aware width/pressure modulation or a mask-safe longitudinal scumble; target the same `>=20%` ladder reduction while passing the periodicity gate and preserving the connected silhouette.
+2. Make the periodicity audit orientation-aware so an intentional blade or mast is not confused with canvas-wide scanlines, while retaining sensitivity to repeated planner bands in backdrop and anatomy.
+3. Add the FFrames first-frame media-decode preflight before restarting replay work; fail before rendering if a dynamic source clip decodes to the background only.
+4. Apply connected ribbons to a curved organic form with `PlannerResolution` and re-test flesh fusion, requiring `>=15%` real-study excess-edge reduction and `<=1 LSB` protected-feature change.

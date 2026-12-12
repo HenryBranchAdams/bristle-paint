@@ -19,7 +19,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 import numpy as np
-from scipy.ndimage import gaussian_filter, sobel
+from scipy.ndimage import distance_transform_edt, gaussian_filter, gaussian_filter1d, label, sobel
 
 try:
     from oil_mixture import mix_oil_subtractive
@@ -973,6 +973,177 @@ def normalized_region_pass(
         placed += 1
         if telemetry:
             telemetry.record_stroke(sx, sy, brush_width_px=brush_width_px)
+        if on_stroke:
+            on_stroke(placed)
+    return placed
+
+
+def connected_ribbon_fill_pass(
+    eng,
+    ref_rgb: np.ndarray,
+    brush: str,
+    weight_map: np.ndarray,
+    brush_width_px: float = 10.0,
+    lane_spacing: float = 0.42,
+    step_px: float = 3.0,
+    min_len_px: float = 36.0,
+    min_elongation: float = 2.8,
+    max_strokes: int = 24,
+    amount: float = 0.82,
+    coat: float = 0.12,
+    p_peak: float = 0.48,
+    edge_clearance: float = 0.26,
+    telemetry: ActTelemetryRecorder | None = None,
+    on_stroke=None,
+) -> int:
+    """Fill elongated masks with a few connected, mask-safe longitudinal ribbons.
+
+    Grid-seeded residual painters can turn a narrow blade, billet, rope, or limb
+    into a ladder of short transverse corrections.  This pass estimates a
+    component's dominant axis, follows its locally binned centerline, and lays
+    parallel long strokes along that axis. Every pose keeps a configured
+    distance-transform clearance from the mask edge; native regression coverage
+    verifies that the deposited physical footprint stays on the form.
+
+    Compact or nearly isotropic components are intentionally ignored; their
+    topology is better served by the general region and planar passes.
+    """
+    ref = np.asarray(ref_rgb, dtype=np.float32)
+    mask = np.asarray(weight_map, dtype=np.float32) > 0.25
+    if ref.ndim != 3 or ref.shape[2] != 3 or mask.shape != ref.shape[:2]:
+        raise ValueError("reference and weight_map dimensions must match")
+    if brush_width_px <= 0 or step_px <= 0 or min_len_px <= 0:
+        raise ValueError("ribbon geometry must be positive")
+    if lane_spacing <= 0 or min_elongation <= 1.0 or max_strokes < 1:
+        raise ValueError("lane_spacing must be positive, min_elongation > 1 and max_strokes >= 1")
+    if not 0.20 <= edge_clearance <= 0.50:
+        raise ValueError("edge_clearance must be between 0.20 and 0.50")
+
+    h, w = mask.shape
+    labels, n_components = label(mask)
+    clearance_map = distance_transform_edt(mask)
+    min_area = max(12, int(round(brush_width_px * min_len_px * 0.55)))
+    candidates: list[tuple[float, list[tuple[float, float]], np.ndarray]] = []
+
+    for component_id in range(1, n_components + 1):
+        ys, xs = np.where(labels == component_id)
+        if len(xs) < min_area:
+            continue
+        xy = np.column_stack((xs, ys)).astype(np.float64)
+        center = xy.mean(axis=0)
+        centered = xy - center
+        covariance = centered.T @ centered / max(1, len(xy) - 1)
+        eigenvalues, eigenvectors = np.linalg.eigh(covariance)
+        order = np.argsort(eigenvalues)[::-1]
+        major = float(eigenvalues[order[0]])
+        minor = max(1e-6, float(eigenvalues[order[1]]))
+        if major / minor < float(min_elongation) ** 2:
+            continue
+        axis = eigenvectors[:, order[0]].astype(np.float64)
+        if axis[0] < 0.0 or (abs(axis[0]) < 1e-8 and axis[1] < 0.0):
+            axis = -axis
+        normal = np.array([-axis[1], axis[0]], dtype=np.float64)
+        t_all = centered @ axis
+        n_all = centered @ normal
+        t_min, t_max = float(t_all.min()), float(t_all.max())
+        if t_max - t_min < min_len_px:
+            continue
+
+        sample_t = np.arange(t_min + step_px * 0.5, t_max, step_px, dtype=np.float64)
+        if len(sample_t) < 3:
+            continue
+        center_n = np.full(len(sample_t), np.nan, dtype=np.float64)
+        half = max(step_px * 0.65, 1.25)
+        for i, tv in enumerate(sample_t):
+            nearby = np.abs(t_all - tv) <= half
+            if np.any(nearby):
+                center_n[i] = float(np.median(n_all[nearby]))
+        valid = np.isfinite(center_n)
+        if np.count_nonzero(valid) < 3:
+            continue
+        center_n[~valid] = np.interp(sample_t[~valid], sample_t[valid], center_n[valid])
+        center_n = gaussian_filter1d(center_n, sigma=1.15, mode="nearest")
+
+        center_xy = center[None, :] + sample_t[:, None] * axis[None, :] + center_n[:, None] * normal[None, :]
+        cx = np.clip(np.rint(center_xy[:, 0]).astype(int), 0, w - 1)
+        cy = np.clip(np.rint(center_xy[:, 1]).astype(int), 0, h - 1)
+        center_clear = clearance_map[cy, cx]
+        usable = center_clear[center_clear > 0]
+        if len(usable) == 0:
+            continue
+        safe_radius = max(1.0, brush_width_px * edge_clearance)
+        lane_span = max(0.0, float(np.percentile(usable, 55)) - safe_radius)
+        spacing = max(1.0, brush_width_px * lane_spacing)
+        lane_count = max(1, 1 + 2 * int(math.floor(lane_span / spacing)))
+        offsets = (np.arange(lane_count, dtype=np.float64) - 0.5 * (lane_count - 1)) * spacing
+
+        # Outer masses first, brightest/most central lane last.
+        offsets = sorted(offsets, key=lambda value: (abs(value), value), reverse=True)
+        component = labels == component_id
+        for lane_index, offset in enumerate(offsets):
+            # Sub-pixel wrist drift keeps adjacent lanes from becoming a
+            # mechanically equidistant comb while remaining deterministic.
+            phase = component_id * 0.73 + lane_index * 2.3999632297
+            wavelength = max(70.0, brush_width_px * 14.0)
+            wobble = brush_width_px * 0.085 * np.sin(
+                (sample_t - t_min) * (2.0 * math.pi / wavelength) + phase
+            )
+            lane_xy = center[None, :] + sample_t[:, None] * axis[None, :] + (
+                center_n + offset + wobble
+            )[:, None] * normal[None, :]
+            segments: list[list[tuple[float, float]]] = []
+            segment: list[tuple[float, float]] = []
+            for px, py in lane_xy:
+                ix = int(np.clip(round(float(px)), 0, w - 1))
+                iy = int(np.clip(round(float(py)), 0, h - 1))
+                safe = component[iy, ix] and clearance_map[iy, ix] >= safe_radius
+                if safe:
+                    segment.append((float(px), float(py)))
+                elif segment:
+                    segments.append(segment)
+                    segment = []
+            if segment:
+                segments.append(segment)
+
+            for path in segments:
+                arc_len = sum(
+                    math.hypot(path[i + 1][0] - path[i][0], path[i + 1][1] - path[i][1])
+                    for i in range(len(path) - 1)
+                )
+                if len(path) < 3 or arc_len < min_len_px:
+                    continue
+                if lane_index % 2:
+                    path = list(reversed(path))
+                colors = np.array([
+                    ref[int(np.clip(round(py), 0, h - 1)), int(np.clip(round(px), 0, w - 1))]
+                    for px, py in path
+                ])
+                target = np.median(colors, axis=0)
+                candidates.append((arc_len, path, target))
+
+    candidates.sort(key=lambda item: (-item[0], item[1][0][1], item[1][0][0]))
+    placed = 0
+    for arc_len, path, target in candidates[:max_strokes]:
+        lum = float(0.299 * target[0] + 0.587 * target[1] + 0.114 * target[2]) / 255.0
+        stroke_amount = float(np.clip(amount * (0.80 + 0.34 * lum), 0.25, 0.96))
+        stroke_coat = float(np.clip(coat * (1.70 - 0.95 * lum), 0.06, 0.44))
+        duration = float(np.clip(arc_len * 3.8, 95.0, 2400.0))
+        eng.apply({"op": "wipe", "brush": brush})
+        eng.apply({
+            "op": "load", "brush": brush, "color": _rgb_to_hex(target),
+            "amount": stroke_amount, "coat_fraction": stroke_coat,
+        })
+        eng.apply({
+            "op": "stroke", "brush": brush,
+            "points": tapered_stroke_poses(path, duration_ms=duration, p_peak=p_peak, p_end=0.10),
+        })
+        placed += 1
+        if telemetry:
+            telemetry.record_stroke(
+                float(np.mean([p[0] for p in path])),
+                float(np.mean([p[1] for p in path])),
+                brush_width_px=brush_width_px,
+            )
         if on_stroke:
             on_stroke(placed)
     return placed
