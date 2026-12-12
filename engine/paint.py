@@ -17,6 +17,7 @@ import uuid
 import zlib
 from contextlib import closing, contextmanager, suppress
 from time import monotonic
+from typing import Iterable, Iterator, TypeVar
 
 import engine as runtime
 from engine import Engine, ENGINE_ID, NATIVE_ID, atomic_write, compile_native, config_of, encode, fields, light_config, native_name, number, png, reduce_view, ROOT
@@ -163,7 +164,31 @@ def write_study(path, text):
     atomic_write(path, data)
 
 
-def render(document, destination, frames=None, through=None, motion=None, fps=24, film_palette=None, view_divisor=1):
+Step = TypeVar("Step")
+
+
+def replay_steps(steps: Iterable[Step], subject: str, end: int | None, start: int = 0) -> Iterator[Step]:
+    """Report completed edits. A caller can skip counting the history by passing no total."""
+    if end is None or start >= end:
+        yield from steps
+        return
+    separator = "\r" if sys.stderr.isatty() else "\n"
+
+    def report(done: int) -> None:
+        print(f"Replaying {subject} {done}/{end}", file=sys.stderr, flush=True,
+              end="\n" if done == end else separator)
+
+    report(start)
+    next_notice = monotonic() + 2
+    for done, step in enumerate(steps, start + 1):
+        yield step
+        if done == end or (done < end and monotonic() >= next_notice):
+            report(done)
+            next_notice = monotonic() + 2
+
+
+def render(document, destination, frames=None, through=None, motion=None, fps=24, film_palette=None, view_divisor=1,
+           *, progress=False):
     actions = document.get("actions", [])
     if not isinstance(actions, list):
         raise ValueError("study actions must be an array")
@@ -185,7 +210,8 @@ def render(document, destination, frames=None, through=None, motion=None, fps=24
             frames.mkdir(parents=True, exist_ok=True)
             atomic_write(frames/"00000.png", png(pixels()))
         strokes = 0
-        for i, action in enumerate(actions[:stop], 1):
+        steps = replay_steps(actions[:stop], "painting", stop if progress else None)
+        for i, action in enumerate(steps, 1):
             if motion and (action.get("op")=="stroke" or action.get("op")=="wait" and "leveling" in engine.config):
                 def capture(ms, i=i, clock_ms=clock_ms):
                     name=f"{len(timeline):05d}.png"
@@ -995,19 +1021,11 @@ class Session:
                 self.checkpoint_status = dict(status="ignored", reason=str(exc))
             else:
                 self.checkpoint_status = dict(status="restored", revision=self.revision)
-        end = head(self.db) if cold and self.progress else 0
-        reporting = end > self.revision
-        if reporting:
-            print(f"Replaying saved painting {self.revision}/{end}", file=sys.stderr, flush=True)
-            next_notice = monotonic() + 2
-        for r in self.pending_events():
+        end = head(self.db) if cold and self.progress else None
+        for r in replay_steps(self.pending_events(), "saved painting", end, self.revision):
             self.apply_paint(json.loads(r["action"]))
             self.revision = r["rev"]
-            self.digest=r["digest"]
-            if reporting and (self.revision == end or monotonic() >= next_notice):
-                print(f"Replaying saved painting {self.revision}/{end}", file=sys.stderr, flush=True)
-                next_notice = monotonic() + 2
-                reporting = self.revision < end
+            self.digest = r["digest"]
 
     def checkpoint(self, *, at_close=False):
         if at_close and (not self.auto_checkpoint or self._engine is None or self.revision == 0
@@ -1600,11 +1618,8 @@ def revise_strokes(source_path, destination, edits, crop, expected_head=None, *,
         frames, strokes = {}, {}
         digest = parent
         side = "revised" if db is not None else "original"
-        if progress:
-            print(f"Replaying {side} 0/{end}", file=sys.stderr, flush=True)
-            next_notice = monotonic() + 2
         with Engine(config) as painting:
-            for row in rows:
+            for row in replay_steps(rows, side, end if progress else None):
                 revision = row["rev"]
                 body = replacements.get(revision, row["action"]) if db is not None else row["action"]
                 if revision == at:
@@ -1626,11 +1641,6 @@ def revise_strokes(source_path, destination, edits, crop, expected_head=None, *,
                     material = paint_summary(painting, crop)
                     material["tagged_volume"] = math.fsum(painting.surface("tracer", crop))/painting.pixels_per_unit**2
                     frames[revision] = (painting.pixels(crop), material)
-                if progress:
-                    now = monotonic()
-                    if revision == end or now >= next_notice:
-                        print(f"Replaying {side} {revision}/{end}", file=sys.stderr, flush=True)
-                        next_notice = now + 2
             if full:
                 (stage/f"full-{side}.png").write_bytes(png(painting.pixels()))
             planes = ["amount"]
@@ -2101,7 +2111,8 @@ def main():
         if a.study.resolve()==a.png.resolve() or (a.film_palette and a.film_palette.resolve()==a.png.resolve()):
             raise ValueError("use a separate destination for the rendered PNG")
         document = open_painting(a.study, a.at).document
-        print(encode(render(document, a.png, a.frames, None, a.motion, a.fps, a.film_palette, a.view_divisor)))
+        print(encode(render(document, a.png, a.frames, None, a.motion, a.fps, a.film_palette, a.view_divisor,
+                            progress=sys.stderr.isatty())))
     elif a.op == "texture-replay":
         lamp = dict(zip(("azimuth_deg", "elevation_deg", "ambient"), a.light)) if a.light is not None else None
         print(encode(replay_texture(a.source, a.bundle, a.journal, a.after, a.at, a.crop, a.every_ms, lamp)))
