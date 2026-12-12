@@ -6,6 +6,16 @@ from pathlib import Path
 import numpy as np
 from scipy.ndimage import gaussian_filter, sobel
 
+from finite_film import depth_in_micrometres
+
+
+def paint_depth_um(eng) -> np.ndarray:
+    """Measure paint alone. The top surface also includes the texture of bare canvas."""
+    scale = depth_in_micrometres(eng.config["canvas"].get("ground_map", {}),
+                                 eng.config.get("charge_calibration", {}))
+    amount = np.asarray(eng.surface("amount"), dtype=np.float32).reshape(eng.height, eng.width)
+    return amount * scale
+
 
 def _field(value: np.ndarray, shape: tuple[int, ...], name: str) -> np.ndarray:
     field = np.asarray(value, dtype=np.float32)

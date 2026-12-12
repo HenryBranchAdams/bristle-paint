@@ -1,0 +1,313 @@
+"""Direct checks of paint, light and measurements on small, known inputs."""
+from __future__ import annotations
+
+from base64 import b64encode
+from pathlib import Path
+import subprocess
+import tempfile
+import unittest
+
+import numpy as np
+
+from test_engine_upgrades import make_studio_doc
+from diagnostics import (
+    benchmark_painting,
+    audit_painting,
+    check_region_coverage,
+    check_scanline_periodicity,
+    check_sketch_legibility,
+    paint_depth_um,
+)
+from engine import Engine
+from oil_mixture import ks_to_rgb, mix_hex_subtractive, mix_oil_subtractive, rgb_to_ks
+from oil_optics import GGXPanelRelighter, shade_oil_ggx, studio_lens_frame
+
+
+def _write_clip(clip, frames, fps):
+    height, width = frames[0].shape[:2]
+    subprocess.run([
+        "ffmpeg", "-loglevel", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24",
+        "-s", f"{width}x{height}", "-r", str(fps), "-i", "-", "-pix_fmt", "yuv420p", str(clip),
+    ], input=np.stack(frames).tobytes(), check=True)
+
+
+def _rgb(eng):
+    return np.frombuffer(eng.pixels(albedo=True)[2], np.uint8).reshape(eng.height, eng.width, 3)
+
+
+class MaterialToolsTest(unittest.TestCase):
+    def test_wash_covers_fresh_chalk_and_soft_mop_blends_a_wet_edge(self):
+        with Engine(make_studio_doc(160, 160)) as eng:
+            def line(y):
+                eng.apply(dict(op="load", brush="liner", color="#e8c8a0"))
+                eng.apply(dict(op="stroke", brush="liner", points=[
+                    [0, 30, y, .45, 0], [100, 130, y, .45, 0],
+                ]))
+
+            line(80)
+            chalk = paint_depth_um(eng) > 15
+            self.assertGreater(np.count_nonzero(chalk), 20)
+            self.assertGreater(_rgb(eng)[chalk].mean(), 100)
+            for y in range(-10, 180, 32):
+                eng.broad_wash_stroke([(-40, y), (200, y)], "#281c14", width_px=64, depth_um=32,
+                                      opacity=.88, seed=y)
+            self.assertGreater(np.mean(paint_depth_um(eng) >= 2), .99)
+            self.assertLess(_rgb(eng)[chalk].mean(), 65)
+            line(40)
+            before = _rgb(eng).astype(float)
+            eng.soft_mop_stroke([(30, 40), (120, 40)], radius_px=10, strength=.45, ridge_leveling=.15)
+            after = _rgb(eng).astype(float)
+            self.assertGreater(np.abs(after - before)[34:46, 30:120].mean(), 3)
+            np.testing.assert_array_equal(after[65:], before[65:])
+
+            def sharpness(img):
+                return np.abs(np.diff(img[30:50, 40:115], axis=0)).max(axis=0).mean()
+
+            self.assertLess(sharpness(after), sharpness(before) * .88)
+
+    def test_glaze_stays_local_and_stops_at_the_cap(self):
+        with Engine(make_studio_doc(160, 160)) as eng:
+            eng.broad_wash_stroke([(-40, 80), (200, 80)], "#302620", width_px=210, depth_um=28)
+            eng.apply(dict(op="load", brush="flat", color="#e8c088", amount=.9, coat_fraction=.08))
+            eng.apply(dict(op="stroke", brush="flat", points=[[0, 35, 80, .5, 0], [65, 125, 80, .5, 0]]))
+            base = np.asarray(eng.surface("roughness")).reshape(160, 160)
+            self.assertGreater(base[55, 80] - base[80, 80], .08)
+            for _ in range(3):
+                for y in range(-8, 180, 16):
+                    eng.glaze_stroke([(90, y), (190, y)], width_px=34, thickness_um=18, cap_um=30)
+            glaze = np.asarray(eng.surface("glaze_um")).reshape(160, 160)
+            rough = np.asarray(eng.surface("roughness")).reshape(160, 160)
+            self.assertLessEqual(float(glaze.max()), 30.05)
+            self.assertFalse(glaze[:, :66].any())
+            self.assertGreater(float(glaze[:, 110:].mean()), 12)
+            np.testing.assert_array_equal(rough[:, :66], base[:, :66])
+            self.assertGreater(float((base - rough)[:, 110:].mean()), .25)
+            rgb = _rgb(eng)
+            result = benchmark_painting(rgb, paint_depth_um(eng), rgb, roughness=rough)
+            self.assertGreater(result["roughness"]["dynamic_range"], .25)
+
+    def test_tracer_moves_to_the_next_stroke_only_when_loaded_paint_is_reused(self):
+        for reload in (False, True):
+            with self.subTest(reload=reload), Engine(make_studio_doc(128, 128)) as eng:
+                for y in (32, 80):
+                    if y == 32 or reload:
+                        eng.apply(dict(op="load", brush="flat", color="#b43016", tracer=int(y == 32)))
+                    eng.apply(dict(op="stroke", brush="flat", points=[[0, 30, y, .5, 0], [100, 95, y, .5, 0]]))
+                pigment = eng.stats()["tracer"]
+                self.assertEqual(pigment["last_deposited"] > 0, not reload)
+                self.assertEqual(pigment["wiped"] == 0, not reload)
+
+    def test_polygonal_oil_plane_is_bounded_and_repeats(self):
+        polygon = np.array(((42.0, 204.0), (72.0, 40.0), (112.0, 44.0), (144.0, 202.0)))
+
+        def render():
+            with Engine(make_studio_doc(180, 220)) as eng:
+                before = _rgb(eng).copy()
+                count = eng.polygonal_oil_plane(
+                    polygon, "#b56f3c", depth_um=52.0, opacity=.91,
+                    edge_feather_px=1.25, texture_strength=.18, seed=950,
+                )
+                self.assertGreater(count, 0)
+                return before, _rgb(eng).copy()
+
+        before, rgb = render()
+        changed = np.max(np.abs(rgb.astype(int) - before.astype(int)), axis=2) > 4
+        ys, xs = np.where(changed)
+        self.assertGreater(len(xs), 2600)
+        y_grid, x_grid = np.mgrid[:220, :180]
+        inside = np.zeros((220, 180), dtype=bool)
+        previous = polygon[-1]
+        for current in polygon:
+            x0, y0 = previous
+            x1, y1 = current
+            crosses = (y0 > y_grid + .5) != (y1 > y_grid + .5)
+            x_at_y = (x1 - x0) * (y_grid + .5 - y0) / (y1 - y0 + 1e-12) + x0
+            inside ^= crosses & (x_grid + .5 < x_at_y)
+            previous = current
+        self.assertEqual(np.count_nonzero(changed & ~inside), 0)
+        self.assertGreaterEqual(xs.min(), 35)
+        self.assertLessEqual(xs.max(), 151)
+        self.assertGreaterEqual(ys.min(), 32)
+        self.assertLessEqual(ys.max(), 210)
+        np.testing.assert_array_equal(render()[1], rgb)
+
+    def test_flat_lift_and_oval_wash_endcaps(self):
+        doc = make_studio_doc(160, 160, canvas={"paper": "#121216"},
+                              brushes={"chisel_9": 9.0, "chisel_16": 16.0},
+                              brush_heads={"chisel_9": "oil-flat-v3", "chisel_16": "oil-flat-v3"},
+                              brush_profiles={"chisel_9": "compliant-dense-v1", "chisel_16": "compliant-dense-v1"})
+        eng = Engine(doc)
+        self.addCleanup(eng.close)
+        for br, y0 in [("chisel_9", 35), ("chisel_16", 90), ("chisel_16", 132)]:
+            eng.apply({"op": "load", "brush": br, "color": "#f4ead8", "amount": 0.85})
+            pts = []
+            for i in range(11):
+                t = i / 10.0
+                x = 20.0 + t * 120.0
+                y = y0 + 10.0 * np.sin(t * np.pi)
+                p = 0.08 + 0.40 * (np.sin(np.pi * t) ** 1.45)
+                ang = float(np.degrees(np.arctan2(10.0 * np.pi * np.cos(t * np.pi), 120.0)))
+                pts.append([round(t * 70.0, 1), round(x, 2), round(y, 2), round(p, 3), round(ang, 1)])
+            eng.apply({"op": "stroke", "brush": br, "points": pts})
+        lum = _rgb(eng).mean(axis=2)
+        dx2 = np.abs(lum[:, 2:] - 2.0 * lum[:, 1:-1] + lum[:, :-2])
+        comb_chatter_pct = float(np.mean(dx2 > 18.0) * 100.0)
+
+        # The oval end of a wash should leave its corner near the background.
+        eng2 = Engine(doc)
+        self.addCleanup(eng2.close)
+        eng2.broad_wash_stroke([(30.0, 80.0), (130.0, 80.0)], "#d8b48a", width_px=56.0, depth_um=22.0, opacity=0.88, seed=81)
+        lum2 = _rgb(eng2).mean(axis=2)
+        corner_lum = float(np.mean(lum2[54:64, 28:40]))
+        center_lum = float(np.mean(lum2[72:88, 65:95]))
+
+        self.assertLess(comb_chatter_pct, 5.0)
+        self.assertLess(corner_lum, 24.0)
+        self.assertGreater(center_lum, 130.0)
+
+    def test_kubelka_munk_subtractive_mixing(self):
+        # Round-trip sanity
+        ks = rgb_to_ks((120, 80, 160))
+        back = ks_to_rgb(ks)
+        for a, b in zip((120, 80, 160), back):
+            self.assertLessEqual(abs(a - b), 1)
+        # Ultramarine blue + cadmium yellow must mix subtractively to green (G > R, G > B)
+        green = mix_oil_subtractive((25, 60, 195), (240, 200, 35), 0.5)
+        self.assertGreater(green[1], green[0])
+        self.assertGreater(green[1], green[2])
+        self.assertTrue(mix_hex_subtractive("#193cc3", "#f0c823", 0.5).startswith("#"))
+
+    def test_native_optics_reject_mismatched_buffers(self):
+        depth = np.zeros((8, 8), dtype=np.float32)
+        rgb = np.zeros((8, 8, 3), dtype=np.uint8)
+        with self.assertRaisesRegex(ValueError, "albedo_u8"):
+            shade_oil_ggx(rgb[:2], depth, 0.0, 160.0)
+        with self.assertRaisesRegex(ValueError, "roughness"):
+            shade_oil_ggx(rgb, depth, 0.0, 160.0, roughness=depth[:2])
+        with self.assertRaisesRegex(ValueError, "glaze_abs_rgb"):
+            GGXPanelRelighter(rgb, depth, 160.0, glaze_abs_rgb=rgb[:2]).render(0, 45)
+        with self.assertRaisesRegex(ValueError, "ground_um"):
+            shade_oil_ggx(rgb, depth, depth[:1], 160.0)
+        with self.assertRaisesRegex(ValueError, "src_rgb"):
+            studio_lens_frame(depth, 8, 8)
+
+    def test_relit_panel_changes_with_the_light_and_can_be_restored(self):
+        h, w = 96, 96
+        alb = np.full((h, w, 3), 140, dtype=np.uint8)
+        yy, xx = np.mgrid[0:h, 0:w]
+        dep = (40.0 + 180.0 * np.exp(-((xx - 48) ** 2 + (yy - 48) ** 2) / 180.0)).astype(np.float32)
+        out1 = shade_oil_ggx(alb, dep, 0.0, 160.0)
+        rel = GGXPanelRelighter(alb, dep, 160.0)
+        out2 = rel.render(130.0, 32.0)
+        self.assertEqual(out1.shape, (h, w, 3))
+        self.assertEqual(out2.shape, (h, w, 3))
+        self.assertTrue(np.array_equal(out2, rel.render(130.0, 32.0)))
+        self.assertFalse(np.array_equal(out2, rel.render(310.0, 32.0)))
+        self.assertGreater(np.ptp(out1), 0)
+
+    def test_studio_lens_optimized_and_no_black_borders(self):
+        src = np.full((256, 144, 3), [140, 110, 85], dtype=np.uint8)
+        out = studio_lens_frame(
+            src, 144, 256, aim_x=0.5, aim_y=0.5, zoom=1.12,
+            tilt_x=0.14, tilt_y=-0.10, focus_x=0.5, focus_y=0.4,
+            blur_strength=0.45, vignette_strength=0.0,
+        )
+        self.assertEqual(out.shape, (256, 144, 3))
+        # Edge clamping guarantees zero black-border leaks
+        self.assertGreater(int(out.min()), 70)
+
+    def test_bare_textured_canvas_has_no_paint(self):
+        doc = make_studio_doc(128, 128)
+        ground = doc["canvas"]["ground_map"]
+        ridges = np.linspace(-40, 40, 128 * 128, dtype="<f4")
+        ground["height_um_f32le"] = b64encode(ridges.tobytes()).decode("ascii")
+        with Engine(doc) as eng:
+            self.assertGreater(max(eng.surface("free_surface_um")), 24)
+            depth = paint_depth_um(eng)
+            self.assertFalse(depth.any())
+            eng.apply({"op": "load", "brush": "flat", "color": "#864223"})
+            eng.apply({"op": "stroke", "brush": "flat", "points": [[0, 10, 16, .7, 0], [100, 100, 110, .7, 0]]})
+            depth = paint_depth_um(eng)
+            self.assertGreater(depth.max(), 0)
+            np.testing.assert_allclose(depth.ravel() + ridges, eng.surface("free_surface_um"), atol=1e-4)
+
+    def test_measurements_require_evidence(self):
+        ref = np.zeros((128, 128, 3), dtype=np.uint8)
+        ref[:, 64:] = 255
+        full = np.ones(ref.shape[:2], dtype=bool)
+        depth = full * 32.
+        blank = np.zeros_like(ref)
+        for target in (ref, ref.transpose(1, 0, 2)):
+            perfect = audit_painting(target, depth, target, {"panel": full})
+            self.assertTrue(perfect["passed"], perfect["warnings"])
+            self.assertEqual(perfect["benchmark"]["value_structure_corr"], 1.)
+            self.assertEqual(benchmark_painting(255 - target, depth, target)["value_structure_corr"], -1.)
+            self.assertIsNone(benchmark_painting(blank, depth, target)["value_structure_corr"])
+        self.assertIsNone(perfect["sketch"]["passed"])
+        self.assertIsNone(benchmark_painting(blank, depth, blank)["focal_edge_coherence"])
+        self.assertIsNone(benchmark_painting(blank, depth, blank)["impasto_um"]["highlight_to_shadow_depth_ratio"])
+        with self.assertRaisesRegex(ValueError, "focal mask"):
+            benchmark_painting(ref, depth, ref, focal_mask=~full)
+        for regions in ({}, {"empty": ~full}, {"panel": full, "empty": ~full}):
+            self.assertFalse(audit_painting(blank, depth, blank, regions)["passed"])
+        for invalid in (depth * np.nan, depth[:-1]):
+            with self.assertRaises(ValueError):
+                audit_painting(blank, invalid, ref, {"panel": full})
+
+    def test_diagnostics_catches_robotic_scanlines_and_faint_sketch(self):
+        # Synthetic horizontal brick scanlines -> MUST fail periodicity check
+        yy, _ = np.mgrid[0:128, 0:128]
+        stripes = (128.0 + 45.0 * np.sin(2.0 * np.pi * yy / 8.0)).astype(np.uint8)
+        striped_rgb = np.stack([stripes, stripes, stripes], axis=-1)
+        res = check_scanline_periodicity(striped_rgb)
+        self.assertFalse(res["passed"])
+        self.assertGreater(res["horiz_ratio"], 3.2)
+
+        # Faint sketch check
+        base = np.full((64, 64, 3), 80, dtype=np.uint8)
+        faint = base.copy()
+        faint[10:12, 10:12] = 85
+        self.assertFalse(check_sketch_legibility(faint, base)["passed"])
+
+        # Region coverage check
+        dep = np.zeros((64, 64), dtype=np.float32)
+        cov = check_region_coverage(base, dep, base, {"all": np.ones((64, 64), dtype=np.float32)})
+        self.assertFalse(cov["passed"])
+        coated = check_region_coverage(base, dep + 50, 255 - base, {"all": np.ones_like(dep)})
+        self.assertFalse(coated["passed"])
+        self.assertEqual(coated["regions"]["all"]["bare_pct"], 0.0)
+        self.assertEqual(coated["warnings"], ["region 'all' color RMSE=95.00 > 30.00"])
+
+    def test_a_small_moving_mark_is_distinguishable_from_a_frozen_panel(self):
+        from diagnostics import audit_replay_video
+
+        with tempfile.TemporaryDirectory() as folder:
+            clip = Path(folder) / "detail.mp4"
+            frames = []
+            for step in range(60):
+                panel = np.full((208, 320, 3), 64, dtype=np.uint8)
+                panel[96:100, 24:28 + step * 3] = [248, 214, 162]
+                frames.append(panel)
+            for moving in (False, True):
+                _write_clip(clip, frames if moving else frames[:1] * 60, 30)
+                report = audit_replay_video(clip)
+                self.assertEqual(report["passed"], moving, report)
+
+    def test_video_audit_checks_the_whole_clip_at_its_own_frame_rate(self):
+        from diagnostics import audit_replay_video
+
+        # A half-second of motion in the middle used to hide four frozen seconds.
+        frames = [np.full((40, 80, 3), 20 + i * 3, np.uint8) for i in range(36)]
+        with tempfile.TemporaryDirectory() as folder:
+            clip = Path(folder) / "landscape.mp4"
+            sheet = Path(folder) / "frames.png"
+            frozen = [frames[0]] * 14 + frames[:4] + [frames[3]] * 18
+            _write_clip(clip, frozen, 8)
+            self.assertFalse(audit_replay_video(clip)["passed"])
+            _write_clip(clip, frames, 8)
+            audit = audit_replay_video(clip, sheet, 5)
+            self.assertTrue(audit["passed"], audit["warnings"])
+            self.assertEqual(audit["frames_checked"], len(frames))
+            from PIL import Image
+            with Image.open(sheet) as image:
+                self.assertEqual(image.width, image.height * 10)
