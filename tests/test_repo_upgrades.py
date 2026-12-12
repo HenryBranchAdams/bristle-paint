@@ -1598,6 +1598,82 @@ class RepoUpgradesTest(unittest.TestCase):
         self.assertGreater(n_yes, n_no)
         self.assertLess(rmse_yes, rmse_no)
 
+    def test_flesh_fusion_reduces_pill_edges_and_protects_features(self):
+        """Iter 85: directional scumble and micro-mop fuse flesh dashes without blurring eyes."""
+        from scipy.ndimage import binary_dilation
+        from planner import compute_edge_and_tangents, flesh_fusion_pass
+
+        w, h = 176, 176
+        yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+        face = ((xx - 88.0) / 62.0) ** 2 + ((yy - 88.0) / 74.0) ** 2 <= 1.0
+        light = np.clip(1.0 - np.hypot((xx - 62.0) / 92.0, (yy - 68.0) / 110.0), 0.0, 1.0)
+        ref = np.full((h, w, 3), [29.0, 20.0, 18.0], dtype=np.float32)
+        ref[..., 0] = np.where(face, 72.0 + 128.0 * light, ref[..., 0])
+        ref[..., 1] = np.where(face, 38.0 + 88.0 * light, ref[..., 1])
+        ref[..., 2] = np.where(face, 27.0 + 62.0 * light, ref[..., 2])
+        eyes = (((xx - 66.0) / 12.0) ** 2 + ((yy - 74.0) / 4.0) ** 2 < 1.0) | (
+            ((xx - 108.0) / 12.0) ** 2 + ((yy - 74.0) / 4.0) ** 2 < 1.0
+        )
+        mouth = ((xx - 88.0) / 22.0) ** 2 + ((yy - 119.0) / 5.0) ** 2 < 1.0
+        protected = eyes | mouth
+        ref[eyes] = [35.0, 17.0, 16.0]
+        ref[mouth] = [86.0, 29.0, 28.0]
+        edge, tx, ty = compute_edge_and_tangents(ref)
+
+        doc = _small_doc(w, h)
+        studio_setup.apply_setup(doc, {
+            "brushes": {"chisel_4": 4.0},
+            "brush_heads": {"chisel_4": "oil-flat-v3"},
+            "brush_profiles": {"chisel_4": "compliant-dense-v1"},
+        })
+        with Engine(doc) as eng:
+            for row in range(24, 158, 12):
+                cols = np.where(face[row])[0]
+                if len(cols):
+                    eng.broad_wash_stroke(
+                        [(float(cols[0]), float(row)), (float(cols[-1]), float(row))],
+                        "#985f49", width_px=16.0, depth_um=26.0, opacity=0.93, seed=row,
+                    )
+            for cx, cy in ((52, 55), (74, 51), (102, 58), (122, 69),
+                           (50, 94), (75, 99), (109, 92), (125, 111)):
+                eng.apply({"op": "wipe", "brush": "chisel_4"})
+                eng.apply({"op": "load", "brush": "chisel_4", "color": "#f0b18d", "amount": 0.78})
+                eng.apply({
+                    "op": "stroke", "brush": "chisel_4",
+                    "points": [[0, cx - 5, cy, 0.42, 88], [42, cx, cy + 1, 0.46, 90],
+                               [86, cx + 5, cy, 0.16, 92]],
+                })
+
+            def metrics():
+                _, _, raw = eng.pixels(albedo=True)
+                cur = np.frombuffer(raw, dtype=np.uint8).reshape(h, w, 3).astype(np.float32)
+                cur_edge, _, _ = compute_edge_and_tangents(cur, sigma_grad=1.0, sigma_tensor=3.0)
+                safe = face & (~binary_dilation(protected, iterations=9)) & (edge < 15.0)
+                pill = float(np.mean(np.maximum(0.0, cur_edge[safe] - edge[safe] * 1.12)))
+                rmse = float(np.sqrt(np.mean((cur[face] - ref[face]) ** 2)))
+                return cur, pill, rmse
+
+            before, pill_before, rmse_before = metrics()
+            n = flesh_fusion_pass(
+                eng, ref, edge, tx, ty, face.astype(np.float32),
+                protected_feature_mask=protected.astype(np.float32),
+                n_rounds=2, strokes_per_round=40, radius_px=5.0,
+                stroke_len_px=26.0, min_seam_score=1.4, rng_seed=850,
+            )
+            after, pill_after, rmse_after = metrics()
+            protected_guard = binary_dilation(protected, iterations=5)
+            feature_delta = float(np.max(np.abs(after[protected_guard] - before[protected_guard])))
+
+        print(
+            f"\n[Iter85 Flesh Bench] pill-edge={pill_before:.2f}->{pill_after:.2f} "
+            f"({(pill_after / pill_before - 1.0) * 100:+.1f}%) | "
+            f"RMSE={rmse_before:.2f}->{rmse_after:.2f} | feature_delta={feature_delta:.1f} | {n} strokes"
+        )
+        self.assertGreaterEqual(n, 8)
+        self.assertLess(pill_after, pill_before * 0.84)
+        self.assertLessEqual(rmse_after, rmse_before * 1.02)
+        self.assertLessEqual(feature_delta, 1.0)
+
 
 class TestPlannerPasses(unittest.TestCase):
     def test_coherence_gating_and_clean_sampler(self):
