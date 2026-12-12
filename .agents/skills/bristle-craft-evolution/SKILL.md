@@ -236,3 +236,48 @@ direct-engine experiment.
 3. Add the FFrames first-frame media-decode preflight before the next replay
    study, then score replay only after decoded first and final frames agree
    with the source dimensions and orientation.
+
+## Iteration 91 — The Beacon Between Three Strikes
+
+Use `atmospheric_crossgrain_pass` on a safely inset sky or smoke mask after the
+broad value design is established. It samples color from a blurred copy of the
+existing atmosphere, alternates low-opacity oblique wrist arcs at several
+widths, and immediately knits each crossing with the native wet badger mop.
+The distance-transform guard keeps both deposited paint and the mop footprint
+inside the supplied mask. This is a corrective wet-film pass, not a replacement
+for designing connected cloud masses.
+
+Run `python scripts/iter91_lightning_beacon.py --width 2160`. Both arms share
+the same 2160×3840 sea, traced crest, 540 tapered foam marks, beacon, three
+lightning strikes, optics and seeds. The candidate adds 72 mask-safe
+cross-grain/mop pairs. In the fixed pre-lightning sky crop, horizontal rib
+energy fell from `7.197` to `3.954` (`-45.07%`), high-frequency groove RMS fell
+from `5.869` to `4.052` (`-30.95%`), and directional bias improved from `0.534`
+to `0.482` (`-9.89%`). Mean sky luma changed only `-0.74`; both full renders
+passed the scanline gate. Total paint time rose from `117.82 s` to `124.71 s`
+(`+5.84%`, single runs). Two 540×960 candidate renders matched the same
+SHA-256 exactly. The native regression independently checks deterministic
+pixels, progress order, complete bounded placement, and a visible reduction
+in synthetic parallel-rib bias.
+
+The full render and matched 4K sky crop show the middle storm bank changing
+from evenly combed stripes into broader wet cloud masses. The pale upper bank
+still carries parallel grain, so the pass reduces rather than eliminates the
+problem. The lightning is now the dominant failure: constant-width segmented
+bolts read as glowing wire, and the lighthouse is a soft black column without
+enough architectural planes. Provisional still `4.4/10` versus `4.2` control.
+No replay score is claimed for this direct-engine study.
+
+## Next experiments for Iteration 92
+
+1. Replace uniform lightning polylines with pressure-decaying, recursively
+   clustered branches. Measure endpoint-angle entropy, width decay and inspect
+   a 4K strike macro for repeated wire segments.
+2. Build the beacon from connected lit and shadow planes with a readable
+   lantern room and wave occlusion. Require a measurable local value hierarchy
+   rather than a single dark silhouette.
+3. Retain a lighter cross-grain cleanup for the upper pale cloud bank and
+   compare the same crop; do not trade remaining ribs for foggy value loss.
+4. Add the FFrames first-frame media-decode preflight before the next replay
+   study and fail before expensive rendering when source dimensions or
+   orientation cannot be decoded.

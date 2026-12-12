@@ -27,6 +27,7 @@ from oil_optics import GGXPanelRelighter, shade_oil_ggx, studio_lens_frame
 from planner import (
     ActTelemetryRecorder,
     PlannerResolution,
+    atmospheric_crossgrain_pass,
     connected_ribbon_fill_pass,
     curvature_tapered_foam_pass,
     compute_edge_and_tangents,
@@ -77,6 +78,49 @@ def _small_doc(w=128, h=128):
 
 
 class RepoUpgradesTest(unittest.TestCase):
+    def test_atmospheric_crossgrain_reduces_parallel_rib_bias_deterministically(self):
+        from scipy.ndimage import gaussian_filter, sobel
+
+        w, h = 240, 160
+        mask = np.zeros((h, w), dtype=np.float32)
+        mask[12:-12, 12:-12] = 1.0
+
+        def render(use_crossgrain):
+            calls = []
+            with Engine(_small_doc(w, h)) as eng:
+                for index, y in enumerate(range(20, 149, 14)):
+                    color = "#4e6474" if index % 2 else "#24394f"
+                    eng.broad_wash_stroke(
+                        [(8, y + 5), (120, y - 4), (232, y + 3)], color,
+                        width_px=28.0, depth_um=28.0, opacity=0.82,
+                        bristle_rib_strength=0.32, seed=9100 + index,
+                    )
+                before = np.frombuffer(eng.pixels(albedo=True)[2], np.uint8).reshape(h, w, 3).copy()
+                if use_crossgrain:
+                    count = atmospheric_crossgrain_pass(
+                        eng, before, mask, n_strokes=26, base_width_px=24.0,
+                        length_range=(44.0, 88.0), rng_seed=910,
+                        on_stroke=calls.append,
+                    )
+                    self.assertEqual(count, 26)
+                    self.assertEqual(calls, list(range(1, count + 1)))
+                result = np.frombuffer(eng.pixels(albedo=True)[2], np.uint8).reshape(h, w, 3).copy()
+                if use_crossgrain:
+                    np.testing.assert_array_equal(result[mask == 0], before[mask == 0])
+                return result
+
+        def directional_bias(rgb):
+            gray = rgb.astype(np.float32).mean(axis=2)
+            high = gray - gaussian_filter(gray, sigma=3.0)
+            gx = float(np.mean(np.abs(sobel(high, axis=1))[20:-20, 20:-20]))
+            gy = float(np.mean(np.abs(sobel(high, axis=0))[20:-20, 20:-20]))
+            return abs(gy - gx) / max(1e-6, gy + gx)
+
+        baseline = render(False)
+        candidate = render(True)
+        self.assertLess(directional_bias(candidate), directional_bias(baseline) * 0.88)
+        np.testing.assert_array_equal(render(True), candidate)
+
     def test_curvature_foam_tapers_open_tips_deterministically(self):
         w, h = 240, 160
         u = np.linspace(0.0, 1.0, 121)
