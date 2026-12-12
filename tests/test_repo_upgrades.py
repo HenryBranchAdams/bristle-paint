@@ -29,6 +29,7 @@ from planner import (
     PlannerResolution,
     architectural_beacon_pass,
     atmospheric_crossgrain_pass,
+    breaking_water_pass,
     connected_ribbon_fill_pass,
     curvature_tapered_foam_pass,
     pressure_branching_lightning_pass,
@@ -81,6 +82,58 @@ def _small_doc(w=128, h=128):
 
 
 class RepoUpgradesTest(unittest.TestCase):
+    def test_breaking_water_follows_contact_and_repeats(self):
+        def render(left):
+            labels = []
+            reflection = None
+            with Engine(_small_doc(256, 200)) as eng:
+                def capture(label):
+                    nonlocal reflection
+                    labels.append(label)
+                    if label == "reflection":
+                        reflection = np.frombuffer(eng.pixels(albedo=True)[2], np.uint8).copy()
+
+                initial = np.frombuffer(eng.pixels(albedo=True)[2], np.uint8).copy()
+                count = breaking_water_pass(
+                    eng, (128, 95), 86, ("#783011", "#151523"),
+                    impact_left=left, on_stroke=capture,
+                )
+                rgb = np.frombuffer(eng.pixels(albedo=True)[2], np.uint8).copy()
+                depth = np.asarray(eng.surface("free_surface_um")).reshape(200, 256).copy()
+            self.assertEqual(count, len(labels))
+            self.assertIn("reflection", labels)
+            self.assertIn("swell", labels)
+            self.assertIn("foam", labels)
+            delta = np.abs(rgb.astype(int)-initial).reshape(200, 256, 3)
+            self.assertFalse(delta[:40].any())
+            self.assertGreater(np.count_nonzero(depth[110:150, 100:156] > 2), 500)
+            return delta, depth, reflection
+
+        delta, depth, reflection = render(False)
+        repeat, relief, _ = render(False)
+        np.testing.assert_array_equal(repeat, delta)
+        np.testing.assert_array_equal(relief, depth)
+        mirrored, _, reflected = render(True)
+        # The high shoulder follows the impact side. Its reflection below
+        # the waterline must keep the original left-to-right color order.
+        self.assertGreater(delta[55:80, 128:].sum(), delta[55:80, :128].sum())
+        self.assertGreater(mirrored[55:80, :128].sum(), mirrored[55:80, 128:].sum())
+        np.testing.assert_array_equal(reflected, reflection)
+
+    def test_breaking_water_interrupts_a_straight_silhouette(self):
+        with Engine(_small_doc(256, 200)) as eng:
+            def aligned_columns():
+                rgb = np.frombuffer(eng.pixels(albedo=True)[2], np.uint8).reshape(200, 256, 3)
+                band = rgb[82:108, 93:163].mean(axis=2)
+                peak = abs(np.diff(band, axis=0)).argmax(axis=0)
+                return np.count_nonzero(abs(peak + 1 - 13) <= 1)
+
+            eng.polygonal_oil_plane([(85, 20), (171, 20), (171, 95), (85, 95)], "#171828")
+            before = aligned_columns()
+            breaking_water_pass(eng, (128, 95), 86, ("#171828", "#322438"))
+            self.assertGreater(before, 60)
+            self.assertLess(aligned_columns(), before / 2)
+
     def test_polygonal_oil_plane_is_bounded_and_repeats(self):
         polygon = np.array(((42.0, 204.0), (72.0, 40.0), (112.0, 44.0), (144.0, 202.0)))
 

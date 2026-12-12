@@ -814,6 +814,98 @@ def polygonal_oil_plane_pass(
     return 1
 
 
+def breaking_water_pass(
+    eng, center_xy, width_px, reflected_colors, *,
+    water_color="#194456", foam_color="#b5dbcb", rng_seed=96,
+    telemetry=None, on_stroke=None, impact_left=False,
+) -> int:
+    """Carry a silhouette down into chop, then turn a breaker across its foot.
+
+    Supply the object's left-to-right colors at a horizontal waterline.
+    Ripples share a lateral displacement across all facets at each depth.
+    Their broken reflections stay below contact, while the incoming water
+    and foam deliberately overlap the object. Set impact_left to move the
+    breaking shoulder to the left without reversing the reflected colors.
+    """
+    center = np.asarray(center_xy, dtype=float)
+    colors = tuple(reflected_colors)
+    if center.shape != (2,) or not np.isfinite(center).all():
+        raise ValueError("center_xy must be a finite pair")
+    if not colors or not math.isfinite(width_px) or width_px <= 0:
+        raise ValueError("provide a positive width and reflected colors")
+    rng = np.random.default_rng(rng_seed)
+    rand = rng.uniform
+    count = 0
+
+    def record(label, path, width):
+        nonlocal count
+        count += 1
+        if telemetry:
+            telemetry.record_stroke(*path.mean(axis=0), brush_width_px=width)
+        if on_stroke:
+            on_stroke(label)
+
+    # Keep dark and light facets aligned near shore, letting increasingly
+    # large gaps open between the more distant ripples.
+    y = 0.
+    while y < .91:
+        height = rand(.035, .095) * (1 + y)
+        shift = rand(-.18, .18) * y
+        lean = rand(-.09, .09)
+        for i, color in enumerate(colors):
+            left = i / len(colors) - .5 + shift
+            right = left + 1 / len(colors)
+            bottom = y + height * rand(.8, 1.18)
+            path = center + width_px * np.array([
+                (left, y), (right, y), (right + lean, bottom),
+                (left + lean, bottom + .012),
+            ])
+            if eng.polygonal_oil_plane(
+                path, color, depth_um=23 * (1 - .84*y), opacity=.58 * (1 - y),
+                edge_feather_px=max(.5, width_px * .045), seed=int(rng.integers(2**31)),
+            ):
+                record("reflection", path, width_px / len(colors))
+        y += height * (.76 + 1.3*y)
+
+    def drag(label, path, color, width, depth, opacity):
+        if impact_left:
+            path = path * [-1., 1.]
+        points = center + width_px * path
+        size = max(1., width_px * width)
+        if eng.broad_wash_stroke(
+            points, color, width_px=size, depth_um=depth, opacity=opacity,
+            bristle_rib_strength=.09, seed=int(rng.integers(2**31)),
+        ):
+            record(label, points, size)
+
+    # A rising shoulder on the impact side and a lower, trailing tongue.
+    shoulder = rand(.25, .44)
+    height = rand(.12, .22)
+    spread = rand(.14, .26)
+
+    def crest(x):
+        return -.13 - .13*x - height*np.exp(-((x - shoulder)/spread)**2)
+
+    for _ in range(6):
+        x = np.linspace(-1.12, 1.12, 33)
+        line = crest(x) + rand(.04, .21) + rand(-.08, .08)*x
+        drag("swell", np.column_stack((x, line)), water_color, rand(.21, .33), 56, .85)
+    for i in range(144):
+        impact = i < 96
+        u = rand(-.92, .84) if i % 3 else rng.normal(shoulder, .13)
+        span = rand(.05, .26) if impact else rand(.13, .71)
+        x = np.linspace(u - span/2, u + span/2, 9)
+        if impact:
+            line = crest(x) + rng.normal(.02, .064) + rand(-.64, .58)*(x-u)
+        else:
+            line = rand(.05, .85) - rand(.06, .35)*x
+        line += rand(-.026, .026) * np.sin(np.linspace(0, np.pi, len(x)))
+        drag("foam", np.column_stack((x, line)), foam_color if i % 4 else water_color,
+             rand(.018, .077) if impact else rand(.01, .038),
+             rand(70, 125), rand(.38, .95) if impact else rand(.15, .49))
+    return count
+
+
 def architectural_beacon_pass(
     eng,
     base_xy,

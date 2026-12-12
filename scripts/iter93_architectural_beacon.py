@@ -22,7 +22,7 @@ from engine import Engine
 from oil_optics import GGXPanelRelighter
 from planner import (
     PlannerResolution, architectural_beacon_pass, atmospheric_crossgrain_pass,
-    connected_ribbon_fill_pass, curvature_tapered_foam_pass,
+    breaking_water_pass, connected_ribbon_fill_pass, curvature_tapered_foam_pass,
     pressure_branching_lightning_pass,
 )
 from iter89_breaker import lip, make_document, rgb_from_engine, save_crop, sea
@@ -49,7 +49,7 @@ def beacon_metrics(rgb: np.ndarray, scale: float) -> dict:
 
 
 def paint(width: int, mode: str, out: Path, *, crisp_masonry: bool = False,
-          polygonal_facets: bool = False,
+          polygonal_facets: bool = False, breaking_water: bool = False,
           iteration: int = 93, title: str = "The Watchtower in the Undertow") -> dict:
     height = width * 16 // 9
     res = PlannerResolution(width, height)
@@ -103,6 +103,9 @@ def paint(width: int, mode: str, out: Path, *, crisp_masonry: bool = False,
                 trunk_width_px=res.px(5.2), generations=4,
                 width_decay=.55, branch_probability=.76, rng_seed=922 + index,
             )
+        if breaking_water:
+            breaking_water_pass(eng, np.array((444., 859.)) * scale, res.px(108.),
+                                ("#31515a", "#17313a", "#06131b"))
         rgb = rgb_from_engine(eng, width, height)
         depth = np.asarray(eng.surface("free_surface_um"), np.float32).reshape(height, width)
 

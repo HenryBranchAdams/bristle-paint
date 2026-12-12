@@ -455,3 +455,52 @@ replay score is claimed for this direct-engine study.
    retaining terminal ratio below `0.30` and deterministic branch topology.
 4. Add and test the FFrames first-frame decode preflight before resuming replay
    work; do not score replay without the decoded audit and contact sheet.
+
+## Iteration 96 — The Last Gate of Day
+
+Run `python scripts/iter96_breaking_water.py --width 2160`. The control and
+candidate share one painted surface and identical GGX lighting. After capturing
+the control, apply `breaking_water_pass` at each basalt foot. Feed the facet
+colors in their original left-to-right order. The pass breaks their reflections
+into progressively displaced oil planes, then drags a swell and short foam
+marks across the contact. Mirror the impact side independently of the palette.
+
+Long parallel foam arcs looked like contour lines. A second version passed the
+540-wide scanline check but failed at 4K (horizontal ratio 31.307 against 22).
+The worst bands were in the sun path. Shorter, tilted glints helped both arms.
+The first revised foam increased the mean absolute luma jump across the two
+cutoffs from 14.62 to 17.71. Raising and varying the two shoulders and shortening
+the crest marks brought it down to 12.55 (14.2% below control).
+
+At 2160×3840 the strongest vertical gradient in a ±48 px strip fell within 4 px
+of the old edge in 78.4% of sampled columns before and 20.9% after (peaks over
+one luma level). Horizontal/vertical scanline ratios went from 14.247/4.778 to
+14.852/4.664. The extra 324 operations took 0.88 s after a 58.44 s block-in
+in one run. Two 540×960 repeats had identical RGB SHA-256 `a4f61dde…06abc65`.
+Native regression tests cover straight-edge interruption, mirrored impact,
+reflection order, distant pixels and exact repeatability of pigment and relief.
+
+Append `--storm` to transfer the pass to Iteration 95. Compare with the
+polygonal arm of `scripts/iter95_polygonal_oil_planes.py --width 2160`.
+All rows above y=3214 stayed byte-identical. Tower separation held at 30.00
+(target ≥28), lantern contrast at 70.66 and scanline ratios passed at
+7.332/4.688. Wall times of 131.89 s previously and 149.55 s under concurrent
+render and test load do not isolate the cost of this change.
+
+At full view the arch sits in the surf and the tower loses its ruler edge.
+At 1:1 the sky is too smooth, light leaks beneath the horizon at the bottom
+of the sun, the foam has detached dashes and the darkest tower reflection
+looks like stacked chips. The warm path leads the eye well but lacks the
+larger wave structure of Iteration 95. Provisional arch still 4.6/10 versus
+4.2 control and 5.0 for the previous lighthouse. No replay was recorded or
+scored for this direct-engine comparison.
+
+## Next experiments for Iteration 97
+
+1. Carry the large wave direction through the small reflections. Compare
+   irregular tapered facets and broken scumble against the rectangular chips
+   in the lighthouse crop while maintaining tower separation ≥28.
+2. Occlude the solar disc with a distant swell and knit the lit arch edge
+   into the rock. Check the horizon and rim at 1:1 for leaks and stray dashes.
+3. Test first-frame FFrames decoding before a replay study, then audit the
+   encoded video and inspect a 20-frame contact sheet.
