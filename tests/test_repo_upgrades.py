@@ -27,6 +27,7 @@ from oil_optics import GGXPanelRelighter, shade_oil_ggx, studio_lens_frame
 from planner import (
     ActTelemetryRecorder,
     PlannerResolution,
+    connected_ribbon_fill_pass,
     compute_edge_and_tangents,
     maulstick_line_pass,
     mop_scumble_pass,
@@ -75,6 +76,60 @@ def _small_doc(w=128, h=128):
 
 
 class RepoUpgradesTest(unittest.TestCase):
+    def test_connected_ribbons_remove_ladder_marks_without_rmse_tradeoff(self):
+        """Iter 87: elongated forms use a few longitudinal, mask-safe strokes."""
+        from scipy.ndimage import sobel
+
+        w, h = 256, 128
+        yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+        mask = ((xx - 128.0) / 104.0) ** 2 + ((yy - 64.0) / 21.0) ** 2 <= 1.0
+        ref = np.full((h, w, 3), [85.0, 102.0, 119.0], dtype=np.float32)
+        ref[mask] = [202.0, 69.0, 21.0]
+        ref[mask & (np.abs(yy - 64.0) < 7.0)] = [248.0, 177.0, 50.0]
+        edge, tx, ty = compute_edge_and_tangents(ref)
+
+        def run(use_ribbons):
+            with Engine(_small_doc(w, h)) as eng:
+                if use_ribbons:
+                    count = connected_ribbon_fill_pass(
+                        eng, ref, "chisel_8", mask.astype(np.float32),
+                        brush_width_px=8.0, step_px=3.0, min_len_px=30.0,
+                        max_strokes=30,
+                    )
+                else:
+                    count = normalized_region_pass(
+                        eng, ref, edge, tx, ty, "chisel_8", mask.astype(np.float32),
+                        brush_width_px=8.0, grid_step=7, max_steps=15, step_px=2.6,
+                        max_strokes=90, full_coverage=True, rng_seed=870,
+                    )
+                _, _, raw = eng.pixels(albedo=True)
+                rgb = np.frombuffer(raw, dtype=np.uint8).reshape(h, w, 3).copy()
+                depth = np.asarray(eng.surface("free_surface_um"), dtype=np.float32).reshape(h, w)
+            rmse = float(np.sqrt(np.mean((rgb[mask].astype(np.float32) - ref[mask]) ** 2)))
+            lum = np.mean(rgb, axis=2).astype(np.float32)
+            gx = np.abs(sobel(lum, axis=1) / 8.0)[mask]
+            gy = np.abs(sobel(lum, axis=0) / 8.0)[mask]
+            ladder = float(np.mean(gx) / (np.mean(gx) + np.mean(gy) + 1e-6))
+            outside = int(np.count_nonzero(depth[~mask] > 1.0))
+            return count, rmse, ladder, outside, rgb
+
+        old_count, old_rmse, old_ladder, _, _ = run(False)
+        new_count, new_rmse, new_ladder, new_outside, new_rgb = run(True)
+        repeat_count, _, _, repeat_outside, repeat_rgb = run(True)
+        print(
+            f"\n[Iter87 Ribbon Bench] strokes={old_count}->{new_count}; "
+            f"ladder={old_ladder:.3f}->{new_ladder:.3f} "
+            f"({(new_ladder / old_ladder - 1.0):+.1%}); "
+            f"RMSE={old_rmse:.2f}->{new_rmse:.2f}; outside={new_outside}"
+        )
+        self.assertLessEqual(new_count, 15)
+        self.assertEqual(repeat_count, new_count)
+        self.assertLess(new_ladder, old_ladder * 0.70)
+        self.assertLess(new_rmse, old_rmse)
+        self.assertEqual(new_outside, 0)
+        self.assertEqual(repeat_outside, 0)
+        self.assertTrue(np.array_equal(new_rgb, repeat_rgb))
+
     def test_resolution_scaler_preserves_native_mark_coverage(self):
         """Iter 86: 2x output keeps mark scale without multiplying strokes."""
         recipe = {"wash_flat": 12.0, "rigger_1px": 1.0}
