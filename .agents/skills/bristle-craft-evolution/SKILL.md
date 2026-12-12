@@ -89,3 +89,18 @@ Keep the planner primitive: it is bounded, deterministic, feature-safe, and impr
 2. Replace ellipse-stamped facial features with connected anatomical planes and chromatic liner contours; evaluate edge hierarchy and likeness before adding micro-detail.
 3. Add an FFrames media decode preflight that errors before rendering when the first source frame is unavailable, and preserve still metrics before invoking external tools (the Iter 85 script now does the latter).
 4. Re-test flesh fusion on a curved portrait with wider, deliberately separated feature guards; target `>=15%` excess-edge reduction in the real study while keeping protected transitions at `<=1 LSB` and avoiding the wiped/plastic look seen with the earlier narrow guard.
+
+## Iteration 86 — resolution-aware planner geometry
+
+`PlannerResolution` now maps continuous pixel lengths, discrete grid/path steps, brush inventories, mop radii, and knife dimensions from a declared design canvas to any same-aspect native canvas. It rejects aspect-ratio drift, never mutates a recipe, and deliberately keeps stroke budgets fixed because brush area grows with canvas area. In the native broad-wash regression, the 2× scaled mark held relative painted coverage within `3.4%` of the design render; leaving the brush unscaled lost `50.5%` of relative coverage. A repeat run was bit-identical.
+
+The matched original forge study *The Hammer's Wake* used exactly `259` authored strokes at both `540×960` and true `1080×1920`. Painted coverage remained close (`88.49% -> 89.26%`, `+0.88%` relative), and runtime scaled nearly with pixel count (`6.57 s -> 25.77 s`, `3.92×` for `4×` pixels). This validates resolution invariance and performance scaling, but not painting quality: the 1080 render failed all three focal-region RMSE gates (`anvil=34.21`, `billet=76.49`, `hammer=55.26`), with `global_rmse=26.50`, `value_corr=0.8380`, and `focal_edge_coherence=0.5351`. The full render and both macros read as a sparse diagram rather than convincing forged metal; thin sparks are clean, but the billet has repetitive ladder marks, the anvil lacks connected steel planes, and the hammer head is over-soft. Honest visual grade: **`3.2/10`**. No replay score is awarded because this geometry experiment did not record a native journal or act clips.
+
+Keep the reusable scaler and regression. Do not reuse this study recipe unchanged.
+
+## Next Experiments (Priority for Iteration 87)
+
+1. Replace grid-seeded region correction on long narrow subjects with connected, mask-clipped ribbon coverage; benchmark the billet's repeated ladder energy and require a visible reduction without increasing focal RMSE.
+2. Make stacked impasto crown offsets mask-relative: a thin 2× mask admitted fewer crown paths until stacking was disabled for the matched comparison. Require identical accepted crown counts at 1×/2× and no protected-mask incursions.
+3. Add the FFrames first-frame media-decode preflight before restarting replay work, then fail before an expensive render if a dynamic clip decodes to the background only.
+4. Re-test the Iteration 85 flesh fusion on connected anatomical planes only after the recipe uses `PlannerResolution`; keep the `>=15%` real-study edge-reduction and `<=1 LSB` protected-feature targets.
