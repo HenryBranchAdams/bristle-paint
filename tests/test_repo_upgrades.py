@@ -28,6 +28,7 @@ from planner import (
     ActTelemetryRecorder,
     PlannerResolution,
     connected_ribbon_fill_pass,
+    curvature_tapered_foam_pass,
     compute_edge_and_tangents,
     maulstick_line_pass,
     mop_scumble_pass,
@@ -76,6 +77,35 @@ def _small_doc(w=128, h=128):
 
 
 class RepoUpgradesTest(unittest.TestCase):
+    def test_curvature_foam_tapers_open_tips_deterministically(self):
+        w, h = 240, 160
+        u = np.linspace(0.0, 1.0, 121)
+        path = np.column_stack((20.0 + 200.0 * u, 82.0 - 42.0 * np.sin(np.pi * u)))
+        yy, xx = np.mgrid[:h, :w]
+
+        def render(tip_fraction):
+            calls = []
+            with Engine(_small_doc(w, h)) as eng:
+                count = curvature_tapered_foam_pass(
+                    eng, path, ("#d9eadb", "#f5dfaf"), n_strokes=160,
+                    width_px=9.0, length_px=17.0, normal_jitter_px=4.0,
+                    tip_fraction=tip_fraction, rng_seed=900, on_stroke=calls.append,
+                )
+                rgb = np.frombuffer(eng.pixels(albedo=True)[2], np.uint8).reshape(h, w, 3).copy()
+            self.assertEqual(calls, list(range(1, count + 1)))
+            ground = np.array([0x55, 0x66, 0x77], dtype=np.int16)
+            return np.max(np.abs(rgb.astype(np.int16) - ground), axis=2) > 10, rgb
+
+        uniform, _ = render(0.0)
+        tapered, rgb = render(0.20)
+        tips = ((xx - path[0, 0]) ** 2 + (yy - path[0, 1]) ** 2 < 25 ** 2) | (
+            (xx - path[-1, 0]) ** 2 + (yy - path[-1, 1]) ** 2 < 25 ** 2
+        )
+        middle = (xx - path[len(path) // 2, 0]) ** 2 + (yy - path[len(path) // 2, 1]) ** 2 < 25 ** 2
+        self.assertLess(np.count_nonzero(tapered & tips), np.count_nonzero(uniform & tips) * 0.72)
+        self.assertGreater(np.count_nonzero(tapered & middle), np.count_nonzero(uniform & middle) * 0.72)
+        np.testing.assert_array_equal(render(0.20)[1], rgb)
+
     def test_traced_ribbon_follows_both_bends_at_coarse_stride(self):
         from planner import _trace_ribbon
         from scipy.ndimage import distance_transform_edt

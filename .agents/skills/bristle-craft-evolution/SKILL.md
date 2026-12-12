@@ -197,3 +197,42 @@ reference or replay was scored in this direct-engine experiment.
    Compare tip coverage and the same 4K curl crop with the current trace.
 2. Break up broad-wash ribbing in the sky and measure local directional
    contrast on the backdrop. Keep the decode preflight on the replay backlog.
+
+## Iteration 90 — The Flare Beneath the Breaker
+
+Use `curvature_tapered_foam_pass` for broken wet foam along one ordered open
+crest. It samples by stratified arc length, tapers mark width and length near
+both tips and adds restrained thickness at turns. The pass preserves native
+`broad_wash_stroke` deposition and accepts telemetry and progress callbacks.
+
+Run `python scripts/iter90_tapered_foam.py --width 2160`. The matched arms use
+the same traced curl, 540 foam strokes, palette, basalt, flare, seed and
+2160×3840 canvas. Against the Iter 89 constant-width finish, tapered foam cut
+bright tip area from 57,756 to 43,990 (-23.83%) while apex area rose from
+50,505 to 52,142 (+3.24%). The tip-to-apex load ratio improved from 1.144 to
+0.844 (-26.23%). The foam phase took 0.300 versus 0.442 seconds and total paint
+took 110.32 versus 113.63 seconds in single 4K runs. At 540×960 both arms
+reproduced byte-identical SHA-256 hashes on rerun; the unit regression also
+checks deterministic pixels, callback order, at least 28% tip-area reduction
+and retained middle coverage. Both 4K arms passed the scanline periodicity
+check.
+
+The full image and same-position macro show the control terminating in an
+opaque hanging shelf while the tapered candidate finishes as a narrower curved
+brush tail without starving the loaded apex. The wave remains graphic rather
+than fully naturalistic: spray is needle-like, broad sky washes form parallel
+grooves and the flare rays are too regular. Provisional still 4.5/10 versus
+4.2 control. No whole-scene reference or replay was scored in this
+direct-engine experiment.
+
+## Next experiments for Iteration 91
+
+1. Break up broad-wash sky ribbing with multi-scale directional variation.
+   Compare the same sky crop and measure local directional contrast without
+   weakening the scanline detector.
+2. Replace uniform radial flare and spray rays with pressure-decaying,
+   clustered trajectories. Measure endpoint-angle entropy and inspect a 4K
+   macro for repeated needles.
+3. Add the FFrames first-frame media-decode preflight before the next replay
+   study, then score replay only after decoded first and final frames agree
+   with the source dimensions and orientation.

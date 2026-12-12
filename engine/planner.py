@@ -1332,6 +1332,96 @@ def connected_ribbon_fill_pass(
     return placed + fused
 
 
+def curvature_tapered_foam_pass(
+    eng,
+    centerline_xy,
+    colors: list[str] | tuple[str, ...],
+    n_strokes: int = 240,
+    width_px: float = 9.0,
+    length_px: float = 16.0,
+    depth_um: float = 90.0,
+    opacity: float = 0.80,
+    tip_fraction: float = 0.18,
+    curvature_gain: float = 0.65,
+    normal_jitter_px: float = 7.0,
+    rng_seed: int = 90,
+    telemetry: ActTelemetryRecorder | None = None,
+    on_stroke=None,
+) -> int:
+    """Lay broken foam marks that narrow at open tips and swell on tight turns.
+
+    ``centerline_xy`` must be ordered along one open crest.  Sampling is
+    stratified by arc length, which avoids the accidental clumps and bald
+    intervals produced by independent uniform picks.  The tip envelope changes
+    both mark width and length.  Local turning rate adds restrained thickness
+    where a wave folds most sharply.
+    """
+    points = np.asarray(centerline_xy, dtype=np.float64)
+    palette = tuple(colors)
+    if points.ndim != 2 or points.shape[1] != 2 or len(points) < 3:
+        raise ValueError("centerline_xy must contain at least three (x, y) points")
+    if not palette or n_strokes < 1 or width_px <= 0.0 or length_px <= 0.0:
+        raise ValueError("foam palette, stroke count and geometry must be positive")
+    if not 0.0 <= tip_fraction < 0.5 or curvature_gain < 0.0:
+        raise ValueError("tip_fraction must be in [0, 0.5) and curvature_gain non-negative")
+    if depth_um <= 0.0 or not 0.0 <= opacity <= 1.0 or normal_jitter_px < 0.0:
+        raise ValueError("foam material and jitter values are invalid")
+
+    segment = np.linalg.norm(np.diff(points, axis=0), axis=1)
+    arc = np.r_[0.0, np.cumsum(segment)]
+    if arc[-1] < 1e-4:
+        return 0
+    sample_count = max(len(points), int(math.ceil(arc[-1] / max(1.0, width_px * 0.35))))
+    sample_arc = np.linspace(0.0, arc[-1], sample_count)
+    center = np.column_stack([np.interp(sample_arc, arc, points[:, i]) for i in range(2)])
+    center = gaussian_filter1d(center, sigma=max(0.7, sample_count / 360.0), axis=0, mode="nearest")
+    tangent = np.gradient(center, axis=0)
+    tangent /= np.maximum(np.linalg.norm(tangent, axis=1)[:, None], 1e-8)
+    normal = np.column_stack((-tangent[:, 1], tangent[:, 0]))
+    angle = np.unwrap(np.arctan2(tangent[:, 1], tangent[:, 0]))
+    turning = np.abs(np.gradient(angle))
+    turn_scale = max(1e-8, float(np.percentile(turning, 90)))
+    turning = np.clip(turning / turn_scale, 0.0, 1.0)
+
+    rng = np.random.default_rng(rng_seed)
+    # One sample per stratum retains continuous coverage without a mechanical
+    # cadence. The permutation changes stroke order while preserving placement.
+    u = (np.arange(n_strokes, dtype=np.float64) + rng.uniform(0.12, 0.88, n_strokes)) / n_strokes
+    rng.shuffle(u)
+    placed = 0
+    for stroke_index, position in enumerate(u):
+        idx = min(sample_count - 1, int(round(position * (sample_count - 1))))
+        if tip_fraction > 0.0:
+            tip = float(np.clip(min(position, 1.0 - position) / tip_fraction, 0.0, 1.0))
+            tip = tip * tip * (3.0 - 2.0 * tip)
+        else:
+            tip = 1.0
+        curve = 0.78 + curvature_gain * float(turning[idx])
+        local_width = width_px * (0.16 + 0.84 * tip) * curve * float(rng.uniform(0.72, 1.18))
+        local_length = length_px * (0.24 + 0.76 * tip) * (0.82 + 0.35 * turning[idx])
+        origin = center[idx] + normal[idx] * rng.normal(0.0, normal_jitter_px * (0.30 + 0.70 * tip))
+        half = 0.5 * local_length
+        bend = normal[idx] * rng.uniform(-0.22, 0.22) * local_length
+        stroke = np.vstack((origin - tangent[idx] * half, origin + bend, origin + tangent[idx] * half))
+        touched = eng.broad_wash_stroke(
+            stroke,
+            palette[int(rng.integers(len(palette)))],
+            width_px=max(1.0, local_width),
+            depth_um=depth_um,
+            opacity=opacity,
+            bristle_rib_strength=0.12,
+            seed=rng_seed * 1009 + stroke_index,
+        )
+        if touched <= 0:
+            continue
+        placed += 1
+        if telemetry:
+            telemetry.record_stroke(float(origin[0]), float(origin[1]), brush_width_px=local_width)
+        if on_stroke:
+            on_stroke(placed)
+    return placed
+
+
 def adaptive_residual_pass(
     eng,
     ref_rgb: np.ndarray,
