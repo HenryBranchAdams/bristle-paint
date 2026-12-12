@@ -1,5 +1,6 @@
 """Choose a panel and brush kit for a blank oil journal."""
 from base64 import b64decode, b64encode
+import struct
 
 from engine import fields, number
 
@@ -28,9 +29,9 @@ def mirrored_heightmap(ground, width, height, *, origin=(0, 0)):
 
 def apply_setup(document, setup):
     """Customize a fresh studio document, keeping the physical spacing of its cotton scan."""
-    fields(setup, ("canvas", "brushes", "brush_profiles", "brush_heads", "brush_blend", "brush_tint", "tools", "oil_film_response"), "studio setup")
+    fields(setup, ("canvas", "brushes", "brush_profiles", "brush_heads", "brush_blend", "brush_tint", "tools", "oil_film_response", "coat_extinction", "optical_depth_scale", "wet_rework"), "studio setup")
     panel = setup.get("canvas", {})
-    fields(panel, ("width", "height", "paper", "origin"), "studio canvas")
+    fields(panel, ("width", "height", "paper", "origin", "preserve_physical_size", "smooth_ground", "resolution_scale"), "studio canvas")
     canvas = document["canvas"]
     width = number(panel.get("width", canvas["width"]), "canvas width", 1, MAX_PANEL_SIDE, True)
     height = number(panel.get("height", canvas["height"]), "canvas height", 1, MAX_PANEL_SIDE, True)
@@ -40,16 +41,35 @@ def apply_setup(document, setup):
     if not isinstance(origin, list) or len(origin) != 2 or any(type(i) is not int for i in origin):
         raise ValueError("canvas origin needs two integer pixel coordinates on the ground sample")
     ground = canvas["ground_map"]
-    if (width, height) != (canvas["width"], canvas["height"]) or origin != [0, 0]:
+    res_scale = panel.get("resolution_scale", 1.0)
+    if res_scale != 1.0:
+        res_scale = number(res_scale, "resolution_scale", 0.25, 4.0)
+    if panel.get("preserve_physical_size") and res_scale == 1.0 and canvas["width"] > 0:
+        res_scale = width / float(canvas["width"])
+    if panel.get("smooth_ground"):
+        zeros = struct.pack(f"<{width * height}f", *([0.0] * (width * height)))
+        ground.update(width=width, height=height, height_um_f32le=b64encode(zeros).decode("ascii"),
+                      sample_id=f"Smooth gessoed museum panel (0 um) / {width}x{height}")
+        canvas.update(width=width, height=height)
+    elif (width, height) != (canvas["width"], canvas["height"]) or origin != [0, 0]:
         data = mirrored_heightmap(ground, width, height, origin=origin)
         ground.update(width=width, height=height, height_um_f32le=data,
                       sample_id=f"{ground['sample_id']} / {width}x{height} from ({origin[0]}, {origin[1]}), mirrored at edges")
         canvas.update(width=width, height=height)
+    if res_scale != 1.0:
+        if "pitch_mm" in ground:
+            ground["pitch_mm"] = [p / res_scale for p in ground["pitch_mm"]]
+        if "mm_per_unit" in ground:
+            ground["mm_per_unit"] = ground["mm_per_unit"] / res_scale
     if "paper" in panel:
         canvas["paper"] = panel["paper"]
-    for key in ("brushes", "brush_profiles", "brush_heads", "brush_blend", "brush_tint", "tools", "oil_film_response"):
+    for key in ("brushes", "brush_profiles", "brush_heads", "brush_blend", "brush_tint", "tools", "oil_film_response", "coat_extinction", "optical_depth_scale"):
         if key in setup:
             document[key] = setup[key]
+    if "wet_rework" in setup:
+        merged = dict(document.get("wet_rework", {}))
+        merged.update(setup["wet_rework"])
+        document["wet_rework"] = merged
     heads = document.get("brush_heads", {})
     feed = document.get("brush_feed")
     if isinstance(heads, dict) and "fan-v1" in heads.values() and feed and "by_brush" not in feed:

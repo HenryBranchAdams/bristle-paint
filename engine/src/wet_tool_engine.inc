@@ -167,4 +167,15 @@
             }
         }
         finish_time(start + poses[count-1].ms*.001);
+        if (peak_slump_um > 0.f && count > 0) {
+            const double pad_u = std::max(tool.width, tool.depth) + 8. * pitch;
+            int bx0 = w, by0 = h, bx1 = 0, by1 = 0;
+            for (int i = 0; i < count; ++i) {
+                bx0 = std::min(bx0, int(std::floor((poses[i].x - pad_u) / pitch)));
+                bx1 = std::max(bx1, int(std::ceil((poses[i].x + pad_u) / pitch)));
+                by0 = std::min(by0, int(std::floor((poses[i].y - pad_u) / pitch)));
+                by1 = std::max(by1, int(std::ceil((poses[i].y + pad_u) / pitch)));
+            }
+            slump_region(bx0, by0, bx1, by1, float(time));
+        }
     }

@@ -53,14 +53,15 @@ struct SqueezePatch {
             int x1=std::min(right,int(std::ceil(a.x+a.r))), y1=std::min(bottom,int(std::ceil(a.y+a.r)));
             for (int y=y0;y<y1;++y) for (int x=x0;x<x1;++x) {
                 auto cell=index(x,y);
-                if (sample_area) {
+                if (sample_area && occupied[cell] != 0xFFFFu) {
                     for (int j=0;j<4;++j) for (int i=0;i<4;++i) {
                         double dx=x+(i+.5)/4.-a.x, dy=y+(j+.5)/4.-a.y;
                         if (dx*dx+dy*dy<a.r*a.r) occupied[cell]|=1u<<(4*j+i);
                     }
                 }
                 auto &value=depth[cell];
-                value=std::max(value,float(a.depth*disk.mean<false>(x+.5-a.x,y+.5-a.y,1.)));
+                if (float(a.depth) > value)
+                    value=std::max(value,float(a.depth*disk.mean<false>(x+.5-a.x,y+.5-a.y,1.)));
             }
         }
     }

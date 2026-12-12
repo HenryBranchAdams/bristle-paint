@@ -159,6 +159,8 @@ struct Cell {
     Paint buried;  // Workable underpaint beneath the most recent completed pass.
     float buried_at = 0, buried_film = 0;
     double buried_roundoff = 0;
+    float glaze_um = 0; // Translucent glaze/varnish layer thickness above free_surface_um.
+    float glaze_abs[3] = {0, 0, 0}; // Per-channel Beer-Lambert optical absorption (tau) in the glaze layer.
 };
 #include "ridge.hpp"
 #include "aging.hpp"
@@ -739,6 +741,100 @@ struct Engine {
             }
         }
     }
+    // Mass- and tracer-conserving local lateral yield-stress slump for wet paint exceeding peak_slump_um.
+    void slump_region(int rx0, int ry0, int rx1, int ry1, float t) {
+        if (peak_slump_um <= 0.f || paint_unit_um <= 0.) return;
+        const int pad = 8;
+        rx0 = std::clamp(rx0 - pad, 0, w);
+        rx1 = std::clamp(rx1 + pad, rx0, w);
+        ry0 = std::clamp(ry0 - pad, 0, h);
+        ry1 = std::clamp(ry1 + pad, ry0, h);
+        const int rw = rx1 - rx0, rh = ry1 - ry0;
+        if (rw <= 1 || rh <= 1) return;
+        const double limit_units = double(peak_slump_um) / paint_unit_um;
+        std::vector<double> heights(size_t(rw) * rh);
+        struct Transfer { int dx, dy; double weight; };
+        constexpr int dx8[8] = {-1, 0, 1, -1, 1, -1, 0, 1};
+        constexpr int dy8[8] = {-1, -1, -1, 0, 0, 1, 1, 1};
+        constexpr double inv_dist8[8] = {0.70710678, 1.0, 0.70710678, 1.0, 1.0, 0.70710678, 1.0, 0.70710678};
+        for (int pass = 0; pass < 8; ++pass) {
+            bool moved_any = false;
+            for (int y = ry0; y < ry1; ++y) {
+                for (int x = rx0; x < rx1; ++x)
+                    heights[size_t(y - ry0) * rw + (x - rx0)] = RidgeFlow::height(canvas[size_t(y) * w + x]);
+            }
+            for (int y = ry0; y < ry1; ++y) {
+                for (int x = rx0; x < rx1; ++x) {
+                    const double h_self = heights[size_t(y - ry0) * rw + (x - rx0)];
+                    if (h_self <= limit_units) continue;
+                    Cell &c = canvas[size_t(y) * w + x];
+                    const double mob = double(mobile_depth(c, t));
+                    if (mob <= 1e-6) continue;
+                    Transfer nbs[8];
+                    int n_nb = 0;
+                    double w_sum = 0.;
+                    for (int k = 0; k < 8; ++k) {
+                        int nx = x + dx8[k], ny = y + dy8[k];
+                        if (nx < 0 || nx >= w || ny < 0 || ny >= h) continue;
+                        double h_nb = (nx >= rx0 && nx < rx1 && ny >= ry0 && ny < ry1)
+                                      ? heights[size_t(ny - ry0) * rw + (nx - rx0)]
+                                      : RidgeFlow::height(canvas[size_t(ny) * w + nx]);
+                        double drop = h_self - h_nb;
+                        if (drop > 1e-4) {
+                            double wt = drop * inv_dist8[k];
+                            nbs[n_nb++] = {nx, ny, wt};
+                            w_sum += wt;
+                        }
+                    }
+                    if (n_nb == 0 || w_sum <= 0.) continue;
+                    double excess = std::min(mob, (h_self - limit_units) * 0.72);
+                    if (excess <= 1e-6) continue;
+                    // Draw excess from workable mobile coats (pass -> exposed -> buried) conserving pigment & tracer.
+                    auto take_from = [&](Paint &p, double &roundoff, float &film, float &at, double &need,
+                                         double &got, double &r, double &g, double &b_ch, double &tr, double &got_film) {
+                        if (need <= 0.) return;
+                        double avail = RidgeFlow::available(p, double(p.amount) + roundoff, at, t, open_seconds);
+                        double q = std::min(need, avail);
+                        if (q <= 0.) return;
+                        double total = double(p.amount) + roundoff;
+                        double frac = total > 0. ? std::clamp(q / total, 0., 1.) : 0.;
+                        double rem = std::max(0., total - q);
+                        double f_take = double(film) * frac;
+                        film = float(std::max(0., double(film) - f_take));
+                        const Color saved = p.color;
+                        p.amount = float(rem);
+                        roundoff = rem - double(p.amount);
+                        if (p.amount <= 0.f && roundoff <= 0.) { p = {}; roundoff = 0.; film = 0.f; at = 0.f; }
+                        got += q;
+                        got_film += f_take;
+                        r += q * saved.r;
+                        g += q * saved.g;
+                        b_ch += q * saved.b;
+                        tr += q * saved.tracer;
+                        need -= q;
+                    };
+                    double need = excess, got = 0., r = 0., g = 0., b_ch = 0., tr = 0., got_film = 0.;
+                    take_from(c.pass, c.pass_roundoff, c.pass_film, c.pass_at, need, got, r, g, b_ch, tr, got_film);
+                    take_from(c.exposed, c.exposed_roundoff, c.exposed_film, c.exposed_at, need, got, r, g, b_ch, tr, got_film);
+                    take_from(c.buried, c.buried_roundoff, c.buried_film, c.buried_at, need, got, r, g, b_ch, tr, got_film);
+                    if (got <= 1e-8) continue;
+                    Color moved_col{float(r / got), float(g / got), float(b_ch / got), float(std::clamp(tr / got, 0., 1.))};
+                    for (int k = 0; k < n_nb; ++k) {
+                        double share = nbs[k].weight / w_sum;
+                        float dq = float(got * share);
+                        if (dq <= 0.f) continue;
+                        Cell &dst = canvas[size_t(nbs[k].dy) * w + nbs[k].dx];
+                        dst.pass.add(dq, moved_col);
+                        dst.pass_film += float(got_film * share);
+                        dst.pass_at = t;
+                        date_deposit(dst, dq, t);
+                    }
+                    moved_any = true;
+                }
+            }
+            if (!moved_any) break;
+        }
+    }
     void set_ground(const float *source, int nx, int ny, double datum, double indentation,
                     double thickness, uint32_t paper, int contact_sampling=0) {
         full_indent_um = indentation;
@@ -783,7 +879,7 @@ struct Engine {
     }
     int add_brush(float width, uint32_t id, float compliance = 1.f,
                   float splay_response = 1.f, float density = 1.f, BrushHead head = BrushHead::flat) {
-        if (!(width >= .5f && width <= 256.f))
+        if (!(width >= .25f && width <= 256.f))
             return -1;
         Brush b{width, {}};
         const float fine_scale = b.fine_scale();
@@ -1137,6 +1233,7 @@ struct Engine {
     }
     float optical_depth_scale = 1;
     bool uniform_extinction = false;
+    float peak_slump_um = 0.f;
     CoatingResponse coating() const { return {optical_depth_scale, uniform_extinction}; }
     bool ordered_aging = true;
     bool ordered_buried_optics = false;
@@ -2729,7 +2826,7 @@ struct Engine {
         float ax = .5f * (a.sweep_from_x + a.x), ay = .5f * (a.sweep_from_y + a.y);
         float bx = .5f * (b.sweep_from_x + b.x), by = .5f * (b.sweep_from_y + b.y);
         float ex = bx - ax, ey = by - ay, span = std::hypot(ex, ey);
-        float limit = (a.radius + b.radius) * (2.3f + 2.1f * wet);
+        float limit = (a.radius + b.radius) * (2.95f + 2.1f * wet);
         float bridge = ease((limit - span) / std::max(.4f, .55f * limit));
         // Project the swept strip onto the support. Two hairs sliding directly
         // one behind the other sweep no area between them. A stretched bridge
@@ -3612,6 +3709,20 @@ struct Engine {
             }
         }
         finish_time(time + (poses[count - 1].ms - start_ms) * .001, &b);
+        if (peak_slump_um > 0.f && !air_only && count > 0) {
+            int sbx0 = w, sby0 = h, sbx1 = 0, sby1 = 0;
+            const int pad_b = int(std::ceil(b.width)) + 6;
+            for (int pi = 0; pi < count; ++pi) {
+                int px = int(std::floor(poses[pi].x));
+                int py = int(std::floor(poses[pi].y));
+                sbx0 = std::min(sbx0, px - pad_b);
+                sby0 = std::min(sby0, py - pad_b);
+                sbx1 = std::max(sbx1, px + pad_b);
+                sby1 = std::max(sby1, py + pad_b);
+            }
+            if (sbx0 < sbx1 && sby0 < sby1)
+                slump_region(sbx0, sby0, sbx1, sby1, float(time));
+        }
         apply_sampled_canvas_tint(b);
         b.firm_approach = 0;
         for (Hair &a : b.hairs) {
@@ -3757,6 +3868,11 @@ int bp_uniform_extinction(Engine *e) {
     e->uniform_extinction=true;
     return 1;
 }
+int bp_set_peak_slump_um(Engine *e, float limit_um) {
+    if (!e || e->stroke_number || !std::isfinite(limit_um) || limit_um <= 0.f) return 0;
+    e->peak_slump_um = limit_um;
+    return 1;
+}
 void bp_deposition_clock(Engine *e) { e->deposition_clock=true; }
 void bp_legacy_aging(Engine *e) { e->ordered_aging=false; }
 void bp_ordered_buried_optics(Engine *e) { e->ordered_buried_optics=true; }
@@ -3784,7 +3900,8 @@ void bp_swept_pressure_thin_film(Engine *e) { e->sweep_only_thin_film=true; }
 void bp_min_conducting_film(Engine *e,double depth_um) { e->min_conducting_film_um=depth_um; }
 void bp_pressure_rim(Engine *e,int mode) {
     e->pressure_rim = mode!=0;
-    e->rim_field.energy_cutoff = mode==2 ? 1e-12 : 1e-16;
+    e->rim_field.energy_cutoff = mode==3 ? 1e-6 : (mode==2 ? 1e-12 : 1e-16);
+    e->rim_field.max_iterations = mode==3 ? 48 : 0;
 }
 void bp_pressure_set_underpaint(Engine *e,int enabled) { e->pressure_set_underpaint=enabled!=0; }
 void bp_squeeze_depth(Engine *e,float depth) { e->squeeze_depth=depth; }
@@ -4030,6 +4147,24 @@ void bp_wait(Engine *e, double seconds) {
     e->ridge.advance(e->canvas, e->time + seconds, e->open_seconds);
     if (seconds>0) e->finish_wait(e->time + seconds);
 }
+int bp_apply_glaze(Engine *e, int x, int y, int w, int h,
+                   float thickness_um, float abs_r, float abs_g, float abs_b) {
+    if (!e || thickness_um < 0.f || abs_r < 0.f || abs_g < 0.f || abs_b < 0.f)
+        return 0;
+    if (x < 0 || y < 0 || w < 1 || h < 1 || x + w > e->w || y + h > e->h)
+        return 0;
+    e->surface_tiles.invalidate();
+    for (int row = y; row < y + h; ++row) {
+        for (int col = x; col < x + w; ++col) {
+            Cell &c = e->canvas[size_t(row) * e->w + col];
+            c.glaze_um += thickness_um;
+            c.glaze_abs[0] += abs_r;
+            c.glaze_abs[1] += abs_g;
+            c.glaze_abs[2] += abs_b;
+        }
+    }
+    return 1;
+}
 void bp_observe_wait(Engine *e, double seconds, Observer observer, double interval_ms) {
     observer(0);
     e->surface_tiles.invalidate();
@@ -4269,3 +4404,6 @@ double bp_pickup_film(const Engine *e) {
 }
 
 #include "checkpoint.hpp"
+#include "ggx_shader.hpp"
+#include "studio_lens.hpp"
+#include "soft_mop.hpp"

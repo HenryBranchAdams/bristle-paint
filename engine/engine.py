@@ -22,7 +22,7 @@ WET_TOOL_KINDS = {"knife": 0, "pad": 1, "sponge": 2, "brayer": 3}
 GAP_ROUTING = {"gap":0,"sliding-gap":1,"layered-slide":2,"layered-flow":3}
 RECEDING_CONTACT = ("receding_contact", "shared_receding_contact")
 FORMAT = "bristle-paint/2"
-MIN_BRUSH_WIDTH_UNITS = 0.5
+MIN_BRUSH_WIDTH_UNITS = 0.25
 KNIFE_PROFILES = {"card": (1, 0.), "compliant_edge": (2, 45.)}
 OIL_RELIEF_LIGHT_MODEL = "oil-relief-v1"
 OIL_RELIEF_LIGHT_LIMITS = {"slope_gain": (0, 32), "wet_depth_um": (.01, 1000)}
@@ -55,7 +55,7 @@ _KERNEL = b"\x00".join(p.read_bytes() for p in (SOURCE, SOURCE.parent / "ridge.h
                                                 SOURCE.parent / "sliding_contact.hpp", SOURCE.parent / "pickup_rate.hpp",
                                                 SOURCE.parent / "checkpoint.hpp", SOURCE.parent / "wet_tools.hpp",
                                                 SOURCE.parent / "wet_tool_engine.inc", SOURCE.parent / "optical_render.inc"))
-for extra_source in ("knife_contact.inc", "pad_contact.inc", "sponge_contact.inc", "brayer_contact.inc", "cast_shadow.hpp", "parallel_rows.hpp"):
+for extra_source in ("knife_contact.inc", "pad_contact.inc", "sponge_contact.inc", "brayer_contact.inc", "cast_shadow.hpp", "parallel_rows.hpp", "ggx_shader.hpp", "studio_lens.hpp", "soft_mop.hpp"):
     path = SOURCE.parent / extra_source
     if path.is_file():
         _KERNEL += b"\x00" + extra_source.encode() + b"\x00" + path.read_bytes()
@@ -86,7 +86,8 @@ def compile_native(destination):
         linker = ["-shared"]
         if sys.platform == "darwin":
             linker = ["-dynamiclib", "-mmacosx-version-min=11.0", "-Wl,-install_name,@rpath/"+destination.name]
-        subprocess.run([compiler, "-std=c++17", "-O3", "-fno-fast-math", "-ffp-contract=off",
+        extra_flags = ["-march=native"] + (["-fopenmp"] if sys.platform != "darwin" else [])
+        subprocess.run([compiler, "-std=c++17", "-O3", *extra_flags, "-fno-fast-math", "-ffp-contract=off",
                         "-fPIC", "-pthread", *linker, str(SOURCE), "-o", name], check=True)
         # All contenders built the same content-addressed kernel. Keep the
         # winner's inode stable for loaded engines and native checkpoints.
@@ -143,6 +144,7 @@ def binding():
         "bp_ridge_options": (None, [ptr, ct.c_double, integer, ct.c_double]),
         "bp_local_film_response": (integer, [ptr, ct.c_double]),
         "bp_uniform_extinction": (integer, [ptr]),
+        "bp_set_peak_slump_um": (integer, [ptr, number]),
         "bp_set_optical_depth": (integer, [ptr, number]),
         "bp_deposition_clock": (None, [ptr]),
         "bp_legacy_aging": (None, [ptr]),
@@ -190,6 +192,7 @@ def binding():
         "bp_wet_tool_stroke": (None, [ptr, integer, ct.POINTER(Pose), integer, Observer, ct.c_double]),
         "bp_wet_tool_stats": (None, [ptr, integer, ct.POINTER(ct.c_double)]),
         "bp_wait": (None, [ptr, ct.c_double]),
+        "bp_apply_glaze": (integer, [ptr, integer, integer, integer, integer, number, number, number, number]),
         "bp_observe_wait": (None, [ptr, ct.c_double, Observer, ct.c_double]),
         "bp_stroke": (None, [ptr, integer, ct.POINTER(Pose), integer]),
         "bp_observe_stroke": (None, [ptr, integer, ct.POINTER(Pose), integer, Observer, ct.c_double]),
@@ -214,6 +217,33 @@ def binding():
         "bp_release_timing": (None, [ptr, ct.POINTER(ct.c_double)]),
         "bp_peeling_supply": (None, [ptr, ct.POINTER(ct.c_double)]),
         "bp_pickup_film": (ct.c_double, [ptr]),
+        "bp_shade_oil_ggx": (None, [
+            integer, integer, ptr, ptr,
+            number, number, number, number,
+            number, number, number,
+            number, number, number,
+            ptr, ptr, ptr,
+            number, number, number, ptr,
+        ]),
+        "bp_studio_lens_frame": (None, [
+            ptr, integer, integer,
+            ptr, integer, integer,
+            number, number, number,
+            number, number, number,
+            number, number, number, number,
+        ]),
+        "bp_broad_wash_stroke": (integer, [
+            ptr, ptr, integer, u32,
+            number, number, number, number, u32,
+        ]),
+        "bp_soft_mop_stroke": (integer, [
+            ptr, ptr, integer,
+            number, number, number,
+        ]),
+        "bp_glaze_stroke": (integer, [
+            ptr, ptr, integer,
+            number, number, number, number, number, number,
+        ]),
         "bp_stats": (None, [ptr, integer, ct.POINTER(ct.c_double)]),
         "bp_transport_stats": (None, [ptr, integer, ct.POINTER(ct.c_double)]),
     }
@@ -588,7 +618,7 @@ def config_of(document):
         fields(option,("full_contact_depth","squeeze_depth","squeeze_routing","swept_pressure_um","swept_pressure_scope",
                        "min_conducting_film_um",
                        "pressure_solver","pressure_relief","pickup_layers","drying_clock","contact_boundary",
-                       "buried_optics"),"wet_rework")
+                       "buried_optics","peak_slump_um"),"wet_rework")
         config["wet_rework"]={"full_contact_depth":number(option["full_contact_depth"],"full_contact_depth",1e-8,1e6)}
         if "buried_optics" in option:
             if option["buried_optics"] != "ordered" or document["format"] != FORMAT or "leveling" in document:
@@ -613,9 +643,9 @@ def config_of(document):
                 raise ValueError("gap routing needs a ground_map with physical pitch and height")
             config["wet_rework"]["squeeze_routing"]=option["squeeze_routing"]
         if "pressure_solver" in option:
-            if option["pressure_solver"] != "fast" or option.get("squeeze_routing") != "pressure":
-                raise ValueError("wet_rework.pressure_solver requires fast and pressure routing")
-            config["wet_rework"]["pressure_solver"] = "fast"
+            if option["pressure_solver"] not in ("fast", "turbo") or option.get("squeeze_routing") != "pressure":
+                raise ValueError("wet_rework.pressure_solver requires fast or turbo and pressure routing")
+            config["wet_rework"]["pressure_solver"] = option["pressure_solver"]
         if "pressure_relief" in option:
             if option["pressure_relief"] != "set_underpaint" or option.get("squeeze_routing") != "pressure":
                 raise ValueError("wet_rework.pressure_relief requires set_underpaint and pressure routing")
@@ -634,6 +664,10 @@ def config_of(document):
             if option["swept_pressure_scope"] != "thin_film" or "swept_pressure_um" not in option:
                 raise ValueError("wet_rework.swept_pressure_scope requires thin_film and a swept_pressure_um step")
             config["wet_rework"]["swept_pressure_scope"] = "thin_film"
+        if "peak_slump_um" in option:
+            if "ground_map" not in surface and "charge_calibration" not in document:
+                raise ValueError("wet_rework.peak_slump_um requires paint_unit_um from ground_map or charge_calibration")
+            config["wet_rework"]["peak_slump_um"] = number(option["peak_slump_um"], "peak_slump_um", 1.0, 1e5)
         if "squeeze_depth" in option:
             depth=option["squeeze_depth"]
             if isinstance(depth,dict):
@@ -736,6 +770,9 @@ class Engine:
             self.lib.bp_legacy_aging(self.handle)
         if "wet_rework" in c:
             self.lib.bp_rework_depth(self.handle,c["wet_rework"]["full_contact_depth"])
+            if "peak_slump_um" in c["wet_rework"]:
+                if not self.lib.bp_set_peak_slump_um(self.handle, c["wet_rework"]["peak_slump_um"]):
+                    raise ValueError("could not set peak_slump_um before painting")
             if "buried_optics" in c["wet_rework"]:
                 self.lib.bp_ordered_buried_optics(self.handle)
             if "contact_boundary" in c["wet_rework"]:
@@ -749,7 +786,8 @@ class Engine:
                 self.lib.bp_sliding_contact(self.handle,GAP_ROUTING[c["wet_rework"]["squeeze_routing"]])
                 self.lib.bp_gap_pitch(self.handle,1000*mm/self.pixels_per_unit)
             if c["wet_rework"].get("squeeze_routing")=="pressure":
-                self.lib.bp_pressure_rim(self.handle,2 if c["wet_rework"].get("pressure_solver")=="fast" else 1)
+                ps = c["wet_rework"].get("pressure_solver")
+                self.lib.bp_pressure_rim(self.handle, 3 if ps == "turbo" else (2 if ps == "fast" else 1))
                 if c["wet_rework"].get("pressure_relief")=="set_underpaint":
                     self.lib.bp_pressure_set_underpaint(self.handle,1)
                 if "min_conducting_film_um" in c["wet_rework"]:
@@ -925,6 +963,24 @@ class Engine:
                 self.lib.bp_wait(self.handle, seconds)
             else:
                 self.call_observed(self.lib.bp_observe_wait, (self.handle, seconds), observer, interval_ms)
+            return
+        if op == "glaze":
+            fields(action, ("op", "thickness_um", "color", "opacity", "region"), "glaze")
+            thickness_um = number(action["thickness_um"], "thickness_um", 0, 1000)
+            opacity = number(action.get("opacity", 0.0), "opacity", 0, 0.9999)
+            rgb_int = color(action.get("color", "#ffffff"))
+            def _srgb_lin(c8):
+                v = c8 / 255.0
+                return v / 12.92 if v <= 0.04045 else ((v + 0.055) / 1.055) ** 2.4
+            r_lin = _srgb_lin((rgb_int >> 16) & 255)
+            g_lin = _srgb_lin((rgb_int >> 8) & 255)
+            b_lin = _srgb_lin(rgb_int & 255)
+            abs_r = -math.log(max(1.0 - opacity * (1.0 - r_lin), 1e-4))
+            abs_g = -math.log(max(1.0 - opacity * (1.0 - g_lin), 1e-4))
+            abs_b = -math.log(max(1.0 - opacity * (1.0 - b_lin), 1e-4))
+            x, y, w, h = self.rectangle(action.get("region"))
+            if not self.lib.bp_apply_glaze(self.handle, x, y, w, h, thickness_um, abs_r, abs_g, abs_b):
+                raise ValueError("failed to apply glaze layer")
             return
         name = action.get("brush", self.default_brush)
         if not isinstance(name, str) or name not in self.brushes:
@@ -1228,6 +1284,73 @@ class Engine:
             token = ct.c_uint64(generation)
             self.lib.bp_surface_tiles(self.handle, ct.byref(token), 0, 0, 0, 0, 0, None, 0)
 
+    def broad_wash_stroke(self, points_xy, color_hex: str, width_px: float = 120.0,
+                          depth_um: float = 24.0, opacity: float = 0.85,
+                          bristle_rib_strength: float = 0.22, seed: int = 1) -> int:
+        """Fast C++ broad oiled-wash / imprimatura flat brush directly on Cell::exposed."""
+        import numpy as _np
+        arr = _np.ascontiguousarray(points_xy, dtype=_np.float32).reshape(-1, 2)
+        if len(arr) < 2:
+            return 0
+        c_hex = int(color_hex.lstrip("#"), 16)
+        return int(self.lib.bp_broad_wash_stroke(
+            self.handle,
+            arr.ctypes.data_as(ct.c_void_p),
+            int(len(arr)),
+            c_hex,
+            float(width_px),
+            float(depth_um),
+            float(opacity),
+            float(bristle_rib_strength),
+            int(seed) & 0xFFFFFFFF,
+        ))
+
+    def soft_mop_stroke(self, points_xy, radius_px: float = 28.0,
+                        strength: float = 0.34, ridge_leveling: float = 0.14) -> int:
+        """Physical C++ badger-hair soft-mop wet-on-wet blender on Cell::exposed."""
+        import numpy as _np
+        arr = _np.ascontiguousarray(points_xy, dtype=_np.float32).reshape(-1, 2)
+        if len(arr) < 2:
+            return 0
+        return int(self.lib.bp_soft_mop_stroke(
+            self.handle,
+            arr.ctypes.data_as(ct.c_void_p),
+            int(len(arr)),
+            float(radius_px),
+            float(strength),
+            float(ridge_leveling),
+        ))
+
+    def glaze_stroke(self, points_xy, width_px: float = 24.0, thickness_um: float = 14.0,
+                     color_hex: str | None = None, opacity: float = 0.0,
+                     cap_um: float = 28.0) -> int:
+        """Apply a feathered translucent oil glaze / stand-oil varnish stroke in native C++."""
+        import numpy as _np
+        pts = _np.ascontiguousarray(_np.asarray(points_xy, dtype=_np.float32).reshape(-1, 2))
+        if len(pts) < 2:
+            return 0
+        abs_r = abs_g = abs_b = 0.0
+        if color_hex and opacity > 0.0:
+            hx = color_hex.lstrip("#")
+            r = max(1e-3, int(hx[0:2], 16) / 255.0)
+            g = max(1e-3, int(hx[2:4], 16) / 255.0)
+            b = max(1e-3, int(hx[4:6], 16) / 255.0)
+            op = float(max(0.0, min(0.95, opacity)))
+            abs_r = float(-_np.log(max(1e-3, 1.0 - op * (1.0 - r))))
+            abs_g = float(-_np.log(max(1e-3, 1.0 - op * (1.0 - g))))
+            abs_b = float(-_np.log(max(1e-3, 1.0 - op * (1.0 - b))))
+        return int(self.lib.bp_glaze_stroke(
+            self.handle,
+            pts.ctypes.data_as(ct.c_void_p),
+            int(len(pts)),
+            float(width_px),
+            float(thickness_um),
+            float(abs_r),
+            float(abs_g),
+            float(abs_b),
+            float(cap_um),
+        ))
+
     def pixels(self, crop=None, *, albedo=False, light=None):
         rect = self.rectangle(crop)
         x, y, w, h = rect
@@ -1262,7 +1385,9 @@ class Engine:
 
     def surface(self, name, crop=None):
         """Return a row-major float32 plane, in the same pixel coordinates as pixels()."""
-        planes = {"amount": 0, "mobile": 1, "tooth": 2, "tracer": 3, "bound": 4, "bound_tracer": 5}
+        planes = {"amount": 0, "mobile": 1, "tooth": 2, "tracer": 3, "bound": 4, "bound_tracer": 5,
+                  "film_fraction": 13, "roughness": 14, "glaze_um": 15,
+                  "glaze_abs_r": 16, "glaze_abs_g": 17, "glaze_abs_b": 18}
         if "ground_map" in self.config["canvas"]:
             planes.update(ground_um=6, free_surface_um=7, firm_surface_um=8)
         if "leveling" in self.config:
