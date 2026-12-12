@@ -1455,6 +1455,39 @@ class RepoUpgradesTest(unittest.TestCase):
 
 
 
+    def test_impasto_exclusion_keeps_stacked_knife_off_focal_detail(self):
+        from planner import impasto_crest_pass
+
+        h, w = 96, 160
+        y, x = np.mgrid[:h, :w]
+        crest = np.exp(-((y - 48) / 10) ** 2)
+        ref = (np.array([36, 19, 12]) + crest[..., None] * [210, 140, 50]).astype(np.float32)
+        field = compute_edge_and_tangents(ref)
+        protect = (x - 80)**2 + (y - 48)**2 < 15**2
+        doc = _small_doc(w, h)
+        studio_setup.apply_setup(doc, {"tools": {"knife_detail": {
+            "kind": "knife", "width": 10, "depth": 18, "capacity": 450}}})
+
+        def run(mask):
+            with Engine(doc) as eng:
+                count = impasto_crest_pass(
+                    eng, ref, *field, crest, n_rounds=1, strokes_per_round=16,
+                    stack_passes=3, stack_offset_px=5, exclude_mask=mask,
+                )
+                depth = np.array(eng.surface("free_surface_um")).reshape(h, w)
+                return count, depth
+
+        with self.assertRaisesRegex(ValueError, "exclude_mask"):
+            run(protect[:-1])
+        baseline = run(None)
+        self.assertTrue(np.any(baseline[1][protect] > 0))
+        self.assertEqual(run(np.ones_like(protect))[0], 0)
+        n, depth = run(protect)
+        self.assertGreater(n, 0)
+        self.assertTrue(np.all(depth[protect] == 0))
+        self.assertTrue(np.any(depth[:, :60] > 0))
+        self.assertTrue(np.any(depth[:, 100:] > 0))
+
     def test_impasto_crest_sculptural_stacking(self):
         """Iter 83: stack_passes=2 builds significantly thicker proud knife relief & fat/lean ratio."""
         from engine import Engine

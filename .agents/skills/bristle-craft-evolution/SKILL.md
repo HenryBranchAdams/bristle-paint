@@ -68,3 +68,9 @@ All 9 core modules are live inside the repository:
 2. **Engine Upgrade #2 — True Sub-Surface Skin Protection in `impasto_crest_pass` (`exclude_mask` parameter):**
    - Add an explicit `exclude_mask` parameter to `impasto_crest_pass` so skin/face masks are structurally protected from stiff palette-knife ridges, concentrating sculptural stacked fat paint exclusively on fire, metal, glass, water, fabric highlights, and jewelry (`fat_over_lean >= 1.65`).
 3. **High-Temperature Iteration 84 Subject:** Choose a dramatic, luminous, kinetic masterpiece showcasing both glass/metal/fire impasto AND velvety Daria Callie flesh/atmosphere — e.g. **Daria Callie × Caravaggio Candlelit Alchemist / Harpist / Fencer**, or **Chuck Black × Ivan Aivazovsky Volcanic Magma Waterfall Pouring into Boiling Pacific Surf at Twilight**.
+
+## Iteration 84 — protected knife placement
+
+Pass a positive H×W `exclude_mask` to `impasto_crest_pass` to reserve delicate features. The planner allows for the rotating knife footprint and checks both smoothed paths and offset crowns. Use a separate impasto mask for the desired highlights. This is a placement constraint. Wet paint can still flow after contact.
+
+A 160×96 amber highlight study with a 10×18 knife and three stacked passes reduced protected pixels with positive surface height from 399 to zero. Both sides retained paint (45 strokes versus 48 without protection). The center stayed clear, but the gap looked wide and the highlights were faint. This synthetic test establishes placement only. Next, evaluate the transition on a curved portrait edge with a richer underpainting and test directional scumbling against the same reference.
