@@ -2860,6 +2860,7 @@ def impasto_crest_pass(
     rng_seed: int = 962,
     telemetry: ActTelemetryRecorder | None = None,
     on_stroke=None,
+    exclude_mask: np.ndarray | None = None,
 ) -> int:
     """Sculptural fat-over-lean palette-knife impasto ribbon tracer (Iter 79).
 
@@ -2867,8 +2868,38 @@ def impasto_crest_pass(
     1-px normal luminance-crest snapping and feathered lift-off, reliably building proud
     fat-over-lean relief (fat_over_lean_ratio >= 1.35) without rice-grain knife dabs or
     bristle comb-teeth artifacts.
+
+    Positive exclude_mask pixels keep the knife away from delicate areas.
+    This controls placement, not subsequent wet paint flow.
     """
     h, w = ref_rgb.shape[:2]
+    blocked = None
+    if exclude_mask is not None:
+        from scipy.ndimage import distance_transform_edt
+
+        protected = np.asarray(exclude_mask) > 0
+        if protected.shape != (h, w):
+            raise ValueError("exclude_mask must match the reference height and width")
+        if protected.any():
+            spec = eng.config["tools"][tool]
+            # Circumscribe the rotating blade and allow for cell sampling at its edge.
+            radius = math.hypot(spec["width"], spec["depth"]) / 2 + 2
+            blocked = distance_transform_edt(~protected) <= radius
+            impasto_mask = np.where(blocked, 0, impasto_mask)
+
+    def crosses_protected(path):
+        # Check whole segments after smoothing and again after each crown offset.
+        if blocked is None:
+            return False
+        for (x, y), (u, v) in zip(path, path[1:]):
+            steps = max(1, math.ceil(math.hypot(u - x, v - y)))
+            for i in range(steps + 1):
+                px = min(w - 1, max(0, int(x + (u - x) * i / steps)))
+                py = min(h - 1, max(0, int(y + (v - y) * i / steps)))
+                if blocked[py, px]:
+                    return True
+        return False
+
     mask_bool = impasto_mask > 0.30
     if not mask_bool.any():
         return 0
@@ -2965,6 +2996,8 @@ def impasto_crest_pass(
             if smooth_path is None:
                 continue
             pose_path = _resample_path_xy(smooth_path, min_points=7)
+            if crosses_protected(pose_path):
+                continue
             poses = tapered_stroke_poses(
                 pose_path, duration_ms=eff_dur, p_peak=p_peak, p_end=max(0.15, p_end), taper_exp=1.30,
                 ferrule_twist_deg=float(rng.uniform(-3.0, 3.0)),
@@ -3003,6 +3036,8 @@ def impasto_crest_pass(
                         sx_p = min(w - 2.0, max(2.0, x0 + nx_p * off_px))
                         sy_p = min(h - 2.0, max(2.0, y0 + ny_p * off_px))
                         shifted_xy.append((sx_p, sy_p))
+                    if crosses_protected(shifted_xy):
+                        continue
                     crown_col = np.clip(target_col * (1.0 + 0.025 * sp), 0.0, 255.0)
                     crown_hex = _rgb_to_hex(crown_col)
                     crown_poses = tapered_stroke_poses(
