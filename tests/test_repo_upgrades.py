@@ -33,6 +33,7 @@ from oil_mixture import ks_to_rgb, mix_hex_subtractive, mix_oil_subtractive, rgb
 from oil_optics import GGXPanelRelighter, shade_oil_ggx, studio_lens_frame
 from planner import (
     PlannerResolution,
+    paint_depth_um,
     atmospheric_crossgrain_pass,
     connected_ribbon_fill_pass,
     compute_edge_and_tangents,
@@ -81,6 +82,34 @@ def _small_doc(w=128, h=128):
         },
     )
     return doc
+
+
+class _RecordingPanel:
+    """Capture proposed strokes on an unchanged panel without running the paint solver."""
+    config = {"canvas": {"ground_map": {"paint_unit_um": 1.0}}}
+
+    def __init__(self, width: int, height: int, color=0, depth=0):
+        self.width, self.height = width, height
+        self.rgb = np.broadcast_to(np.asarray(color, np.uint8), (height, width, 3)).tobytes()
+        self.amount = np.broadcast_to(np.asarray(depth, np.float32), (height, width))
+        self.ops = []
+
+    def apply(self, action):
+        self.ops.append(action)
+
+    def pixels(self, albedo=True):
+        return self.width, self.height, self.rgb
+
+    def surface(self, name):
+        return {"amount": self.amount}[name]
+
+    @property
+    def strokes(self):
+        return [a["points"] for a in self.ops if a["op"] == "stroke"]
+
+    @property
+    def colors(self):
+        return [bytes.fromhex(a["color"].lstrip("#")) for a in self.ops if a["op"] == "load"]
 
 
 class RepoUpgradesTest(unittest.TestCase):
@@ -668,6 +697,21 @@ class RepoUpgradesTest(unittest.TestCase):
             self.assertTrue((rgb[radius < 2] == [85, 102, 119]).all())
             self.assertGreater(rgb[ring].max(), 140)
 
+    def test_bare_textured_canvas_has_no_paint(self):
+        doc = _small_doc()
+        ground = doc["canvas"]["ground_map"]
+        ridges = np.linspace(-40, 40, 128 * 128, dtype="<f4")
+        ground["height_um_f32le"] = b64encode(ridges.tobytes()).decode("ascii")
+        with Engine(doc) as eng:
+            self.assertGreater(max(eng.surface("free_surface_um")), 24)
+            depth = paint_depth_um(eng)
+            self.assertFalse(depth.any())
+            eng.apply({"op": "load", "brush": "chisel_8", "color": "#864223"})
+            eng.apply({"op": "stroke", "brush": "chisel_8", "points": [[0, 10, 16, .7, 0], [100, 100, 110, .7, 0]]})
+            depth = paint_depth_um(eng)
+            self.assertGreater(depth.max(), 0)
+            np.testing.assert_allclose(depth.ravel() + ridges, eng.surface("free_surface_um"), atol=1e-4)
+
     def test_diagnostics_catches_robotic_scanlines_and_faint_sketch(self):
         # Synthetic horizontal brick scanlines -> MUST fail periodicity check
         yy, _ = np.mgrid[0:128, 0:128]
@@ -687,8 +731,10 @@ class RepoUpgradesTest(unittest.TestCase):
         dep = np.zeros((64, 64), dtype=np.float32)
         cov = check_region_coverage(base, dep, base, {"all": np.ones((64, 64), dtype=np.float32)})
         self.assertFalse(cov["passed"])
-
-
+        coated = check_region_coverage(base, dep + 50, 255 - base, {"all": np.ones_like(dep)})
+        self.assertFalse(coated["passed"])
+        self.assertEqual(coated["regions"]["all"]["bare_pct"], 0.0)
+        self.assertEqual(coated["warnings"], ["region 'all' color RMSE=95.00 > 30.00"])
 
     def test_adaptive_residual_and_glaze_and_benchmark(self):
         doc = _small_doc(128, 128)
@@ -1106,18 +1152,6 @@ class RepoUpgradesTest(unittest.TestCase):
             focal_micro_detail_pass,
         )
 
-        class RecorderEng:
-            def __init__(self, w, h):
-                self.w, self.h = w, h
-                self.strokes = []
-            def pixels(self, albedo=True):
-                return (self.w, self.h, bytes(self.w * self.h * 3))
-            def surface(self, name):
-                return np.zeros((self.h, self.w), dtype=np.float32)
-            def apply(self, op):
-                if op.get("op") == "stroke":
-                    self.strokes.append(op["points"])
-
         W, H = 160, 160
         # High-frequency checkerboard / sharp edge that previously triggered confetti dot fallbacks
         ref = np.full((H, W, 3), [30.0, 26.0, 24.0], dtype=np.float32)
@@ -1132,7 +1166,7 @@ class RepoUpgradesTest(unittest.TestCase):
                 for i in range(len(pts) - 1)
             )
 
-        rec_old = RecorderEng(W, H)
+        rec_old = _RecordingPanel(W, H)
         adaptive_residual_pass(
             rec_old, ref, edge_map, tx, ty, brush="chisel_4", weight_map=mask,
             brush_width_px=4.0, n_rounds=1, strokes_per_round=80, max_steps=10, step_px=1.6,
@@ -1140,7 +1174,7 @@ class RepoUpgradesTest(unittest.TestCase):
         )
         dots_old = sum(1 for pts in rec_old.strokes if _arc_len(pts) < 7.5)
 
-        rec_new = RecorderEng(W, H)
+        rec_new = _RecordingPanel(W, H)
         adaptive_residual_pass(
             rec_new, ref, edge_map, tx, ty, brush="chisel_4", weight_map=mask,
             brush_width_px=4.0, n_rounds=1, strokes_per_round=80, max_steps=10, step_px=1.6,
@@ -1151,7 +1185,7 @@ class RepoUpgradesTest(unittest.TestCase):
         self.assertGreater(len(rec_new.strokes), 10)
 
         # Verify contour_chain_pass arc-length-scaled duration (>= 3.5 ms/px)
-        rec_cc = RecorderEng(W, H)
+        rec_cc = _RecordingPanel(W, H)
         n_cc = contour_chain_pass(
             rec_cc, ref, edge_map, tx, ty, brush="chisel_4", weight_map=mask,
             high_thresh=20.0, low_thresh=8.0, min_len_px=12.0, max_len_px=60.0,
@@ -1402,14 +1436,7 @@ class RepoUpgradesTest(unittest.TestCase):
         eb, txb, tyb = compute_edge_and_tangents(ref_blade)
         cohb = compute_structure_coherence(ref_blade)
 
-        class _RecEng:
-            def __init__(self):
-                self.strokes = []
-            def apply(self, op):
-                if op.get("op") == "stroke":
-                    self.strokes.append(op["points"])
-
-        rec = _RecEng()
+        rec = _RecordingPanel(W, H)
         n_ms = auto_maulstick_pass(
             rec, ref_blade, eb, txb, tyb, brush="chisel_4", coherence=cohb,
             edge_thresh=18.0, coherence_thresh=0.60, straight_cos=0.94,
@@ -1459,23 +1486,10 @@ class RepoUpgradesTest(unittest.TestCase):
         coh = compute_structure_coherence(ref)
         mask = np.ones((H, W), dtype=np.float32)
 
-        class _RecEng:
-            def __init__(self):
-                self.strokes = []
-                self._buf = np.full((H, W, 3), 28, dtype=np.uint8).tobytes()
-                self._dep = np.full((H, W), 30.0, dtype=np.float32)
-            def pixels(self, albedo=True):
-                return (W, H, self._buf)
-            def surface(self, name):
-                return self._dep
-            def apply(self, op):
-                if op.get("op") == "stroke":
-                    self.strokes.append(op["points"])
-
         def _arc_len(pts):
             return sum(float(np.hypot(pts[i+1][1]-pts[i][1], pts[i+1][2]-pts[i][2])) for i in range(len(pts)-1))
 
-        rec_old = _RecEng()
+        rec_old = _RecordingPanel(W, H, 28, 30)
         focal_micro_detail_pass(
             rec_old, ref, edge_map, tx, ty, mask,
             micro_brush="chisel_4", micro_width_px=4.0, n_rounds=1, strokes_per_round=40,
@@ -1484,7 +1498,7 @@ class RepoUpgradesTest(unittest.TestCase):
         lens_old = [_arc_len(s) for s in rec_old.strokes if len(s) >= 2]
         flecks_old = sum(1 for L in lens_old if L < 12.0)
 
-        rec_new = _RecEng()
+        rec_new = _RecordingPanel(W, H, 28, 30)
         focal_micro_detail_pass(
             rec_new, ref, edge_map, tx, ty, mask,
             micro_brush="chisel_4", micro_width_px=4.0, n_rounds=1, strokes_per_round=40,
@@ -1507,7 +1521,7 @@ class RepoUpgradesTest(unittest.TestCase):
         alb0 = np.frombuffer(eng.pixels(albedo=True)[2], dtype=np.uint8).reshape(H, W, 3).astype(np.float32)
         rmse0 = float(np.sqrt(np.mean((alb0[ridge_mask] - ref[ridge_mask]) ** 2)))
 
-        rec_rib = _RecEng()
+        rec_rib = _RecordingPanel(W, H, 28, 30)
         specular_ribbon_pass(
             rec_rib, ref, mask,
             brush="chisel_4", min_lum_pct=88.0, min_len_px=14.0,
@@ -1562,20 +1576,7 @@ class RepoUpgradesTest(unittest.TestCase):
         coh_a = compute_structure_coherence(ref_a)
         mask_a = np.ones((H, W), dtype=np.float32)
 
-        class _RecEng:
-            def __init__(self, fill_rgb):
-                self.strokes = []
-                self._buf = np.full((H, W, 3), fill_rgb, dtype=np.uint8).tobytes()
-                self._dep = np.full((H, W), 30.0, dtype=np.float32)
-            def pixels(self, albedo=True):
-                return (W, H, self._buf)
-            def surface(self, name):
-                return self._dep
-            def apply(self, op):
-                if op.get("op") == "stroke":
-                    self.strokes.append(op["points"])
-
-        rec_old = _RecEng([32, 26, 24])
+        rec_old = _RecordingPanel(W, H, [32, 26, 24], 30)
         adaptive_residual_pass(
             rec_old, ref_a, edge_a, tx_a, ty_a, brush="chisel_4", weight_map=mask_a,
             brush_width_px=4.0, n_rounds=1, strokes_per_round=50, min_path_len_px=14.0,
@@ -1583,7 +1584,7 @@ class RepoUpgradesTest(unittest.TestCase):
         )
         speck_old = sum(1 for s in rec_old.strokes if s[len(s)//2][1] < 90.0)
 
-        rec_new = _RecEng([32, 26, 24])
+        rec_new = _RecordingPanel(W, H, [32, 26, 24], 30)
         adaptive_residual_pass(
             rec_new, ref_a, edge_a, tx_a, ty_a, brush="chisel_4", weight_map=mask_a,
             brush_width_px=4.0, n_rounds=1, strokes_per_round=50, min_path_len_px=14.0,
@@ -1686,24 +1687,13 @@ class RepoUpgradesTest(unittest.TestCase):
             ref_cr[:, :, c] = ref_cr[:, :, c] * (1.0 - fold) + tgt * fold
         mask_c = np.ones((H, W), dtype=np.float32)
 
-        class _ColRec:
-            def __init__(self):
-                self.colors = []
-                self._buf = np.full((H, W, 3), [175, 28, 22], dtype=np.uint8).tobytes()
-            def pixels(self, albedo=True):
-                return (W, H, self._buf)
-            def apply(self, op):
-                if op.get("op") == "load" and "color" in op:
-                    hx = op["color"].lstrip("#")
-                    self.colors.append((int(hx[0:2], 16), int(hx[2:4], 16), int(hx[4:6], 16)))
-
-        rec_blk = _ColRec()
+        rec_blk = _RecordingPanel(W, H, [175, 28, 22])
         anatomical_liner_pass(
             rec_blk, ref_cr, mask_c,
             brush="sable_3", max_dark_strokes=10, n_rounds=1, catchlight_max=0,
             chromatic_shadow=False, wet_knit_blend=0.0, rng_seed=79,
         )
-        rec_chr = _ColRec()
+        rec_chr = _RecordingPanel(W, H, [175, 28, 22])
         anatomical_liner_pass(
             rec_chr, ref_cr, mask_c,
             brush="sable_3", max_dark_strokes=10, n_rounds=1, catchlight_max=0,
@@ -1755,17 +1745,7 @@ class RepoUpgradesTest(unittest.TestCase):
         ref[:, :, 2] = np.clip(32.0 + 215.0 * bolt, 0, 255)
         mask = np.ones((H, W), dtype=np.float32)
 
-        class _PoseRec:
-            def __init__(self):
-                self.strokes = []
-                self._buf = np.full((H, W, 3), [22, 24, 32], dtype=np.uint8).tobytes()
-            def pixels(self, albedo=True):
-                return (W, H, self._buf)
-            def apply(self, op):
-                if op.get("op") == "stroke":
-                    self.strokes.append(op["points"])
-
-        rec = _PoseRec()
+        rec = _RecordingPanel(W, H, [22, 24, 32])
         n_rib = specular_ribbon_pass(rec, ref, mask, brush="chisel_4", min_lum_pct=88.0, min_len_px=14.0, max_strokes=20, rng_seed=80)
         self.assertGreaterEqual(n_rib, 2)
         min_tail_p = min(s[-1][3] for s in rec.strokes)
@@ -2262,19 +2242,10 @@ class TestPlannerPasses(unittest.TestCase):
         import numpy as np
         from planner import _nms_edge_ridges, contour_chain_pass, planar_shape_pass, compute_edge_and_tangents
 
-        class DummyEng:
-            def __init__(self, w, h):
-                self.w, self.h = w, h
-                self.ops = []
-            def pixels(self, albedo=True):
-                return (self.w, self.h, bytes(self.w * self.h * 3))
-            def apply(self, op):
-                self.ops.append(op)
-
         h, w = 80, 80
         ref = np.full((h, w, 3), 30.0, dtype=np.float32)
         ref[18:62, 24:56] = np.array([220.0, 195.0, 160.0], dtype=np.float32)
-        eng = DummyEng(w, h)
+        eng = _RecordingPanel(w, h)
         edge, tx, ty = compute_edge_and_tangents(ref)
         nms = _nms_edge_ridges(edge, tx, ty)
         assert float(nms.max()) > 20.0, "NMS should detect sharp box boundary"
@@ -2288,19 +2259,6 @@ class TestPlannerPasses(unittest.TestCase):
         import numpy as np
         from planner import silhouette_tuck_pass, compute_edge_and_tangents
 
-        class DummyEng:
-            def __init__(self, w, h, cur_rgb, dep):
-                self.w, self.h = w, h
-                self.cur_rgb = cur_rgb
-                self.dep = dep
-                self.ops = []
-            def pixels(self, albedo=True):
-                return (self.w, self.h, self.cur_rgb.tobytes())
-            def surface(self, name):
-                return self.dep
-            def apply(self, op):
-                self.ops.append(op)
-
         h, w = 64, 64
         ref = np.full((h, w, 3), 20.0, dtype=np.float32)
         ref[20:44, 20:44] = 220.0
@@ -2312,7 +2270,7 @@ class TestPlannerPasses(unittest.TestCase):
         dep = np.full((h, w), 30.0, dtype=np.float32)
         dep[2:10, 2:10] = 0.0  # Bare corner
 
-        eng = DummyEng(w, h, cur, dep)
+        eng = _RecordingPanel(w, h, cur, dep)
         edge, tx, ty = compute_edge_and_tangents(ref)
         n = silhouette_tuck_pass(eng, ref, edge, tx, ty, bg_mask, brush="chisel_10", brush_width_px=6.0, n_rounds=1, strokes_per_round=30)
         assert n >= 2, f"Expected silhouette tuck strokes for halo + bare corner, got {n}"
@@ -2328,17 +2286,11 @@ class TestPlannerPasses(unittest.TestCase):
         import numpy as np
         from planner import wet_feather_blend_pass, compute_edge_and_tangents
 
-        class DummyEng:
-            def __init__(self):
-                self.ops = []
-            def apply(self, op):
-                self.ops.append(op)
-
         h, w = 64, 64
         yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
         ref = np.stack([xx * 2.0, yy * 2.0, np.full_like(xx, 60.0)], axis=-1)
         edge, tx, ty = compute_edge_and_tangents(ref)
-        eng = DummyEng()
+        eng = _RecordingPanel(w, h)
         n = wet_feather_blend_pass(eng, ref, edge, tx, ty, brush="soft_blender", n_strokes=8, min_len_px=12.0, max_len_px=28.0)
         assert n >= 4, f"Expected clean-brush wet feather strokes, got {n}"
         # Verify trace_amount=0.0 never emits a load op (pure physical bristle smear!)

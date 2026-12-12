@@ -20,6 +20,7 @@ from study import ROOT, albedo_rgb, panel, save_crop, segment_distance
 from diagnostics import audit_painting
 from oil_optics import GGXPanelRelighter
 from planner import (
+    paint_depth_um,
     PlannerResolution,
     compute_edge_and_tangents,
     connected_ribbon_fill_pass,
@@ -209,10 +210,11 @@ def paint_arm(w: int, h: int, out: Path, use_ribbons: bool):
         counts["sparks"] = 4
 
         albedo = albedo_rgb(eng)
-        depth = np.asarray(eng.surface("free_surface_um"), dtype=np.float32).reshape(h, w)
+        surface = np.asarray(eng.surface("free_surface_um"), dtype=np.float32).reshape(h, w)
+        depth = paint_depth_um(eng)
         roughness = np.asarray(eng.surface("roughness"), dtype=np.float32).reshape(h, w)
 
-    hero = GGXPanelRelighter(albedo, depth, 170.0).render(142.0, 29.0)
+    hero = GGXPanelRelighter(albedo, surface, 170.0).render(142.0, 29.0)
     Image.fromarray(albedo).save(out / "final_albedo.png")
     Image.fromarray(hero).save(out / "final_hero.png")
     save_crop(hero, out / "macro_blade.png", (0.35, 0.08, 0.82, 0.76))

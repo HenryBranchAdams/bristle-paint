@@ -24,6 +24,7 @@ from diagnostics import audit_painting, audit_replay_video
 from engine import Engine
 from oil_optics import GGXPanelRelighter, extract_optical_fields
 from planner import (
+    paint_depth_um,
     anatomical_liner_pass,
     auto_maulstick_pass,
     compute_edge_and_tangents,
@@ -296,9 +297,10 @@ def main():
 
         run_act("Steel flame and relief", "s6_finish.mp4", 3.5, finish, stride=12)
         final = albedo_rgb(eng)
-        depth = np.asarray(eng.surface("free_surface_um"), dtype=np.float32).reshape(h, w)
+        surface = np.asarray(eng.surface("free_surface_um"), dtype=np.float32).reshape(h, w)
+        depth = paint_depth_um(eng)
         optical = extract_optical_fields(eng)
-        relighter = GGXPanelRelighter(final, depth, pitch_um=200.0, relief_gain=0.95, **optical)
+        relighter = GGXPanelRelighter(final, surface, pitch_um=200.0, relief_gain=0.95, **optical)
         painting = Image.fromarray(relighter.render(228.0, 27.0))
         painting.save(out / "painting.png")
         painting.crop(face_box).save(out / "macro_face.png")

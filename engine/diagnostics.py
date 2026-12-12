@@ -78,7 +78,7 @@ def check_region_coverage(
     max_bare_pct: float = 1.5,
     max_rmse: float = 30.0,
 ) -> dict:
-    """Audit per-region RMSE and bare-panel percentage to catch starved hero zones."""
+    """Compare reference colors and report how much paint is below 1 and 18 µm."""
     h, w = albedo_u8.shape[:2]
     alb = _field(albedo_u8, (h, w, 3), "paint")
     ref = _field(ref_rgb, alb.shape, "reference")
@@ -106,9 +106,9 @@ def check_region_coverage(
             "passed": ok,
         }
         if bare_pct > max_bare_pct:
-            warnings.append(f"region '{name}' bare={bare_pct:.2f}% > {max_bare_pct:.2f}%")
+            warnings.append(f"region '{name}' below 1 µm={bare_pct:.2f}% > {max_bare_pct:.2f}%")
         if rmse > max_rmse:
-            warnings.append(f"region '{name}' RMSE={rmse:.2f} > {max_rmse:.2f} (potentially starved)")
+            warnings.append(f"region '{name}' color RMSE={rmse:.2f} > {max_rmse:.2f}")
     return {"passed": len(warnings) == 0, "regions": report, "warnings": warnings}
 
 

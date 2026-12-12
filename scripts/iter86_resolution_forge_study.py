@@ -19,6 +19,7 @@ from study import ROOT, albedo_rgb, panel, save_crop, segment_distance
 from diagnostics import audit_painting
 from oil_optics import GGXPanelRelighter
 from planner import (
+    paint_depth_um,
     PlannerResolution,
     compute_edge_and_tangents,
     impasto_crest_pass,
@@ -192,10 +193,11 @@ def paint(w: int, h: int, out: Path):
         )
 
         albedo = albedo_rgb(eng)
-        depth = np.asarray(eng.surface("free_surface_um"), dtype=np.float32).reshape(h, w)
+        surface = np.asarray(eng.surface("free_surface_um"), dtype=np.float32).reshape(h, w)
+        depth = paint_depth_um(eng)
         roughness = np.asarray(eng.surface("roughness"), dtype=np.float32).reshape(h, w)
 
-    lit = GGXPanelRelighter(albedo, depth, 180.0).render(138.0, 31.0)
+    lit = GGXPanelRelighter(albedo, surface, 180.0).render(138.0, 31.0)
     Image.fromarray(albedo).save(out / "final_albedo.png")
     Image.fromarray(lit).save(out / "final_hero.png")
     save_crop(lit, out / "macro_billet.png", (0.14, 0.46, 0.84, 0.65))

@@ -292,8 +292,13 @@ def _current_albedo(eng, w: int, h: int) -> np.ndarray:
     return np.frombuffer(raw, dtype=np.uint8).reshape((h, w, 3)).astype(np.float32)
 
 
-def _current_depth_um(eng, w: int, h: int) -> np.ndarray:
-    return np.asarray(eng.surface("free_surface_um"), dtype=np.float32).reshape((h, w))
+def paint_depth_um(eng) -> np.ndarray:
+    """Paint alone. The top surface also includes the texture of bare canvas."""
+    units = eng.config["canvas"].get("ground_map") or eng.config.get("charge_calibration")
+    if not units:
+        raise ValueError("paint depth needs a ground map or charge calibration")
+    amount = np.asarray(eng.surface("amount"), dtype=np.float32).reshape(eng.height, eng.width)
+    return amount * units["paint_unit_um"]
 
 
 def _wrist_arc_xy(cx: float, cy: float, length: float, angle_rad: float, bend: float, w: int, h: int, n_pts: int = 9):
@@ -396,7 +401,7 @@ def organic_backdrop_pass(
         k += 1
         if placed >= heal_start:
             if bare_pts is None or (placed - heal_start) % 16 == 0 or bare_idx >= len(bare_pts):
-                dep = _current_depth_um(eng, w, h)
+                dep = paint_depth_um(eng)
                 mask_bare = dep < heal_bare_um
                 if weight_map is not None:
                     mask_bare &= (weight_map >= min_weight)
@@ -833,7 +838,7 @@ def normalized_region_pass(
     if not candidates:
         return 0
     if full_coverage:
-        dep_map = _current_depth_um(eng, w, h)
+        dep_map = paint_depth_um(eng)
         uncovered = [c for c in candidates if dep_map[int(c[2]), int(c[1])] < 24.0]
         covered = [c for c in candidates if dep_map[int(c[2]), int(c[1])] >= 24.0]
         rng.shuffle(uncovered)
@@ -1365,7 +1370,7 @@ def adaptive_residual_pass(
     total_placed = 0
     for _ in range(n_rounds):
         cur = _current_albedo(eng, w, h)
-        dep = _current_depth_um(eng, w, h)
+        dep = paint_depth_um(eng)
         perr = _perceptual_color_dist(cur, ref_rgb)
         p90_err = float(np.percentile(perr[mask_bool], 90)) + 1e-4
         thin_deficit = np.clip((min_depth_um - dep) / max(1.0, min_depth_um), 0.0, 1.0)
@@ -2040,7 +2045,7 @@ def silhouette_tuck_pass(
 
     for _ in range(n_rounds):
         cur = _current_albedo(eng, w, h)
-        dep = _current_depth_um(eng, w, h)
+        dep = paint_depth_um(eng)
         perr = _perceptual_color_dist(cur, ref_rgb)
         thin_def = np.clip((min_depth_um - dep) / max(1.0, min_depth_um), 0.0, 1.0)
         halo_def = np.clip((perr - halo_err_thresh * 0.5) / max(1.0, halo_err_thresh), 0.0, 4.0)
@@ -2404,7 +2409,7 @@ def velvet_relief_level_pass(
     placed = 0
 
     for _ in range(n_rounds):
-        dep = _current_depth_um(eng, w, h)
+        dep = paint_depth_um(eng)
         smooth_dep = gaussian_filter(dep, 3.0)
         relief_dev = np.abs(dep - smooth_dep)
         score = np.where(safe_zone, relief_dev, 0.0)
@@ -3110,7 +3115,7 @@ def impasto_crest_pass(
 
     for _rnd in range(max(1, int(n_rounds))):
         cur = _current_albedo(eng, w, h)
-        dep = _current_depth_um(eng, w, h)
+        dep = paint_depth_um(eng)
         perr = _perceptual_color_dist(cur, ref_rgb)
         depth_def = np.clip((float(min_depth_um) - dep) / max(1.0, float(min_depth_um)), 0.0, 1.0)
         score_map = (depth_def * 1.45 + (perr / (float(np.percentile(perr[mask_bool], 90)) + 1e-4)) * 0.65) * impasto_mask
