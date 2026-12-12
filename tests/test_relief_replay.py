@@ -3,6 +3,7 @@ from base64 import b64decode, b64encode
 from hashlib import sha256
 import json
 from pathlib import Path
+import shlex
 import shutil
 from contextlib import closing
 import sqlite3
@@ -26,6 +27,14 @@ def cli(*args: object, check: bool = True, commands: str | None = None,
         cwd: Path | None = None) -> subprocess.CompletedProcess[str]:
     return subprocess.run([sys.executable, str(ROOT / "paint.py"), *map(str, args)],
                           check=check, input=commands, text=True, capture_output=True, cwd=cwd)
+
+
+def follow_hint(hint: str, *, cwd: Path | None = None) -> str:
+    """Execute the actual suggestion, including the quoted launcher and paths."""
+    command = shlex.split(hint)
+    if command[:2] != [sys.executable, str(ROOT / "paint.py")]:
+        raise AssertionError(f"expected the same Python and Bristle launcher, got {command[:2]}")
+    return subprocess.run(command, check=True, text=True, capture_output=True, cwd=cwd).stdout
 
 
 def fields(stream, manifest, frame):

@@ -9,7 +9,7 @@ from typing import Any
 import unittest
 
 from test_painter_setup import exchange
-from test_relief_replay import cli
+from test_relief_replay import cli, follow_hint
 
 
 EDIT_ENVELOPE = {"id", "if_revision", "if_revision_id", "preview", "view_divisor"}
@@ -272,9 +272,9 @@ class ChargeDiscovery(unittest.TestCase):
             bad = cli("capabilities", journal, "--operation", "load", "--tool", "rag", check=False)
             self.assertEqual(bad.returncode, 1)
             self.assertIn(rejected["error"], bad.stderr)
-            command = shlex.split(bad.stderr.splitlines()[-1])
-            self.assertEqual(command[:4], ["python3", "paint.py", "capabilities", str(journal)])
-            self.assertEqual(json.loads(cli(*command[2:]).stdout), {k: v for k, v in stroke.items() if k != "ok"})
+            hint = bad.stderr.splitlines()[-1]
+            self.assertEqual(shlex.split(hint)[2:4], ["capabilities", str(journal)])
+            self.assertEqual(json.loads(follow_hint(hint)), {k: v for k, v in stroke.items() if k != "ok"})
             self.assertEqual(stroke["example"]["tool"], "rag")
 
     def test_cli_correction_can_select_a_pad_and_journal_named_like_options(self):

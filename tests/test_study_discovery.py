@@ -11,7 +11,7 @@ import unittest
 
 from fixtures.oil import studio_study
 from test_painter_setup import exchange
-from test_relief_replay import ROOT, cli
+from test_relief_replay import ROOT, cli, follow_hint
 from test_setup_discovery import offline
 
 
@@ -382,9 +382,7 @@ class StudyDiscovery(unittest.TestCase):
                     field = "wet_rework." + ("swept_pressure_scope" if "swept_pressure_scope" in value
                                              else "swept_pressure_um")
                     self.assertIn(field, rejected.stderr)
-                    command = shlex.split(rejected.stderr.splitlines()[-1])
-                    self.assertEqual(command[:3], ["python3", "paint.py", "capabilities"])
-                    self.assertEqual(json.loads(cli(*command[2:]).stdout)["field"], field)
+                    self.assertEqual(json.loads(follow_hint(rejected.stderr.splitlines()[-1]))["field"], field)
                     self.assertFalse(target.exists())
 
     def test_fresh_options_and_fixed_values_on_mapped_unscaled_calibrated_and_archived_journals(self):
@@ -489,8 +487,7 @@ class StudyDiscovery(unittest.TestCase):
             self.assertEqual(offline(dict(requests[2]))["input_schema"], cards[2]["input_schema"])
             bad = cli("capabilities", target, "--configuration", "study", "--field", "tools.lift.nope", check=False)
             self.assertEqual(bad.returncode, 1)
-            command = shlex.split(bad.stderr.splitlines()[-1])
-            recovered = json.loads(cli(*command[2:]).stdout)
+            recovered = json.loads(follow_hint(bad.stderr.splitlines()[-1]))
             self.assertEqual(recovered["input_schema"]["properties"]["kind"]["const"], "pad")
 
     def test_saved_study_field_correction_keeps_the_journal(self):

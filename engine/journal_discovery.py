@@ -48,7 +48,7 @@ def command_prefix() -> tuple[str, ...]:
     entry = Path(__file__).resolve().parents[1] / "paint.py"
     if sys.argv and Path(sys.argv[0]).name == "bristle-paint":
         return (sys.argv[0],)
-    if Path.cwd() == entry.parent:
+    if sys.argv and sys.argv[0] == "paint.py" and Path.cwd() == entry.parent:
         return ("python3", "paint.py")
     return (sys.executable, str(entry))
 

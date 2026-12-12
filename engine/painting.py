@@ -393,7 +393,7 @@ def load_meta(db):
     return config, row["engine"]
 
 
-TOOL_MAP_GUIDE = discovery.PROGRAM[-1]
+TOOL_MAP_GUIDE = Path(discovery.PROGRAM[-1]).name
 MAX_PREVIEW_VARIANTS = 4
 MAX_PREVIEW_COMPARISON_PIXELS = 4096 ** 2
 PREVIEW_DIVIDER_WIDTH = 2
@@ -2074,7 +2074,7 @@ def dispatch():
     c.add_argument("session", type=Path)
     c.add_argument("--action", type=int, help="include the exact action and its parent at this revision")
     caps = sub.add_parser("capabilities", help="inspect materials, tools and operations without replay",
-                          description=f"Read the tool map as JSON. Run {discovery.CLI} --help for CLI commands.")
+                          description="Read the tool map as JSON. Use --help on the main command to see all commands.")
     caps.add_argument("session", type=Path, nargs="?", help="also show the setup of this existing journal")
     caps.add_argument("--operation", help="show the request and controls for one painting operation")
     implement = caps.add_mutually_exclusive_group()
