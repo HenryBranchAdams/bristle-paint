@@ -1,45 +1,71 @@
 # Bristle Paint
 
-Paint in oil, one gesture at a time. A journal saves the surface setup and
-each action. Open it again to keep painting, render a still or replay the marks.
+Paint in oil one gesture at a time. The journal keeps the brush loads, paths
+and drying time. Open it again to keep painting or replay any earlier state.
 
-## Paint two strokes from one load
+## Make a mark
 
-From a checkout with Python 3.10+ and a C++17 compiler, run this in a shell.
-The first run compiles the native engine.
+Run this with Python 3.10+ from the checkout. A C++17 compiler builds the
+engine on first use.
 
-```sh
-python3 paint.py serve work/first.sqlite --context --setup '{"canvas":{"width":336,"height":180},"brushes":{"flat":32}}' <<'PAINT'
-{"op":"load","id":"blue","color":"#164961"}
-{"op":"stroke","id":"arc","path":{"smooth":[[36,128],[116,58],[214,49],[300,112]],"duration_ms":420,"pressure":[[0,0],[0.32,0.8],[0.75,0.43],[1,0]]},"preview":false}
-{"op":"stroke","id":"return","path":{"smooth":[[254,139],[175,102],[94,118]],"duration_ms":240,"pressure":[[0,0],[0.4,0.5],[1,0]]},"preview":false}
-PAINT
-python3 paint.py render work/first.sqlite work/first.png
+```python
+from paint import create
+
+with create("work/first.sqlite", 336, 180, brushes={"tip": (24, "round-v2")}) as p:
+    p.stroke((36, 128), (116, 58), (214, 49), (300, 112), color="#164961")
+    p.stroke((254, 139), (175, 102), (94, 118), pressure=(.1, .5, .05))
+    p.render("work/first.png")
 ```
 
-Open `work/first.png`. The second stroke uses blue left on the brush.
-To add paint without losing that color, load with `"mode":"topup"`.
-An ordinary load replaces it. To continue, run
-`python3 paint.py serve work/first.sqlite` and send one JSON object per line.
-Give each new edit a fresh `id`. Repeating the same request is safe.
-Use `{"op":"observe"}` to see the current paint and `{"op":"quit"}` to finish.
+Open `work/first.png`. The second mark uses blue left on the brush. Pass
+`amount=.4` with a color for a partial load. Pressure values follow the curve
+at equal intervals. Brush widths are in pixels. A width alone gives a flat,
+so a kit might be `{"flat": 48, "tip": (8, "round-v2")}`. Select with `brush="tip"`.
+For head names and brush controls, run `from paint import BRUSH_HEADS, Panel`,
+then `print(BRUSH_HEADS)` and `help(Panel.stroke)`.
 
-- Inspect the kit with `python3 paint.py capabilities work/first.sqlite`.
-- Render an earlier revision with `--at`, or [make a replay](.agents/skills/bristle-replay/SKILL.md).
-- For a portable copy, use `python3 paint.py export work/first.sqlite work/first.json.gz`.
-  Export saves gestures. For exact replay, keep the original journal and the
-  engine version shown as `history_engine` in the export receipt.
+## Come back to a painting
 
-## Install the headless CLI
+Each stroke saves immediately. `create` refuses to replace a file. To try
+something at the current revision, paint on a copy.
 
-```sh
-python3 -m pip install .
-bristle-paint capabilities
+```python
+from paint import resume
+
+with resume("work/first.sqlite") as p:
+    p.fork("work/second.sqlite")
+
+with resume("work/second.sqlite") as p:
+    p.wait(65)
+    p.stroke((58, 146), (145, 133), (224, 149), color="#cc6429", ms=320)
+    p.render("work/second.png")
 ```
 
-The installed command replaces `python3 paint.py` and still needs a compiler.
-Use a checkout for the browser viewer or FFrames. To prebuild the kernel
-in `engine/bin`, run `make build-native`. Set `CXX` to choose the compiler.
+Keep `mark = p.revision` to return to a particular moment with
+`p.fork(path, at=mark)`. Revisions count actions. A fresh load and a stroke count as
+two. A stroke with paint left on the brush counts as one.
+
+After ten seconds of paint work, closing the panel saves a local shortcut
+for reopening it (a checkpoint, up to 256 MiB). Only the SQLite journal is
+needed to continue on another machine.
+
+## Use the journal from a shell
+
+- Render any revision with `python3 paint.py render work/first.sqlite work/arc.png --at 2`.
+- Inspect gestures with `python3 paint.py capabilities work/first.sqlite`. For
+  interactive edits, `python3 paint.py serve work/first.sqlite --context`
+  accepts one JSON object per line. Reuse an edit ID only for retries.
+- [Render a replay](.agents/skills/bristle-replay/SKILL.md) or export the gestures
+  with `python3 paint.py export work/first.sqlite work/first.json.gz`.
+  For exact replay keep the journal and its engine build.
+
+## Install
+
+`python3 -m pip install .` makes `from bristle_paint.paint import create, resume`
+and the `bristle-paint` command available outside the checkout. The installed
+engine still needs a compiler. Use the checkout for the browser or FFrames.
+To prebuild the kernel under `engine/bin`, use `make build-native`. Set `CXX`
+to choose the compiler.
 
 ## Checks
 

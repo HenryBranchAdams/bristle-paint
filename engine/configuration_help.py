@@ -5,7 +5,7 @@ import re
 from engine import (BRUSH_BLEND_FRACTIONAL_VERSION, BRUSH_BLEND_LIMITS, BRUSH_BLEND_TRANSFER_RATE,
                     BRUSH_BLEND_VERSION, BRUSH_HEADS, BRUSH_PROFILES, BRUSH_TINT_MODEL, KNIFE_PROFILES,
                     MIN_BRUSH_WIDTH_UNITS, WET_TOOL_KINDS)
-from journal_discovery import lookup_command
+from journal_discovery import CLI, lookup_command
 from studio_setup import MAX_PANEL_CELLS, MAX_PANEL_SIDE
 
 DRAFT = "https://json-schema.org/draft/2020-12/schema"
@@ -391,6 +391,6 @@ def setup_description(starter, field=None):
                                  configuration_request("study", field), "study_only_field")
     card = configuration_card("setup", setup_schema(starter), setup_example(), field,
                               lifecycle="Fixed when creating a blank oil journal with --setup.",
-                              command="python3 paint.py serve work/painting.sqlite --setup KIT.json")
+                              command=f"{CLI} serve work/painting.sqlite --setup KIT.json")
     card["full_study"] = configuration_request("study")
     return card

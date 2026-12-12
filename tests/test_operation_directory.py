@@ -5,7 +5,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from test_relief_replay import ROOT, cli
+from test_relief_replay import ROOT, cli, follow_hint
 
 
 # Public requests accepted by serve, including its outer session-exit handler.
@@ -40,9 +40,7 @@ class OperationDirectory(unittest.TestCase):
                     self.assertEqual(detail["operation"], name)
             for name in ("all", "serve", "render", "regrid", "film",
                          "fork", "revise-stroke", "revise-strokes", "relief-replay"):
-                command = catalog["command_help"][name].split()
-                self.assertEqual(command[:2], ["python3", "paint.py"])
-                help_text = cli(*command[2:]).stdout
+                help_text = follow_hint(catalog["command_help"][name], cwd=Path(folder))
                 self.assertIn("usage:", help_text)
                 if name == "serve":
                     self.assertIn("--checkpoint-mib", help_text)

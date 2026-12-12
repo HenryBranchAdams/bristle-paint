@@ -2,13 +2,12 @@
 import json
 from importlib.util import find_spec
 from pathlib import Path
-import shlex
 from tempfile import TemporaryDirectory
 from typing import Any
 import unittest
 
 from test_painter_setup import exchange
-from test_relief_replay import cli
+from test_relief_replay import cli, follow_hint
 
 
 def offline(request: dict[str, str], journal: Path | None = None) -> dict[str, Any]:
@@ -54,9 +53,7 @@ class SetupDiscovery(unittest.TestCase):
         studio = catalog["fresh_study"]["studio_setup"]
         lookup = studio["describe"]
         card = offline(lookup)
-        args = shlex.split(studio["describe_command"])
-        self.assertEqual(args[:3], ["python3", "paint.py", "capabilities"])
-        self.assertEqual(json.loads(cli(*args[2:]).stdout), card)
+        self.assertEqual(json.loads(follow_hint(studio["describe_command"])), card)
         self.assertEqual(card["input_schema"]["$schema"], "https://json-schema.org/draft/2020-12/schema")
         kit = card["example"]
         self.assertIn("detail", kit["brush_profiles"])
@@ -190,9 +187,7 @@ class SetupDiscovery(unittest.TestCase):
                     self.assertEqual(error.returncode, 1)
                     self.assertIn(field, error.stderr)
                     self.assertFalse(invalid.exists())
-                    command = shlex.split(error.stderr.splitlines()[-1])
-                    self.assertEqual(command[:3], ["python3", "paint.py", "capabilities"])
-                    correction = json.loads(cli(*command[2:]).stdout)
+                    correction = json.loads(follow_hint(error.stderr.splitlines()[-1]))
                     self.assertEqual((correction["configuration"], correction["field"]), route)
             study = Path(tmp) / "study.json"
             study.write_text(json.dumps({"format": "bristle-paint/2", "canvas": {"width": 22, "height": 11},
@@ -221,8 +216,7 @@ class SetupDiscovery(unittest.TestCase):
                 rejected = cli("capabilities", "--configuration", "setup", "--field", path, check=False)
                 self.assertEqual(rejected.returncode, 1)
                 self.assertIn(path, rejected.stderr)
-                correction = shlex.split(rejected.stderr.splitlines()[-1])
-                self.assertEqual(cli(*correction[2:]).returncode, 0)
+                self.assertTrue(json.loads(follow_hint(rejected.stderr.splitlines()[-1])))
             self.assertEqual(ready["revision_id"], exchange(journal)[0]["revision_id"])
 
     @unittest.skipUnless(find_spec("jsonschema"), "requires the evaluation environment's jsonschema")

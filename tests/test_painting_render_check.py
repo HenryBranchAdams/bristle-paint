@@ -12,7 +12,7 @@ from png import Writer
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "engine"))
 from fixtures.oil import studio_study
-from paint import Session, new_session
+from painting import Session, new_session
 
 
 class PaintingRenderCheck(unittest.TestCase):

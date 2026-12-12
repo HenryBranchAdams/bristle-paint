@@ -4,7 +4,7 @@ import unittest
 
 from test_brush_heads import Engine, coupon
 from engine import TRANSFER_KINDS
-from paint import PRE_METERED_ROUND_ENGINE, oil_starter, validate_saved_setup
+from painting import PRE_METERED_ROUND_ENGINE, oil_starter, validate_saved_setup
 from studio_setup import apply_setup
 
 

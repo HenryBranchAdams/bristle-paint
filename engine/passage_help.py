@@ -4,7 +4,7 @@ from itertools import product
 from configuration_help import configuration_request, quantity
 from engine import default_surface_light
 from finite_film import PHYSICAL_UNIT
-from journal_discovery import HEAD_FIELDS, crop_schema, default_brush, name_field, request_schema
+from journal_discovery import CLI, HEAD_FIELDS, crop_schema, default_brush, name_field, request_schema
 from oil_mixture import calibration
 from study_materials import light_schema, pair
 
@@ -159,9 +159,9 @@ def relief_detail(canvas):
     if available:
         card.update(example=dict(op="capture-relief", output="work/my-surface"),
                     returns="Writes the recorded color, physical height and prepared ground for a fresh-oil Studio view.",
-                    still_command="python3 paint.py relief-replay still work/my-surface work/detail.png",
-                    journal_replay="python3 paint.py relief-replay capture JOURNAL CAPTURE --journal",
-                    movie_command="python3 paint.py relief-replay render CAPTURE MOVIE.mp4")
+                    still_command=f"{CLI} relief-replay still work/my-surface work/detail.png",
+                    journal_replay=f"{CLI} relief-replay capture JOURNAL CAPTURE --journal",
+                    movie_command=f"{CLI} relief-replay render CAPTURE MOVIE.mp4")
     return card
 
 

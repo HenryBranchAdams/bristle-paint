@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "engine"))
 
 from native_surface import apply, decode, encode, extract, make_update
-from paint import Session, new_session
+from painting import Session, new_session
 
 VIEW = (12, 40, 110, 40)
 PAINTING = "brush-knife-pad"

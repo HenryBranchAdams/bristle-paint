@@ -7,7 +7,7 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "engine"))
 from engine import Engine, config_of
-from paint import oil_starter
+from painting import oil_starter
 from studio_setup import apply_setup
 
 
