@@ -1,9 +1,11 @@
-import { createViewer, parseViewerAppearance, type CustomViewerAppearance, type ViewerAppearance } from './index'
+import { createViewer, defaultCamera, parseViewerAppearance, type CustomViewerAppearance, type ViewerAppearance } from './index'
 import { connectLiveSurface } from './live-client'
 import { softOil } from './appearance'
 
 const field = <T extends HTMLElement>(id: string) => document.getElementById(id) as T
 const status = field<HTMLOutputElement>('status')
+const stateLabel = field('state')
+const revisionLabel = field('revision')
 const query = new URLSearchParams(location.search)
 
 function start() {
@@ -19,7 +21,9 @@ function start() {
   const unlit = field<HTMLInputElement>('unlit')
   const overview = field<HTMLButtonElement>('overview')
   const closeup = field<HTMLButtonElement>('closeup')
-  const displayControls = [overview, closeup, appearance, light, flat, unlit]
+  const controls = field<HTMLButtonElement>('controls')
+  const lighting = field('lighting')
+  const presets = field('presets')
   const soft: ViewerAppearance = { preset: 'soft-light' }
   let custom: CustomViewerAppearance | undefined
   const customOption = document.createElement('option')
@@ -29,7 +33,7 @@ function start() {
     viewer.setDiagnostics({ flat: flat.checked, unlit: unlit.checked })
   }
 
-  overview.onclick = () => viewer.setCamera({ tilt: 14, azimuth: 90, zoom: 1, aim: undefined })
+  overview.onclick = () => viewer.restoreCamera(defaultCamera)
   closeup.onclick = () => viewer.setCamera({ tilt: 72, azimuth: 90, zoom: 2.6, aim: undefined })
   function applyLook(look: ViewerAppearance) {
     viewer.setSessionAppearance(look)
@@ -54,6 +58,7 @@ function start() {
         custom = undefined
         customOption.remove()
       }
+      presets.hidden = !custom
       appearance.value = look.preset
     },
     apply(bytes) {
@@ -65,11 +70,15 @@ function start() {
       return stamp
     },
     status({ state, displayed, error }) {
-      const label = state[0].toUpperCase() + state.slice(1)
-      const stamp = displayed ? ` · revision ${displayed.revision} · sequence ${displayed.sequence}` : ''
-      const text = label + stamp + (error ? ` · ${error}` : '')
-      if (status.value !== text) status.value = text
-      for (const control of displayControls) control.disabled = !displayed || state === 'closed'
+      const label = error || state[0].toUpperCase() + state.slice(1)
+      const revision = displayed ? ` · revision ${displayed.revision}` : ''
+      status.dataset.state = state
+      status.title = displayed ? `${label}${revision} · sequence ${displayed.sequence}` : label
+      if (stateLabel.textContent !== label) stateLabel.textContent = label
+      if (revisionLabel.textContent !== revision) revisionLabel.textContent = revision
+      const disabled = !displayed || state === 'closed'
+      for (const control of [overview, closeup, controls]) control.disabled = disabled
+      if (disabled && lighting.matches(':popover-open')) lighting.hidePopover()
     },
   })
 
@@ -85,7 +94,8 @@ function open() {
   try {
     stop = start()
   } catch (error) {
-    status.value = String(error)
+    stateLabel.textContent = String(error)
+    revisionLabel.textContent = ''
   }
 }
 function close() {

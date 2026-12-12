@@ -67,7 +67,7 @@ export interface SurfaceViewer {
 }
 
 const radians = Math.PI / 180
-const defaultCamera: CameraPose = { tilt: 14, azimuth: 90, zoom: 1, aim: null }
+export const defaultCamera: CameraState = { version: 1, tilt: 0.01, azimuth: 90, zoom: 1.1, aim: null }
 
 function sameCamera(a: CameraState | null, b: CameraState) {
   if (!a) return false
@@ -108,7 +108,7 @@ export function createViewer(host: HTMLElement, options: ViewerOptions = {}): Su
   host.append(canvas)
 
   const scene = new Scene()
-  scene.background = new Color(0x222528)
+  scene.background = new Color(0x1d1e1d)
   const camera = new PerspectiveCamera(appearanceCatalog.camera.perspective_fov_degrees, 1, 0.00001, 1)
   camera.position.set(0, 1, 1)
   // Keep orbit math Y-up and render with the same canvas-north vector as FFrames.
@@ -142,7 +142,7 @@ export function createViewer(host: HTMLElement, options: ViewerOptions = {}): Su
   let unlit = false
   let disposed = false
   let request = 0
-  let cameraSettings = defaultCamera
+  let cameraSettings: CameraPose = defaultCamera
   let fittedDistance = 0
   let cameraRequest = 0
   let lastCamera: CameraState | null = null
