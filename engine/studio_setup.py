@@ -1,6 +1,5 @@
 """Choose a panel and brush kit for a blank oil journal."""
 from base64 import b64decode, b64encode
-import struct
 
 from engine import fields, number
 
@@ -41,13 +40,14 @@ def apply_setup(document, setup):
     if not isinstance(origin, list) or len(origin) != 2 or any(type(i) is not int for i in origin):
         raise ValueError("canvas origin needs two integer pixel coordinates on the ground sample")
     ground = canvas["ground_map"]
-    res_scale = panel.get("resolution_scale", 1.0)
-    if res_scale != 1.0:
-        res_scale = number(res_scale, "resolution_scale", 0.25, 4.0)
+    for flag in ("smooth_ground", "preserve_physical_size"):
+        if flag in panel and not isinstance(panel[flag], bool):
+            raise ValueError(f"{flag} must be a boolean")
+    res_scale = number(panel.get("resolution_scale", 1.0), "resolution_scale", 0.25, 4.0)
     if panel.get("preserve_physical_size") and res_scale == 1.0 and canvas["width"] > 0:
         res_scale = width / float(canvas["width"])
     if panel.get("smooth_ground"):
-        zeros = struct.pack(f"<{width * height}f", *([0.0] * (width * height)))
+        zeros = bytes(4 * width * height)
         ground.update(width=width, height=height, height_um_f32le=b64encode(zeros).decode("ascii"),
                       sample_id=f"Smooth gessoed museum panel (0 um) / {width}x{height}")
         canvas.update(width=width, height=height)
@@ -67,6 +67,8 @@ def apply_setup(document, setup):
         if key in setup:
             document[key] = setup[key]
     if "wet_rework" in setup:
+        if not isinstance(setup["wet_rework"], dict):
+            raise ValueError("wet_rework must be an object")
         merged = dict(document.get("wet_rework", {}))
         merged.update(setup["wet_rework"])
         document["wet_rework"] = merged

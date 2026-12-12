@@ -86,7 +86,7 @@ def compile_native(destination):
         linker = ["-shared"]
         if sys.platform == "darwin":
             linker = ["-dynamiclib", "-mmacosx-version-min=11.0", "-Wl,-install_name,@rpath/"+destination.name]
-        extra_flags = ["-march=native"] + (["-fopenmp"] if sys.platform != "darwin" else [])
+        extra_flags = ["-fopenmp"] if sys.platform == "linux" and "clang" not in compiler else []
         subprocess.run([compiler, "-std=c++17", "-O3", *extra_flags, "-fno-fast-math", "-ffp-contract=off",
                         "-fPIC", "-pthread", *linker, str(SOURCE), "-o", name], check=True)
         # All contenders built the same content-addressed kernel. Keep the

@@ -197,7 +197,9 @@ def wet_rework_schema():
                                            "mapped ground and pressure routing; omit for the native threshold.",
                                            "micrometres", 0, 1e6),
         "pressure_solver": choice("Use the faster pressure solve. Requires pressure routing. Omit for the "
-                                  "ordinary pressure solver.", ("fast",)),
+                                  "ordinary pressure solver. Turbo caps the solve at 48 iterations.", ("fast", "turbo")),
+        "peak_slump_um": quantity("Spread mobile peaks above this height. Requires a ground map or charge calibration.",
+                                  "micrometres", 1, 1e5),
         "pressure_relief": choice("Account for set underpaint relief when pressure routes thin paint. Requires "
                                   "pressure routing. Omit for the ordinary pressure surface.", ("set_underpaint",)),
         "pickup_layers": choice("Allow pickup from a workable lower layer once uncovered. Omit for pickup "

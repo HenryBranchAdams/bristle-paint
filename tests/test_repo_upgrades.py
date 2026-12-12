@@ -142,6 +142,16 @@ class RepoUpgradesTest(unittest.TestCase):
         self.assertAlmostEqual(poses[-1][3], 0.10, places=2)
         self.assertAlmostEqual(poses[2][3], 0.50, places=2)
 
+    def test_native_optics_reject_mismatched_buffers(self):
+        depth = np.zeros((8, 8), dtype=np.float32)
+        rgb = np.zeros((8, 8, 3), dtype=np.uint8)
+        with self.assertRaisesRegex(ValueError, "albedo_u8"):
+            shade_oil_ggx(rgb[:2], depth, 0.0, 160.0)
+        with self.assertRaisesRegex(ValueError, "roughness"):
+            shade_oil_ggx(rgb, depth, 0.0, 160.0, roughness=depth[:2])
+        with self.assertRaisesRegex(ValueError, "src_rgb"):
+            studio_lens_frame(depth, 8, 8)
+
     def test_native_ggx_matches_reference_bounds(self):
         h, w = 96, 96
         alb = np.full((h, w, 3), 140, dtype=np.uint8)
@@ -1556,115 +1566,116 @@ class RepoUpgradesTest(unittest.TestCase):
         self.assertLess(rmse_yes, rmse_no)
 
 
+class TestPlannerPasses(unittest.TestCase):
+    def test_coherence_gating_and_clean_sampler(self):
+        import numpy as np
+        from planner import compute_edge_and_tangents, compute_structure_coherence, _sample_clean_color
+
+        h, w = 64, 64
+        # Smooth radial dome (low coherence near peak) + sharp vertical edge (high coherence)
+        yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+        dome = np.exp(-((xx - 16.0) ** 2 + (yy - 32.0) ** 2) / (2.0 * 10.0 ** 2)) * 200.0
+        ref = np.stack([dome, dome, dome], axis=-1)
+        ref[:, 46:] = 220.0
+        # Inject a single-pixel dark noise speck at (16, 32)
+        ref[32, 16] = np.array([10.0, 10.0, 10.0], dtype=np.float32)
+
+        edge, _, _ = compute_edge_and_tangents(ref)
+        coh = compute_structure_coherence(ref)
+        assert coh.shape == (h, w)
+        assert float(coh[32, 46]) > 0.70, f"Expected high coherence on sharp edge, got {coh[32, 46]}"
+        assert float(coh[32, 16]) < 0.35, f"Expected low coherence on smooth dome center, got {coh[32, 16]}"
+
+        clean = _sample_clean_color(ref, edge, 16, 32, edge_stop=60.0)
+        assert float(clean[0]) > 150.0, f"Median clean sampler should reject single-pixel dark speck, got {clean[0]}"
+
+
+    def test_contour_chain_and_planar_shape(self):
+        import numpy as np
+        from planner import _nms_edge_ridges, contour_chain_pass, planar_shape_pass, compute_edge_and_tangents
+
+        class DummyEng:
+            def __init__(self, w, h):
+                self.w, self.h = w, h
+                self.ops = []
+            def pixels(self, albedo=True):
+                return (self.w, self.h, bytes(self.w * self.h * 3))
+            def apply(self, op):
+                self.ops.append(op)
+
+        h, w = 80, 80
+        ref = np.full((h, w, 3), 30.0, dtype=np.float32)
+        ref[18:62, 24:56] = np.array([220.0, 195.0, 160.0], dtype=np.float32)
+        eng = DummyEng(w, h)
+        edge, tx, ty = compute_edge_and_tangents(ref)
+        nms = _nms_edge_ridges(edge, tx, ty)
+        assert float(nms.max()) > 20.0, "NMS should detect sharp box boundary"
+        n_c = contour_chain_pass(eng, ref, edge, tx, ty, brush="rigger_1px", high_thresh=15.0, low_thresh=5.0, min_len_px=12.0, max_strokes=20)
+        assert n_c >= 2, f"Expected continuous contour chains, got {n_c}"
+        n_p = planar_shape_pass(eng, ref, edge, tx, ty, brush="flat_med", value_levels=6, grid_step=10, max_strokes=25, min_len_px=10.0)
+        assert n_p >= 4, f"Expected planar shape strokes, got {n_p}"
+
+
+    def test_silhouette_tuck_pass(self):
+        import numpy as np
+        from planner import silhouette_tuck_pass, compute_edge_and_tangents
+
+        class DummyEng:
+            def __init__(self, w, h, cur_rgb, dep):
+                self.w, self.h = w, h
+                self.cur_rgb = cur_rgb
+                self.dep = dep
+                self.ops = []
+            def pixels(self, albedo=True):
+                return (self.w, self.h, self.cur_rgb.tobytes())
+            def surface(self, name):
+                return self.dep
+            def apply(self, op):
+                self.ops.append(op)
+
+        h, w = 64, 64
+        ref = np.full((h, w, 3), 20.0, dtype=np.float32)
+        ref[20:44, 20:44] = 220.0
+        bg_mask = np.ones((h, w), dtype=np.float32)
+        bg_mask[20:44, 20:44] = 0.0
+        # Inject bright halo bleed outside subject rim at x=16..19, y=24..38
+        cur = ref.astype(np.uint8).copy()
+        cur[24:38, 15:20] = 200
+        dep = np.full((h, w), 30.0, dtype=np.float32)
+        dep[2:10, 2:10] = 0.0  # Bare corner
+
+        eng = DummyEng(w, h, cur, dep)
+        edge, tx, ty = compute_edge_and_tangents(ref)
+        n = silhouette_tuck_pass(eng, ref, edge, tx, ty, bg_mask, brush="chisel_10", brush_width_px=6.0, n_rounds=1, strokes_per_round=30)
+        assert n >= 2, f"Expected silhouette tuck strokes for halo + bare corner, got {n}"
+        # Verify no stroke point ever encroached into the subject interior (22..42, 22..42)
+        for op in eng.ops:
+            if op.get("op") == "stroke":
+                for pt in op["points"]:
+                    x, y = pt[1], pt[2]
+                    assert not (21.0 <= x <= 43.0 and 21.0 <= y <= 43.0), f"Tuck stroke encroached subject at ({x}, {y})"
+
+
+    def test_wet_feather_blend_pass(self):
+        import numpy as np
+        from planner import wet_feather_blend_pass, compute_edge_and_tangents
+
+        class DummyEng:
+            def __init__(self):
+                self.ops = []
+            def apply(self, op):
+                self.ops.append(op)
+
+        h, w = 64, 64
+        yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+        ref = np.stack([xx * 2.0, yy * 2.0, np.full_like(xx, 60.0)], axis=-1)
+        edge, tx, ty = compute_edge_and_tangents(ref)
+        eng = DummyEng()
+        n = wet_feather_blend_pass(eng, ref, edge, tx, ty, brush="soft_blender", n_strokes=8, min_len_px=12.0, max_len_px=28.0)
+        assert n >= 4, f"Expected clean-brush wet feather strokes, got {n}"
+        # Verify trace_amount=0.0 never emits a load op (pure physical bristle smear!)
+        assert not any(op.get("op") == "load" for op in eng.ops), "Clean-brush wet feathering should not load opaque paint"
+
+
 if __name__ == "__main__":
     unittest.main()
-
-def test_coherence_gating_and_clean_sampler():
-    import numpy as np
-    from planner import compute_edge_and_tangents, compute_structure_coherence, _sample_clean_color
-
-    h, w = 64, 64
-    # Smooth radial dome (low coherence near peak) + sharp vertical edge (high coherence)
-    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
-    dome = np.exp(-((xx - 16.0) ** 2 + (yy - 32.0) ** 2) / (2.0 * 10.0 ** 2)) * 200.0
-    ref = np.stack([dome, dome, dome], axis=-1)
-    ref[:, 46:] = 220.0
-    # Inject a single-pixel dark noise speck at (16, 32)
-    ref[32, 16] = np.array([10.0, 10.0, 10.0], dtype=np.float32)
-
-    edge, _, _ = compute_edge_and_tangents(ref)
-    coh = compute_structure_coherence(ref)
-    assert coh.shape == (h, w)
-    assert float(coh[32, 46]) > 0.70, f"Expected high coherence on sharp edge, got {coh[32, 46]}"
-    assert float(coh[32, 16]) < 0.35, f"Expected low coherence on smooth dome center, got {coh[32, 16]}"
-
-    clean = _sample_clean_color(ref, edge, 16, 32, edge_stop=60.0)
-    assert float(clean[0]) > 150.0, f"Median clean sampler should reject single-pixel dark speck, got {clean[0]}"
-
-
-def test_contour_chain_and_planar_shape():
-    import numpy as np
-    from planner import _nms_edge_ridges, contour_chain_pass, planar_shape_pass, compute_edge_and_tangents
-
-    class DummyEng:
-        def __init__(self, w, h):
-            self.w, self.h = w, h
-            self.ops = []
-        def pixels(self, albedo=True):
-            return (self.w, self.h, bytes(self.w * self.h * 3))
-        def apply(self, op):
-            self.ops.append(op)
-
-    h, w = 80, 80
-    ref = np.full((h, w, 3), 30.0, dtype=np.float32)
-    ref[18:62, 24:56] = np.array([220.0, 195.0, 160.0], dtype=np.float32)
-    eng = DummyEng(w, h)
-    edge, tx, ty = compute_edge_and_tangents(ref)
-    nms = _nms_edge_ridges(edge, tx, ty)
-    assert float(nms.max()) > 20.0, "NMS should detect sharp box boundary"
-    n_c = contour_chain_pass(eng, ref, edge, tx, ty, brush="rigger_1px", high_thresh=15.0, low_thresh=5.0, min_len_px=12.0, max_strokes=20)
-    assert n_c >= 2, f"Expected continuous contour chains, got {n_c}"
-    n_p = planar_shape_pass(eng, ref, edge, tx, ty, brush="flat_med", value_levels=6, grid_step=10, max_strokes=25, min_len_px=10.0)
-    assert n_p >= 4, f"Expected planar shape strokes, got {n_p}"
-
-
-def test_silhouette_tuck_pass():
-    import numpy as np
-    from planner import silhouette_tuck_pass, compute_edge_and_tangents
-
-    class DummyEng:
-        def __init__(self, w, h, cur_rgb, dep):
-            self.w, self.h = w, h
-            self.cur_rgb = cur_rgb
-            self.dep = dep
-            self.ops = []
-        def pixels(self, albedo=True):
-            return (self.w, self.h, self.cur_rgb.tobytes())
-        def surface(self, name):
-            return self.dep
-        def apply(self, op):
-            self.ops.append(op)
-
-    h, w = 64, 64
-    ref = np.full((h, w, 3), 20.0, dtype=np.float32)
-    ref[20:44, 20:44] = 220.0
-    bg_mask = np.ones((h, w), dtype=np.float32)
-    bg_mask[20:44, 20:44] = 0.0
-    # Inject bright halo bleed outside subject rim at x=16..19, y=24..38
-    cur = ref.astype(np.uint8).copy()
-    cur[24:38, 15:20] = 200
-    dep = np.full((h, w), 30.0, dtype=np.float32)
-    dep[2:10, 2:10] = 0.0  # Bare corner
-
-    eng = DummyEng(w, h, cur, dep)
-    edge, tx, ty = compute_edge_and_tangents(ref)
-    n = silhouette_tuck_pass(eng, ref, edge, tx, ty, bg_mask, brush="chisel_10", brush_width_px=6.0, n_rounds=1, strokes_per_round=30)
-    assert n >= 2, f"Expected silhouette tuck strokes for halo + bare corner, got {n}"
-    # Verify no stroke point ever encroached into the subject interior (22..42, 22..42)
-    for op in eng.ops:
-        if op.get("op") == "stroke":
-            for pt in op["points"]:
-                x, y = pt[1], pt[2]
-                assert not (21.0 <= x <= 43.0 and 21.0 <= y <= 43.0), f"Tuck stroke encroached subject at ({x}, {y})"
-
-
-def test_wet_feather_blend_pass():
-    import numpy as np
-    from planner import wet_feather_blend_pass, compute_edge_and_tangents
-
-    class DummyEng:
-        def __init__(self):
-            self.ops = []
-        def apply(self, op):
-            self.ops.append(op)
-
-    h, w = 64, 64
-    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
-    ref = np.stack([xx * 2.0, yy * 2.0, np.full_like(xx, 60.0)], axis=-1)
-    edge, tx, ty = compute_edge_and_tangents(ref)
-    eng = DummyEng()
-    n = wet_feather_blend_pass(eng, ref, edge, tx, ty, brush="soft_blender", n_strokes=8, min_len_px=12.0, max_len_px=28.0)
-    assert n >= 4, f"Expected clean-brush wet feather strokes, got {n}"
-    # Verify trace_amount=0.0 never emits a load op (pure physical bristle smear!)
-    assert not any(op.get("op") == "load" for op in eng.ops), "Clean-brush wet feathering should not load opaque paint"
-

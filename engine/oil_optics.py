@@ -228,7 +228,17 @@ def _try_native_ggx_shade(
             return None
     except Exception:
         return None
-    h, w = depth_um.shape[:2]
+    if depth_um.ndim != 2 or not depth_um.size:
+        raise ValueError("depth_um must be a nonempty 2D plane")
+    h, w = depth_um.shape
+    for name, data, shape in (
+        ("albedo_u8", albedo_u8, (h, w, 3)),
+        ("roughness", roughness, (h, w)),
+        ("glaze_um", glaze_um, (h, w)),
+        ("glaze_abs_rgb", glaze_abs_rgb, (h, w, 3)),
+    ):
+        if (name == "albedo_u8" or data is not None) and np.shape(data) != shape:
+            raise ValueError(f"{name} must have shape {shape}")
     alb_c = np.ascontiguousarray(albedo_u8, dtype=np.uint8)
     dep_c = np.ascontiguousarray(depth_um, dtype=np.float32)
     rgh_c = np.ascontiguousarray(roughness, dtype=np.float32) if roughness is not None else None
@@ -504,6 +514,10 @@ def studio_lens_frame(
     from engine import binding
     lib = binding()
     src_c = np.ascontiguousarray(src_rgb, dtype=np.uint8)
+    if src_c.ndim != 3 or src_c.shape[2] != 3 or min(src_c.shape[:2]) < 2:
+        raise ValueError("src_rgb must be an RGB image at least 2x2")
+    if out_w <= 0 or out_h <= 0:
+        raise ValueError("output dimensions must be positive")
     src_h, src_w = src_c.shape[:2]
     out = np.empty((out_h, out_w, 3), dtype=np.uint8)
     fx = aim_x if focus_x is None else focus_x

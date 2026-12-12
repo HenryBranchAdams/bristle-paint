@@ -4,7 +4,7 @@ struct RimPressure {
     int nx, ny;
     std::vector<double> release, source, pressure;
     std::vector<uint8_t> dry_edge;
-    std::vector<double> residual, direction, product, diagonal_vals, inverse_diagonal;
+    std::vector<double> residual, direction, product, inverse_diagonal;
     struct Neighbors { int west, east, north, south; };
     std::vector<int> order, cell_index, solve_cells;
     std::vector<Neighbors> stencil;
@@ -55,7 +55,6 @@ struct RimPressure {
         direction[count]=0;
         residual.resize(count);
         product.resize(count);
-        diagonal_vals.resize(count);
         inverse_diagonal.resize(count);
         stencil.resize(count);
         solution.resize(count);
@@ -64,12 +63,10 @@ struct RimPressure {
         for (int j=0;j<count;++j) {
             int i=solve_cells[j], x=i%nx;
             if (dry_edge[i]) {
-                diagonal_vals[j]=1;
                 inverse_diagonal[j]=1;
                 stencil[j]={count,count,count,count};
             } else {
                 double diagonal=release[i]+(x>0)+(x+1<nx)+(i>=nx)+(i+nx<n);
-                diagonal_vals[j]=diagonal;
                 inverse_diagonal[j]=1./diagonal;
                 stencil[j]={x>0 ? neighbor(i-1) : count, x+1<nx ? neighbor(i+1) : count,
                             i>=nx ? neighbor(i-nx) : count, i+nx<n ? neighbor(i+nx) : count};
@@ -80,29 +77,26 @@ struct RimPressure {
             energy+=direction[j]*residual[j];
         }
         double tolerance=energy*energy_cutoff;
-        const int iter_limit = max_iterations > 0 ? std::min(n, max_iterations) : n;
-        for (int iteration=0;energy>tolerance && iteration<iter_limit;++iteration) {
+        // Preserve summation order across thread counts for exact journal replay.
+        const int limit = max_iterations > 0 ? std::min(n, max_iterations) : n;
+        for (int iteration=0;energy>tolerance && iteration<limit;++iteration) {
             double denominator=0;
-            #pragma omp parallel for reduction(+:denominator) schedule(static) if(count >= 4096)
             for (int j=0;j<count;++j) {
                 const Neighbors &adj=stencil[j];
-                double ax=direction[j]*diagonal_vals[j]
+                double ax=direction[j]/inverse_diagonal[j]
                           -direction[adj.west]-direction[adj.east]-direction[adj.north]-direction[adj.south];
                 product[j]=ax;
                 denominator+=ax*direction[j];
             }
             double step=energy/denominator;
             double next=0;
-            #pragma omp parallel for reduction(+:next) schedule(static) if(count >= 4096)
             for (int j=0;j<count;++j) {
                 solution[j]+=step*direction[j];
                 residual[j]-=step*product[j];
                 next+=residual[j]*residual[j]*inverse_diagonal[j];
             }
-            const double beta = next / energy;
-            #pragma omp parallel for schedule(static) if(count >= 4096)
             for (int j=0;j<count;++j)
-                direction[j]=residual[j]*inverse_diagonal[j]+direction[j]*beta;
+                direction[j]=residual[j]*inverse_diagonal[j]+direction[j]*(next/energy);
             energy=next;
         }
         for (int j=0;j<count;++j)
