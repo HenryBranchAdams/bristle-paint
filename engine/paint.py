@@ -307,6 +307,8 @@ def measure(source: Painting | dict, path, through=None, crop=None, trace_ms=Non
                                  stream.getvalue() if trace_ms is not None else None, pair, layers)
 
 
+PRE_METERED_ROUND_ENGINE = "5a80d09642754e1bc44e591416c37fc858d3c33035004fc1f234313473bc504d"
+
 # These builds differ only in file handling, row partitioning, source layout
 # or checkpoint encoding. Checkpoints still validate the binary ID.
 PRE_OUTPUT_GUARD_ENGINE = "1f66f29152447878404f74abad4d123985a649de5d82746dd061ef216fe1ef80"
@@ -323,7 +325,11 @@ PRE_SURFACE_TILES_ENGINE = "26aaf3b3b56bdf1c9c96a7e6ea18b1ade39bebcf74d4ec2b5f52
 
 
 def validate_saved_setup(config, saved_engine):
-    if saved_engine in (ENGINE_ID, PRE_OUTPUT_GUARD_ENGINE, PRE_RENDER_ROWS_ENGINE, PRE_OPTICAL_MODULE_ENGINE,
+    if saved_engine == ENGINE_ID:
+        return
+    if "round-v2" in config.get("brush_heads", {}).values():
+        raise ValueError("session configuration uses round-v2 unavailable in its saved kernel")
+    if saved_engine in (PRE_METERED_ROUND_ENGINE, PRE_OUTPUT_GUARD_ENGINE, PRE_RENDER_ROWS_ENGINE, PRE_OPTICAL_MODULE_ENGINE,
                         PRE_SECTIONED_CHECKPOINT_ENGINE, PRE_SURFACE_TILES_ENGINE):
         return
     if "light" in config["canvas"] and "ground_map" not in config["canvas"]:

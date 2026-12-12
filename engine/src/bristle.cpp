@@ -296,7 +296,11 @@ struct Hair {
         }
     }
 };
-enum class BrushHead { flat = 0, round = 1, filbert = 2, rake = 3, fan = 4, liner = 5, oil_flat = 6, oil_flat_turn = 7, settling_flat = 8 };
+enum class BrushHead { flat = 0, round = 1, filbert = 2, rake = 3, fan = 4, liner = 5, oil_flat = 6, oil_flat_turn = 7, settling_flat = 8, metered_round = 9 };
+
+bool is_round(BrushHead head) {
+    return head == BrushHead::round || head == BrushHead::metered_round;
+}
 
 bool is_turning_flat(BrushHead head) {
     return head == BrushHead::oil_flat_turn || head == BrushHead::settling_flat;
@@ -407,7 +411,7 @@ struct Brush {
     BrushBlend blend;
     bool samples_canvas_tint = false;
     bool follows_stroke() const {
-        return blend.enabled() || head == BrushHead::round || head == BrushHead::filbert || head == BrushHead::rake;
+        return blend.enabled() || is_round(head) || head == BrushHead::filbert || head == BrushHead::rake;
     }
 };
 struct Pose {
@@ -896,7 +900,7 @@ struct Engine {
             // A long pointed tuft has a circular section and several fine fibers across its tip.
             b.face_half_depth = .5f;
             density *= LinerOil::density;
-        } else if (head == BrushHead::round)
+        } else if (is_round(head))
             b.face_half_depth = .5f;
         else if (head == BrushHead::filbert)
             b.face_half_depth = .23f;
@@ -1998,9 +2002,12 @@ struct Engine {
         float fullness = unit(.68f * tip_fill + .32f * belly_fill + .65f * skin_fill);
         // A sustained pull compresses the wet interior of a round tuft. The
         // connection to the receiving surface opens gradually during travel.
-        float pressed_belly = contact_head == BrushHead::round && a.mechanical_contact
+        float pressed_belly = is_round(contact_head) && a.mechanical_contact
             ? round_belly_delivery(a.belly.amount, pressure, distance, travel * contact, width) * (1.f - peel)
             : 0.f;
+        // Even a full belly can only wet the strip this hair sweeps in contact.
+        if (contact_head == BrushHead::metered_round)
+            pressed_belly = std::min(pressed_belly, a.radius * contact * travel * (1.f - peel));
         if (contact_head == BrushHead::liner && a.mechanical_contact) {
             // A wetted point draws a film from the long hair's own oil channel.
             // Contact gates the outlet, and an emptying channel breaks its wet connection.
@@ -2528,11 +2535,19 @@ struct Engine {
         int x = int(i % w), y = int(i / w);
         int dx = std::min({tip_relief_span, x, w - 1 - x});
         size_t dy = size_t(std::min({tip_relief_span, y, h - 1 - y})) * w;
-        double neighbors = free_surface_um(canvas[i - dx]) + free_surface_um(canvas[i + dx]) +
-                           free_surface_um(canvas[i - dy]) + free_surface_um(canvas[i + dy]);
-        double relief = (free_surface_um(c) - neighbors * .25) / 180.;
-        // A coat changes the receiver. Exclude paint from the current contact.
-        double existing = paint_unit_um * (double(c.bound) + RidgeFlow::lower(c) + RidgeFlow::undercoat(c));
+        const auto prior_paint = [this](const Cell &site) {
+            return paint_unit_um * (double(site.bound) + RidgeFlow::lower(site) + RidgeFlow::undercoat(site));
+        };
+        // The round should feel the bed it is painting on. Counting the current
+        // deposit here makes each hair exaggerate the previous hair's ridges.
+        const auto bed = [&](const Cell &site) {
+            return contact_head == BrushHead::metered_round
+                ? site.ground_um + prior_paint(site) : free_surface_um(site);
+        };
+        double neighbors = bed(canvas[i - dx]) + bed(canvas[i + dx]) +
+                           bed(canvas[i - dy]) + bed(canvas[i + dy]);
+        double relief = (bed(c) - neighbors * .25) / 180.;
+        double existing = prior_paint(c);
         double coat = existing / (20. + existing);
         return unit(float(.5 + relief + .16 * coat));
     }
@@ -3229,7 +3244,7 @@ struct Engine {
             splay *= OilFlatToe::splay;
         else if (b.head == BrushHead::liner)
             splay = LinerOil::face * (1.f + (b.splay_response - 1.f) * pressure);
-        else if (b.head == BrushHead::round)
+        else if (is_round(b.head))
             splay = .736f + (.67f * b.splay_response) * pressure * pressure * pressure;
         else if (b.head == BrushHead::filbert)
             splay = .80f + (.02f * b.splay_response) * pressure;
@@ -3243,7 +3258,7 @@ struct Engine {
             const float opening = side * (1.f + FlatTurn::open_on_release * unloading);
             splay *= 1.f + FlatTurn::side_splay * opening;
         }
-        const bool directional_round = b.head == BrushHead::round && history.has_path_normal();
+        const bool directional_round = is_round(b.head) && history.has_path_normal();
         float round_bend = 0, round_bend_limit = 0;
         if (directional_round) {
             history.round_travel += swept;
@@ -3378,7 +3393,7 @@ struct Engine {
                 target_x += peel * (fan * fan_x / length - cross * cs - trail * history.sweep_x);
                 target_y += peel * (fan * fan_y / length - cross * sn - trail * history.sweep_y);
             }
-            if (b.head == BrushHead::round && swept > 0) {
+            if (is_round(b.head) && swept > 0) {
                 // The moving bundle trails into a shorter patch along the pull.
                 const float relax_seconds = .075f;
                 float pull = swept / (swept + (b.width / relax_seconds) * dt);
@@ -3972,7 +3987,7 @@ int bp_add_profile_brush(Engine *e, float width, uint32_t seed, float compliance
 }
 int bp_add_shaped_brush(Engine *e, float width, uint32_t seed, float compliance,
                        float splay_response, float density, int head) {
-    if (head < int(BrushHead::round) || head > int(BrushHead::settling_flat))
+    if (head < int(BrushHead::round) || head > int(BrushHead::metered_round))
         return -1;
     try {
         return e->add_brush(width, seed, compliance, splay_response, density, BrushHead(head));
