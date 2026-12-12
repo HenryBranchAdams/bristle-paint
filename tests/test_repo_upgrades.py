@@ -26,6 +26,7 @@ from oil_mixture import ks_to_rgb, mix_hex_subtractive, mix_oil_subtractive, rgb
 from oil_optics import GGXPanelRelighter, shade_oil_ggx, studio_lens_frame
 from planner import (
     ActTelemetryRecorder,
+    PlannerResolution,
     compute_edge_and_tangents,
     maulstick_line_pass,
     mop_scumble_pass,
@@ -74,6 +75,54 @@ def _small_doc(w=128, h=128):
 
 
 class RepoUpgradesTest(unittest.TestCase):
+    def test_resolution_scaler_preserves_native_mark_coverage(self):
+        """Iter 86: 2x output keeps mark scale without multiplying strokes."""
+        recipe = {"wash_flat": 12.0, "rigger_1px": 1.0}
+        base = PlannerResolution(96, 128, design_width=96, design_height=128)
+        high = PlannerResolution(192, 256, design_width=96, design_height=128)
+        self.assertEqual(base.brushes(recipe), recipe)
+        self.assertEqual(high.brushes(recipe), {"wash_flat": 24.0, "rigger_1px": 2.0})
+        self.assertEqual(recipe, {"wash_flat": 12.0, "rigger_1px": 1.0})
+        self.assertEqual(high.step(7), 14)
+        with self.assertRaisesRegex(ValueError, "same aspect ratio"):
+            PlannerResolution(192, 240, design_width=96, design_height=128)
+
+        def paint(w, h, width_px):
+            doc = _small_doc(w, h)
+            with Engine(doc) as eng:
+                eng.broad_wash_stroke(
+                    [(0.20 * w, 0.50 * h), (0.80 * w, 0.50 * h)],
+                    "#d46b31", width_px=width_px, depth_um=24.0,
+                    opacity=0.94, bristle_rib_strength=0.0, seed=860,
+                )
+                _, _, raw = eng.pixels(albedo=True)
+                rgb = np.frombuffer(raw, dtype=np.uint8).reshape(h, w, 3).copy()
+            return rgb
+
+        base_rgb = paint(96, 128, base.px(12.0))
+        scaled_rgb = paint(192, 256, high.px(12.0))
+        scaled_repeat = paint(192, 256, high.px(12.0))
+        unscaled_rgb = paint(192, 256, 12.0)
+        self.assertTrue(np.array_equal(scaled_rgb, scaled_repeat))
+        ground = np.array([0x55, 0x66, 0x77], dtype=np.int16)
+        painted = lambda rgb: np.max(np.abs(rgb.astype(np.int16) - ground), axis=2) > 8
+        base_mask = painted(base_rgb)
+        scaled_mask = painted(scaled_rgb)
+        unscaled_mask = painted(unscaled_rgb)
+        coverage = lambda mask: float(np.count_nonzero(mask)) / mask.size
+        base_cov = coverage(base_mask)
+        scaled_cov = coverage(scaled_mask)
+        unscaled_cov = coverage(unscaled_mask)
+        scaled_error = abs(scaled_cov - base_cov) / base_cov
+        unscaled_error = abs(unscaled_cov - base_cov) / base_cov
+        print(
+            f"\n[Iter86 Resolution Bench] coverage base={base_cov:.4f}, "
+            f"2x_scaled={scaled_cov:.4f} ({scaled_error:.1%} err), "
+            f"2x_unscaled={unscaled_cov:.4f} ({unscaled_error:.1%} err)"
+        )
+        self.assertLess(scaled_error, 0.10)
+        self.assertLess(scaled_error, unscaled_error * 0.35)
+
     def test_1px_brush_and_planner_pipeline(self):
         doc = _small_doc(128, 128)
         # Create synthetic reference with a crisp vertical architectural edge

@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import json
 import math
+from dataclasses import dataclass
 from pathlib import Path
 
 import numpy as np
@@ -28,6 +29,52 @@ except ImportError:
 # Plastic constant R2 quasi-random sequence constants (guarantees zero periodic grid rows)
 _R2_A1 = 0.7548776662466927
 _R2_A2 = 0.5698402909980532
+
+
+@dataclass(frozen=True)
+class PlannerResolution:
+    """Uniformly map a painting recipe from its design canvas to a native canvas.
+
+    Planner geometry is expressed in pixels, while studies are commonly drafted
+    at 540x960 and delivered at 1080x1920.  Scaling only the canvas makes every
+    brush and path half as large in the final composition.  This helper keeps
+    mark geometry invariant without increasing stroke counts: a 2x-wide brush
+    covers 4x the pixels on a 4x-larger canvas.
+    """
+
+    width: int
+    height: int
+    design_width: int = 540
+    design_height: int = 960
+
+    def __post_init__(self):
+        for name, value in (("width", self.width), ("height", self.height),
+                            ("design_width", self.design_width), ("design_height", self.design_height)):
+            if type(value) is not int or value <= 0:
+                raise ValueError(f"{name} must be a positive integer")
+        sx = self.width / float(self.design_width)
+        sy = self.height / float(self.design_height)
+        if abs(sx - sy) > max(sx, sy) * 0.01:
+            raise ValueError("native and design canvases must have the same aspect ratio")
+
+    @property
+    def scale(self) -> float:
+        return 0.5 * (
+            self.width / float(self.design_width)
+            + self.height / float(self.design_height)
+        )
+
+    def px(self, value: float, minimum: float = 1.0) -> float:
+        """Scale a continuous pixel-space length."""
+        return max(float(minimum), float(value) * self.scale)
+
+    def step(self, value: float, minimum: int = 1) -> int:
+        """Scale and round discrete grid spacing or integer radii."""
+        return max(int(minimum), int(round(float(value) * self.scale)))
+
+    def brushes(self, widths: dict[str, float]) -> dict[str, float]:
+        """Return a scaled brush-width mapping without mutating the recipe."""
+        return {name: self.px(width) for name, width in widths.items()}
 
 
 def _rgb_to_hex(rgb) -> str:
