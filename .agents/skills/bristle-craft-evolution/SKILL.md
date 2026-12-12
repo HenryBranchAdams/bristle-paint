@@ -74,3 +74,18 @@ All 9 core modules are live inside the repository:
 Pass a positive H×W `exclude_mask` to `impasto_crest_pass` to reserve delicate features. The planner allows for the rotating knife footprint and checks both smoothed paths and offset crowns. Use a separate impasto mask for the desired highlights. This is a placement constraint. Wet paint can still flow after contact.
 
 A 160×96 amber highlight study with a 10×18 knife and three stacked passes reduced protected pixels with positive surface height from 399 to zero. Both sides retained paint (45 strokes versus 48 without protection). The center stayed clear, but the gap looked wide and the highlights were faint. This synthetic test establishes placement only. Next, evaluate the transition on a curved portrait edge with a richer underpainting and test directional scumbling against the same reference.
+
+## Iteration 85 — feature-safe directional flesh fusion
+
+`flesh_fusion_pass` compares live albedo edges with the reference, places a low-load target-color chisel scumble along the smoothed structure tensor, and immediately feathers it with the native soft mop. It dilates both sharp reference edges and an explicit anatomical protection mask by the full chisel/mop skirt. The 176×176 controlled face benchmark cut excess pill-edge energy from `0.69` to `0.34` (`-50.9%`), improved face RMSE from `38.79` to `38.09`, left the five-pixel protected feature guard bit-identical (`0 LSB` maximum delta), and repeated exactly with seed 850.
+
+The original 540×960 candlelit fencer study *The Furnace Oath* was a useful negative result, not a showcase. In matched before/after skin states, 70 fusion strokes reduced residual pill-edge energy only `2.83%` (`0.6103 -> 0.5931`), improved skin RMSE `15.36 -> 15.34`, and kept protected features unchanged. The still audit failed one region (`blade RMSE=32.87`); global RMSE was `13.18`, value correlation `0.9857`, focal edge coherence `0.8969`, with zero focal breather gap. Visual grade: **`3.8/10`**. Fixed pixel-width strokes under-scaled at this native size, producing a mask-like face, schematic eyes/mouth, repetitive contour hatching, and a flat flame despite good broad value structure and a straight steel silhouette. The attempted 1440×2560/60 fps silent FFrames render also failed closed (`unique=0.00`, `dead_air=1.00`): all 20 contact-sheet samples were the background color because dynamic video frames did not decode on this host. No replay score is awarded.
+
+Keep the planner primitive: it is bounded, deterministic, feature-safe, and improves both controlled edge energy and RMSE. Do not reuse this study recipe unchanged.
+
+## Next Experiments (Priority for Iteration 86)
+
+1. Make study recipes resolution-aware: scale brush widths, path step, mop radius, stroke length, and coverage caps from a declared design resolution, then compare 540×960 and true 1080×1920 renders for invariant physical mark size and coverage.
+2. Replace ellipse-stamped facial features with connected anatomical planes and chromatic liner contours; evaluate edge hierarchy and likeness before adding micro-detail.
+3. Add an FFrames media decode preflight that errors before rendering when the first source frame is unavailable, and preserve still metrics before invoking external tools (the Iter 85 script now does the latter).
+4. Re-test flesh fusion on a curved portrait with wider, deliberately separated feature guards; target `>=15%` excess-edge reduction in the real study while keeping protected transitions at `<=1 LSB` and avoiding the wiped/plastic look seen with the earlier narrow guard.

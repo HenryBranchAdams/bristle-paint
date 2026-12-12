@@ -2290,6 +2290,133 @@ def velvet_relief_level_pass(
             break
     return placed
 
+
+def flesh_fusion_pass(
+    eng,
+    ref_rgb: np.ndarray,
+    edge_map: np.ndarray,
+    tx: np.ndarray,
+    ty: np.ndarray,
+    skin_mask: np.ndarray,
+    protected_feature_mask: np.ndarray | None = None,
+    brush: str = "chisel_4",
+    brush_width_px: float = 4.0,
+    n_rounds: int = 2,
+    strokes_per_round: int = 120,
+    radius_px: float = 5.0,
+    stroke_len_px: float = 28.0,
+    edge_ratio_guard: float = 1.12,
+    max_ref_edge: float = 15.0,
+    min_seam_score: float = 2.0,
+    scumble_amount: float = 0.12,
+    scumble_coat: float = 0.58,
+    mop_strength: float = 0.16,
+    ridge_leveling: float = 0.12,
+    rng_seed: int = 985,
+    telemetry: ActTelemetryRecorder | None = None,
+    on_stroke=None,
+) -> int:
+    """Fuse pill-like flesh highlights into long, directional wet skin planes.
+
+    The pass compares live paint edges with the reference, then lays a thin
+    target-colored scumble along the local structure tensor and immediately
+    feathers it with the native soft mop.  A radius-dilated guard protects
+    supplied anatomical features and sharp reference edges.
+    """
+    from scipy.ndimage import maximum_filter
+
+    h, w = ref_rgb.shape[:2]
+    skin = np.asarray(skin_mask) > 0.35
+    if skin.shape != (h, w):
+        raise ValueError("skin_mask must match the reference height and width")
+    if protected_feature_mask is None:
+        protected = np.zeros((h, w), dtype=bool)
+    else:
+        protected = np.asarray(protected_feature_mask) > 0.35
+        if protected.shape != (h, w):
+            raise ValueError("protected_feature_mask must match the reference height and width")
+    if not np.any(skin):
+        return 0
+    if brush not in getattr(eng, "brushes", {}):
+        raise ValueError(f"flesh_fusion_pass needs configured brush {brush!r}")
+    if not hasattr(eng, "soft_mop_stroke"):
+        raise ValueError("flesh_fusion_pass needs native soft_mop_stroke")
+
+    # The native mop and loaded chisel both extend beyond the path centreline.
+    # Guard the whole skirt, not only exact feature pixels, so eyelids and lip
+    # transitions keep their surrounding form as well as their centre colors.
+    guard_r = max(3, int(math.ceil(radius_px * 1.60)) + 1)
+    sharp = edge_map > float(max_ref_edge)
+    guarded = maximum_filter(sharp | protected, size=2 * guard_r + 1)
+    safe = skin & (~guarded)
+    if not np.any(safe):
+        return 0
+
+    _, tx_s, ty_s = compute_edge_and_tangents(ref_rgb, sigma_grad=2.0, sigma_tensor=6.0)
+    rng = np.random.default_rng(rng_seed)
+    claimed_radius = max(3, int(round(radius_px * 1.25)))
+    placed = 0
+
+    for _ in range(max(1, int(n_rounds))):
+        cur = _current_albedo(eng, w, h)
+        cur_edge, _, _ = compute_edge_and_tangents(cur, sigma_grad=1.0, sigma_tensor=3.0)
+        seam_score = np.maximum(0.0, cur_edge - edge_map * float(edge_ratio_guard))
+        seam_score = np.where(safe, seam_score, 0.0)
+        ys, xs = np.where(seam_score >= float(min_seam_score))
+        if len(xs) == 0:
+            break
+        order = np.argsort(seam_score[ys, xs])[::-1]
+        claimed = np.zeros((h, w), dtype=bool)
+        round_placed = 0
+        for idx in order:
+            sy, sx = int(ys[idx]), int(xs[idx])
+            if claimed[sy, sx]:
+                continue
+            ang = math.atan2(float(ty_s[sy, sx]), float(tx_s[sy, sx]))
+            ang += float(rng.uniform(-0.055, 0.055))
+            pts = _wrist_arc_xy(
+                float(sx), float(sy),
+                float(rng.uniform(0.85, 1.20) * stroke_len_px),
+                ang, float(rng.uniform(-0.055, 0.055)), w, h, n_pts=9,
+            )
+            if len(pts) < 5 or any(not safe[int(py), int(px)] for px, py in pts):
+                continue
+            target = np.median(
+                np.asarray([ref_rgb[int(py), int(px)] for px, py in pts], dtype=np.float32),
+                axis=0,
+            )
+            poses = tapered_stroke_poses(
+                pts, duration_ms=max(72.0, stroke_len_px * 3.4),
+                p_peak=0.22, p_end=0.08, taper_exp=1.45,
+                ferrule_twist_deg=float(rng.uniform(-2.0, 2.0)),
+            )
+            eng.apply({"op": "wipe", "brush": brush})
+            eng.apply({
+                "op": "load", "brush": brush, "color": _rgb_to_hex(target),
+                "amount": float(scumble_amount), "coat_fraction": float(scumble_coat),
+            })
+            eng.apply({"op": "stroke", "brush": brush, "points": poses})
+            eng.soft_mop_stroke(
+                pts, radius_px=float(radius_px), strength=float(mop_strength),
+                ridge_leveling=float(ridge_leveling),
+            )
+            claimed[
+                max(0, sy - claimed_radius):min(h, sy + claimed_radius + 1),
+                max(0, sx - claimed_radius):min(w, sx + claimed_radius + 1),
+            ] = True
+            placed += 1
+            round_placed += 1
+            if telemetry:
+                telemetry.record_stroke(float(sx), float(sy), brush_width_px=brush_width_px)
+            if on_stroke:
+                on_stroke(placed)
+            if round_placed >= strokes_per_round:
+                break
+        if round_placed == 0:
+            break
+    return placed
+
+
 def selective_gloss_glaze_pass(
     eng,
     ref_rgb: np.ndarray,
