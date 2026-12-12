@@ -10,7 +10,7 @@ import sys
 
 # Import the same modules as the headless command, also in an installed wheel.
 sys.path.insert(0, str(Path(__file__).resolve().parent / "engine"))
-from engine import atomic_write, png
+from engine import BRUSH_HEADS as BRUSH_HEADS, atomic_write, png
 from painting import AUTO_CHECKPOINT_MIB, MIB, Session, fork, main, new_session, studio_document
 from stroke_edit import expand_stroke_path
 
@@ -34,7 +34,13 @@ class Panel:
         amount: float | None = None, pressure: float | Sequence[float] = (.08, .68, .55, .03),
         ms: float | None = None, turn: float = 0., lean: float = 0.,
     ) -> int:
-        """Follow a smooth curve. Without a color, use the paint already on this brush."""
+        """Follow a smooth curve. Omit color to reuse the paint on the brush.
+
+        Amount and pressure range from 0 to 1. A sequence of pressures follows
+        equal fractions of travel. Set ms for the duration in milliseconds.
+        Turn rotates the brush across its path (−180 to 180 degrees). Lean
+        shifts pressure toward one edge (−1 to 1). Zero keeps it level.
+        """
         if len(points) < 2:
             raise ValueError("a moving stroke needs at least two points")
         if brush is None:
@@ -90,7 +96,11 @@ def create(
     path: str | Path, width: int, height: int, *, paper: str = "#f1e9d9",
     brushes: dict[str, Brush] | None = None,
 ) -> Generator[Panel, None, None]:
-    """Start a new cotton panel. An existing painting is never replaced."""
+    """Start a new cotton panel. An existing painting is never replaced.
+
+    Each named brush takes a width in pixels, or (width, head) for a shaped
+    tuft, for example {"flat": 32, "point": (6, "round-v2")}. See BRUSH_HEADS.
+    """
     setup: dict[str, object] = dict(canvas=dict(width=width, height=height, paper=paper))
     if brushes is not None:
         widths: dict[str, float] = {}

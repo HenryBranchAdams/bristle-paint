@@ -21,6 +21,8 @@ Open `work/first.png`. The second mark uses blue left on the brush. Pass
 `amount=.4` with a color for a partial load. Pressure values follow the curve
 at equal intervals. Brush widths are in pixels. A width alone gives a flat,
 so a kit might be `{"flat": 48, "tip": (8, "round-v2")}`. Select with `brush="tip"`.
+For head names and brush controls, run `from paint import BRUSH_HEADS, Panel`,
+then `print(BRUSH_HEADS)` and `help(Panel.stroke)`.
 
 ## Come back to a painting
 

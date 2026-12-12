@@ -47,6 +47,10 @@ jobs:
           PY
           "$smoke/venv/bin/bristle-paint" render panel.sqlite replay.png
           cmp live.png replay.png
+          "$smoke/venv/bin/bristle-paint" capabilities | "$smoke/venv/bin/python" -c '
+          import json, shlex, subprocess, sys
+          example = json.load(sys.stdin)["fresh_study"]["studio_setup"]["describe_command"]
+          subprocess.run(shlex.split(example), check=True, stdout=subprocess.DEVNULL)'
           printf '{"op":"quit"}\n' | "$smoke/venv/bin/bristle-paint" serve smoke.sqlite --setup '{"canvas":{"width":40,"height":30}}'
       - uses: actions/setup-node@v5
         with:

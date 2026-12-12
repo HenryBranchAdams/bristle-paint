@@ -7,12 +7,13 @@ from configuration_help import (
     path_value, quantity, setup_example, tool_schemas,
 )
 from engine import BRUSH_PROFILES, FORMAT, GAP_ROUTING, LEGACY_FORMAT, MIN_BRUSH_WIDTH_UNITS, RECEDING_CONTACT
+from journal_discovery import CLI
 from study_actions import actions_schema
 from study_materials import (
     calibration_schema, canvas_schema, choice, feed_schema, leveling_schema, tip_profile_schema, wet_rework_schema,
 )
 
-EXPORT_STUDY = "python3 paint.py export JOURNAL.sqlite STUDY.json"
+EXPORT_STUDY = f"{CLI} export JOURNAL.sqlite STUDY.json"
 
 
 def study_implements():
@@ -159,7 +160,7 @@ def study_description(config, history_engine, field):
     card = configuration_card("study", study_schema(), example, field,
                               lifecycle="The setup is fixed at journal creation. Each imported action becomes "
                                         "a revision. Use observe or inventory to measure paint at a revision.",
-                              command="python3 paint.py serve work/painting.sqlite --study STUDY.json", document=config)
+                              command=f"{CLI} serve work/painting.sqlite --study STUDY.json", document=config)
     card["saved_journal"] = None if config is None else dict(engine=history_engine, format=config["format"])
     if field == "actions" or (field and field.startswith("actions.")):
         card["lifecycle"] = "Supplied per imported action. Each accepted action advances the journal one revision."

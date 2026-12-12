@@ -393,7 +393,7 @@ def load_meta(db):
     return config, row["engine"]
 
 
-TOOL_MAP_GUIDE = "paint.py"
+TOOL_MAP_GUIDE = discovery.PROGRAM[-1]
 MAX_PREVIEW_VARIANTS = 4
 MAX_PREVIEW_COMPARISON_PIXELS = 4096 ** 2
 PREVIEW_DIVIDER_WIDTH = 2
@@ -661,7 +661,7 @@ def capabilities(config=None, history_engine=None, *, operation=None, brush=None
             implement_families=charge_discovery.fresh_implement_families(),
             studio_setup=dict(command="serve work/painting.sqlite --setup FILE", units="native canvas pixels",
                               describe=configuration_request("setup"),
-                              describe_command="python3 paint.py capabilities --configuration setup",
+                              describe_command=discovery.lookup_command(configuration_request("setup")),
                               example_purpose="Illustrates setup fields. Choose the canvas, ground and implements for the intended painting.",
                               native_scale="20 px per millimetre on the starter cotton. A 420 × 300 panel is 21 × 15 mm.",
                               brush_width_px=[4 * runtime.MIN_BRUSH_WIDTH_UNITS, 1024],
@@ -2074,7 +2074,7 @@ def dispatch():
     c.add_argument("session", type=Path)
     c.add_argument("--action", type=int, help="include the exact action and its parent at this revision")
     caps = sub.add_parser("capabilities", help="inspect materials, tools and operations without replay",
-                          description=f"Read the tool map as JSON. Run python3 {TOOL_MAP_GUIDE} --help for CLI commands.")
+                          description=f"Read the tool map as JSON. Run {discovery.CLI} --help for CLI commands.")
     caps.add_argument("session", type=Path, nargs="?", help="also show the setup of this existing journal")
     caps.add_argument("--operation", help="show the request and controls for one painting operation")
     implement = caps.add_mutually_exclusive_group()

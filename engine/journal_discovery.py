@@ -43,10 +43,22 @@ def lookup(**selectors):
     return dict(op="capabilities", **selectors)
 
 
-def lookup_command(request, journal=None):
+def command_prefix() -> tuple[str, ...]:
+    """Help should work in the directory where the painter requested it."""
     entry = Path(__file__).resolve().parents[1] / "paint.py"
-    command = ["python3", "paint.py"] if Path.cwd() == entry.parent else [sys.executable, str(entry)]
-    command.append("capabilities")
+    if sys.argv and Path(sys.argv[0]).name == "bristle-paint":
+        return (sys.argv[0],)
+    if Path.cwd() == entry.parent:
+        return ("python3", "paint.py")
+    return (sys.executable, str(entry))
+
+
+PROGRAM = command_prefix()
+CLI = shlex.join(PROGRAM)
+
+
+def lookup_command(request, journal=None):
+    command = [*PROGRAM, "capabilities"]
     if journal is not None:
         path = str(journal)
         command.append("./" + path if path.startswith("-") else path)
@@ -172,8 +184,8 @@ def directory():
     return {name: dict(**operation_summary(name), lookup=lookup(operation=name)) for name in OPERATIONS}
 
 
-COMMAND_HELP = {"all": "python3 paint.py --help"}
-COMMAND_HELP.update({name: f"python3 paint.py {name} --help" for name in (
+COMMAND_HELP = {"all": f"{CLI} --help"}
+COMMAND_HELP.update({name: f"{CLI} {name} --help" for name in (
     "serve", "regrid", "render", "film", "fork", "revise-stroke", "revise-strokes", "export",
     "texture-replay", "relief-replay",
 )})
