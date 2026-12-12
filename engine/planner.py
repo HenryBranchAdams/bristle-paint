@@ -770,6 +770,8 @@ def architectural_beacon_pass(
     light_color: str = "#31515a",
     lamp_color: str = "#ffd477",
     beam_end_xy=None,
+    crisp_masonry: bool = False,
+    edge_brush: str = "rigger_2",
     rng_seed: int = 93,
     telemetry: ActTelemetryRecorder | None = None,
     on_plane=None,
@@ -811,7 +813,7 @@ def architectural_beacon_pass(
         if on_plane:
             on_plane(label)
 
-    # Continuous narrow scaffold plus overlapping mass segments produces a
+    # Continuous narrow scaffold plus overlapping wash masses produces a
     # genuinely tapered silhouette without opening gaps at the joins.
     centerline = np.array([base, base * .67 + top * .33, base * .34 + top * .66, top])
     wash("silhouette", centerline, shadow_color, top_width_px * .72, 76, .98)
@@ -825,6 +827,33 @@ def architectural_beacon_pass(
          .31 * (base_width_px + top_width_px), 66, .91)
     wash("light", centerline - normal * top_width_px * .31, light_color,
          .14 * (base_width_px + top_width_px), 58, .78)
+
+    if crisp_masonry:
+        if edge_brush not in eng.brushes:
+            raise ValueError(f"unknown edge brush: {edge_brush}")
+        widths = np.linspace(base_width_px, top_width_px, len(centerline))
+        edge_centerline = centerline.copy()
+        edge_centerline[0] = base + tangent * 18.0
+        for u, label, color in ((-.48, "edge_light", light_color),
+                                (.08, "facet_seam", mid_color),
+                                (.48, "edge_shadow", mid_color)):
+            path = edge_centerline + normal * (u * widths)[:, None]
+            eng.apply({"op": "wipe", "brush": edge_brush})
+            eng.apply({"op": "load", "brush": edge_brush, "color": color,
+                       "amount": .28, "coat_fraction": .08})
+            eng.apply({"op": "stroke", "brush": edge_brush, "points":
+                       tapered_stroke_poses([tuple(point) for point in path],
+                                            duration_ms=680.0, p_peak=.27, p_end=.08)})
+            placed += 1
+            if on_plane:
+                on_plane(label)
+        for index, (rise, color, width) in enumerate(((4, "#183b47", 11),
+                                                       (14, "#0f3341", 8),
+                                                       (25, "#28515a", 6))):
+            center = base + tangent * rise
+            wash("waterline", [center - normal * base_width_px * .82,
+                                center + normal * base_width_px * .82],
+                 color, width, 30 + index * 4, .62 - index * .10)
 
     deck = top + tangent * 2.0
     room_base = top + tangent * 10.0

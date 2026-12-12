@@ -368,3 +368,43 @@ is claimed for this direct-engine study.
    variable-width continuous channel while keeping terminal ratio below `0.30`.
 4. Add the FFrames decode preflight before another replay study; require the
    full decoded-frame audit and 20-frame contact sheet before scoring replay.
+
+## Iteration 94 — The Black Lantern Holds
+
+Call `architectural_beacon_pass(..., crisp_masonry=True)` after the wet tower
+planes are established. Three low-load chromatic liner strokes clarify the lit
+edge, facet turn and shadow edge without repainting the mass; three unequal
+cross-grain water strokes then occlude the lower endpoints so the tower enters
+the surf rather than ending as a capsule. This is a restrained finishing pass,
+not a substitute for the connected value block-in.
+
+Run `python scripts/iter94_angular_masonry.py --width 2160`. Both arms retain
+Iteration 93's exact storm, breaker, foam, recursive lightning, lantern, optics
+and seeds. An initial 15-lane and then seven-lane oil-flat experiment was
+rejected because visible vertical combing cost up to 38% runtime. The retained
+edge-and-waterline construction repeats byte-identically at 540x960 (SHA-256
+`8bfa4332...7ddcc`). It keeps tower-plane separation above the declared target
+at `26.77` luma levels versus `27.69` control. At 2160x3840 separation is
+`28.48` versus `30.57` (`-6.8%`) while lantern/tower contrast is effectively
+preserved (`70.89 -> 71.43`). Paint time is `132.32 s` versus `129.70 s`
+(`+2.02%`, single runs), and the scanline gate passes (`7.333 / 5.213`).
+
+The full view and 4K crop show a more legible tapered silhouette, a quieter
+central facet turn and a water-crossed base. The first 4K attempt used near-
+black full-length edges and looked inked; the retained version halves pigment
+load, shifts seams into chromatic midtones and stops above the waterline. It is
+still not masonry: the body remains softly cylindrical and the long edge marks
+are more drawn than naturally discovered. Provisional still `4.9/10` versus
+`4.8` control. No replay score is claimed for this direct-engine study.
+
+## Next experiments for Iteration 95
+
+1. Implement a genuinely mask-clipped polygonal oil-plane fill for trapezoids
+   and architectural facets; compare edge straightness and interior comb energy
+   against the retained wet-wash tower, not against the rejected lane study.
+2. Break the tower-water contact with reflected vertical color and foam overlap
+   rather than horizontal concealment alone.
+3. Replace lightning lozenges with one variable-width continuous channel while
+   retaining terminal ratio below `0.30` and deterministic branch topology.
+4. Add and test the FFrames first-frame decode preflight before resuming replay
+   work; do not score replay without the decoded audit and contact sheet.
