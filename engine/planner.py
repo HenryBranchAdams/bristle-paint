@@ -759,6 +759,106 @@ def atmospheric_crossgrain_pass(
     return placed
 
 
+def architectural_beacon_pass(
+    eng,
+    base_xy,
+    tower_top_xy,
+    base_width_px: float = 92.0,
+    top_width_px: float = 54.0,
+    shadow_color: str = "#06131b",
+    mid_color: str = "#17313a",
+    light_color: str = "#31515a",
+    lamp_color: str = "#ffd477",
+    beam_end_xy=None,
+    rng_seed: int = 93,
+    telemetry: ActTelemetryRecorder | None = None,
+    on_plane=None,
+) -> int:
+    """Build a tapered beacon from connected light, midtone and shadow planes.
+
+    The tower is grounded by one continuous dark silhouette, then modeled with
+    offset longitudinal planes.  A projecting deck, enclosed lantern room,
+    mullions and roof give the top a readable architectural hierarchy instead
+    of a single soft column.  All marks remain physical broad-wash strokes.
+    ``on_plane`` receives a stable semantic label for study telemetry.
+    """
+    base = np.asarray(base_xy, dtype=np.float64)
+    top = np.asarray(tower_top_xy, dtype=np.float64)
+    if base.shape != (2,) or top.shape != (2,) or np.linalg.norm(top - base) < 8.0:
+        raise ValueError("base_xy and tower_top_xy must be distinct 2D points")
+    if base_width_px <= 0.0 or top_width_px <= 0.0 or top_width_px > base_width_px:
+        raise ValueError("tower widths must be positive and taper toward the top")
+
+    tangent = (top - base) / np.linalg.norm(top - base)
+    normal = np.array([-tangent[1], tangent[0]])
+    rng = np.random.default_rng(rng_seed)
+    placed = 0
+
+    def wash(label, points, color, width, depth, opacity=0.94):
+        nonlocal placed
+        touched = eng.broad_wash_stroke(
+            np.asarray(points, dtype=np.float64), color,
+            width_px=max(1.0, float(width)), depth_um=float(depth),
+            opacity=float(opacity), bristle_rib_strength=0.015,
+            seed=rng_seed * 1009 + placed,
+        )
+        if touched <= 0:
+            return
+        placed += 1
+        center = np.asarray(points, dtype=np.float64)[len(points) // 2]
+        if telemetry:
+            telemetry.record_stroke(float(center[0]), float(center[1]), brush_width_px=float(width))
+        if on_plane:
+            on_plane(label)
+
+    # Continuous narrow scaffold plus overlapping mass segments produces a
+    # genuinely tapered silhouette without opening gaps at the joins.
+    centerline = np.array([base, base * .67 + top * .33, base * .34 + top * .66, top])
+    wash("silhouette", centerline, shadow_color, top_width_px * .72, 76, .98)
+    for index in range(3):
+        t = (index + .5) / 3.0
+        width = base_width_px * (1.0 - t) + top_width_px * t
+        wash("tower_mass", centerline[index:index + 2], shadow_color, width, 78, .96)
+    wash("shadow", centerline + normal * top_width_px * .23, shadow_color,
+         .38 * (base_width_px + top_width_px), 82, .98)
+    wash("midtone", centerline - normal * top_width_px * .08, mid_color,
+         .31 * (base_width_px + top_width_px), 66, .91)
+    wash("light", centerline - normal * top_width_px * .31, light_color,
+         .14 * (base_width_px + top_width_px), 58, .78)
+
+    deck = top + tangent * 2.0
+    room_base = top + tangent * 10.0
+    room_top = top + tangent * 42.0
+    roof = top + tangent * 50.0
+    wash("deck", [deck - normal * top_width_px * .72, deck + normal * top_width_px * .72],
+         shadow_color, top_width_px * .18, 94, .98)
+    wash("lantern", [room_base, room_top], lamp_color, top_width_px * .72, 102, .90)
+    wash("lantern_shadow", [room_base + normal * top_width_px * .20,
+                             room_top + normal * top_width_px * .20],
+         mid_color, top_width_px * .25, 76, .84)
+    for offset in (-.34, .0, .34):
+        wash("mullion", [room_base + normal * top_width_px * offset,
+                          room_top + normal * top_width_px * offset],
+             shadow_color, top_width_px * .055, 118, .98)
+    wash("roof", [roof - normal * top_width_px * .61, roof + normal * top_width_px * .61],
+         shadow_color, top_width_px * .24, 108, .98)
+    wash("lamp_core", [room_base - normal * top_width_px * .12,
+                        room_top - normal * top_width_px * .12],
+         "#fff2b0", top_width_px * .18, 126, .92)
+
+    if beam_end_xy is not None:
+        beam_end = np.asarray(beam_end_xy, dtype=np.float64)
+        if beam_end.shape != (2,):
+            raise ValueError("beam_end_xy must be a 2D point")
+        aperture = (room_base + room_top) * .5 - normal * top_width_px * .28
+        bend = aperture * .55 + beam_end * .45 + normal * rng.normal(0.0, top_width_px * .05)
+        wash("beam_halo", [aperture, bend, beam_end], lamp_color,
+             top_width_px * .30, 38, .14)
+        wash("beam_core", [aperture, bend, beam_end], "#fff0a8",
+             top_width_px * .075, 72, .40)
+    return placed
+
+
 def pressure_branching_lightning_pass(
     eng,
     start_xy,

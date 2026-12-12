@@ -27,6 +27,7 @@ from oil_optics import GGXPanelRelighter, shade_oil_ggx, studio_lens_frame
 from planner import (
     ActTelemetryRecorder,
     PlannerResolution,
+    architectural_beacon_pass,
     atmospheric_crossgrain_pass,
     connected_ribbon_fill_pass,
     curvature_tapered_foam_pass,
@@ -79,6 +80,32 @@ def _small_doc(w=128, h=128):
 
 
 class RepoUpgradesTest(unittest.TestCase):
+    def test_architectural_beacon_has_value_planes_and_repeats(self):
+        def render():
+            labels = []
+            with Engine(_small_doc(180, 220)) as eng:
+                count = architectural_beacon_pass(
+                    eng, (92.0, 214.0), (96.0, 82.0),
+                    base_width_px=58.0, top_width_px=34.0,
+                    beam_end_xy=(18.0, 54.0), rng_seed=930,
+                    on_plane=labels.append,
+                )
+                rgb = np.frombuffer(eng.pixels(albedo=True)[2], np.uint8).reshape(220, 180, 3).copy()
+            self.assertEqual(count, len(labels))
+            return labels, rgb
+
+        labels, rgb = render()
+        self.assertIn("light", labels)
+        self.assertIn("shadow", labels)
+        self.assertGreaterEqual(labels.count("mullion"), 3)
+        lantern = rgb[34:82, 72:120].mean()
+        tower = rgb[118:192, 68:124].mean()
+        left_plane = rgb[118:188, 66:91].mean()
+        right_plane = rgb[118:188, 103:128].mean()
+        self.assertGreater(lantern, tower + 22.0)
+        self.assertGreater(left_plane, right_plane + 2.0)
+        np.testing.assert_array_equal(render()[1], rgb)
+
     def test_pressure_branching_lightning_decays_and_repeats(self):
         def render():
             measured = []

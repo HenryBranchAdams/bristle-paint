@@ -327,3 +327,44 @@ lantern room or connected lit/shadow planes. Provisional still `4.6/10` versus
 4. Add the FFrames first-frame media-decode preflight before resuming replay
    work, and award no replay score without a decoded-frame audit and 20-frame
    visual contact sheet.
+
+## Iteration 93 — The Watchtower in the Undertow
+
+Use `architectural_beacon_pass` for a physically painted tapered tower that
+needs more information than a soft silhouette. It grounds overlapping mass
+segments on one continuous scaffold, lays connected longitudinal light,
+midtone and shadow planes, and constructs a projecting deck, enclosed lantern,
+three mullions, roof, lamp core and optional two-stage beam. Semantic callbacks
+make the plane sequence measurable without exposing implementation randomness.
+
+Run `python scripts/iter93_architectural_beacon.py --width 2160`. Both arms
+retain Iteration 92's exact cross-grain storm, traced breaker, 540 tapered foam
+marks, recursive lightning, palette, optics and seeds; only the beacon changes.
+At 540x960 the soft control reproduced Iteration 92's retained SHA-256 exactly.
+The candidate doubled left/right tower value separation from `13.56` to `27.69`
+(`+104.1%`) with 17 architectural operations and repeated byte-identically at
+SHA-256 `15368e3d...3397bb`. Paint time was effectively flat in the matched
+540 runs (`4.07 -> 4.09 s`, `+0.56%`). At 2160x3840, tower-plane separation
+rose from `16.06` to `30.57` (`+90.3%`); candidate paint time was `129.70 s`
+versus Iteration 92's `126.96 s` (`+2.16%`, single runs). The scanline gate
+passed (`7.371 / 4.506`).
+
+The full render and 4K crop show a clear lantern room, deck, roof, mullions and
+warm aperture where the control had an ambiguous yellow cap. The wave overlap
+still conveys danger without erasing the structure. The improvement remains
+study-grade: long broad-wash facets round into three vertical cylinders at 1:1,
+the tower base is too blunt, and the roof/deck read as dark bars rather than
+crisp masonry. Provisional still `4.8/10` versus `4.6` control. No replay score
+is claimed for this direct-engine study.
+
+## Next experiments for Iteration 94
+
+1. Add mask-clipped polygonal masonry planes or straight-edge physical strokes
+   so architectural facets stay angular rather than rounding into cylinders;
+   retain at least `25` luma levels of plane separation.
+2. Taper and occlude the tower base against the water with connected reflected
+   color, eliminating the blunt capsule end without losing silhouette clarity.
+3. Replace the lightning trunk's overlapping tapered lozenges with a truly
+   variable-width continuous channel while keeping terminal ratio below `0.30`.
+4. Add the FFrames decode preflight before another replay study; require the
+   full decoded-frame audit and 20-frame contact sheet before scoring replay.
