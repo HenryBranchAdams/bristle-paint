@@ -345,8 +345,9 @@ def add_cli(sub):
             render.add_argument("--speed", type=float, default=5, help="native time multiplier (default: 5×)")
             render.add_argument("--hold", type=float, default=1, help="seconds to hold the last state (default: 1)")
             render.add_argument("--timing", choices=("painting", "native"), default="painting",
-                                help="painting holds unsampled waits for up to 0.25 s of screen time; "
-                                     "native plays the recorded clock at the chosen speed")
+                                help="painting keeps every stroke ending, shares simultaneous contacts "
+                                     "and limits unsampled waits to one frame. "
+                                     "Native shows every sample and keeps the drying clock")
             start = render.add_mutually_exclusive_group()
             start.add_argument("--from-sample", type=int, help="first zero-based sample")
             start.add_argument("--after", type=int, help="open on the paint state at this journal revision")
@@ -367,18 +368,22 @@ def add_cli(sub):
                                 help="tag a relit sRGB still (default), preserve the legacy PNG, or write the unlit grid")
 
 
-def renderer_command(cpu, finish, *, zstd_archive=False):
+def renderer_command(cpu, finish, *, zstd_archive=False, painting=False):
+    required = set()
+    if finish != "profile":
+        required.add("fresh-oil-ground-v2" if finish == "fresh-oil-v2" else "fresh-oil-restoration-v1")
+    if zstd_archive:
+        required.add("zstd-shuffle-v1")
+    if painting:
+        required.add("painting-timing-v2")
     installed = shutil.which("bristle-relief")
     if installed:
         probe = subprocess.run([installed, "--protocol-version"], input="", capture_output=True, text=True)
         if probe.returncode == 0 and probe.stdout.strip() == "bristle-relief-cli/2":
-            if finish == "profile" and not zstd_archive:
+            if not required:
                 return [installed]
             features = subprocess.run([installed, "--replay-features"], input="", capture_output=True, text=True)
-            feature = "fresh-oil-ground-v2" if finish == "fresh-oil-v2" else "fresh-oil-restoration-v1"
-            advertised = features.stdout.splitlines()
-            if (features.returncode == 0 and (finish == "profile" or feature in advertised)
-                    and (not zstd_archive or "zstd-shuffle-v1" in advertised)):
+            if features.returncode == 0 and required.issubset(features.stdout.splitlines()):
                 return [installed]
     cargo = shutil.which("fframes-cargo") or shutil.which("cargo")
     if cargo:
@@ -407,7 +412,8 @@ def render(args):
         with (archive / "manifest.json").open("rb") as manifest:
             prefix = manifest.read(256)
         driver = renderer_command(args.cpu, options["finish"],
-                                  zstd_archive=b'bristle-native-tile-replay/2' in prefix)
+                                  zstd_archive=b'bristle-native-tile-replay/2' in prefix,
+                                  painting=options.get("timing") == "painting")
         options["source"] = str(archive)
         run = subprocess.run([*driver, temp], cwd=ADAPTER, input=json.dumps(options), text=True)
         if run.returncode:

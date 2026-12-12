@@ -465,7 +465,7 @@ struct ExposurePlan {
     shortened_waits: usize,
 }
 
-/// Quantize the presentation clock. Every recorded sample, including time ties, gets a frame.
+/// Preserve every finished gesture. Native timing also displays every contact sample.
 fn exposures(
     samples: &[Sample],
     fps: usize,
@@ -490,7 +490,7 @@ fn exposures(
     let mut skipped_wait_ms = 0.;
     let mut shortened_waits = 0;
     let mut dwell = Vec::with_capacity(samples.len());
-    for pair in samples.windows(2) {
+    for (index, pair) in samples.windows(2).enumerate() {
         let (before, after) = (&pair[0], &pair[1]);
         // A wait with no intermediate samples would hold one frozen image for the
         // entire drying time. Preserve sampled leveling and the state at wait-end.
@@ -499,7 +499,7 @@ fn exposures(
             && !(before.revision == after.revision && before.phase == "wait")
         {
             let idle_ms = after.native_ms - before.native_ms;
-            let excess = idle_ms - 250. * speed;
+            let excess = idle_ms - 1000. * speed / fps as f64;
             if excess > 0. {
                 skipped_wait_ms += excess;
                 shortened_waits += 1;
@@ -507,11 +507,18 @@ fn exposures(
         }
         let clock_ms = after.native_ms - start - skipped_wait_ms;
         let frame = (clock_ms / 1000. * fps as f64 / speed).round();
-        dwell.push(frame - previous_frame);
+        // A new contact often shares the exact instant of the preceding release.
+        // Give the finished stroke the first tick and use any spare ticks for contact.
+        let shared = timing == Timing::Painting
+            && before.phase == "stroke-start"
+            && index > 0
+            && samples[index - 1].native_ms == before.native_ms;
+        let ticks = (frame - previous_frame).max(1.);
+        dwell.push(if shared { ticks - 1. } else { ticks });
         previous_frame = frame;
     }
-    dwell.push((hold * fps as f64).round());
-    let total: f64 = dwell.iter().map(|&value| value.max(1.)).sum();
+    dwell.push((hold * fps as f64).round().max(1.));
+    let total: f64 = dwell.iter().sum();
     if !total.is_finite()
         || dwell.iter().any(|value| !value.is_finite())
         || total > f64::from(i32::MAX)
@@ -519,10 +526,7 @@ fn exposures(
         return Err("the selected replay is too long at this speed and frame rate".into());
     }
     Ok(ExposurePlan {
-        frames: dwell
-            .into_iter()
-            .map(|value| value.max(1.) as usize)
-            .collect(),
+        frames: dwell.into_iter().map(|value| value as usize).collect(),
         skipped_wait_ms,
         shortened_waits,
     })
@@ -586,6 +590,9 @@ fn film(
     };
     let timer = Instant::now();
     for (index, hold) in timeline.samples.clone().zip(&timeline.exposures) {
+        if *hold == 0 {
+            continue;
+        }
         let scene = view.scene(replay, index)?;
         let mut last_pixels: Option<(f32, Pixels)> = None;
         for _ in 0..*hold {
@@ -712,9 +719,7 @@ fn run(command: Command, scratch: &Path) -> Result<()> {
                 timeline.exposures.len()
             );
             if extra_frames > 0 {
-                eprintln!(
-                    "The one-frame-per-sample minimum adds {extra_frames} frames at {speed}×."
-                );
+                eprintln!("Minimum exposures add {extra_frames} frames at {speed}×.");
             }
             if plan.shortened_waits > 0 {
                 eprintln!(
@@ -737,6 +742,7 @@ fn run(command: Command, scratch: &Path) -> Result<()> {
                     "renderer": backend, "video": view.output, "size": projection.size, "fps": fps,
                     "frames": frame_count, "from_sample": from_sample, "to_sample": end,
                     "samples": timeline.exposures.len(), "stroke_endings": strokes,
+                    "coalesced_contacts": timeline.exposures.iter().filter(|&&n| n == 0).count(),
                     "sample_revision_range": revision_range, "timing": timing,
                     "shortened_waits": plan.shortened_waits, "skipped_wait_seconds": plan.skipped_wait_ms / 1000.,
                     "native_seconds": native_seconds, "duration_seconds": duration_seconds,
@@ -797,7 +803,9 @@ fn main() -> Result<()> {
         return Ok(());
     }
     if scratch == "--replay-features" {
-        println!("fresh-oil-restoration-v1\nfresh-oil-ground-v2\nzstd-shuffle-v1");
+        println!(
+            "fresh-oil-restoration-v1\nfresh-oil-ground-v2\nzstd-shuffle-v1\npainting-timing-v2"
+        );
         return Ok(());
     }
     if scratch == "--supported-finishes" {
@@ -812,17 +820,16 @@ fn main() -> Result<()> {
 mod tests {
     use super::*;
 
+    fn sample(revision: usize, phase: &str, ms: u64) -> Sample {
+        serde_json::from_value(json!({
+            "revision": revision, "phase": phase, "native_ms": ms, "tiles": [],
+        }))
+        .unwrap()
+    }
+
     #[test]
     fn exposure_keeps_time_ties_and_short_deposits() {
-        let samples: Vec<Sample> = [0, 0, 5, 45, 1000]
-            .iter()
-            .map(|time| {
-                serde_json::from_value(json!({
-                    "revision": 1, "phase": "stroke", "native_ms": time, "tiles": [],
-                }))
-                .unwrap()
-            })
-            .collect();
+        let samples = [0, 0, 5, 45, 1000].map(|ms| sample(1, "stroke", ms));
         assert_eq!(
             exposures(&samples, 60, 3., 0.5, Timing::Painting)
                 .unwrap()
@@ -832,31 +839,43 @@ mod tests {
     }
 
     #[test]
+    fn painting_shares_one_tick_at_contact_and_keeps_every_ending() {
+        let samples = [
+            sample(0, "start", 0),
+            sample(2, "stroke-start", 0),
+            sample(2, "stroke-end", 50),
+            sample(4, "stroke-start", 50),
+            sample(4, "stroke", 200),
+            sample(4, "stroke-end", 250),
+            sample(6, "stroke-start", 250),
+            sample(6, "stroke-end", 250),
+        ];
+        let frames =
+            |range: &[Sample], timing| exposures(range, 20, 1., 0., timing).unwrap().frames;
+        assert_eq!(frames(&samples, Timing::Painting), [1, 0, 1, 2, 1, 1, 0, 1]);
+        assert_eq!(frames(&samples, Timing::Native), [1, 1, 1, 3, 1, 1, 1, 1]);
+        // Explicitly selected first and last samples remain visible.
+        assert_eq!(frames(&samples[1..4], Timing::Painting), [1, 1, 1]);
+    }
+
+    #[test]
     fn painting_time_shortens_only_an_unsampled_wait_at_the_selected_speed() {
-        let samples: Vec<Sample> = [
-            (3, "start", 0),
-            (4, "wait-end", 840000),
-            (5, "stroke-end", 840000),
-            (6, "wait", 841000),
-            (6, "wait-end", 842000),
-            (7, "wait-end", 842200),
-        ]
-        .iter()
-        .map(|(rev, phase, time)| {
-            serde_json::from_value(json!({
-                "revision": rev, "phase": phase, "native_ms": time, "tiles": [],
-            }))
-            .unwrap()
-        })
-        .collect();
+        let samples = [
+            sample(3, "start", 0),
+            sample(4, "wait-end", 840000),
+            sample(5, "stroke-end", 840000),
+            sample(6, "wait", 841000),
+            sample(6, "wait-end", 842000),
+            sample(7, "wait-end", 842200),
+        ];
         let cut = exposures(&samples, 20, 2., 0., Timing::Painting).unwrap();
-        assert_eq!(cut.frames, [5, 1, 10, 10, 2, 1]);
-        assert_eq!(cut.shortened_waits, 1);
-        assert_eq!(cut.skipped_wait_ms, 839500.);
+        assert_eq!(cut.frames, [1, 1, 10, 10, 1, 1]);
+        assert_eq!(cut.shortened_waits, 2);
+        assert_eq!(cut.skipped_wait_ms, 840000.);
         let native = exposures(&samples, 20, 2., 0., Timing::Native).unwrap();
         assert_eq!(native.frames, [8400, 1, 10, 10, 2, 1]);
         assert_eq!(native.skipped_wait_ms, 0.);
         let passage = exposures(&samples[3..], 20, 2., 0., Timing::Painting).unwrap();
-        assert_eq!(passage.frames, [10, 2, 1]);
+        assert_eq!(passage.frames, [10, 1, 1]);
     }
 }
