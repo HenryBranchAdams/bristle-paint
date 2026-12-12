@@ -116,7 +116,7 @@ class GestureDiscovery(unittest.TestCase):
     def test_roll_and_wet_tool_examples_fit_a_one_pixel_panel(self):
         from jsonschema import Draft202012Validator
 
-        tools = {name: dict(kind=kind, width=8, depth=5, capacity=30)
+        tools: dict[str, dict] = {name: dict(kind=kind, width=8, depth=5, capacity=30)
                  for name, kind in (("card", "knife"), ("cloth", "pad"), ("stamp", "sponge"))}
         tools["pin"] = ROLLER
         self.start(width=1, height=1, tools=tools)

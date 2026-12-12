@@ -8,11 +8,12 @@ from pathlib import Path
 import struct
 import sys
 import zipfile
+from typing import Literal
 
 from engine import atomic_write, png
 
 
-def vector(archive, name, code, descriptor):
+def vector(archive, name, code: Literal["Q", "d"], descriptor: str):
     with archive.open(name + ".npy") as stream:
         if stream.read(8) != b"\x93NUMPY\x01\x00":
             raise ValueError(f"unexpected NPY version for {name}")

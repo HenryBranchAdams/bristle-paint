@@ -1,6 +1,6 @@
 use fframes::{
-    AudioMap, Clip, Duration, FFramesContext, MediaDirectory, RenderOptions, Svgr,
-    Video, cpu::CpuRenderingBackend, svgr,
+    AudioMap, Clip, Duration, FFramesContext, MediaDirectory, RenderOptions, Svgr, Video,
+    cpu::CpuRenderingBackend, svgr,
 };
 use serde::Deserialize;
 use std::path::PathBuf;
@@ -10,8 +10,6 @@ const OUT_H: f32 = 2560.0;
 
 #[derive(Debug, Deserialize)]
 struct ShotSpec {
-    #[allow(dead_code)]
-    name: String,
     clip: String,
     clip_end_sec: f64,
     secs: f32,
@@ -49,26 +47,19 @@ fn camera_transform(scale: f32, focus_x: f32, focus_y: f32) -> String {
     format!("translate({tx:.2}, {ty:.2}) scale({s:.4})")
 }
 
-struct TimelineShot {
-    clip: Clip<'static>,
-    start_sec: f32,
-    secs: f32,
-    scale_start: f32,
-    scale_end: f32,
-    focus_x: f32,
-    focus_y: f32,
-    ease_out: bool,
+struct TimelineShot<'a> {
+    clip: Clip<'a>,
+    spec: &'a ShotSpec,
     fade_in: f32,
-    fade_out: f32,
 }
 
-struct BristleDirectorVideo {
-    bg_hex: &'static str,
+struct BristleDirectorVideo<'a> {
+    bg_hex: &'a str,
     total_secs: f32,
-    shots: Vec<TimelineShot>,
+    shots: Vec<TimelineShot<'a>>,
 }
 
-impl Video for BristleDirectorVideo {
+impl Video for BristleDirectorVideo<'_> {
     const FPS: usize = 60;
     const WIDTH: usize = 1440;
     const HEIGHT: usize = 2560;
@@ -86,34 +77,27 @@ impl Video for BristleDirectorVideo {
         let mut layers: Vec<Svgr<'a>> = Vec::with_capacity(2);
 
         for shot in &self.shots {
-            let local_t = t - shot.start_sec;
-            if local_t < 0.0 || local_t > shot.secs {
-                continue;
-            }
-            let start_idx = (shot.start_sec * (Self::FPS as f32)).round() as usize;
-            let local_frame = fframes::Frame::clone_with_scene_offset(&frame, start_idx);
-            let Some(img) = shot.clip.image(&local_frame, ctx) else {
+            let Some(img) = shot.clip.image(&frame, ctx) else {
                 continue;
             };
-            let u = (local_t / shot.secs).clamp(0.0, 1.0);
-            let eased = if shot.ease_out {
+            let spec = shot.spec;
+            let local_t = (t - shot.clip.at).max(0.0);
+            let u = (local_t / spec.secs).clamp(0.0, 1.0);
+            let eased = if spec.ease_out {
                 1.0 - (1.0 - u) * (1.0 - u)
             } else {
                 0.5 - 0.5 * (std::f32::consts::PI * u).cos()
             };
-            let scale = shot.scale_start + (shot.scale_end - shot.scale_start) * eased;
-            let transform = camera_transform(scale, shot.focus_x, shot.focus_y);
+            let scale = spec.scale_start + (spec.scale_end - spec.scale_start) * eased;
+            let transform = camera_transform(scale, spec.focus_x, spec.focus_y);
 
-            // Smooth cosine cross-dissolve opacity on overlapping shot boundaries
-            let mut opacity = 1.0_f32;
-            if shot.fade_in > 0.001 && local_t < shot.fade_in {
-                let f = (local_t / shot.fade_in).clamp(0.0, 1.0);
-                opacity *= 0.5 - 0.5 * (std::f32::consts::PI * f).cos();
-            }
-            if shot.fade_out > 0.001 && local_t > shot.secs - shot.fade_out {
-                let f = ((shot.secs - local_t) / shot.fade_out).clamp(0.0, 1.0);
-                opacity *= 0.5 - 0.5 * (std::f32::consts::PI * f).cos();
-            }
+            // The incoming image covers the outgoing one. Fading both
+            // would reveal the background halfway through every dissolve.
+            let opacity = if local_t < shot.fade_in {
+                0.5 - 0.5 * (std::f32::consts::PI * local_t / shot.fade_in).cos()
+            } else {
+                1.0
+            };
             let op_str = format!("{opacity:.4}");
             layers.push(svgr!(
                 <g opacity={op_str} transform={transform}>
@@ -150,39 +134,34 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let dir = MediaDirectory::read_folder(&media_dir)?;
     let media = dir.process_media_source()?;
 
-    let bg_hex: &'static str = Box::leak(manifest.bg_hex.into_boxed_str());
     let xfade = manifest.crossfade_sec.clamp(0.0, 1.0);
-    let n_shots = manifest.shots.len();
     let mut cursor = 0.0_f32;
-    let mut shots: Vec<TimelineShot> = Vec::with_capacity(n_shots);
-
-    for (idx, spec) in manifest.shots.into_iter().enumerate() {
-        let clip_name: &'static str = Box::leak(spec.clip.into_boxed_str());
-        let clip_end = spec.clip_end_sec.max(0.1);
-        let secs = spec.secs.max(0.2);
-        let speed = clip_end / (secs as f64);
-        let overlap = if idx == 0 { 0.0 } else { xfade.min(secs * 0.35) };
-        let start_sec = (cursor - overlap).max(0.0);
-        let fade_in = overlap;
-        let fade_out = if idx + 1 < n_shots { xfade.min(secs * 0.35) } else { 0.0 };
+    let mut previous = 0.0_f32;
+    let mut shots = Vec::with_capacity(manifest.shots.len());
+    for spec in &manifest.shots {
+        if !media.videos.contains_key(&spec.clip) {
+            return Err(format!("missing video clip: {}", spec.clip).into());
+        }
+        if spec.secs <= 0.0 || spec.clip_end_sec <= 0.0 {
+            return Err(format!("invalid timing for {}", spec.clip).into());
+        }
+        let fade_in = xfade.min(previous.min(spec.secs) * 0.35);
+        let start = cursor - fade_in;
+        let clip = Clip::new(&spec.clip, 0.0..spec.clip_end_sec)
+            .at(start)
+            .speed((spec.clip_end_sec / f64::from(spec.secs)) as f32);
         shots.push(TimelineShot {
-            clip: Clip::new(clip_name, 0.0..clip_end).speed(speed as f32),
-            start_sec,
-            secs,
-            scale_start: spec.scale_start,
-            scale_end: spec.scale_end,
-            focus_x: spec.focus_x,
-            focus_y: spec.focus_y,
-            ease_out: spec.ease_out,
+            clip,
+            spec,
             fade_in,
-            fade_out,
         });
-        cursor = start_sec + secs;
+        cursor = start + spec.secs;
+        previous = spec.secs;
     }
 
     let video = BristleDirectorVideo {
-        bg_hex,
-        total_secs: cursor.max(0.5),
+        bg_hex: &manifest.bg_hex,
+        total_secs: cursor,
         shots,
     };
     let options = RenderOptions {

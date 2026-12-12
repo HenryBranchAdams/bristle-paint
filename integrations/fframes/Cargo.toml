@@ -10,7 +10,7 @@ default = ["gpu"]
 gpu = ["fframes/wgpu"]
 
 [dependencies]
-fframes = { version = "=1.4.2", features = ["3d", "h264", "libav-agree-gpl"] }
+fframes = { version = "=1.4.2", features = ["3d", "compile-time-svgtree", "h264", "libav-agree-gpl"] }
 # Keep the engine, codec and 3D crates on the same tested FFrames release.
 fframes-media = "=1.4.2"
 fframes-media-dir-macro = "=1.4.2"

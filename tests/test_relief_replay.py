@@ -4,6 +4,7 @@ from hashlib import sha256
 import json
 from pathlib import Path
 import shutil
+from contextlib import closing
 import sqlite3
 import struct
 import subprocess
@@ -59,6 +60,11 @@ class ReliefReplay(unittest.TestCase):
         with patch("relief_replay.shutil.which", side_effect=paths.get), patch("relief_replay.subprocess.run", side_effect=probe):
             self.assertEqual(renderer_command(True, "fresh-oil-v1"), [paths["bristle-relief"]])
             self.assertEqual(renderer_command(True, "fresh-oil-v2")[0], paths["cargo"])
+            paths["fframes-cargo"] = "/bin/wrapper"
+            self.assertEqual(renderer_command(True, "fresh-oil-v1"), [paths["bristle-relief"]])
+            command = renderer_command(True, "fresh-oil-v2")
+            self.assertEqual(command[0], paths.pop("fframes-cargo"))
+            self.assertEqual(command[command.index("--bin") + 1], "bristle-relief")
             del paths["cargo"]
             with self.assertRaisesRegex(RuntimeError, "Rebuild the installed"):
                 renderer_command(True, "fresh-oil-v2")
@@ -176,7 +182,7 @@ class ReliefReplay(unittest.TestCase):
             rect = [0, 0, size, size]
             states = [(10, "start", 0), (12, "stroke", 40), (12, "stroke-end", 100),
                       (13, "wait-end", 840100), (15, "stroke-end", 840100)]
-            manifest = dict(format="bristle-native-tile-replay/1", canvas_wh=[size, size],
+            manifest: dict[str, object] = dict(format="bristle-native-tile-replay/1", canvas_wh=[size, size],
                             revision=16, strokes=2, pitch_um=50, datum_um=0, min_um=0, max_um=0,
                             regions=[dict(vertices=rect, samples=rect)],
                             fields=[dict(offset=0, size=len(packed), sha256=sha256(field).hexdigest())],
@@ -264,6 +270,31 @@ class ReliefReplay(unittest.TestCase):
             self.assertLessEqual(max_rgb_error("bt709", "tv"), 2, "BT.709 limited-range decode")
             self.assertGreater(max_rgb_error("bt601", "tv"), 2, "wrong matrix control")
             self.assertGreater(max_rgb_error("bt709", "pc"), 2, "wrong input range control")
+            director = shutil.which("bristle_director")
+            if director:
+                # Two copies of the same blue frame must stay blue through the dissolve.
+                media = folder / "media"
+                media.mkdir()
+                shutil.copyfile(video, media / video.name)
+                shot = dict(name="panel", clip=video.name, clip_end_sec=.2, secs=.2,
+                            scale_start=1, scale_end=1, focus_x=720, focus_y=1280)
+                plan, movie = folder / "shots.json", folder / "directed.mp4"
+                plan.write_text(json.dumps(dict(shots=[shot, shot], crossfade_sec=.1)))
+                subprocess.run([director, media, plan, movie], check=True, capture_output=True)
+                samples = subprocess.check_output([
+                    "ffmpeg", "-v", "error", "-i", movie, "-vf", "crop=8:8,scale=1:1,format=rgb24",
+                    "-f", "rawvideo", "-",
+                ])
+                self.assertGreater(len(samples), 12 * 3)
+                for rgb in zip(samples[::3], samples[1::3], samples[2::3]):
+                    self.assertGreater(rgb[2] - rgb[0], 120, rgb)
+                    self.assertLessEqual(abs(rgb[2] - samples[2]), 5, rgb)
+                plan.write_text(json.dumps(dict(shots=[dict(shot, clip="missing.mp4")])))
+                missing = subprocess.run([director, media, plan, folder / "bad.mp4"],
+                                         check=False, capture_output=True)
+                self.assertNotEqual(missing.returncode, 0)
+                self.assertIn(b"missing.mp4", missing.stderr)
+                self.assertFalse((folder / "bad.mp4").exists())
             other = folder / "other.mp4"
             passage = json.loads(cli("relief-replay", "render", folder, other, "--after", 12, "--at", 14,
                                      "--hold", 0, *common).stdout)
@@ -325,7 +356,7 @@ class ReliefReplay(unittest.TestCase):
                     self.assertEqual(sha256(cropped).hexdigest(), control["albedo_rgb_sha256"])
                     self.assertEqual(sha256(depth).hexdigest(), control["height_f32le_sha256"])
 
-            with sqlite3.connect(journal) as db:
+            with closing(sqlite3.connect(journal)) as db, db:
                 db.execute("UPDATE events SET digest=? WHERE rev=5", ("0" * 64,))
             invalid = folder / "invalid"
             bad = cli("relief-replay", "capture", journal, invalid, "--journal", *options, check=False)

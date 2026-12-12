@@ -66,7 +66,7 @@ def follow(document, after, at=None, source=None, receiver=None, *, routes=False
             target = brush.rectangle(receiver) if receiver is not None else None
             for action in actions[:after]:
                 brush.apply(action)
-            if brush_store is None:
+            if rect is not None:
                 marked = brush.lib.bp_begin_origin(brush.handle, *rect, pigment_only)
             else:
                 if name not in brush.brushes:

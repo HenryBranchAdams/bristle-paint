@@ -62,7 +62,8 @@ class ViewPreflight(unittest.TestCase):
             folder = Path(temporary)
             (folder / "index.html").touch()
             path = folder / "painting.sqlite"
-            document = {**study(), "actions": []}
+            document = study()
+            document["actions"] = []
             new_session(path, document)
             before = path.read_bytes()
             session = Session(path)
@@ -470,6 +471,7 @@ class LiveTest(LiveTestCase):
             self.perform(2)
             self.perform(3)
             with self.bridge.condition:
+                assert self.bridge.pending is not None
                 pending, _ = self.bridge.pending
                 self.assertEqual(pending.stamp.revision, 4)
             self.assertEqual(self.committed_frame(0), ground)

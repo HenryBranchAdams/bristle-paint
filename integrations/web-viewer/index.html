@@ -4,40 +4,64 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23ac583e' d='M2 3h12v10H2z'/%3E%3Cpath stroke='%23d3b9a6' d='M5 4v8m3-8v8m3-8v8'/%3E%3C/svg%3E">
-    <title>Bristle Paint Surface Viewer</title>
+    <title>Bristle Paint</title>
     <style>
-      :root { color-scheme: dark; font: 15px system-ui, sans-serif; background: #17191b; color: #f0eee9; }
+      :root { color-scheme: dark; font: 14px system-ui, sans-serif; background: #1d1e1d; color: #f5f1e8; }
       body { margin: 0; }
-      main { display: grid; grid-template-rows: auto minmax(240px, 1fr) auto; min-height: 100svh; }
-      header, footer { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding: 12px 20px; }
-      h1 { font-size: 1.125rem; margin: 0; margin-right: auto; }
-      button, select { font: inherit; padding: 5px 8px; }
-      label { display: inline-flex; align-items: center; gap: 6px; }
-      input[type=range] { width: min(26vw, 120px); }
+      main { display: grid; grid-template-rows: minmax(0, 1fr) auto; height: 100dvh; }
+      #surface { position: relative; min-width: 0; }
+      #surface canvas { position: absolute; inset: 0; cursor: grab; }
+      #surface canvas:active { cursor: grabbing; }
+      footer, label, button { display: flex; align-items: center; gap: 8px; user-select: none; }
+      footer { padding: 6px 2vw max(6px, env(safe-area-inset-bottom)); border-top: 1px solid #ffffff16; }
+      #status { margin-right: auto; font-size: 12px; color: #bcbcb5; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+      #status::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 7px; border-radius: 50%; background: #d7a86b; }
+      #status[data-state=current]::before { background: #98c2a2; }
+      button, select { color: inherit; font: inherit; }
+      button { flex: none; background: transparent; border: none; border-radius: 6px; height: 44px; padding: 0 12px; cursor: pointer; }
+      button:disabled { opacity: .45; cursor: default; }
+      button:enabled:hover, button:active, footer:has(:popover-open) #controls { background: #ffffff12; }
+      button svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+      #lighting { inset: auto 2vw calc(60px + env(safe-area-inset-bottom)) auto; padding: 10px 16px;
+        background: #292a28; color: inherit; border: 1px solid #ffffff26; border-radius: 10px;
+        width: min(256px, 96vw - 34px); max-height: calc(100dvh - 100px); box-shadow: 0 8px 28px #0005; }
+      #lighting:popover-open { display: grid; }
+      label { min-height: 44px; }
+      input { accent-color: #e5cda3; margin: 0; cursor: pointer; }
+      input[type=range], select { flex: 1; min-width: 0; height: 32px; }
+      input[type=checkbox] { width: 16px; height: 16px; }
       [hidden] { display: none; }
-      #surface { min-width: 0; min-height: 0; position: relative; }
-      #surface canvas { position: absolute; inset: 0; }
-      output { font-variant-numeric: tabular-nums; }
+      @media (max-width: 510px) {
+        footer { gap: 0; padding-inline: 10px; }
+        button { padding-inline: 8px; gap: 5px; }
+        #revision { display: none; }
+      }
     </style>
   </head>
   <body>
-    <main>
-      <header>
-        <h1>Native paint surface</h1>
-        <button id="overview" disabled>Overview</button>
-        <button id="closeup" disabled>Grazing close-up</button>
-      </header>
-      <section id="surface" aria-label="Paint inspection viewport"></section>
+    <main aria-label="Bristle Paint">
+      <section id="surface" aria-label="Painting"></section>
       <footer>
-        <label>Appearance
-          <select id="appearance" disabled>
-            <option value="soft-light" selected>Fresh oil · Soft light</option>
-          </select>
-        </label>
-        <label>Light direction <input id="light" type="range" min="0" max="360" step="0.1" value="250" disabled></label>
-        <label><input id="flat" type="checkbox" disabled> Flat height</label>
-        <label><input id="unlit" type="checkbox" disabled> Unlit color</label>
-        <output id="status" aria-live="polite">Connecting…</output>
+        <output id="status" aria-live="polite"><span id="state">Connecting…</span><span id="revision"></span></output>
+        <button id="overview" disabled title="Fit the whole painting">
+          <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M2 7V3h4m8 0h4v4M2 13v4h4m8 0h4v-4"/></svg>Fit
+        </button>
+        <button id="closeup" disabled title="See the paint from a low angle">
+          <svg aria-hidden="true" viewBox="0 0 20 20"><circle cx="8" cy="8" r="6"/><path d="m13 13 5 5M8 5v6M5 8h6"/></svg>Detail
+        </button>
+        <button id="controls" disabled popovertarget="lighting">
+          <svg aria-hidden="true" viewBox="0 0 20 20"><circle cx="10" cy="10" r="4"/><path d="M10 1v2m0 14v2M1 10h2m14 0h2M4 4l1 1m10 10 1 1M4 16l1-1M15 5l1-1"/></svg>Light
+        </button>
+        <div id="lighting" popover>
+          <label hidden id="presets">Finish
+            <select id="appearance">
+              <option value="soft-light" selected>Fresh oil · Soft light</option>
+            </select>
+          </label>
+          <label>Direction <input id="light" type="range" min="0" max="360" step="0.1" value="250"></label>
+          <label><input id="flat" type="checkbox"> Hide texture</label>
+          <label><input id="unlit" type="checkbox"> Show colors without light</label>
+        </div>
       </footer>
     </main>
     <script type="module" src="/src/live.ts"></script>

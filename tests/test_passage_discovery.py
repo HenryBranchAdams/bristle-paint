@@ -24,7 +24,7 @@ class PassageDiscovery(unittest.TestCase):
             canvas["ground_map"] = dict(sample_id="level", width=1, height=1, pitch_mm=[48, 32],
                                         mm_per_unit=1, datum_um=0, full_indent_um=10,
                                         paint_unit_um=40, height_um_f32le="AAAAAA==")
-        study = dict(format="bristle-paint/2", canvas=canvas, brushes={"wash": 8})
+        study: dict[str, object] = dict(format="bristle-paint/2", canvas=canvas, brushes={"wash": 8})
         if calibrated:
             study["charge_calibration"] = dict(mm_per_unit=1, paint_unit_um=40, base_density_mg_per_mm3=1.2)
         path = self.folder / "study.json"
@@ -240,8 +240,9 @@ class PassageDiscovery(unittest.TestCase):
         self.assertEqual(parts["backings"]["required"], ["white"])
         self.assertEqual(parts["backings"]["properties"]["white"]["minItems"], 3)
         self.assertTrue(parts["native_pair"]["uniqueItems"])
-        palette = dict(film["examples"][0], coefficient_unit="per micrometre")
-        base = palette["paints"][palette["native_pair"][1]]
+        example = film["examples"][0]
+        palette = dict(example, coefficient_unit="per micrometre")
+        base = example["paints"][example["native_pair"][1]]
         stroke = self.paint_passage(base["load_color"])
         _, native, reading, head = serve(self.journal, card["example"], dict(card["example"], film_palette=palette),
                                          dict(op="context"))

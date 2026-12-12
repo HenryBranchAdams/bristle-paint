@@ -13,12 +13,13 @@ from test_relief_replay import cli
 
 class LiftSpeed(unittest.TestCase):
     def setUp(self):
-        self.stroke = dict(op="stroke", brush="flat", pressure_displacement=False, points=[
+        self.points = [
             [0, 12, 14, 0, 15, -.2], [10, 14, 16, .6, 15, 0], [30, 15, 16, 0, 18, 0],
             [60, 17, 16, 0, 22, 0], [80, 30, 18, .7, 22, .1], [90, 35, 18, .3, 35, .2],
             [100, 41, 19, .65, 165, .3], [120, 41, 19, .40, -174, .2],
             [140, 41, 19, 0, -140, .1], [170, 48, 16, 0, -135, 0],
-        ])
+        ]
+        self.stroke = dict(op="stroke", brush="flat", pressure_displacement=False, points=self.points)
         self.config = {"brushes": {"flat": 12}, "canvas": {"width": 64, "height": 48}}
 
     def test_final_release_uses_shared_clock_and_keeps_hover_duration(self):
@@ -28,7 +29,7 @@ class LiftSpeed(unittest.TestCase):
                 stroke, clock = shape_lift(self.stroke, self.config, 90, .5, .25, speed=speed)
                 reference, timing = retime_stroke(pressure, self.config, 100, 140, speed)
                 self.assertEqual(stroke, reference)
-                self.assertEqual(stroke["points"][:7], self.stroke["points"][:7])
+                self.assertEqual(stroke["points"][:7], self.points[:7])
                 self.assertEqual(clock["start_ms"], 100)
                 self.assertEqual(clock["original_lift_off_ms"], window["lift_off_ms"])
                 self.assertEqual(clock["lift_off_ms"], timing["new_end_ms"])

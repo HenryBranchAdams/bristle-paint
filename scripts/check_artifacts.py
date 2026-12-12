@@ -10,6 +10,7 @@ GENERATED_SUFFIXES = (".sqlite", ".sqlite-wal", ".sqlite-shm", ".sqlite.checkpoi
 
 def is_core_dump(object_id):
     with subprocess.Popen(["git", "cat-file", "blob", object_id], stdout=subprocess.PIPE) as blob:
+        assert blob.stdout is not None
         header = blob.stdout.read(18)
         blob.stdout.close()
         if blob.wait() not in (0, -signal.SIGPIPE):

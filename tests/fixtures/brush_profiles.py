@@ -146,7 +146,7 @@ def run_return(doc):
         for i, action in enumerate(doc["actions"]):
             blocks = []
             if i == 1:
-                engine.apply(action, transfer_sink=lambda data: blocks.append(bytes(data)))
+                engine.apply(action, transfer_sink=lambda data, blocks=blocks: blocks.append(bytes(data)))
             else:
                 engine.apply(action)
             stage = dict(ledger=ledger(engine))

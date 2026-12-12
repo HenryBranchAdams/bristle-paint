@@ -1,6 +1,7 @@
 """Check a live preview against the subsequently committed native actions."""
 import json
 from pathlib import Path
+from contextlib import closing
 import sqlite3
 import struct
 from tempfile import TemporaryDirectory
@@ -38,15 +39,14 @@ class StrokePreview(unittest.TestCase):
                 dict(op="load", id="donor", color="#274a87", amount=.88, tracer=1),
                 dict(donor, id="underpaint", preview=False),
             ], "--oil-fast")
-            path = dict(op="stroke", brush="flat", points=[[0, 81, 98, 0, 98],
-                                                          [38, 95, 95, .57, 98],
-                                                          [205, 170, 83, .66, 90],
-                                                          [228, 180, 80, 0, 90]])
+            points = [[0, 81, 98, 0, 98], [38, 95, 95, .57, 98],
+                      [205, 170, 83, .66, 90], [228, 180, 80, 0, 90]]
+            path = dict(op="stroke", brush="flat", points=points)
             load = dict(op="load", color="#ad6343", amount=.79)
             probe = dict(op="preview-stroke", actions=[load, path], crop=crop, guard_crop=guard,
                          if_revision=2, if_revision_id=painted["revision_id"])
             light_path = dict(path, points=[[ms, x, y, pressure * .7, angle]
-                                           for ms, x, y, pressure, angle in path["points"]])
+                                           for ms, x, y, pressure, angle in points])
             variants = [dict(label="Fresh load", actions=[load, path]),
                         dict(label="Lighter retained charge", actions=[light_path])]
             compare = dict(probe, variants=variants, overlay=True)
@@ -150,14 +150,14 @@ class StrokePreview(unittest.TestCase):
             warm, cool = compare["variants"]
             choice = warm["keep"]
 
-            with sqlite3.connect(journal) as db:
+            with closing(sqlite3.connect(journal)) as db, db:
                 db.execute("CREATE TRIGGER fail_mark BEFORE INSERT ON events WHEN NEW.rev=3 "
                            "BEGIN SELECT RAISE(ABORT, 'interrupted after loading'); END")
             failed, still_blank, inventory = serve(choice, dict(op="context"), dict(op="inventory"))
             self.assertIn("interrupted after loading", failed["error"])
             self.assertEqual(still_blank["revision"], 0)
             self.assertEqual(inventory, before)
-            with sqlite3.connect(journal) as db:
+            with closing(sqlite3.connect(journal)) as db, db:
                 db.execute("DROP TRIGGER fail_mark")
 
             kept, observed, stale, next_edit = serve(choice, dict(op="observe"), cool["keep"],
@@ -171,7 +171,7 @@ class StrokePreview(unittest.TestCase):
             again, head = serve(choice, dict(op="context"))
             self.assertEqual(again, dict(kept, repeated=True))
             self.assertEqual(head["revision"], 4)
-            with sqlite3.connect(journal) as db:
+            with closing(sqlite3.connect(journal)) as db, db:
                 saved = [json.loads(row[0]) for row in db.execute("SELECT action FROM events WHERE rev<=3 ORDER BY rev")]
             self.assertEqual(saved, actions)
 

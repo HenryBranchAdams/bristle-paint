@@ -1,16 +1,11 @@
-"""Reusable 2K 60 fps FFrames Act Clip, FluidFrameRecorder & 3D Studio-Lens Reveal Generator.
-
-Upgraded in Iteration 80 to eliminate 4-8 fps slideshow stuttering:
-- `FluidFrameRecorder`: captures 120-220+ live GGX-relit frames per act at fast 720x1280
-  OpenMP resolution (~15-20ms/frame), then streams cleanly to 1440x2560 H.264.
-- `write_act_clip(..., smooth_blend=True)`: performs sub-frame linear cross-dissolve between
-  consecutive live canvas snapshots so every single frame of the 60 fps output is unique
-  and brushstrokes flow continuously onto the panel with zero popping or stutter.
-- Calm, gallery-grade 3D raking-light reveal (`zoom=1.48 -> 1.00`, gentle light sweep).
-"""
-
+"""Record native frames and stream optional study clips to FFmpeg."""
 from __future__ import annotations
 
+from contextlib import contextmanager
+from collections.abc import Iterator
+from dataclasses import dataclass
+import json
+from tempfile import TemporaryDirectory
 import subprocess
 from pathlib import Path
 from typing import Callable
@@ -21,13 +16,31 @@ from PIL import Image
 from oil_optics import GGXPanelRelighter, extract_optical_fields, studio_lens_frame
 
 
-class FluidFrameRecorder:
-    """Fast live GGX frame sampler for smooth 60 fps stroke-by-stroke painting replays.
+@dataclass(frozen=True)
+class Shot:
+    name: str
+    clip: str
+    seconds: float
+    end_scale: float = 1.0
 
-    Captures at compact intermediate resolution (`cap_w x cap_h`, default 720x1280 — 4x fewer
-    pixels than 1440x2560) so 600-900+ real painting snapshots across 6 acts take only ~15-20s
-    and ~1.5 GB RAM peak, then upscales cleanly via Lanczos/Bilinear during ffmpeg streaming.
-    """
+
+def write_manifest(path: Path, shots: list[Shot]) -> dict:
+    """Keep the painting centered. Each move begins where the previous one ended."""
+    scale = 1.0
+    sequence = []
+    for shot in shots:
+        sequence.append(dict(name=shot.name, clip=shot.clip, clip_end_sec=shot.seconds,
+                             secs=shot.seconds, scale_start=scale, scale_end=shot.end_scale,
+                             focus_x=720, focus_y=1280))
+        scale = shot.end_scale
+    plan = dict(format="bristle-director-manifest/1", width=1440, height=2560, fps=60,
+                crossfade_sec=.35, shots=sequence)
+    path.write_text(json.dumps(plan, indent=2))
+    return plan
+
+
+class FluidFrameRecorder:
+    """Sample a relit surface at the requested capture size."""
 
     def __init__(
         self,
@@ -57,18 +70,13 @@ class FluidFrameRecorder:
         sx = max(1, int(round(self.native_w / max(1, self.cap_w))))
         alb_s = np.ascontiguousarray(alb[::sy, ::sx])
         dep_s = np.ascontiguousarray(dep[::sy, ::sx])
-        if use_optical_fields:
-            opt = extract_optical_fields(self.eng)
-            rl = GGXPanelRelighter(
-                alb_s, dep_s, pitch_um=200.0 * float(sx), relief_gain=self.relief_gain,
-                roughness=np.ascontiguousarray(opt["roughness"][::sy, ::sx]),
-                glaze_um=np.ascontiguousarray(opt["glaze_um"][::sy, ::sx]),
-                glaze_abs_rgb=np.ascontiguousarray(opt["glaze_abs_rgb"][::sy, ::sx]),
-            )
-        else:
-            rl = GGXPanelRelighter(
-                alb_s, dep_s, pitch_um=200.0 * float(sx), relief_gain=self.relief_gain,
-            )
+        fields = extract_optical_fields(self.eng, stride=(sy, sx)) if use_optical_fields else None
+        rl = GGXPanelRelighter(
+            alb_s, dep_s, pitch_um=200.0 * sx, relief_gain=self.relief_gain,
+            roughness=fields["roughness"] if fields else None,
+            glaze_um=fields["glaze_um"] if fields else None,
+            glaze_abs_rgb=fields["glaze_abs_rgb"] if fields else None,
+        )
         lit = rl.render(self.light_az, self.light_el)
         if lit.shape[1] != self.cap_w or lit.shape[0] != self.cap_h:
             lit = np.asarray(
@@ -76,6 +84,27 @@ class FluidFrameRecorder:
                 dtype=np.uint8,
             )
         return lit
+
+
+@contextmanager
+def _encoder(out: Path, width: int, height: int, fps: int, *, source: tuple[int, int] | None = None):
+    """Only publish a completed clip. Failures leave an earlier render intact."""
+    if width <= 0 or height <= 0 or width % 2 or height % 2:
+        raise ValueError("H.264 output requires positive even dimensions")
+    w, h = source or (width, height)
+    scale = ["-vf", f"scale={width}:{height}:flags=lanczos"] if (w, h) != (width, height) else []
+    out.parent.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(dir=out.parent) as folder:
+        clip = Path(folder) / out.name
+        cmd = ["ffmpeg", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
+               "-s", f"{w}x{h}", "-r", str(fps), "-i", "-", *scale,
+               "-c:v", "libx264", "-preset", "veryfast", "-crf", "16", "-pix_fmt", "yuv420p", "-an", str(clip)]
+        with subprocess.Popen(cmd, stdin=subprocess.PIPE) as proc:
+            assert proc.stdin is not None
+            yield proc.stdin
+        if proc.returncode:
+            raise subprocess.CalledProcessError(proc.returncode, cmd)
+        clip.replace(out)
 
 
 def write_act_clip(
@@ -87,45 +116,24 @@ def write_act_clip(
     fps: int = 60,
     smooth_blend: bool = True,
 ) -> None:
-    """Stream frames into a 60 fps H.264 clip with smooth sub-frame cross-dissolve interpolation."""
-    out_path.parent.mkdir(parents=True, exist_ok=True)
+    """Resample saved frames to the requested duration, optionally blending between them."""
     if not frames:
-        return
-    src_h, src_w = frames[0].shape[:2]
-    n_out = max(2, int(round(target_sec * fps)))
-    vf_args = ["-vf", f"scale={vid_w}:{vid_h}:flags=lanczos"] if (src_w != vid_w or src_h != vid_h) else []
-    cmd = [
-        "ffmpeg", "-y", "-loglevel", "error",
-        "-f", "rawvideo", "-pix_fmt", "rgb24",
-        "-s", f"{src_w}x{src_h}", "-r", str(fps), "-i", "-",
-        *vf_args,
-        "-c:v", "libx264", "-preset", "veryfast", "-crf", "16",
-        "-pix_fmt", "yuv420p", "-an", str(out_path),
-    ]
-    proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
-    n_src = len(frames)
-    for i in range(n_out):
-        u = i / max(1, n_out - 1)
-        pos = u * (n_src - 1)
-        if not smooth_blend or n_src == 1:
-            idx = min(n_src - 1, int(round(pos)))
-            proc.stdin.write(frames[idx].tobytes())
-        else:
-            i0 = min(n_src - 1, int(pos))
-            i1 = min(n_src - 1, i0 + 1)
-            alpha = pos - i0
-            if i0 == i1 or alpha <= 1e-4:
-                proc.stdin.write(frames[i0].tobytes())
-            elif alpha >= 1.0 - 1e-4:
-                proc.stdin.write(frames[i1].tobytes())
+        raise ValueError("a clip needs at least one frame")
+    h, w = frames[0].shape[:2]
+    if any(f.shape != (h, w, 3) or f.dtype != np.uint8 for f in frames):
+        raise ValueError("frames must be equally sized RGB byte arrays")
+    count = max(2, round(target_sec * fps))
+    with _encoder(out_path, vid_w, vid_h, fps, source=(w, h)) as pipe:
+        for i in range(count):
+            pos = i / (count - 1) * (len(frames) - 1)
+            left = int(pos)
+            weight = round((pos - left) * 256)
+            if not smooth_blend or weight in (0, 256):
+                frame = frames[round(pos)]
             else:
-                # Fast uint16 fixed-point linear blend (zero float32 allocation overhead!)
-                a_q = int(round(alpha * 256.0))
-                b_q = 256 - a_q
-                blended = ((frames[i0].astype(np.uint16) * b_q + frames[i1].astype(np.uint16) * a_q + 128) >> 8).astype(np.uint8)
-                proc.stdin.write(blended.tobytes())
-    proc.stdin.close()
-    proc.wait()
+                a, b = frames[left].astype(np.uint16), frames[left+1].astype(np.uint16)
+                frame = ((a * (256 - weight) + b * weight + 128) >> 8).astype(np.uint8)
+            pipe.write(frame.tobytes())
 
 
 def _interpolated_relight_frames(
@@ -133,40 +141,21 @@ def _interpolated_relight_frames(
     az_el_fn: Callable[[float], tuple[float, float]],
     n_frames: int,
     relight_stride: int = 4,
-) -> list[np.ndarray]:
-    stride = max(1, int(relight_stride))
-    key_indices = list(range(0, n_frames, stride))
-    if key_indices[-1] != n_frames - 1:
-        key_indices.append(n_frames - 1)
-
-    key_imgs: dict[int, np.ndarray] = {}
-    for ki in key_indices:
-        u = ki / max(1, n_frames - 1)
-        az, el = az_el_fn(u)
-        key_imgs[ki] = relighter.render(az, el)
-
-    if stride == 1:
-        return [key_imgs[i] for i in range(n_frames)]
-
-    out: list[np.ndarray] = []
-    seg = 0
-    for i in range(n_frames):
-        while seg + 1 < len(key_indices) and i > key_indices[seg + 1]:
-            seg += 1
-        k0 = key_indices[seg]
-        k1 = key_indices[min(seg + 1, len(key_indices) - 1)]
-        if i == k0 or k0 == k1:
-            out.append(key_imgs[k0])
-        elif i == k1:
-            out.append(key_imgs[k1])
-        else:
-            alpha = (i - k0) / float(k1 - k0)
-            blended = (
-                key_imgs[k0].astype(np.float32) * (1.0 - alpha)
-                + key_imgs[k1].astype(np.float32) * alpha
-            )
-            out.append(np.clip(blended, 0.0, 255.0).astype(np.uint8))
-    return out
+) -> Iterator[np.ndarray]:
+    """Keep only the adjacent keyframes, even for a long or high-resolution shot."""
+    if n_frames < 1:
+        return
+    stride = max(1, relight_stride)
+    left = relighter.render(*az_el_fn(0.))
+    yield left
+    for start in range(0, n_frames - 1, stride):
+        end = min(start + stride, n_frames - 1)
+        right = relighter.render(*az_el_fn(end / (n_frames - 1)))
+        for i in range(start + 1, end):
+            alpha = (i - start) / (end - start)
+            yield (left.astype(np.float32) * (1 - alpha) + right.astype(np.float32) * alpha).astype(np.uint8)
+        yield right
+        left = right
 
 
 def write_studio_lens_hook(
@@ -183,8 +172,7 @@ def write_studio_lens_hook(
     fps: int = 60,
     relight_stride: int = 4,
 ) -> None:
-    """Calm, gallery-grade opening raking-light tease (no extreme zoom or dizzying tilt)."""
-    out_path.parent.mkdir(parents=True, exist_ok=True)
+    """Sweep the light across a detail at the start of the film."""
     n_frames = max(2, int(round(duration_sec * fps)))
 
     def _az_el(u: float) -> tuple[float, float]:
@@ -192,28 +180,19 @@ def write_studio_lens_hook(
         return (light_az - 14.0 + 28.0 * s, light_el - 4.0 + 6.0 * s)
 
     lit_frames = _interpolated_relight_frames(relighter, _az_el, n_frames, relight_stride=relight_stride)
-    cmd = [
-        "ffmpeg", "-y", "-loglevel", "error",
-        "-f", "rawvideo", "-pix_fmt", "rgb24",
-        "-s", f"{vid_w}x{vid_h}", "-r", str(fps), "-i", "-",
-        "-c:v", "libx264", "-preset", "veryfast", "-crf", "16",
-        "-pix_fmt", "yuv420p", "-an", str(out_path),
-    ]
-    proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
-    for i in range(n_frames):
-        u = i / max(1, n_frames - 1)
-        s = u * u * (3.0 - 2.0 * u)
-        frame = studio_lens_frame(
-            lit_frames[i], out_w=vid_w, out_h=vid_h,
-            aim_x=aim_start[0] + (aim_end[0] - aim_start[0]) * s,
-            aim_y=aim_start[1] + (aim_end[1] - aim_start[1]) * s,
-            zoom=1.36 - 0.10 * s, tilt_x=-0.05 + 0.10 * s, tilt_y=0.02,
-            focus_x=focus_xy[0], focus_y=focus_xy[1],
-            blur_strength=0.14, vignette_strength=0.10,
-        )
-        proc.stdin.write(frame.tobytes())
-    proc.stdin.close()
-    proc.wait()
+    with _encoder(out_path, vid_w, vid_h, fps) as pipe:
+        for i, lit in enumerate(lit_frames):
+            u = i / max(1, n_frames - 1)
+            s = u * u * (3.0 - 2.0 * u)
+            frame = studio_lens_frame(
+                lit, out_w=vid_w, out_h=vid_h,
+                aim_x=aim_start[0] + (aim_end[0] - aim_start[0]) * s,
+                aim_y=aim_start[1] + (aim_end[1] - aim_start[1]) * s,
+                zoom=1.36 - 0.10 * s, tilt_x=-0.05 + 0.10 * s, tilt_y=0.02,
+                focus_x=focus_xy[0], focus_y=focus_xy[1],
+                blur_strength=0.14, vignette_strength=0.10,
+            )
+            pipe.write(frame.tobytes())
 
 
 def write_studio_lens_reveal(
@@ -221,7 +200,7 @@ def write_studio_lens_reveal(
     out_path: Path,
     duration_sec: float = 5.2,
     light_az: float = 225.0,
-    light_el: float = 26.0,
+    *,
     aim_start: tuple[float, float] = (0.48, 0.38),
     aim_mid: tuple[float, float] = (0.50, 0.56),
     focus_xy: tuple[float, float] = (0.50, 0.48),
@@ -230,8 +209,7 @@ def write_studio_lens_reveal(
     fps: int = 60,
     relight_stride: int = 4,
 ) -> None:
-    """Calm, gallery-grade 3D raking-light relief reveal pulling back to a serene full-panel hold."""
-    out_path.parent.mkdir(parents=True, exist_ok=True)
+    """Move across the paint and pull back to the whole panel."""
     n_frames = max(2, int(round(duration_sec * fps)))
 
     def _az_el(u: float) -> tuple[float, float]:
@@ -242,45 +220,36 @@ def write_studio_lens_reveal(
         return (float(az), float(el))
 
     lit_frames = _interpolated_relight_frames(relighter, _az_el, n_frames, relight_stride=relight_stride)
-    cmd = [
-        "ffmpeg", "-y", "-loglevel", "error",
-        "-f", "rawvideo", "-pix_fmt", "rgb24",
-        "-s", f"{vid_w}x{vid_h}", "-r", str(fps), "-i", "-",
-        "-c:v", "libx264", "-preset", "veryfast", "-crf", "16",
-        "-pix_fmt", "yuv420p", "-an", str(out_path),
-    ]
-    proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
-    for i in range(n_frames):
-        u = i / max(1, n_frames - 1)
-        if u < 0.42:
-            t = u / 0.42
-            ts = t * t * (3.0 - 2.0 * t)
-            frame = studio_lens_frame(
-                lit_frames[i], out_w=vid_w, out_h=vid_h,
-                aim_x=aim_start[0] + (aim_mid[0] - aim_start[0]) * ts,
-                aim_y=aim_start[1] + (aim_mid[1] - aim_start[1]) * ts,
-                zoom=1.48 - 0.16 * ts, tilt_x=-0.07 + 0.14 * ts, tilt_y=0.02 * (1.0 - ts),
-                focus_x=focus_xy[0], focus_y=focus_xy[1],
-                blur_strength=0.14 * (1.0 - 0.4 * ts), vignette_strength=0.08,
-            )
-        elif u < 0.78:
-            t = (u - 0.42) / 0.36
-            ts = t * t * (3.0 - 2.0 * t)
-            frame = studio_lens_frame(
-                lit_frames[i], out_w=vid_w, out_h=vid_h,
-                aim_x=aim_mid[0] + (0.50 - aim_mid[0]) * ts,
-                aim_y=aim_mid[1] + (0.50 - aim_mid[1]) * ts,
-                zoom=1.32 - 0.32 * ts, tilt_x=0.07 * (1.0 - ts), tilt_y=0.0,
-                focus_x=0.50, focus_y=0.50,
-                blur_strength=0.08 * (1.0 - ts), vignette_strength=0.08 * (1.0 - ts),
-            )
-        else:
-            # Final serene full-panel gallery hold while raking light finishes its gentle gleam
-            frame = studio_lens_frame(
-                lit_frames[i], out_w=vid_w, out_h=vid_h,
-                aim_x=0.50, aim_y=0.50, zoom=1.00, tilt_x=0.0, tilt_y=0.0,
-                focus_x=0.50, focus_y=0.50, blur_strength=0.0, vignette_strength=0.0,
-            )
-        proc.stdin.write(frame.tobytes())
-    proc.stdin.close()
-    proc.wait()
+    with _encoder(out_path, vid_w, vid_h, fps) as pipe:
+        for i, lit in enumerate(lit_frames):
+            u = i / max(1, n_frames - 1)
+            if u < 0.42:
+                t = u / 0.42
+                ts = t * t * (3.0 - 2.0 * t)
+                frame = studio_lens_frame(
+                    lit, out_w=vid_w, out_h=vid_h,
+                    aim_x=aim_start[0] + (aim_mid[0] - aim_start[0]) * ts,
+                    aim_y=aim_start[1] + (aim_mid[1] - aim_start[1]) * ts,
+                    zoom=1.48 - 0.16 * ts, tilt_x=-0.07 + 0.14 * ts, tilt_y=0.02 * (1.0 - ts),
+                    focus_x=focus_xy[0], focus_y=focus_xy[1],
+                    blur_strength=0.14 * (1.0 - 0.4 * ts), vignette_strength=0.08,
+                )
+            elif u < 0.78:
+                t = (u - 0.42) / 0.36
+                ts = t * t * (3.0 - 2.0 * t)
+                frame = studio_lens_frame(
+                    lit, out_w=vid_w, out_h=vid_h,
+                    aim_x=aim_mid[0] + (0.50 - aim_mid[0]) * ts,
+                    aim_y=aim_mid[1] + (0.50 - aim_mid[1]) * ts,
+                    zoom=1.32 - 0.32 * ts, tilt_x=0.07 * (1.0 - ts), tilt_y=0.0,
+                    focus_x=0.50, focus_y=0.50,
+                    blur_strength=0.08 * (1.0 - ts), vignette_strength=0.08 * (1.0 - ts),
+                )
+            else:
+                # Final serene full-panel gallery hold while raking light finishes its gentle gleam
+                frame = studio_lens_frame(
+                    lit, out_w=vid_w, out_h=vid_h,
+                    aim_x=0.50, aim_y=0.50, zoom=1.00, tilt_x=0.0, tilt_y=0.0,
+                    focus_x=0.50, focus_y=0.50, blur_strength=0.0, vignette_strength=0.0,
+                )
+            pipe.write(frame.tobytes())

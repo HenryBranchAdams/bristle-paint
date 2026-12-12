@@ -122,7 +122,7 @@ class PreviewDiscovery(unittest.TestCase):
         kit = self.journal.with_suffix(".json")
         roller = dict(kind="brayer", width=5, capacity=30, rolling=dict(version=1, radius_px=3,
                                                                        sectors=8, compliance_um=100))
-        tools = {name: dict(kind=kind, width=8, depth=7, capacity=30)
+        tools: dict[str, dict] = {name: dict(kind=kind, width=8, depth=7, capacity=30)
                  for name, kind in (("linen", "pad"), ("blade", "knife"), ("foam", "sponge"))}
         tools["wheel"] = roller
         kit.write_text(json.dumps(dict(canvas=dict(width=48, height=35), brushes={"sash": 8},
@@ -144,8 +144,9 @@ class PreviewDiscovery(unittest.TestCase):
                     tip_fraction=.7, coat_fraction=.1, range=[.2, .9], feather=.1)
         wipe = dict(op="wipe", tool="linen", fraction=.5)
         roll_load = dict(op="load", tool="wheel", color="#ad6343", amount=.7, sectors=[7, 8])
+        light = dict(azimuth_deg=-360, elevation_deg=90, ambient=1)
         single = dict(base, actions=[load, wipe, roll_load, mark], overlay=True, crop=[0, 0, 20, 20],
-                      light=dict(azimuth_deg=-360, elevation_deg=90, ambient=1), guard_crop=[47, 34, 1, 1],
+                      light=light, guard_crop=[47, 34, 1, 1],
                       if_revision=0, if_revision_id=ready["revision_id"])
         variants = [dict(label=label, actions=[mark]) for label in ["one", "two", "three", "four"]]
         valid = [single, dict(base, variants=variants), dict(base, actions=[mark], crop=None, guard_crop=None,
@@ -159,7 +160,7 @@ class PreviewDiscovery(unittest.TestCase):
                    dict(base, actions=[dict(roll_load, sectors=[7, 9]), mark]),
                    dict(base, actions=[dict(wipe, range=[0, 1]), mark]), dict(base, actions=[dict(mark, id="direct")]),
                    dict(base, actions=[dict(mark, points=[[0, 4, 12, 1, 70]])]),
-                   dict(single, light=dict(single["light"], ambient=1.01)), dict(single, crop=[48, 0, 1, 1]),
+                   dict(single, light=dict(light, ambient=1.01)), dict(single, crop=[48, 0, 1, 1]),
                    dict(single, guard_crop=[0, 0, 1, 0]), dict(single, overlay=1), dict(single, if_revision=-1)]
         for cases, accepted in ((valid, True), (invalid, False)):
             _, *replies = serve(self.journal, *cases)

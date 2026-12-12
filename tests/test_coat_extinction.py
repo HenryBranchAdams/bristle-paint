@@ -18,6 +18,31 @@ from test_relief_replay import cli
 
 
 class CoatExtinction(unittest.TestCase):
+    def test_new_panels_use_uniform_hiding_and_reopening_preserves_the_saved_coat(self):
+        setup = {"canvas": {"width": 80, "height": 48, "paper": "#162b25"}}
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp) / "panel.sqlite"
+
+            def open_panel(*args):
+                cli("serve", path, *args, commands='{"op":"quit"}\n')
+                with closing(paint.connect(path, read_only=True)) as db:
+                    return paint.export_study(db, None)
+
+            fresh = open_panel("--setup", json.dumps(setup))
+            self.assertEqual(fresh["coat_extinction"], "uniform-rgb-v1")
+            self.assertEqual(open_panel("--setup", json.dumps(setup)), fresh)
+
+            # Replay a study written before the new default, even when its
+            # original creation command is repeated.
+            old = path.with_suffix(".json")
+            del fresh["coat_extinction"]
+            old.write_text(encode(fresh))
+            path = Path(tmp) / "previous.sqlite"
+            self.assertEqual(open_panel("--study", old), fresh)
+            self.assertEqual(open_panel("--setup", json.dumps(setup)), fresh)
+            explicit = json.dumps(dict(setup, coat_extinction="uniform-rgb-v1"))
+            self.assertNotEqual(cli("serve", path, "--setup", explicit, check=False, commands="").returncode, 0)
+
     def test_uniform_hiding_keeps_the_blue_edge_between_its_endpoints(self):
         study = legacy_study()
         actions = study["actions"][:2]
@@ -134,8 +159,9 @@ class CoatExtinction(unittest.TestCase):
                 db.execute("UPDATE meta SET engine=?", ("0" * 64,))
             rejected = cli("capabilities", altered, check=False)
             self.assertEqual(rejected.returncode, 1)
-            self.assertIn("session belongs to another kernel build; export the gesture document to rerender",
-                          rejected.stderr)
+            self.assertIn("session belongs to another kernel build", rejected.stderr)
+            self.assertIn("0" * 64, rejected.stderr)
+            self.assertIn("the image may change", rejected.stderr)
 
     def test_unknown_response_is_rejected(self):
         with self.assertRaisesRegex(ValueError, "coat_extinction"):

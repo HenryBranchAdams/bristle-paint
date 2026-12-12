@@ -1,5 +1,6 @@
 """Checkpoint expensive interactive paint sessions on quit and EOF."""
-from contextlib import closing
+from contextlib import closing, redirect_stderr, redirect_stdout
+from io import StringIO
 import json
 from pathlib import Path
 import shutil
@@ -55,6 +56,23 @@ class AutomaticCheckpoint(unittest.TestCase):
         self.assertEqual(closed, {"ok": True, "closed": True})
         self.assertEqual(self.cache.stat().st_ino, before.st_ino)
         self.assertEqual(self.cache.stat().st_mtime_ns, before.st_mtime_ns)
+
+    def test_terminal_render_reports_only_the_requested_edits(self):
+        paint.new_session(self.journal, dict(json.loads(self.study.read_bytes()), actions=[LOAD, STROKE, LOAD]))
+        output = self.directory / "still.png"
+        command = ["paint.py", "render", str(self.journal), str(output), "--at", "2"]
+        for terminal in (False, True):
+            progress, receipt = StringIO(), StringIO()
+            with (patch.object(sys, "argv", command), patch.object(progress, "isatty", return_value=terminal),
+                  redirect_stderr(progress), redirect_stdout(receipt)):
+                paint.main()
+            self.assertEqual(json.loads(receipt.getvalue())["revision"], 2)
+            if terminal:
+                self.assertIn("0/2", progress.getvalue())
+                self.assertEqual(progress.getvalue().count("\n"), 1)
+                self.assertTrue(progress.getvalue().rstrip().endswith("2/2"))
+            else:
+                self.assertEqual(progress.getvalue(), "")
 
     def test_restore_tracer_reporting_and_continue_from_checkpoint(self):
         for tracer in (0, 1):

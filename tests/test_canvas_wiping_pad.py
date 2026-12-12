@@ -21,7 +21,7 @@ class CanvasWipingPad(unittest.TestCase):
         doc, marks = panel()
         doc["tools"][PAD]["pickup_allocation"] = "proportional"
         crops = tuple(WINDOWS.values())
-        observations = {}
+        observations: dict[str, dict] = {}
         names = {revision: name for name, revision in marks.items()}
 
         with session_engine(doc) as engine:
@@ -180,6 +180,7 @@ class CanvasWipingPad(unittest.TestCase):
                 self.assertGreater(load["load"], 0)
             with closing(Session(prefix, checkpoint_budget=budget)) as restored:
                 restored.sync()
+                assert restored.checkpoint_status is not None
                 self.assertEqual(restored.checkpoint_status["status"], "restored")
                 self.assertEqual(restored.engine.wet_tool_inventory(PAD), load)
                 for action in doc["actions"][marks["loaded"]:]:

@@ -3,6 +3,7 @@ from bisect import bisect_right
 import json
 from math import remainder
 from pathlib import Path
+from contextlib import closing
 import sqlite3
 import sys
 from tempfile import TemporaryDirectory
@@ -76,7 +77,8 @@ class FollowingPath(unittest.TestCase):
                      options=("--setup", setup, "--checkpoint-mib", "0"))
             for journal in (direct, trial):
                 cli("fork", source, 1, journal)
-            path = dict(smooth=[[12, 38], [32, 14], [53, 12], [82, 35]], duration_ms=300,
+            smooth = [[12, 38], [32, 14], [53, 12], [82, 35]]
+            path = dict(smooth=smooth, duration_ms=300,
                         pressure=[[0, .2], [.2, .6], [.7, .6], [1, 0]],
                         timing=[[0, 0], [.25, .4], [.7, .8], [1, 1]])
             stroke = dict(op="stroke", path=path)
@@ -99,7 +101,7 @@ class FollowingPath(unittest.TestCase):
             cli("export", trial, exported)
             action = json.loads(exported.read_bytes())["actions"][-1]
             self.assertEqual(action.keys(), {"op", "points"})
-            self.assertGreater(len(action["points"]), len(path["smooth"]))
+            self.assertGreater(len(action["points"]), len(smooth))
 
     def test_pressure_sampling_preserves_following_motion(self):
         pressure = [(0, .2), (.2, .6), (.7, .6), (1, 0)]
@@ -133,12 +135,12 @@ class FollowingPath(unittest.TestCase):
                      options=("--setup", setup, "--checkpoint-mib", "0"))
             for journal in (direct, trial):
                 cli("fork", source, 1, journal)
-            path = dict(polyline=[[12, 18], [40, 18], [52, 34], [80, 34]], duration_ms=300,
-                        pressure=[[0, .2], [.2, .6], [.7, .6], [1, 0]])
+            pressure = [[0, .2], [.2, .6], [.7, .6], [1, 0]]
+            path = dict(polyline=[[12, 18], [40, 18], [52, 34], [80, 34]], duration_ms=300, pressure=pressure)
             stroke = dict(op="stroke", path=path)
             _, saved, measured, inventory = exchange(direct, dict(stroke, id="edge"),
                                                     dict(op="measure"), dict(op="inventory"))
-            extra = dict(stroke, path=dict(path, pressure=[*path["pressure"][:2], [.4, .6], *path["pressure"][2:]]))
+            extra = dict(stroke, path=dict(path, pressure=[*pressure[:2], [.4, .6], *pressure[2:]]))
             _, preview = exchange(trial, dict(op="preview-stroke", actions=[extra]))
             _, kept, view, trial_measure, trial_inventory = exchange(
                 trial, preview["keep"], dict(op="observe"), dict(op="measure"), dict(op="inventory"))
@@ -174,7 +176,7 @@ class FollowingPath(unittest.TestCase):
                 dict(op="stroke", id="edge", points=old_points), dict(op="inventory"),
                 options=("--setup", setup, "--checkpoint-mib", "0"))
             cli("fork", journal, 2, cold)
-            with sqlite3.connect(cold) as db:
+            with closing(sqlite3.connect(cold)) as db, db:
                 before = db.execute("SELECT * FROM events ORDER BY rev").fetchall()
             _, view, repeated, conflict, current_charge = exchange(cold, dict(op="observe"),
                 dict(op="stroke", id="edge", path=path, preview=False),
@@ -186,7 +188,7 @@ class FollowingPath(unittest.TestCase):
             self.assertFalse(conflict["ok"])
             self.assertIn("different action", conflict["error"])
             self.assertEqual(charge, current_charge)
-            with sqlite3.connect(cold) as db:
+            with closing(sqlite3.connect(cold)) as db, db:
                 self.assertEqual(db.execute("SELECT * FROM events ORDER BY rev").fetchall(), before)
 
 

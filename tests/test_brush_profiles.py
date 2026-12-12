@@ -104,6 +104,7 @@ class BrushProfiles(unittest.TestCase):
                     session.checkpoint()
                 with closing(Session(journal, checkpoint_budget=32 * 1024**2)) as session:
                     session.sync()
+                    assert session.checkpoint_status is not None
                     self.assertEqual(session.checkpoint_status["status"], "restored")
                     self.assertEqual(session.config["brush_profiles"], {"flat": profile})
                     self.assertEqual(expected, (session.engine.pixels(albedo=True)[2],

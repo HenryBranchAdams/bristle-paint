@@ -142,7 +142,7 @@ def capture(document, history, destination, crop, interval, *, current=None, cod
         halo = height_halo(rect, *canvas)
         view = [rect[0] - halo[0], rect[1] - halo[1], *rect[2:]]
         after = history["start_revision"]
-        actions = document["actions"] if current is None else []
+        actions = document.get("actions", []) if current is None else []
         timed = [(action, action_duration(action)) for action in actions[after:]]
 
         def record(writer):
@@ -314,9 +314,9 @@ def add_cli(sub):
     command = sub.add_parser("relief-replay", help="capture native paint fields and render them in FFrames")
     operations = command.add_subparsers(dest="relief_op", required=True)
     record = operations.add_parser("capture", help="capture a replayable study or journal at native resolution")
-    record.add_argument("source", type=Path, help="study JSON, gzipped study JSON, or SQLite journal with --journal")
+    record.add_argument("source", type=Path, help="study JSON, gzipped study JSON, or SQLite journal")
     record.add_argument("output", type=Path, help="new directory for the paired native fields")
-    record.add_argument("--journal", action="store_true")
+    record.add_argument("--journal", action="store_true", help="require a SQLite journal")
     record.add_argument("--after", type=int, default=0, help="open on the state after this revision")
     record.add_argument("--at", type=int, help="capture through this revision")
     record.add_argument("--crop", type=int, nargs=4, metavar=("X", "Y", "W", "H"), help="capture this native rectangle")
@@ -368,9 +368,6 @@ def add_cli(sub):
 
 
 def renderer_command(cpu, finish, *, zstd_archive=False):
-    wrapper = shutil.which("fframes-cargo")
-    if wrapper:
-        return [wrapper, "run", "--locked", "--release", "--"]
     installed = shutil.which("bristle-relief")
     if installed:
         probe = subprocess.run([installed, "--protocol-version"], input="", capture_output=True, text=True)
@@ -383,10 +380,10 @@ def renderer_command(cpu, finish, *, zstd_archive=False):
             if (features.returncode == 0 and (finish == "profile" or feature in advertised)
                     and (not zstd_archive or "zstd-shuffle-v1" in advertised)):
                 return [installed]
-    cargo = shutil.which("cargo")
+    cargo = shutil.which("fframes-cargo") or shutil.which("cargo")
     if cargo:
         features = ["--no-default-features"] if cpu else []
-        return [cargo, "run", "--locked", "--release", *features, "--"]
+        return [cargo, "run", "--locked", "--release", "--bin", "bristle-relief", *features, "--"]
     reason = "Rebuild the installed bristle-relief" if installed else "Install bristle-relief or the FFrames build tools"
     raise RuntimeError(f"{reason}. With Cargo, run cargo install --path integrations/fframes --locked")
 

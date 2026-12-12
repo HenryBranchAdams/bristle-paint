@@ -2,13 +2,11 @@
 from array import array
 import hashlib
 import math
-import os
 from pathlib import Path
 import sys
-import tempfile
 import zipfile
 
-from engine import ENGINE_ID, NATIVE_ID, Engine, config_of, encode, number, png
+from engine import atomic_output, ENGINE_ID, NATIVE_ID, Engine, config_of, encode, number, png
 from measurement import entry, write_plane
 from finite_film import FILM_ID
 
@@ -119,9 +117,10 @@ def write(path, observations, revision_id, dark, light):
         meta["photometry"] = "Linear diffuse luminance of the film before RGB8 preview quantization"
     if observations["diffuse"]:
         meta["illumination"] = "Uniform diffuse fill for backing measurements"
-    for source in (config.get("charge_calibration", {}), config["canvas"].get("ground_map", {})):
-        if "paint_unit_um" in source:
-            meta["paint_unit_um"] = source["paint_unit_um"]
+    unit = config["canvas"].get("ground_map", {}).get("paint_unit_um",
+            config.get("charge_calibration", {}).get("paint_unit_um"))
+    if unit is not None:
+        meta["paint_unit_um"] = unit
     details = {}
     if palette is not None:
         amount = observations["amount"]
@@ -132,27 +131,21 @@ def write(path, observations, revision_id, dark, light):
                       defined_ratios=valid, fraction_below_ratio_098=below/valid if valid else None,
                       mean_backing_difference=(math.fsum(v for v in remaining if math.isfinite(v)) /
                                                defined_differences if defined_differences else None))
-        if "paint_unit_um" in meta:
-            window["mean_thickness_um"] = math.fsum(amount)*meta["paint_unit_um"]/len(amount)
+        if unit is not None:
+            window["mean_thickness_um"] = math.fsum(amount)*unit/len(amount)
         details["window"] = meta["window"] = window
     path = Path(path)
-    path.parent.mkdir(parents=True, exist_ok=True)
-    fd, tmp = tempfile.mkstemp(prefix="." + path.name + ".", dir=path.parent)
-    try:
-        with os.fdopen(fd, "wb") as dest, zipfile.ZipFile(dest, "w") as pack:
-            pack.writestr(entry("metadata.json"), (encode(meta) + "\n").encode())
-            if palette is not None:
-                pack.writestr(entry("film-palette.json"), palette)
-            for arm, data in arms.items():
-                for kind in ("coated", "bare"):
-                    pack.writestr(entry(f"{arm}-{kind}.png"), png((width, height, data[kind])))
-            for name, values in (("amount", observations["amount"]), ("tracer", observations["donor"]),
-                                 ("contrast_ratio", ratio), ("backing_difference", remaining)):
-                if sys.byteorder != "little":
-                    values = values[:]
-                    values.byteswap()
-                write_plane(pack, name, "<f4", width, height, values)
-        os.replace(tmp, path)
-    finally:
-        Path(tmp).unlink(missing_ok=True)
+    with atomic_output(path) as dest, zipfile.ZipFile(dest, "w") as pack:
+        pack.writestr(entry("metadata.json"), (encode(meta) + "\n").encode())
+        if palette is not None:
+            pack.writestr(entry("film-palette.json"), palette)
+        for arm, data in arms.items():
+            for kind in ("coated", "bare"):
+                pack.writestr(entry(f"{arm}-{kind}.png"), png((width, height, data[kind])))
+        for name, values in (("amount", observations["amount"]), ("tracer", observations["donor"]),
+                             ("contrast_ratio", ratio), ("backing_difference", remaining)):
+            if sys.byteorder != "little":
+                values = values[:]
+                values.byteswap()
+            write_plane(pack, name, "<f4", width, height, values)
     return dict(measurement=str(path.resolve()), revision=meta["revision"], revision_id=revision_id, **details)

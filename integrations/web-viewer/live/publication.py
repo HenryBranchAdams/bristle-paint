@@ -107,7 +107,7 @@ class Server(ThreadingMixIn, HTTPServer):
         self.client_lock = Lock()
         super().__init__(("127.0.0.1", port), Handler)
 
-    def process_request(self, request, address):
+    def process_request(self, request, client_address):
         with self.client_lock:
             if len(self.clients) >= self.client_limit:
                 self.shutdown_request(request)
@@ -115,22 +115,22 @@ class Server(ThreadingMixIn, HTTPServer):
             self.clients.add(request)
         request.settimeout(2)
         try:
-            super().process_request(request, address)
+            super().process_request(request, client_address)
         except BaseException:
             with self.client_lock:
                 self.clients.remove(request)
             raise
 
-    def process_request_thread(self, request, address):
+    def process_request_thread(self, request, client_address):
         try:
-            super().process_request_thread(request, address)
+            super().process_request_thread(request, client_address)
         finally:
             with self.client_lock:
                 self.clients.remove(request)
 
-    def handle_error(self, request, address):
+    def handle_error(self, request, client_address):
         if not isinstance(sys.exc_info()[1], (BrokenPipeError, ConnectionResetError, TimeoutError)):
-            super().handle_error(request, address)
+            super().handle_error(request, client_address)
 
     def server_close(self):
         with self.client_lock:
@@ -143,10 +143,11 @@ class Server(ThreadingMixIn, HTTPServer):
 
 
 class Handler(BaseHTTPRequestHandler):
-    def log_message(self, *args):
+    def log_message(self, format, *args):
         pass
 
     def do_GET(self):
+        assert isinstance(self.server, Server)
         if self.headers.get("Host") != f"127.0.0.1:{self.server.server_port}":
             self.send_error(403)
             return
@@ -270,7 +271,7 @@ class LiveSurface:
         if current_thread() is not self.owner_thread:
             raise RuntimeError("Only the live session owner can capture its native surface.")
         layout, stamp = self.owner_layout, self.owner_stamp
-        exhausted = stamp is None or stamp.sequence == MAX_INT
+        exhausted = stamp is None or layout is None or stamp.sequence == MAX_INT
         epoch = uuid4().hex if exhausted else layout.epoch
         engine = session.engine
         layout_now, stamp_now = describe(engine, painting=session.identity, epoch=epoch,
@@ -365,6 +366,7 @@ class LiveSurface:
                 self.condition.wait_for(lambda: self.closed or self.pending is not None)
                 if self.closed:
                     return
+                assert self.pending is not None
                 (target, extract_ms), self.pending = self.pending, None
             try:
                 self.record("extract", revision=target.stamp.revision, ms=extract_ms,

@@ -187,6 +187,7 @@ class PorousSponge(unittest.TestCase):
                 session.checkpoint()
             with closing(Session(journal, checkpoint_budget=256*1024**2)) as session:
                 session.sync()
+                assert session.checkpoint_status is not None
                 self.assertEqual(session.checkpoint_status["status"], "restored")
                 self.assertEqual(session.engine.wet_tool_inventory(SPONGE), inventory)
 

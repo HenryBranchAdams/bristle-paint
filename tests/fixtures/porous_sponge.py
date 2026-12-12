@@ -32,7 +32,7 @@ def panel():
                   pitch_mm=[.05, .05], mm_per_unit=.1, datum_um=0., full_indent_um=500,
                   paint_unit_um=40, height_um_f32le=base64.b64encode(
                       struct.pack(f"<{len(heights)}f", *heights)).decode())
-    doc = dict(format="bristle-paint/2",
+    doc: dict[str, object] = dict(format="bristle-paint/2",
                canvas=dict(width=width, height=height, paper="#efeadc", support="primed_canvas",
                            pixels_per_unit=2, ground_map=ground),
                brushes=dict(flat=32), open_seconds=12, tools={

@@ -39,7 +39,7 @@ def observe_actions(brush, timed, after, interval, capture):
     for revision, (action, span) in enumerate(timed, after + 1):
         operation = action["op"]
 
-        def observe(ms):
+        def observe(ms, operation=operation, revision=revision, elapsed=elapsed, span=span):
             if ms == 0 and operation == "stroke":
                 capture(revision, elapsed, ms, "stroke-start", changed_only=True)
             elif 0 < ms < span - 1e-8:
@@ -57,7 +57,7 @@ def write_replay(document, output, crop, interval, light, after, history):
     if output.exists():
         raise FileExistsError(f"destination already exists: {output}")
     number(interval, "capture interval in ms", .1, 3600000)
-    actions = document["actions"]
+    actions = document.get("actions", [])
     canvas = document["canvas"]
     if "ground_map" not in canvas:
         raise ValueError("texture replay needs a mapped support with physical height and pitch")
@@ -71,7 +71,7 @@ def write_replay(document, output, crop, interval, light, after, history):
             # Version 1 texture archives have always included a directional inspection.
             lamp = dict(azimuth_deg=180, elevation_deg=25, ambient=.4)
         shadow = lamp.get("cast_shadow")
-        casts_shadow = shadow and shadow["direct_fraction"] > 0 and shadow["elevation_low_deg"] < 90
+        casts_shadow = isinstance(shadow, dict) and shadow["direct_fraction"] > 0 and shadow["elevation_low_deg"] < 90
         rect = brush.rectangle(crop)
         if rect[2] * rect[3] > MAX_CROP_SITES:
             raise ValueError(f"choose a crop with at most {MAX_CROP_SITES} sites")
