@@ -3,6 +3,7 @@
 Promotes core painterly choreography out of ad-hoc work scripts into engine/:
 - tapered_stroke_poses: pressure-ramped entry/exit lift-off + ferrule twist (eliminates blunt pill caps)
 - organic_backdrop_pass: Plastic-constant R2 criss-cross wrist-arc washes (bans horizontal scanlines)
+- atmospheric_crossgrain_pass: mask-safe wet cross-grain and mop knitting for ribbed skies
 - mop_scumble_pass: ultra-low-load soft dry-brush blending for velvety skin & seamless skies
 - normalized_region_pass: per-region normalized-error painting so low-contrast forms never starve
 - adaptive_residual_pass: multi-round perceptual-error + coverage-deficit gap-healing painter
@@ -660,6 +661,102 @@ def mop_scumble_pass(
         weight_map=weight_map, min_weight=min_weight, rng_seed=rng_seed,
         telemetry=telemetry, on_stroke=on_stroke,
     )
+
+
+def atmospheric_crossgrain_pass(
+    eng,
+    ref_rgb: np.ndarray,
+    weight_map: np.ndarray,
+    n_strokes: int = 72,
+    base_width_px: float = 42.0,
+    length_range: tuple[float, float] = (85.0, 190.0),
+    cross_angle_deg: tuple[float, float] = (10.0, 32.0),
+    depth_um: float = 24.0,
+    opacity: float = 0.16,
+    mop_strength: float = 0.23,
+    rng_seed: int = 91,
+    telemetry: ActTelemetryRecorder | None = None,
+    on_stroke=None,
+) -> int:
+    """Break parallel wash ribs with mask-safe, multi-scale wet cross-grain.
+
+    Colors come from a softly blurred target so the pass changes mark direction
+    without repainting the atmosphere as a new value design. Alternating
+    oblique wrist arcs interrupt a single dominant grain, then a restrained
+    badger-mop pass knits each wet crossing into the underlying film. Stroke
+    centers follow the R2 sequence and all brush and mop footprints remain
+    inside ``weight_map``.
+    """
+    ref = np.asarray(ref_rgb, dtype=np.float32)
+    mask = np.asarray(weight_map, dtype=np.float32) > 0.25
+    if ref.ndim != 3 or ref.shape[2] != 3 or mask.shape != ref.shape[:2]:
+        raise ValueError("reference and weight_map dimensions must match")
+    if n_strokes < 1 or base_width_px <= 0.0 or depth_um <= 0.0:
+        raise ValueError("stroke count, width and depth must be positive")
+    if len(length_range) != 2 or length_range[0] <= 0.0 or length_range[1] < length_range[0]:
+        raise ValueError("length_range must be ordered and positive")
+    if len(cross_angle_deg) != 2 or cross_angle_deg[0] < 0.0 or cross_angle_deg[1] < cross_angle_deg[0]:
+        raise ValueError("cross_angle_deg must be ordered and non-negative")
+    if not 0.0 <= opacity <= 1.0 or not 0.0 <= mop_strength <= 1.0:
+        raise ValueError("opacity and mop_strength must be between zero and one")
+
+    h, w = mask.shape
+    clearance = distance_transform_edt(mask)
+    sigma = max(1.0, base_width_px * 0.22)
+    ref_soft = np.stack([gaussian_filter(ref[..., channel], sigma=sigma) for channel in range(3)], axis=-1)
+    _, tx, ty = compute_edge_and_tangents(ref_soft, sigma_grad=2.0, sigma_tensor=5.0)
+    rng = np.random.default_rng(rng_seed)
+    placed = 0
+    attempts = 0
+    while placed < n_strokes and attempts < n_strokes * 12:
+        attempts += 1
+        u = (0.5 + attempts * _R2_A1) % 1.0
+        v = (0.5 + attempts * _R2_A2) % 1.0
+        cx, cy = u * (w - 1), v * (h - 1)
+        ix, iy = int(round(cx)), int(round(cy))
+        width = base_width_px * float(rng.uniform(0.48, 1.18))
+        mop_radius = width * float(rng.uniform(0.28, 0.40))
+        # Native broad wash bounds include the half-width plus a 0.14-width
+        # oval endcap. Keep a little extra room for raster rounding.
+        footprint = max(width * 0.70, mop_radius) + 2.0
+        if clearance[iy, ix] < footprint:
+            continue
+
+        flow_angle = math.atan2(float(ty[iy, ix]), float(tx[iy, ix]))
+        sign = -1.0 if placed % 2 else 1.0
+        angle = flow_angle + sign * math.radians(float(rng.uniform(*cross_angle_deg)))
+        length = float(rng.uniform(*length_range)) * (0.78 + 0.34 * width / base_width_px)
+        bend = sign * float(rng.uniform(0.08, 0.24)) * length
+        points = _wrist_arc_xy(cx, cy, length, angle, bend, w, h, n_pts=9)
+        px = np.clip(np.rint([point[0] for point in points]).astype(int), 0, w - 1)
+        py = np.clip(np.rint([point[1] for point in points]).astype(int), 0, h - 1)
+        if np.any(clearance[py, px] < footprint):
+            continue
+
+        sample = ref_soft[py, px].mean(axis=0)
+        color = _rgb_to_hex(sample)
+        touched = eng.broad_wash_stroke(
+            points, color,
+            width_px=width,
+            depth_um=depth_um * float(rng.uniform(0.86, 1.14)),
+            opacity=opacity * float(rng.uniform(0.78, 1.12)),
+            bristle_rib_strength=0.04,
+            seed=rng_seed * 1009 + placed,
+        )
+        if touched <= 0:
+            continue
+        eng.soft_mop_stroke(
+            points,
+            radius_px=mop_radius,
+            strength=mop_strength * float(rng.uniform(0.82, 1.18)),
+            ridge_leveling=0.06,
+        )
+        placed += 1
+        if telemetry:
+            telemetry.record_stroke(cx, cy, brush_width_px=width)
+        if on_stroke:
+            on_stroke(placed)
+    return placed
 
 
 def lost_and_found_glaze_pass(
