@@ -76,6 +76,55 @@ def _small_doc(w=128, h=128):
 
 
 class RepoUpgradesTest(unittest.TestCase):
+    def test_traced_ribbon_follows_both_bends_at_coarse_stride(self):
+        from planner import _trace_ribbon
+        from scipy.ndimage import distance_transform_edt
+
+        y, x = np.mgrid[:192, :400]
+        axis_y = 96 + 49 * np.sin((x - 35) * np.pi / 165)
+        mask = (x >= 35) & (x <= 365) & (abs(y - axis_y) < 35)
+        arc, points, normals = _trace_ribbon(mask, distance_transform_edt(mask), 6.)
+        self.assertGreater(arc[-1], 350)
+        self.assertLess(points[:, 1].min(), 57)
+        self.assertGreater(points[:, 1].max(), 135)
+        np.testing.assert_allclose(np.linalg.norm(normals, axis=1), 1.)
+        np.testing.assert_allclose(np.linalg.norm(np.diff(points, axis=0), axis=1), 6., atol=.3)
+
+    def test_traced_ribbon_rounds_a_wet_hairpin(self):
+        w, h = 224, 180
+        y, x = np.mgrid[:h, :w]
+        # Open left, with two arms occupying the same PCA bins.
+        d = np.abs(np.hypot(np.maximum(x - 144, 0), y - 90) - 48)
+        d = np.where(x < 32, np.hypot(x - 32, d), d)
+        mask = d < 20
+        ref = np.full((h, w, 3), [240, 220, 165], dtype=np.float32)
+
+        def render(trace):
+            with Engine(_small_doc(w, h)) as eng:
+                eng.broad_wash_stroke([(0, 90), (224, 90)], "#193349", width_px=220)
+                before = np.frombuffer(eng.pixels(albedo=True)[2], np.uint8).reshape(h, w, 3).copy()
+                calls = []
+                count = connected_ribbon_fill_pass(
+                    eng, ref, "chisel_8", mask, brush_width_px=8, step_px=2,
+                    min_elongation=1.15, min_len_px=24, edge_clearance=.50,
+                    trace_curve=trace, lane_spacing=.35, on_stroke=calls.append,
+                )
+                self.assertEqual(calls, list(range(1, count + 1)))
+                rgb = np.frombuffer(eng.pixels(albedo=True)[2], np.uint8).reshape(h, w, 3).copy()
+                if trace:
+                    np.testing.assert_array_equal(rgb[~mask], before[~mask])
+                return rgb
+
+        baseline, traced = render(False), render(True)
+        core = d < 3
+        self.assertGreater(np.mean(traced[core, 0] > 155), .90)
+        self.assertLess(np.mean(abs(traced[core] - ref[core])),
+                        .60 * np.mean(abs(baseline[core] - ref[core])))
+        np.testing.assert_array_equal(render(True), traced)
+        self.assertEqual(connected_ribbon_fill_pass(
+            None, ref, "chisel_8", (x-90)**2 + (y-90)**2 < 40**2,
+            trace_curve=True), 0)
+
     def test_connected_ribbons_remove_ladder_marks_without_rmse_tradeoff(self):
         """Iter 88: mask-safe wet fusion knits lanes without losing the Iter 87 gain."""
         from scipy.ndimage import sobel

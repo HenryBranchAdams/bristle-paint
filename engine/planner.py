@@ -978,6 +978,58 @@ def normalized_region_pass(
     return placed
 
 
+def _trace_ribbon(component, clearance, step):
+    """Trace one open, unbranched form using a clearance-weighted grid path."""
+    from scipy.sparse import csr_matrix
+    from scipy.sparse.csgraph import dijkstra
+
+    # Keep the graph small at delivery resolution. Anchor the sampling grid
+    # at the bounding box, independent of the position on the panel.
+    ys, xs = np.where(component)
+    stride = max(1, int(step / 2))
+    grid = np.s_[ys.min():ys.max()+1:stride, xs.min():xs.max()+1:stride]
+    y, x = np.where(component[grid])
+    if len(x) < 3:
+        return None
+    ids = np.full(component[grid].shape, -1, dtype=int)
+    ids[y, x] = np.arange(len(x))
+    xy = np.column_stack((x, y)) * stride + [xs.min(), ys.min()]
+    radius = clearance[xy[:, 1], xy[:, 0]]
+    edges = []
+    for dy, dx in ((0, 1), (1, 0), (1, 1), (1, -1)):
+        a = ids[:len(ids)-dy, max(0, -dx):ids.shape[1]-max(0, dx)]
+        b = ids[dy:, max(0, dx):ids.shape[1]-max(0, -dx)]
+        valid = (a >= 0) & (b >= 0)
+        edges.append((a[valid], b[valid]))
+    i, j = (np.concatenate(parts) for parts in zip(*edges))
+    length = np.linalg.norm(xy[i] - xy[j], axis=1)
+    graph = csr_matrix((length, (i, j)), shape=(len(x), len(x)))
+
+    # Two sweeps locate the tips. Use the penalty only for the final path,
+    # otherwise a short route to a thin edge can outrank the other tip.
+    tip = int(radius.argmax())
+    for _ in range(2):
+        dist = dijkstra(graph, directed=False, indices=tip)
+        if not np.isfinite(dist).all():
+            return None
+        start, tip = tip, int(dist.argmax())
+    cost = length / np.maximum(1., np.minimum(radius[i], radius[j]))**2
+    weighted = csr_matrix((cost, (i, j)), shape=graph.shape)
+    _, prev = dijkstra(weighted, directed=False, indices=start, return_predecessors=True)
+    route = [tip]
+    while route[-1] != start:
+        route.append(prev[route[-1]])
+    points = gaussian_filter1d(xy[route].astype(float), 1.5 * step / stride, axis=0, mode="nearest")
+    arc = np.r_[0., np.cumsum(np.linalg.norm(np.diff(points, axis=0), axis=1))]
+    samples = np.arange(0., arc[-1], step)
+    if len(samples) < 3:
+        return None
+    center = np.column_stack([np.interp(samples, arc, c) for c in points.T])
+    dx, dy = np.gradient(center, axis=0).T
+    normals = np.column_stack((-dy, dx)) / np.maximum(np.hypot(dx, dy)[:, None], 1e-8)
+    return samples, center, normals
+
+
 def connected_ribbon_fill_pass(
     eng,
     ref_rgb: np.ndarray,
@@ -1001,8 +1053,10 @@ def connected_ribbon_fill_pass(
     fusion_scumble_depth_um: float = 12.0,
     telemetry: ActTelemetryRecorder | None = None,
     on_stroke=None,
+    *,
+    trace_curve: bool = False,
 ) -> int:
-    """Fill elongated masks with a few connected, mask-safe longitudinal ribbons.
+    """Fill elongated masks with connected longitudinal ribbons.
 
     Grid-seeded residual painters can turn a narrow blade, billet, rope, or limb
     into a ladder of short transverse corrections.  This pass estimates a
@@ -1011,11 +1065,14 @@ def connected_ribbon_fill_pass(
     overlapping pigment-aware films and optically knits them with a badger mop
     along the component centerline, so adjacent lanes read as one
     painted mass rather than a mechanical comb. Every loaded stroke and fusion
-    path keeps a distance-transform clearance from the mask edge; native
-    regression coverage verifies that the physical footprint stays on the form.
+    path keeps a distance-transform clearance from the mask edge. This limits
+    placement, but displaced wet paint can travel beyond the bristle tips.
 
-    Compact or nearly isotropic components are intentionally ignored; their
-    topology is better served by the general region and planar passes.
+    Set trace_curve for open hooks or S bends. This uses arc length relative
+    to diameter for elongation and offsets each lane along local normals.
+    Use a smaller brush on narrow forms (allow roughly four brush widths
+    across the mask for multiple lanes). Closed loops and branching forms
+    need separate masks. By default use PCA.
     """
     ref = np.asarray(ref_rgb, dtype=np.float32)
     mask = np.asarray(weight_map, dtype=np.float32) > 0.25
@@ -1045,42 +1102,51 @@ def connected_ribbon_fill_pass(
         ys, xs = np.where(labels == component_id)
         if len(xs) < min_area:
             continue
-        xy = np.column_stack((xs, ys)).astype(np.float64)
-        center = xy.mean(axis=0)
-        centered = xy - center
-        covariance = centered.T @ centered / max(1, len(xy) - 1)
-        eigenvalues, eigenvectors = np.linalg.eigh(covariance)
-        order = np.argsort(eigenvalues)[::-1]
-        major = float(eigenvalues[order[0]])
-        minor = max(1e-6, float(eigenvalues[order[1]]))
-        if major / minor < float(min_elongation) ** 2:
-            continue
-        axis = eigenvectors[:, order[0]].astype(np.float64)
-        if axis[0] < 0.0 or (abs(axis[0]) < 1e-8 and axis[1] < 0.0):
-            axis = -axis
-        normal = np.array([-axis[1], axis[0]], dtype=np.float64)
-        t_all = centered @ axis
-        n_all = centered @ normal
-        t_min, t_max = float(t_all.min()), float(t_all.max())
-        if t_max - t_min < min_len_px:
-            continue
+        if trace_curve:
+            trace = _trace_ribbon(labels == component_id, clearance_map, step_px)
+            if trace is None:
+                continue
+            sample_t, center_xy, normal = trace
+            t_min = 0.
+            if sample_t[-1] < max(min_len_px, 2 * min_elongation * clearance_map[ys, xs].max()):
+                continue
+        else:
+            xy = np.column_stack((xs, ys)).astype(np.float64)
+            center = xy.mean(axis=0)
+            centered = xy - center
+            covariance = centered.T @ centered / max(1, len(xy) - 1)
+            eigenvalues, eigenvectors = np.linalg.eigh(covariance)
+            order = np.argsort(eigenvalues)[::-1]
+            major = float(eigenvalues[order[0]])
+            minor = max(1e-6, float(eigenvalues[order[1]]))
+            if major / minor < float(min_elongation) ** 2:
+                continue
+            axis = eigenvectors[:, order[0]].astype(np.float64)
+            if axis[0] < 0.0 or (abs(axis[0]) < 1e-8 and axis[1] < 0.0):
+                axis = -axis
+            normal = np.array([-axis[1], axis[0]], dtype=np.float64)
+            t_all = centered @ axis
+            n_all = centered @ normal
+            t_min, t_max = float(t_all.min()), float(t_all.max())
+            if t_max - t_min < min_len_px:
+                continue
 
-        sample_t = np.arange(t_min + step_px * 0.5, t_max, step_px, dtype=np.float64)
-        if len(sample_t) < 3:
-            continue
-        center_n = np.full(len(sample_t), np.nan, dtype=np.float64)
-        half = max(step_px * 0.65, 1.25)
-        for i, tv in enumerate(sample_t):
-            nearby = np.abs(t_all - tv) <= half
-            if np.any(nearby):
-                center_n[i] = float(np.median(n_all[nearby]))
-        valid = np.isfinite(center_n)
-        if np.count_nonzero(valid) < 3:
-            continue
-        center_n[~valid] = np.interp(sample_t[~valid], sample_t[valid], center_n[valid])
-        center_n = gaussian_filter1d(center_n, sigma=1.15, mode="nearest")
+            sample_t = np.arange(t_min + step_px * 0.5, t_max, step_px, dtype=np.float64)
+            if len(sample_t) < 3:
+                continue
+            center_n = np.full(len(sample_t), np.nan, dtype=np.float64)
+            half = max(step_px * 0.65, 1.25)
+            for i, tv in enumerate(sample_t):
+                nearby = np.abs(t_all - tv) <= half
+                if np.any(nearby):
+                    center_n[i] = float(np.median(n_all[nearby]))
+            valid = np.isfinite(center_n)
+            if np.count_nonzero(valid) < 3:
+                continue
+            center_n[~valid] = np.interp(sample_t[~valid], sample_t[valid], center_n[valid])
+            center_n = gaussian_filter1d(center_n, sigma=1.15, mode="nearest")
 
-        center_xy = center[None, :] + sample_t[:, None] * axis[None, :] + center_n[:, None] * normal[None, :]
+            center_xy = center[None, :] + sample_t[:, None] * axis[None, :] + center_n[:, None] * normal[None, :]
         cx = np.clip(np.rint(center_xy[:, 0]).astype(int), 0, w - 1)
         cy = np.clip(np.rint(center_xy[:, 1]).astype(int), 0, h - 1)
         center_clear = clearance_map[cy, cx]
@@ -1088,6 +1154,11 @@ def connected_ribbon_fill_pass(
         if len(usable) == 0:
             continue
         safe_radius = max(1.0, brush_width_px * edge_clearance)
+        if trace_curve:
+            # A loaded brush can displace wet underpaint well beyond the
+            # bristle tips on turns. Cap the extra allowance in native
+            # pixels so a wider brush at 4K still reaches the shoulders.
+            safe_radius += min(brush_width_px + 2.5, 10.5)
         lane_span = max(0.0, float(np.percentile(usable, 55)) - safe_radius)
         spacing = max(1.0, brush_width_px * lane_spacing)
         lane_count = max(1, 1 + 2 * int(math.floor(lane_span / spacing)))
@@ -1096,6 +1167,8 @@ def connected_ribbon_fill_pass(
         if fuse_lanes and lane_count > 1:
             desired_radius = brush_width_px * fusion_radius_scale
             available_radius = max(1.0, float(np.percentile(usable, 35)) - 0.75)
+            if trace_curve:
+                available_radius = max(1., available_radius - step_px - 1.)
             fusion_radius = min(desired_radius, available_radius)
             fused_segments: list[list[tuple[float, float]]] = []
             fused_segment: list[tuple[float, float]] = []
@@ -1132,9 +1205,12 @@ def connected_ribbon_fill_pass(
             wobble = brush_width_px * 0.085 * np.sin(
                 (sample_t - t_min) * (2.0 * math.pi / wavelength) + phase
             )
-            lane_xy = center[None, :] + sample_t[:, None] * axis[None, :] + (
-                center_n + offset + wobble
-            )[:, None] * normal[None, :]
+            if trace_curve:
+                lane_xy = center_xy + (offset + wobble)[:, None] * normal
+            else:
+                lane_xy = center[None, :] + sample_t[:, None] * axis[None, :] + (
+                    center_n + offset + wobble
+                )[:, None] * normal[None, :]
             segments: list[list[tuple[float, float]]] = []
             segment: list[tuple[float, float]] = []
             for px, py in lane_xy:

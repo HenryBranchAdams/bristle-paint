@@ -162,3 +162,38 @@ unchanged.
 4. Add the FFrames first-frame media-decode preflight before resuming replay
    experiments, then revisit orientation-aware periodicity without weakening
    sensitivity to planner-generated backdrop bands.
+
+## Iteration 89 — The Last Sounding
+
+For a single open curl or S bend try `connected_ribbon_fill_pass(..., trace_curve=True)`.
+Two graph sweeps locate the tips. A clearance-weighted path through the mask
+gives a spine sampled by arc length with local normals. The default PCA path
+is unchanged. Leave room for displaced wet paint. The Iter 88 dry test does
+not guarantee containment over wet underpainting.
+
+Run `python scripts/iter89_breaker.py --width 2160`. Both arms share the same
+sea, reference, brush, .35 lane spacing and 540 finishing strokes. Only the
+crest is scored against a designed color target. At 2160×3840 the percentage
+of the central strip above mean RGB 145 rose from 66.81% to 97.53% before
+finishing. Outside-mask RGB changes fell from one pixel to zero. Crest RMSE
+fell from 79.50 to 61.67 before foam and 41.80 to 40.20 after foam. An earlier
+uncapped flow margin worsened finished RMSE to 42.06. The retained trace used
+22 operations versus 28, but took 19.35 vs 13.37 seconds for the crest
+(115.03 vs 110.90 seconds painting overall, single runs). Both passed
+periodicity. The 540×960 traced repeat matched the rendered SHA-256 exactly
+with zero outside changes versus 1,335 for PCA. A wet hairpin at default .42
+spacing reached only 89.5% red-channel coverage. The regression uses the
+study spacing and checks both coverage and containment.
+
+The curl carries light farther than the control and has more varied edges
+than Iter 88's glass. At 1:1 the terminating foam still has a blunt shelf,
+the spray looks like spikes and the clouds have parallel grooves despite
+the FFT pass. Provisional still 4.3/10 versus 4.0 control. No whole-scene
+reference or replay was scored in this direct-engine experiment.
+
+## Next experiments for Iteration 90
+
+1. Taper the tip under load and vary the foam's thickness with curvature.
+   Compare tip coverage and the same 4K curl crop with the current trace.
+2. Break up broad-wash ribbing in the sky and measure local directional
+   contrast on the backdrop. Keep the decode preflight on the replay backlog.
