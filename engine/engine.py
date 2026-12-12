@@ -236,6 +236,10 @@ def binding():
             ptr, ptr, integer, u32,
             number, number, number, number, u32,
         ]),
+        "bp_polygonal_oil_plane": (integer, [
+            ptr, ptr, integer, u32,
+            number, number, number, number, u32,
+        ]),
         "bp_soft_mop_stroke": (integer, [
             ptr, ptr, integer,
             number, number, number,
@@ -1319,6 +1323,27 @@ class Engine:
             float(radius_px),
             float(strength),
             float(ridge_leveling),
+        ))
+
+    def polygonal_oil_plane(self, polygon_xy, color_hex: str, depth_um: float = 48.0,
+                            opacity: float = 0.90, edge_feather_px: float = 1.5,
+                            texture_strength: float = 0.08, seed: int = 1) -> int:
+        """Lay a continuous physical oil film clipped to a polygon."""
+        import numpy as _np
+        arr = _np.ascontiguousarray(polygon_xy, dtype=_np.float32).reshape(-1, 2)
+        if len(arr) < 3:
+            return 0
+        c_hex = int(color_hex.lstrip("#"), 16)
+        return int(self.lib.bp_polygonal_oil_plane(
+            self.handle,
+            arr.ctypes.data_as(ct.c_void_p),
+            int(len(arr)),
+            c_hex,
+            float(depth_um),
+            float(opacity),
+            float(edge_feather_px),
+            float(texture_strength),
+            int(seed) & 0xFFFFFFFF,
         ))
 
     def glaze_stroke(self, points_xy, width_px: float = 24.0, thickness_um: float = 14.0,

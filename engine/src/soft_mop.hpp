@@ -150,6 +150,100 @@ int bp_broad_wash_stroke(
     return touched;
 }
 
+// Deposits one continuous wet oil film inside an arbitrary polygon. This is a
+// material operation rather than a bitmap composite: pigment, film height,
+// wet age and later pickup all enter the normal Cell state. A softly irregular
+// boundary and low-frequency film variation preserve a hand-laid plane without
+// exposing parallel lane seams.
+int bp_polygonal_oil_plane(
+    Engine *e,
+    const float *pts_xy,
+    int n_pts,
+    uint32_t rgb_hex,
+    float depth_um,
+    float opacity,
+    float edge_feather_px,
+    float texture_strength,
+    uint32_t stroke_seed
+) {
+    if (!e || !pts_xy || n_pts < 3 || depth_um <= 0.f || edge_feather_px < 0.f) return 0;
+    const int W = e->w, H = e->h;
+    float min_x = pts_xy[0], max_x = pts_xy[0], min_y = pts_xy[1], max_y = pts_xy[1];
+    for (int i = 1; i < n_pts; ++i) {
+        min_x = std::min(min_x, pts_xy[2 * i]);
+        max_x = std::max(max_x, pts_xy[2 * i]);
+        min_y = std::min(min_y, pts_xy[2 * i + 1]);
+        max_y = std::max(max_y, pts_xy[2 * i + 1]);
+    }
+    const int ix0 = std::max(0, int(std::floor(min_x)) - 1);
+    const int ix1 = std::min(W - 1, int(std::ceil(max_x)) + 1);
+    const int iy0 = std::max(0, int(std::floor(min_y)) - 1);
+    const int iy1 = std::min(H - 1, int(std::ceil(max_y)) + 1);
+    const float unit_um = (e->paint_unit_um > 1e-6) ? float(e->paint_unit_um) : 100.f;
+    const float target_units = depth_um / unit_um;
+    const Color pig = pigment(rgb(rgb_hex));
+    const float t_lean = float(e->time) - float(e->open_seconds) * 1.35f;
+    const float phase = float(hash32(stroke_seed) & 0xFFFFu) * (6.2831853f / 65536.f);
+    const float texture = std::clamp(texture_strength, 0.f, .35f);
+    int touched = 0;
+
+    for (int y = iy0; y <= iy1; ++y) {
+        const float py = float(y) + .5f;
+        for (int x = ix0; x <= ix1; ++x) {
+            const float px = float(x) + .5f;
+            bool inside = false;
+            float min_dist2 = 1e30f;
+            int j = n_pts - 1;
+            for (int i = 0; i < n_pts; j = i++) {
+                const float ax = pts_xy[2 * j], ay = pts_xy[2 * j + 1];
+                const float bx = pts_xy[2 * i], by = pts_xy[2 * i + 1];
+                const bool crosses = ((ay > py) != (by > py)) &&
+                    (px < (bx - ax) * (py - ay) / (by - ay + 1e-12f) + ax);
+                if (crosses) inside = !inside;
+                const float dx = bx - ax, dy = by - ay;
+                const float len2 = dx * dx + dy * dy;
+                const float t = (len2 > 1e-8f)
+                    ? std::clamp(((px - ax) * dx + (py - ay) * dy) / len2, 0.f, 1.f)
+                    : 0.f;
+                const float ex = px - (ax + t * dx), ey = py - (ay + t * dy);
+                min_dist2 = std::min(min_dist2, ex * ex + ey * ey);
+            }
+            if (!inside) continue;
+            const float edge_dist = std::sqrt(min_dist2);
+            const float edge = (edge_feather_px <= 1e-4f)
+                ? 1.f
+                : std::clamp(edge_dist / edge_feather_px, 0.f, 1.f);
+            const float edge_mask = edge * edge * (3.f - 2.f * edge);
+            const float variation = 1.f + texture * (
+                .48f * std::sin(px * .071f + py * .029f + phase) +
+                .30f * std::sin(px * .019f - py * .053f - phase * .61f) +
+                .22f * std::sin((px + py) * .011f + phase * 1.37f)
+            );
+            const float film = edge_mask * std::max(.20f, variation);
+            if (film < .02f) continue;
+            Cell &c = e->canvas[size_t(y) * W + x];
+            bp_fold_pass_into_exposed(c);
+            const float add_q = target_units * film;
+            const bool had_paint = c.exposed.amount > 1e-6f;
+            c.exposed.add(add_q, pig);
+            if (had_paint && opacity > 0.f) {
+                const float broken_cover = std::clamp(.82f + 1.55f * (variation - 1.f), .58f, 1.08f);
+                c.exposed.color = mix(
+                    c.exposed.color, pig,
+                    std::clamp(opacity * edge_mask * broken_cover, 0.f, .92f)
+                );
+            }
+            c.exposed_film += add_q * (.72f + .18f * variation);
+            c.exposed_at = t_lean;
+            c.last_touch = t_lean;
+            touched++;
+        }
+    }
+    e->time += .05;
+    e->stroke_number++;
+    return touched;
+}
+
 // Physical badger-hair soft-mop wet-on-wet blender along pts_xy[0..2*n_pts-1].
 // Picks up and redistributes existing wet pigment on Engine::canvas with a smooth Gaussian
 // footprint so hard flat-brush strip edges dissolve into velvety atmospheric/skin gradients.

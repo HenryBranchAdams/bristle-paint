@@ -759,6 +759,61 @@ def atmospheric_crossgrain_pass(
     return placed
 
 
+def polygonal_oil_plane_pass(
+    eng,
+    polygon_xy,
+    color: str,
+    depth_um: float = 24.0,
+    opacity: float = 0.88,
+    edge_feather_px: float = 1.5,
+    texture_strength: float = 0.18,
+    rng_seed: int = 1,
+    telemetry: ActTelemetryRecorder | None = None,
+    on_stroke=None,
+) -> int:
+    """Paint one convex polygon as a fused, mask-clipped oil plane.
+
+    Long architectural facets are easy to approximate with parallel strokes,
+    but their exposed starts, stops and lane gaps read as a digital comb. The
+    engine instead deposits one continuous physical film into the polygon:
+    pigment, relief, wet age and later pickup remain part of the normal paint
+    state. Low-frequency thickness variation avoids both a sterile vector fill
+    and visible longitudinal lanes.
+    """
+    polygon = np.asarray(polygon_xy, dtype=np.float64)
+    if polygon.ndim != 2 or polygon.shape[1] != 2 or len(polygon) < 3:
+        raise ValueError("polygon_xy must contain at least three (x, y) points")
+    if not np.isfinite(polygon).all():
+        raise ValueError("polygon_xy must contain finite coordinates")
+    if depth_um <= 0.0 or edge_feather_px < 0.0 or not 0.0 <= opacity <= 1.0:
+        raise ValueError("plane material and geometry controls are invalid")
+    if not 0.0 <= texture_strength <= 0.35:
+        raise ValueError("texture_strength must be between zero and 0.35")
+
+    hx = color.lstrip("#")
+    if len(hx) != 6:
+        raise ValueError("color must be a six-digit hex value")
+    touched = eng.polygonal_oil_plane(
+        polygon, color,
+        depth_um=depth_um,
+        opacity=opacity,
+        edge_feather_px=edge_feather_px,
+        texture_strength=texture_strength,
+        seed=rng_seed,
+    )
+    if touched <= 0:
+        return 0
+    center = polygon.mean(axis=0)
+    if telemetry:
+        telemetry.record_stroke(
+            float(center[0]), float(center[1]),
+            brush_width_px=max(1.0, float(np.min(np.ptp(polygon, axis=0)))),
+        )
+    if on_stroke:
+        on_stroke(1)
+    return 1
+
+
 def architectural_beacon_pass(
     eng,
     base_xy,
@@ -771,6 +826,7 @@ def architectural_beacon_pass(
     lamp_color: str = "#ffd477",
     beam_end_xy=None,
     crisp_masonry: bool = False,
+    polygonal_facets: bool = False,
     edge_brush: str = "rigger_2",
     rng_seed: int = 93,
     telemetry: ActTelemetryRecorder | None = None,
@@ -821,12 +877,50 @@ def architectural_beacon_pass(
         t = (index + .5) / 3.0
         width = base_width_px * (1.0 - t) + top_width_px * t
         wash("tower_mass", centerline[index:index + 2], shadow_color, width, 78, .96)
-    wash("shadow", centerline + normal * top_width_px * .23, shadow_color,
-         .38 * (base_width_px + top_width_px), 82, .98)
-    wash("midtone", centerline - normal * top_width_px * .08, mid_color,
-         .31 * (base_width_px + top_width_px), 66, .91)
-    wash("light", centerline - normal * top_width_px * .31, light_color,
-         .14 * (base_width_px + top_width_px), 58, .78)
+    if polygonal_facets:
+        facets = (
+            (-.55, -.04, "light", light_color, .72),
+            (-.18, .34, "midtone", mid_color, .80),
+            (.16, .55, "shadow", shadow_color, .88),
+        )
+        for left, right, label, color, opacity in facets:
+            polygon = np.array([
+                base + normal * (left * base_width_px),
+                top + normal * (left * top_width_px),
+                top + normal * (right * top_width_px),
+                base + normal * (right * base_width_px),
+            ])
+            strokes = polygonal_oil_plane_pass(
+                eng, polygon, color,
+                depth_um=38.0,
+                opacity=opacity,
+                edge_feather_px=max(1.0, .0135 * (base_width_px + top_width_px)),
+                texture_strength=.18,
+                rng_seed=int(abs(polygon).sum() * 1009) & 0xFFFFFFFF,
+                telemetry=telemetry,
+            )
+            placed += strokes
+            if strokes and on_plane:
+                on_plane(label)
+        # The facets end beneath broken surf rather than exposing three
+        # tapered ribbon tails at the tower's water contact.
+        for index, (rise, color, width) in enumerate(((4, "#183b47", 13),
+                                                       (14, "#0f3341", 9),
+                                                       (25, "#28515a", 6))):
+            center = base + tangent * rise
+            offsets = (-.86, -.43, 0., .43, .86)
+            lift = (0., 3.5, -2.0, 2.5, 0.)
+            surf_path = [center + normal * (offset * base_width_px) + tangent * lift_px
+                         for offset, lift_px in zip(offsets, lift)]
+            wash("waterline", surf_path,
+                 color, width, 34 + index * 4, .68 - index * .11)
+    else:
+        wash("shadow", centerline + normal * top_width_px * .23, shadow_color,
+             .38 * (base_width_px + top_width_px), 82, .98)
+        wash("midtone", centerline - normal * top_width_px * .08, mid_color,
+             .31 * (base_width_px + top_width_px), 66, .91)
+        wash("light", centerline - normal * top_width_px * .31, light_color,
+             .14 * (base_width_px + top_width_px), 58, .78)
 
     if crisp_masonry:
         if edge_brush not in eng.brushes:
