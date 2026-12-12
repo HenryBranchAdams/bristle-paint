@@ -39,7 +39,7 @@ BRUSH_PROFILES = {
     "compliant-dense-v1": (1.35, 1.22, 1.45),
 }
 # Persisted head versions map in order to the native BrushHead enum after flat.
-BRUSH_HEADS = ("round-v1", "filbert-v1", "rake-v1", "fan-v1", "liner-v1", "oil-flat-v1", "oil-flat-v2", "oil-flat-v3")
+BRUSH_HEADS = ("round-v1", "filbert-v1", "rake-v1", "fan-v1", "liner-v1", "oil-flat-v1", "oil-flat-v2", "oil-flat-v3", "round-v2")
 BRUSH_TINT_MODEL = "pressure-release-v1"
 BRUSH_BLEND_VERSION = 1
 BRUSH_BLEND_FRACTIONAL_VERSION = 2
@@ -47,7 +47,7 @@ BRUSH_BLEND_TRANSFER_RATE = (.01, 32)
 BRUSH_BLEND_LIMITS = {"span": (.15, 4), "length": (.15, 4), "travel_gain": (.001, 16),
                       "falloff": (.10, 8), "leading_bias": (-1, 1)}
 # Match Brush::follows_stroke in the native kernel when compacting poses.
-PATH_FOLLOWING_BRUSH_HEADS = ("round-v1", "filbert-v1", "rake-v1")
+PATH_FOLLOWING_BRUSH_HEADS = ("round-v1", "round-v2", "filbert-v1", "rake-v1")
 SOURCE = ROOT / "src" / "bristle.cpp"
 _KERNEL = b"\x00".join(p.read_bytes() for p in (SOURCE, SOURCE.parent / "ridge.hpp", SOURCE.parent / "transfer.hpp",
                                                 SOURCE.parent / "footprint.hpp", SOURCE.parent / "ground_contact.hpp",
