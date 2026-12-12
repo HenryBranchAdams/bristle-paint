@@ -16,7 +16,6 @@ import tempfile
 import uuid
 import zlib
 from contextlib import closing, contextmanager, suppress
-from itertools import islice
 from time import monotonic
 
 import engine as runtime
@@ -28,12 +27,11 @@ from stroke_trace import select_stroke, write_trace
 from pose_clock import prepare_study
 import finite_film
 import journal_discovery as discovery
-from journal import (connect, export_study, head, new_database, reject_json_constant,
+from journal import (Painting, connect, export_study, head, new_database, read_history, verified_prefix,
                      revision_id, setup, verified_events)
 import charge_discovery
 import gesture_discovery
 import preview_discovery
-from gesture_recovery import GestureValueError
 import passage_help
 import backings
 from film_view import FilmView
@@ -189,7 +187,7 @@ def render(document, destination, frames=None, through=None, motion=None, fps=24
         strokes = 0
         for i, action in enumerate(actions[:stop], 1):
             if motion and (action.get("op")=="stroke" or action.get("op")=="wait" and "leveling" in engine.config):
-                def capture(ms):
+                def capture(ms, i=i, clock_ms=clock_ms):
                     name=f"{len(timeline):05d}.png"
                     atomic_write(motion/name,png(pixels()))
                     timeline.append({"file":name,"revision":i,"time_ms":round(clock_ms+ms,3)})
@@ -225,57 +223,42 @@ def tool_inventory(engine, name, bins, tip_profile):
     return engine.wet_tool_inventory(name)
 
 
-def weigh_study(document, at=None, inventory_brush=None, bins=None, crop=None, tip_profile=False, *, tool=None):
-    actions = document.get("actions",[])
-    if not isinstance(actions,list):
-        raise ValueError("study actions must be an array")
-    stop = len(actions) if at is None else number(at,"revision",0,len(actions),True)
-    with Engine(document) as engine:
-        chain = revision_id(ENGINE_ID,encode(engine.config))
-        for action in actions[:stop]:
+def weigh_study(painting: Painting, inventory_brush=None, bins=None, crop=None, tip_profile=False, *, tool=None):
+    with Engine(painting.document) as engine:
+        for action in painting.actions:
             engine.apply(action)
-            chain = revision_id(chain,encode(action))
         reading = (tool_inventory(engine,tool,bins,tip_profile) if tool is not None else
                    weigh(engine,crop) if inventory_brush is None else brush_inventory(engine,inventory_brush,bins,tip_profile))
-        return dict(revision=stop,revision_id=chain,**reading)
+        return dict(revision=painting.revision, revision_id=painting.ids[-1], **reading)
 
 
-def carry_study(document, after, at=None, source=None, receiver=None, history_engine=ENGINE_ID, *, routes=False, brush_store=None):
+def carry_study(painting: Painting, after, at=None, source=None, receiver=None, *, routes=False, brush_store=None):
     from carry import follow
-    result = follow(document, after, at, source, receiver, routes=routes, brush_store=brush_store)
-    chain = revision_id(history_engine,encode(config_of(document)))
-    for action in document.get("actions",[])[:result["revision"]]:
-        chain = revision_id(chain,encode(action))
-    return dict(result, revision_id=chain, history_engine=history_engine)
+    result = follow(painting.document, after, at, source, receiver, routes=routes, brush_store=brush_store)
+    return dict(result, revision_id=painting.ids[result["revision"]], history_engine=painting.engine)
 
 
-def trace_study(document, path, at=None, crop=None, sample_ms=20, history_engine=ENGINE_ID):
-    actions = document.get("actions", [])
+def trace_study(painting: Painting, path, at=None, crop=None, sample_ms=20):
+    actions = painting.actions
     stop = select_stroke(actions, at)
-    with Engine(document) as engine:
+    with Engine(painting.document) as engine:
         engine.rectangle(crop)
         number(sample_ms, "bristle sample interval in ms", .1, 3600000)
-        digest = revision_id(history_engine, encode(engine.config))
         for action in actions[:stop-1]:
             engine.apply(action)
-            digest = revision_id(digest, encode(action))
-        stroke = actions[stop-1]
-        return write_trace(path, engine, stroke, stop, revision_id(digest, encode(stroke)), crop, sample_ms)
+        return write_trace(path, engine, actions[stop-1], stop, painting.ids[stop], crop, sample_ms)
 
 
-def backing_study(document, path, at=None, crop=None, dark=0.053, light=0.75, history_engine=ENGINE_ID, film_palette=None):
-    pair = backings.observe(document, at, crop, dark, light, film_palette)
-    digest = revision_id(history_engine, encode(pair["config"]))
-    for action in document.get("actions", [])[:pair["revision"]]:
-        digest = revision_id(digest, encode(action))
-    return backings.write(path, pair, digest, dark, light)
+def backing_study(painting: Painting, path, at=None, crop=None, dark=0.053, light=0.75, film_palette=None):
+    pair = backings.observe(painting.document, at, crop, dark, light, film_palette)
+    return backings.write(path, pair, painting.ids[pair["revision"]], dark, light)
 
 
-def measure(document, path, through=None, crop=None, trace_ms=None, opaque_pair=None, layers=False, history_engine=ENGINE_ID):
-    actions = document.get("actions", [])
-    if not isinstance(actions, list):
-        raise ValueError("study actions must be an array")
-    stop = len(actions) if through is None else number(through, "revision", 0, len(actions), True)
+def measure(source: Painting | dict, path, through=None, crop=None, trace_ms=None, opaque_pair=None, layers=False):
+    painting = source if isinstance(source, Painting) else Painting.from_study(source)
+    document = painting.document
+    actions = painting.actions
+    stop = painting.revision if through is None else number(through, "revision", 0, painting.revision, True)
     if trace_ms is not None:
         number(trace_ms, "contact sample interval in ms", .1, 3600000)
     pair = named_pair(opaque_pair)
@@ -285,23 +268,22 @@ def measure(document, path, through=None, crop=None, trace_ms=None, opaque_pair=
         if trace_ms is not None:
             stream, rows = trace_csv("ground_map" in engine.config["canvas"])
         engine.rectangle(crop)
-        digest = revision_id(history_engine, encode(engine.config))
         for revision, action in enumerate(actions[:stop], 1):
             if (trace_ms is not None and isinstance(action, dict)
                     and action.get("op") == "stroke" and "tool" not in action):
                 brush = action.get("brush", engine.default_brush)
-                def record(ms):
+                def record(ms, revision=revision, brush=brush):
                     rows.writerow((revision, brush, ms, *engine.contact(brush)))
                 engine.apply(action, observer=record, interval_ms=trace_ms)
             else:
                 engine.apply(action)
-            digest = revision_id(digest, encode(action))
-        return write_measurement(path, engine, stop, digest, crop,
+        return write_measurement(path, engine, stop, painting.ids[stop], crop,
                                  stream.getvalue() if trace_ms is not None else None, pair, layers)
 
 
-# Native row partitioning and optical source extraction do not change session
-# state or floating-point arithmetic. Checkpoints still validate the binary ID.
+# These builds differ only in file handling, row partitioning, source layout
+# or checkpoint encoding. Checkpoints still validate the binary ID.
+PRE_OUTPUT_GUARD_ENGINE = "1f66f29152447878404f74abad4d123985a649de5d82746dd061ef216fe1ef80"
 PRE_RENDER_ROWS_ENGINE = "7e8ede5e2d099d811aabc3964a46967293ceee1ef35309c6cd891b1df0f3cb8b"
 
 PRE_OPTICAL_MODULE_ENGINE = "35f46c57bb2b67df0a77d0f31114bf838d8c75468087eaf0652587428fffca12"
@@ -315,7 +297,7 @@ PRE_SURFACE_TILES_ENGINE = "26aaf3b3b56bdf1c9c96a7e6ea18b1ade39bebcf74d4ec2b5f52
 
 
 def validate_saved_setup(config, saved_engine):
-    if saved_engine in (ENGINE_ID, PRE_RENDER_ROWS_ENGINE, PRE_OPTICAL_MODULE_ENGINE,
+    if saved_engine in (ENGINE_ID, PRE_OUTPUT_GUARD_ENGINE, PRE_RENDER_ROWS_ENGINE, PRE_OPTICAL_MODULE_ENGINE,
                         PRE_SECTIONED_CHECKPOINT_ENGINE, PRE_SURFACE_TILES_ENGINE):
         return
     if "light" in config["canvas"] and "ground_map" not in config["canvas"]:
@@ -610,24 +592,21 @@ def capabilities(config=None, history_engine=None, *, operation=None, brush=None
     saved = None
     if config is not None:
         canvas = config["canvas"]
-        widths = config["brushes"]
         profiles = config.get("brush_profiles", {})
+        brushes = {name: dict(width=width, profile=profiles.get(name))
+                   for name, width in config["brushes"].items()}
+        for attr, key in (("head", "brush_heads"), ("blend", "brush_blend"), ("tint", "brush_tint")):
+            for name, value in config.get(key, {}).items():
+                brushes[name][attr] = value
         saved = dict(
             engine=history_engine,
             format=config["format"],
             default_brush=discovery.default_brush(config),
             canvas_px=[canvas["width"], canvas["height"]],
-            brushes={name: dict(width=width, profile=profiles.get(name))
-                     for name, width in widths.items()},
+            brushes=brushes,
             tools=config.get("tools", {}),
             calibrated_charge="charge_calibration" in config,
         )
-        for name, head in config.get("brush_heads", {}).items():
-            saved["brushes"][name]["head"] = head
-        for name, blend in config.get("brush_blend", {}).items():
-            saved["brushes"][name]["blend"] = blend
-        for name, tint in config.get("brush_tint", {}).items():
-            saved["brushes"][name]["tint"] = tint
         if "oil_film_response" in config:
             saved["oil_film_response"] = config["oil_film_response"]
         if "coat_extinction" in config:
@@ -681,46 +660,23 @@ def capabilities(config=None, history_engine=None, *, operation=None, brush=None
     )
 
 
-def replay_input(source, from_journal, after, at):
+def open_painting(source: Path, through: int | None = None, *, require_journal: bool = False) -> Painting:
+    """A portable study and its journal are two ways to open the same painting."""
     if not source.is_file():
         raise ValueError("replay source does not exist")
-    if from_journal:
-        with closing(Session(source, read_only=True)) as session:
-            session.db.execute("BEGIN")
-            stop = head(session.db) if at is None else number(at, "end revision", 0, head(session.db), True)
-            after = number(after, "start revision", 0, stop, True)
-            document = dict(session.config, actions=[])
-            keys = [session.digest]
-            for expected, row in enumerate(islice(session.pending_events(), stop), 1):
-                if row["rev"] != expected:
-                    raise ValueError("stored gesture history failed its revision check")
-                document["actions"].append(json.loads(row["action"]))
-                keys.append(row["digest"])
-            if len(keys) != stop + 1:
-                raise ValueError("stored gesture history failed its revision check")
-            history_engine = session.history_engine
-    else:
-        document = read(source)
-        actions = document.get("actions", [])
-        if not isinstance(actions, list):
-            raise ValueError("study actions must be an array")
-        stop = len(actions) if at is None else number(at, "end revision", 0, len(actions), True)
-        after = number(after, "start revision", 0, stop, True)
-        document["actions"] = actions[:stop]
-        history_engine = ENGINE_ID
-        keys = [revision_id(history_engine, encode(config_of(document)))]
-        for action in document["actions"]:
-            keys.append(revision_id(keys[-1], encode(action)))
-    history = dict(start_revision=after, end_revision=stop, start_revision_id=keys[after],
-                   end_revision_id=keys[-1], history_engine=history_engine)
-    return document, history
+    if not require_journal and not runtime.is_sqlite(source):
+        return Painting.from_study(read(source), through)
+    with closing(connect(source, read_only=True)) as db:
+        painting = read_history(db, through)
+    validate_saved_setup(painting.document, painting.engine)
+    return painting
 
 
 def replay_texture(source, output, from_journal, after, at, crop, interval, light):
     if output.exists():
         raise FileExistsError(f"destination already exists: {output}")
-    document, history = replay_input(source, from_journal, after, at)
-    return write_replay(document, output, crop, interval, light, after, history)
+    painting = open_painting(source, at, require_journal=from_journal)
+    return write_replay(painting.document, output, crop, interval, light, after, painting.passage(after))
 
 
 def existing_native_path():
@@ -798,17 +754,15 @@ def new_session(path, document):
 def fork(source, revision, destination):
     if not source.is_file():
         raise ValueError("source session does not exist")
-    src = connect(source)
-    try:
+    with closing(connect(source, read_only=True)) as src:
         src.execute("BEGIN")
         config,history_engine = load_meta(src)
         end = number(revision, "revision", 0, head(src), True)
         with new_database(destination) as dst:
             setup(dst, config,history_engine)
-            rows = src.execute("SELECT rev,request,action,stats,digest FROM events WHERE rev<=? ORDER BY rev", (end,))
+            root = revision_id(history_engine, encode(config))
+            rows = (row for row, _ in verified_prefix(src, end, root))
             dst.executemany("INSERT INTO events VALUES (?,?,?,?,?)", rows)
-    finally:
-        src.close()
     return dict(session=str(destination.resolve()), revision=end)
 
 
@@ -902,8 +856,12 @@ class Session:
     def __init__(self, path, *, read_only=False, checkpoint_budget=None, auto_checkpoint=False, progress=False):
         self.path = path.resolve()
         self.db = connect(self.path, read_only=read_only)
-        self.config,self.history_engine = load_meta(self.db)
-        self.identity = self.db.execute("SELECT identity FROM meta").fetchone()[0]
+        try:
+            self.config, self.history_engine = load_meta(self.db)
+            self.identity = self.db.execute("SELECT identity FROM meta").fetchone()[0]
+        except BaseException:
+            self.db.close()
+            raise
         self.previews = self.path.with_name(self.path.name+".images")/self.identity/NATIVE_ID
         self.checkpoint_path = self.path.with_name(self.path.name + ".checkpoint")
         self.checkpoint_budget = checkpoint_budget
@@ -1338,9 +1296,9 @@ class Session:
             self.db.execute("BEGIN")
             try:
                 self.sync()
-                doc = export_study(self.db, self.revision)
+                painting = read_history(self.db, self.revision)
                 if op != "carry":
-                    stop = (select_stroke(doc["actions"], message.get("at")) if op == "trace" else
+                    stop = (select_stroke(painting.actions, message.get("at")) if op == "trace" else
                             number(message.get("at", self.revision), "revision", 0, self.revision, True))
                     directory = self.artifact_directory(stop)
                 self.db.commit()
@@ -1348,8 +1306,8 @@ class Session:
                 self.db.rollback()
                 raise
             if op == "carry":
-                return carry_study(doc, message.get("after"), message.get("at"), message.get("source"),
-                                   message.get("receiver"), self.history_engine, routes=message.get("routes", False),
+                return carry_study(painting, message.get("after"), message.get("at"), message.get("source"),
+                                   message.get("receiver"), routes=message.get("routes", False),
                                    brush_store=message.get("brush_store"))
             rect = self.engine.rectangle(message.get("crop"))
             suffix = "-".join(map(str, rect))
@@ -1366,10 +1324,10 @@ class Session:
                     palette = encode(message["film_palette"]).encode()
                     palette_suffix = "-" + finite_film.FILM_ID[:16] + "-" + hashlib.sha256(palette).hexdigest()
                 dest = directory / f"{stop:06d}-{suffix}-{float(dark):.17g}-{float(light):.17g}{palette_suffix}.backings.zip"
-                return backing_study(doc, dest, stop, rect, dark, light, self.history_engine, palette)
+                return backing_study(painting, dest, stop, rect, dark, light, palette)
             sample_ms = float(number(message.get("sample_ms", 20), "bristle sample interval in ms", .1, 3600000))
             dest = directory / f"{stop:06d}-{suffix}-{sample_ms}.transfer.zip"
-            return trace_study(doc, dest, stop, rect, sample_ms,self.history_engine)
+            return trace_study(painting, dest, stop, rect, sample_ms)
         if op in ("observe", "measure", "weigh", "inventory", "capture-relief"):
             allowed = {"observe":("op","crop","view_divisor","light","paint_summary"), "measure":("op","crop","opaque_pair","layers"),
                        "weigh":("op","crop"), "inventory":("op","brush","tool","bins","tip_profile"),
@@ -1412,8 +1370,8 @@ class Session:
                     target = self.artifact_directory(self.revision) / f"{self.revision:06d}-{suffix}.material.zip"
                     if not target.is_file():
                         if layers:
-                            doc = export_study(self.db,self.revision)
-                            measure(doc,target,crop=rect,opaque_pair=pair,layers=True,history_engine=self.history_engine)
+                            painting = read_history(self.db, self.revision)
+                            measure(painting, target, crop=rect, opaque_pair=pair, layers=True)
                         else:
                             write_measurement(target, self.engine, self.revision, self.digest, rect, opaque_pair=pair)
                     result = dict(revision=self.revision, revision_id=self.digest, measurement=str(target))
@@ -1502,6 +1460,8 @@ class Session:
                         edit_id = request_id if request_id is not None else uuid.uuid4().hex
                         self.db.execute("INSERT INTO events VALUES (?,?,?,?,?)",
                                         (self.revision, edit_id, body, encode(stats), self.digest))
+                    if stats is None:
+                        raise ValueError("each edit needs at least one action")
                     result = dict(revision=self.revision, revision_id=self.digest, repeated=False, **stats)
                 self.db.commit()
             except BaseException:
@@ -1766,6 +1726,8 @@ def apply_prepared_peak_control(ground):
 def oil_starter(*, leveling=False, scumble=False):
     document = read(MATERIALS / "studio-oil.json")
     document["canvas"]["ground_map"]["height_um_f32le"] = studio_scan()
+    # A thinning coat should reveal its backing without a false color fringe.
+    document["coat_extinction"] = "uniform-rgb-v1"
     document["actions"] = []
     if leveling:
         document["leveling"] = read(MATERIALS / "legacy-oil.json")["leveling"]
@@ -1818,8 +1780,11 @@ def serve(path, initial, oil=False, oil_fast=False, context=False, checkpoint_mi
                 if initial is not None:
                     raise study_rejection(document, error) from error
                 raise
-            if not create and initial is None and "light" not in session.config["canvas"]:
-                requested["canvas"].pop("light", None)
+            if not create and initial is None:
+                if "light" not in session.config["canvas"]:
+                    requested["canvas"].pop("light", None)
+                if "coat_extinction" not in session.config and "coat_extinction" not in (studio_setup or {}):
+                    requested.pop("coat_extinction", None)
             if (oil_fast or studio_setup is not None) and "buried_optics" not in session.config.get("wet_rework", {}):
                 # Saved studio journals retain the layer model under which the paint was applied.
                 requested["wet_rework"].pop("buried_optics", None)
@@ -1887,7 +1852,7 @@ def serve(path, initial, oil=False, oil_fast=False, context=False, checkpoint_mi
             send(response)
         # A quit acknowledgement guarantees that the next painter can already
         # use a completed save. EOF also ends a healthy interactive session.
-        closed = dict(ok=True, closed=True)
+        closed: dict[str, object] = dict(ok=True, closed=True)
         try:
             saved = session.checkpoint(at_close=True)
             if saved is not None:
@@ -1934,13 +1899,15 @@ def main():
     inv.add_argument("--at",type=int)
     inv.add_argument("--tip-profile",action="store_true",help="include free-tip recession in micrometers across the ferrule")
     inv.add_argument("--bins",type=int,help="group stores into equal intervals across the ferrule (1–128)")
-    r=sub.add_parser("render",help="paint a study from its first stroke");r.add_argument("study",type=Path);r.add_argument("png",type=Path)
+    r = sub.add_parser("render", help="render a painting journal or exported study to PNG")
+    r.add_argument("study", type=Path, help="SQLite journal or study JSON (plain or gzip)")
+    r.add_argument("png", type=Path)
     r.add_argument("--frames",type=Path,help="save the initial canvas and each completed stroke");r.add_argument("--at",type=int)
     r.add_argument("--motion",type=Path,help="record the actual mark within each stroke");r.add_argument("--fps",type=int,default=24)
     r.add_argument("--view-divisor", type=int, default=1, help="resolve each block of material pixels to one output pixel")
     r.add_argument("--film-palette", type=Path, help="render each deposited layer using a fitted two-paint linear RGB calibration")
     texture = sub.add_parser("texture-replay", help="export native color, evolving surface height and directional replay")
-    texture.add_argument("source", type=Path, help="a gesture study or, with --journal, a painting journal")
+    texture.add_argument("source", type=Path, help="a gesture study or painting journal")
     texture.add_argument("bundle", type=Path)
     texture.add_argument("--journal", action="store_true", help="replay the verified history of an existing SQLite journal")
     texture.add_argument("--crop", nargs=4, type=int, metavar=("X", "Y", "W", "H"), required=True)
@@ -2103,7 +2070,7 @@ def main():
     if a.op in BRUSH_STROKE_EDITORS:
         if a.study.resolve() == a.output.resolve():
             raise ValueError("use a separate destination for the revised study")
-        doc = read(a.study)
+        doc = open_painting(a.study).document
         actions = doc.get("actions", [])
         at = select_stroke(actions, a.at)
         request = {key: value for key, value in vars(a).items() if key not in ("study", "output", "at")}
@@ -2113,50 +2080,53 @@ def main():
     elif a.op=="regrid":
         if a.study.resolve()==a.output.resolve():
             raise ValueError("use a separate destination for the regridded study")
-        doc = regrid(read(a.study), a.pixels_per_unit)
+        doc = regrid(open_painting(a.study).document, a.pixels_per_unit)
         write_study(a.output, encode(doc))
         print(encode(dict(study=str(a.output.resolve()), pixels_per_unit=a.pixels_per_unit,
                           width=doc["canvas"]["width"], height=doc["canvas"]["height"])))
     elif a.op=="resample":
         if a.study.resolve()==a.output.resolve():
             raise ValueError("use a separate destination for the prepared study")
-        doc,receipt=prepare_study(read(a.study),a.hz)
+        doc,receipt=prepare_study(open_painting(a.study).document,a.hz)
         write_study(a.output, encode(doc))
         print(encode(dict(study=str(a.output.resolve()),**receipt)))
     elif a.op=="weigh":
-        print(encode(weigh_study(read(a.study),a.at,crop=a.crop)))
+        print(encode(weigh_study(open_painting(a.study, a.at), crop=a.crop)))
     elif a.op=="carry":
-        print(encode(carry_study(read(a.study),a.after,a.at,a.source,a.receiver,routes=a.routes,brush_store=a.brush_store)))
+        print(encode(carry_study(open_painting(a.study, a.at), a.after, source=a.source, receiver=a.receiver, routes=a.routes,brush_store=a.brush_store)))
     elif a.op=="inventory":
-        print(encode(weigh_study(read(a.study),a.at,a.brush,a.bins,tip_profile=a.tip_profile,tool=a.tool)))
+        print(encode(weigh_study(open_painting(a.study, a.at), a.brush,a.bins,tip_profile=a.tip_profile,tool=a.tool)))
     elif a.op=="render":
         if a.study.resolve()==a.png.resolve() or (a.film_palette and a.film_palette.resolve()==a.png.resolve()):
             raise ValueError("use a separate destination for the rendered PNG")
-        print(encode(render(read(a.study),a.png,a.frames,a.at,a.motion,a.fps,a.film_palette,a.view_divisor)))
+        document = open_painting(a.study, a.at).document
+        print(encode(render(document, a.png, a.frames, None, a.motion, a.fps, a.film_palette, a.view_divisor)))
     elif a.op == "texture-replay":
         lamp = dict(zip(("azimuth_deg", "elevation_deg", "ambient"), a.light)) if a.light is not None else None
         print(encode(replay_texture(a.source, a.bundle, a.journal, a.after, a.at, a.crop, a.every_ms, lamp)))
     elif a.op == "relief-replay":
         if a.relief_op == "capture":
-            document, history = replay_input(a.source, a.journal, a.after, a.at)
-            print(encode(relief_replay.capture(document, history, a.output, a.crop, a.every_ms, codec=a.codec)))
+            painting = open_painting(a.source, a.at, require_journal=a.journal)
+            print(encode(relief_replay.capture(painting.document, painting.passage(a.after), a.output,
+                                               a.crop, a.every_ms, codec=a.codec)))
         else:
             relief_replay.render(a)
     elif a.op == "measure":
         if a.study.resolve() == a.bundle.resolve():
             raise ValueError("use a separate destination for the measurement")
-        print(encode(measure(read(a.study), a.bundle, a.at, a.crop, a.trace_ms, a.opaque_pair,a.layers)))
+        print(encode(measure(open_painting(a.study, a.at), a.bundle, crop=a.crop, trace_ms=a.trace_ms,
+                             opaque_pair=a.opaque_pair, layers=a.layers)))
     elif a.op == "film":
         print(encode(finite_film.project(a.bundle,a.palette,a.png,a.pair,a.passes_per_depth,a.order,a.ground)))
     elif a.op == "backings":
         if a.study.resolve() == a.bundle.resolve() or (a.film_palette and a.film_palette.resolve()==a.bundle.resolve()):
             raise ValueError("use a separate destination for the optical measurement")
         palette = encode(read(a.film_palette)).encode() if a.film_palette else None
-        print(encode(backing_study(read(a.study), a.bundle, a.at, a.crop, a.dark, a.light, film_palette=palette)))
+        print(encode(backing_study(open_painting(a.study, a.at), a.bundle, a.at, a.crop, a.dark, a.light, film_palette=palette)))
     elif a.op == "trace":
         if a.study.resolve() == a.bundle.resolve():
             raise ValueError("use a separate destination for the transfer trace")
-        print(encode(trace_study(read(a.study), a.bundle, a.at, a.crop, a.sample_ms)))
+        print(encode(trace_study(open_painting(a.study, a.at), a.bundle, a.at, a.crop, a.sample_ms)))
     elif a.op=="serve":
         setup = None
         if a.setup is not None:

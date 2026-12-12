@@ -1,24 +1,30 @@
 # Bristle Paint
 
-A headless oil-paint simulator. Paint is stored as a SQLite journal of
-repeatable gestures; the native engine can render pigment, relief and replay
-captures from those gestures.
+Paint in oil, one gesture at a time. A journal saves the surface setup and
+each action. Open it again to keep painting, render a still or replay the marks.
 
-## Run from a checkout
+## Paint your first stroke
 
-You need Python 3.10+ and a C++17 compiler (Clang or GCC).
+From a checkout with Python 3.10+ and a C++17 compiler, run this in a shell.
+The first run compiles the native engine.
 
 ```sh
-make build-native
-python3 paint.py capabilities
-python3 paint.py serve work/study.sqlite --context
+python3 paint.py serve work/first.sqlite --context --setup '{"canvas":{"width":336,"height":180},"brushes":{"flat":32}}' <<'PAINT'
+{"op":"load","id":"blue","color":"#164961"}
+{"op":"stroke","id":"arc","path":{"smooth":[[36,128],[116,58],[214,49],[300,112]],"duration_ms":420,"pressure":[[0,0],[0.32,0.8],[0.75,0.43],[1,0]]},"preview":false}
+PAINT
+python3 paint.py render work/first.sqlite work/first.png
 ```
 
-The prebuild uses the same source hash and deterministic flags as the
-lazy compiler (`-O3 -fno-fast-math -ffp-contract=off`). It writes the kernel
-to `engine/bin`. The CLI can still compile to a local cache if you skip this
-step. Set `CXX` to select a compiler. Don't copy a native binary to another
-platform or commit generated binaries or painting journals.
+Open `work/first.png`. The four points guide the curve. Pressure rises to
+0.8, then falls to zero as the brush lifts. To continue, run
+`python3 paint.py serve work/first.sqlite` and send one JSON object per line.
+Give each new edit a fresh `id`. Repeating the same request is safe.
+Use `{"op":"observe"}` to see the current paint and `{"op":"quit"}` to finish.
+
+- Inspect the kit with `python3 paint.py capabilities work/first.sqlite`.
+- Render an earlier revision with `--at`, or [make a replay](.agents/skills/bristle-replay/SKILL.md).
+- For a portable copy, use `python3 paint.py export work/first.sqlite work/first.json.gz`.
 
 ## Install the headless CLI
 
@@ -27,11 +33,9 @@ python3 -m pip install .
 bristle-paint capabilities
 ```
 
-This is a source-backed Python install, not a bundled native binary. It
-includes the kernel sources and paint materials and still needs a compiler.
-For the live web viewer and FFrames replay rendering, use a checkout and
-build the corresponding integration. The headless install does not include
-a built browser app or Rust renderer.
+The installed command replaces `python3 paint.py` and still needs a compiler.
+Use a checkout for the browser viewer or FFrames. To prebuild the kernel
+in `engine/bin`, run `make build-native`. Set `CXX` to choose the compiler.
 
 ## Checks
 
@@ -40,7 +44,6 @@ python3 -m pip install -r requirements-test.txt
 make check-artifacts check-engine
 ```
 
-Run `npm ci` in `integrations/web-viewer` before `make check-viewer`.
+With `ruff` and `ty` installed, run `make check-static` for Python lint and type checks.
+Run `npm ci` in `integrations/web-viewer` before `make check-browser`.
 For the native replay renderer and its checks, use `make check-fframes`.
-See the [replay guide](.agents/skills/bristle-replay/SKILL.md) for journal capture
-and rendering commands.

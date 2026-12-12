@@ -15,6 +15,7 @@ def read_path(points,canvas):
     originals=[]
     extended=False
     previous=-1.
+    previous_input_angle=0.
     for row in points:
         if not isinstance(row,(list,tuple)) or len(row) not in (5,6):
             raise ValueError("expected a five- or six-component pose")

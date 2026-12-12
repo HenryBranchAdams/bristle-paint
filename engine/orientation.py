@@ -73,7 +73,9 @@ def turn_lift_stroke(stroke, config, widths, degrees):
         current = (*pose[:4], pose[4]+offset, pose[5])
         # The native stroke takes the shortest turn. Split a half turn so that
         # wrapping either endpoint cannot reverse a requested rotation.
-        pieces = max(1, math.ceil(abs(current[4]-previous[4])/179.)) if previous else 1
+        if previous is None:
+            previous = current
+        pieces = max(1, math.ceil(abs(current[4]-previous[4])/179.))
         for k in range(1, pieces+1):
             row = list(current if k == pieces else interpolate(
                 previous, current, previous[0]+(current[0]-previous[0])*k/pieces))

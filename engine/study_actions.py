@@ -94,15 +94,16 @@ def action_schema(op):
         props["fraction"] = quantity("Fraction of each selected store to discard.", "fraction", 0, 1, default=1)
         example["fraction"] = .5
     if op == "stroke":
+        points = [[0, 8, 12, .5, 90], [160, 32, 12, .65, 90]]
         props["points"] = dict(type="array", minItems=1, maxItems=8192, prefixItems=[pose_schema(first=True)],
                                items=pose_schema(), description="One to 8192 timed poses; the first starts at zero. "
                                "Brayer contact additionally requires the rolling geometry described on the stroke.",
-                               examples=[[[0, 8, 12, .5, 90], [160, 32, 12, .65, 90]]])
+                               examples=[points])
         props["pressure_displacement"] = dict(type="boolean", default=True,
                                               description="Apply the configured squeeze-depth model on this brush "
                                                           "stroke. False suppresses pressure displacement. Brush only.")
         required.append("points")
-        example["points"] = props["points"]["examples"][0]
+        example["points"] = points
 
     brush_only = [key for key in ("range", "feather", "tip_fraction", "coat_fraction", "donor_color", "mass_mg",
                                   "volume_mm3", "pressure_displacement") if key in props]

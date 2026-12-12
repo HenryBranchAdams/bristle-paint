@@ -123,8 +123,8 @@ def mix_oil_subtractive(rgb_a, rgb_b, t: float) -> tuple[int, int, int]:
     t = min(1.0, max(0.0, float(t)))
     ks_a = rgb_to_ks(rgb_a)
     ks_b = rgb_to_ks(rgb_b)
-    ks_m = tuple((1.0 - t) * a + t * b for a, b in zip(ks_a, ks_b))
-    return ks_to_rgb(ks_m)
+    r, g, b = ((1.0 - t) * x + t * y for x, y in zip(ks_a, ks_b))
+    return ks_to_rgb((r, g, b))
 
 
 def mix_hex_subtractive(hex_a: str, hex_b: str, t: float) -> str:

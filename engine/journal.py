@@ -1,5 +1,6 @@
 """SQLite journal creation and export, independent of live painting sessions."""
 from contextlib import contextmanager, nullcontext
+from dataclasses import dataclass
 import hashlib
 import json
 import os
@@ -62,29 +63,80 @@ def reject_json_constant(token):
     raise ValueError(f"unexpected JSON constant {token}")
 
 
-def export_study(db, through):
+def verified_prefix(db: sqlite3.Connection, end: int, root: str):
+    """Check the exact stored text, even when a historical writer formatted JSON differently."""
+    rows = db.execute("SELECT * FROM events WHERE rev<=? ORDER BY rev", (end,))
+    last = 0
+    for row in verified_events(rows, 0, root):
+        last = row["rev"]
+        try:
+            action = json.loads(row["action"], parse_constant=reject_json_constant)
+            if not isinstance(action, dict):
+                raise ValueError("expected an action object")
+        except ValueError as error:
+            raise ValueError(f"invalid stored action JSON at revision {last}: {error}") from error
+        yield row, action
+    if last != end:
+        raise ValueError("stored gesture history failed its revision check")
+
+
+@dataclass(frozen=True)
+class Painting:
+    """A snapshot of one painting. Index zero identifies the clean panel."""
+
+    document: dict
+    engine: str
+    ids: tuple[str, ...]
+
+    @property
+    def revision(self) -> int:
+        return len(self.ids) - 1
+
+    @property
+    def actions(self) -> list[dict]:
+        return self.document.get("actions", [])
+
+    def passage(self, after: int) -> dict:
+        number(after, "start revision", 0, self.revision, True)
+        return dict(start_revision=after, end_revision=self.revision,
+                    start_revision_id=self.ids[after], end_revision_id=self.ids[-1],
+                    history_engine=self.engine)
+
+    @classmethod
+    def from_study(cls, document: dict, through: int | None = None) -> "Painting":
+        if not isinstance(document, dict):
+            raise ValueError("study must be an object")
+        actions = document.get("actions", [])
+        if not isinstance(actions, list):
+            raise ValueError("study actions must be an array")
+        if through is not None:
+            actions = actions[:number(through, "revision", 0, len(actions), True)]
+            if "actions" in document:
+                document = dict(document, actions=actions)
+        ids = [revision_id(ENGINE_ID, encode(config_of(document)))]
+        for action in actions:
+            ids.append(revision_id(ids[-1], encode(action)))
+        return cls(document, ENGINE_ID, tuple(ids))
+
+
+def read_history(db: sqlite3.Connection, through: int | None = None) -> Painting:
+    """Use the stored digests and the same read transaction for setup and edits."""
     with nullcontext() if db.in_transaction else db:
         if not db.in_transaction:
             db.execute("BEGIN")
         meta = db.execute("SELECT config, engine FROM meta").fetchone()
+        if meta is None:
+            raise ValueError("missing journal metadata")
         config = json.loads(meta["config"])
         latest = head(db)
         end = latest if through is None else number(through, "revision", 0, latest, True)
-        if through is not None and end == 0:
-            return dict(config, actions=[])
-
-        # Use the journal's chain root even when its kernel cannot be replayed here.
-        root = revision_id(meta["engine"], encode(config))
-        rows = db.execute("SELECT rev,action,digest FROM events WHERE rev<=? ORDER BY rev", (end,))
+        ids = [revision_id(meta["engine"], encode(config))]
         actions = []
-        for row in verified_events(rows, 0, root):
-            try:
-                action = json.loads(row["action"], parse_constant=reject_json_constant)
-                if not isinstance(action, dict):
-                    raise ValueError("expected an action object")
-            except ValueError as error:
-                raise ValueError(f"invalid stored action JSON at revision {row['rev']}: {error}") from error
+        for row, action in verified_prefix(db, end, ids[0]):
             actions.append(action)
-        if len(actions) != end:
-            raise ValueError("stored gesture history failed its revision check")
-        return dict(config, actions=actions)
+            ids.append(row["digest"])
+        return Painting(dict(config, actions=actions), meta["engine"], tuple(ids))
+
+
+def export_study(db: sqlite3.Connection, through: int | None) -> dict:
+    return read_history(db, through).document

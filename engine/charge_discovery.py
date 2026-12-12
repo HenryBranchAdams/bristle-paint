@@ -257,14 +257,15 @@ def charge_detail(operation: str, config: dict, selector: dict) -> dict:
             detail["sector_example"] = dict(op="load", tool=name, id=f"{name}-sector-load-1", color="#ad6343",
                                             amount=.75, tracer=.25, sectors=[count - 1, count])
     elif operation == "load":
-        detail["dose_forms"] = dict(available=brush_doses(config),
+        dose_forms: dict[str, object] = dict(available=brush_doses(config),
             rule="For a brush, choose at most one dose. Omitting all doses uses amount 1. A volume needs length and paint depth "
                  "from a ground map or charge calibration. A mass also needs calibrated wet densities. An absolute dose "
                  "must fit the selected bristles' available capacity at native dosing precision. A rejected absolute dose "
                  "reports the available quantity for that range, mode and distribution.")
         if "charge_calibration" in config:
-            detail["dose_forms"]["read_capacity"] = {"op": "weigh"}
-            detail["dose_forms"]["capacity_reading"] = "brushes.<name>.internal_capacity_mm3 is the full internal capacity."
+            dose_forms["read_capacity"] = {"op": "weigh"}
+            dose_forms["capacity_reading"] = "brushes.<name>.internal_capacity_mm3 is the full internal capacity."
+        detail["dose_forms"] = dose_forms
         name = selector.get("brush", default_brush(config))
         detail["edge_example"] = dict(op="load", **selector, id=f"{name}-edge-load-1", color="#ad6343",
                                       amount=.65, range=[.6, 1], feather=.03)

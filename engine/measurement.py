@@ -2,14 +2,12 @@
 import csv
 import io
 import math
-import os
 import struct
 import sys
-import tempfile
 import zipfile
 from pathlib import Path
 
-from engine import ENGINE_ID, HAIR_FIELDS, NATIVE_ID, encode, number, png
+from engine import atomic_output, ENGINE_ID, HAIR_FIELDS, NATIVE_ID, encode, number, png
 import oil_mixture
 
 
@@ -118,17 +116,18 @@ def write_plane(archive, name, dtype, width, height, data):
 def write_measurement(path, engine, revision, digest, crop=None, trace=None, opaque_pair=None, layers=False):
     x, y, w, h = engine.rectangle(crop)
     pair = oil_mixture.named_pair(opaque_pair)
+    fields: dict[str, str] = dict(amount="All stored paint per unit area, in engine units",
+        occupied="True where the cell contains a positive amount of paint",
+        mobile="Age-weighted depth used by the wet-contact model, in engine units",
+        tooth="Procedural support contact relief, normalized from 0 to 1",
+        appearance="Rendered RGB, 8 bits per channel")
     metadata = dict(
         format="bristle-measurement/1", revision=revision, revision_id=digest,
         kernel=NATIVE_ID, engine=ENGINE_ID, crop_xywh=[x, y, w, h],
         canvas_size=[engine.width, engine.height], pixels_per_unit=engine.pixels_per_unit,
         cell_area_material_units2=1 / engine.pixels_per_unit ** 2,
         time_seconds=engine.stats()["time_seconds"],
-        fields=dict(amount="All stored paint per unit area, in engine units",
-                    occupied="True where the cell contains a positive amount of paint",
-                    mobile="Age-weighted depth used by the wet-contact model, in engine units",
-                    tooth="Procedural support contact relief, normalized from 0 to 1",
-                    appearance="Rendered RGB, 8 bits per channel"),
+        fields=fields,
     )
     if "charge_calibration" in engine.config:
         metadata["charge_calibration"] = engine.config["charge_calibration"]
@@ -142,7 +141,7 @@ def write_measurement(path, engine, revision, digest, crop=None, trace=None, opa
     if "leveling" in engine.config:
         metadata["leveling"] = engine.config["leveling"]
         if engine.config["leveling"].get("curvature") == "graph":
-            metadata["fields"]["ridge_pressure"] = (
+            fields["ridge_pressure"] = (
                 "Negative divergence of the normalized free-surface slope, in model depth per squared "
                 "lateral material unit. Multiply by surface tension and height_unit_m/length_unit_m^2 to get Pa.")
     light = engine.current_light()
@@ -151,74 +150,69 @@ def write_measurement(path, engine, revision, digest, crop=None, trace=None, opa
     if "ground_map" in engine.config["canvas"]:
         ground = engine.config["canvas"]["ground_map"]
         metadata["ground_map"] = {key: value for key, value in ground.items() if key != "height_um_f32le"}
-        metadata["fields"].update(
+        fields.update(
             ground_um="Bare ground relative to the specimen datum, micrometres",
             free_surface_um="Ground plus all paint, micrometres relative to the datum",
             firm_surface_um="Ground plus the nonmobile share of paint, micrometres relative to the datum",
             tooth="Ground accessibility from signed height and the specified normal brush travel, clipped to 0–1")
     if "wet_rework" in engine.config:
         metadata["wet_rework"]=engine.config["wet_rework"]
-        metadata["fields"].update(buried="Depth retained beneath the most recent completed coat",
+        fields.update(buried="Depth retained beneath the most recent completed coat",
                                   buried_tracer="Tagged depth retained in that undercoat",
                                   mobile_tracer="Tagged material still wet across all strata, per unit area")
     if engine.tracer_in_use or "leveling" in engine.config or "wet_rework" in engine.config or pair is not None or layers:
-        metadata["fields"].update(tracer="Passive donor tracer per unit area, including bound material",
+        fields.update(tracer="Passive donor tracer per unit area, including bound material",
                                   bound="Immobilized base inventory per unit area",
                                   bound_tracer="Donor tracer in the immobilized base per unit area")
     if pair is not None:
         metadata["opaque_pair"] = oil_mixture.description(pair)
-        metadata["fields"]["opaque_mixture"] = "Opaque D65 color of the two named oils premixed at each occupied cell, RGB8"
+        fields["opaque_mixture"] = "Opaque D65 color of the two named oils premixed at each occupied cell, RGB8"
     if layers:
+        kinds = ["bound", "exposed coat", "current coat"]
         metadata["layers"] = dict(format="bristle-layer-stack/1",order="ground to air",
             offsets="row-major cell i occupies entries [layer_offsets[i], layer_offsets[i+1])",
             amount="paint volume per unit area in native depth units",donor="tagged volume per unit area in the same units",
-            kinds=["bound","exposed coat","current coat"],
+            kinds=kinds,
             bound_history="Chronological immobilization. Adjacent bound strata of identical tracer fraction are combined.")
         if "wet_rework" in engine.config:
-            metadata["layers"]["kinds"].append("buried coat")
+            kinds.append("buried coat")
             if engine.config["format"]=="bristle-paint/2":
                 metadata["layers"]["bound_history"]="Fixed paint stays at its deposition depth. A bound entry may occur between workable coats."
-                metadata["fields"]["bound"]="Total immobilized paint at all depths per unit area"
-                metadata["fields"]["bound_tracer"]="Total immobilized donor at all depths per unit area"
+                fields["bound"]="Total immobilized paint at all depths per unit area"
+                fields["bound_tracer"]="Total immobilized donor at all depths per unit area"
     path = Path(path)
-    path.parent.mkdir(parents=True, exist_ok=True)
-    fd, temporary = tempfile.mkstemp(dir=path.parent, prefix="." + path.name + ".")
-    try:
-        with os.fdopen(fd, "wb") as output, zipfile.ZipFile(output, "w") as archive:
-            archive.writestr(entry("metadata.json"), (encode(metadata) + "\n").encode())
-            mixture_planes = {}
-            for name in ("amount", "mobile", "tooth", "tracer", "bound", "bound_tracer",
-                         "ground_um", "free_surface_um", "firm_surface_um", "ridge_pressure",
-                         "buried","buried_tracer","mobile_tracer"):
-                if name not in metadata["fields"]:
-                    continue
-                values = engine.surface(name, (x, y, w, h))
-                if name == "amount":
-                    mask = bytes(v > 0 for v in values)
-                    write_plane(archive, "occupied", "|b1", w, h, mask)
-                if pair is not None and name in ("amount","tracer"):
-                    mixture_planes[name] = values
-                if sys.byteorder != "little":
-                    values = values[:]
+    with atomic_output(path) as output, zipfile.ZipFile(output, "w") as archive:
+        archive.writestr(entry("metadata.json"), (encode(metadata) + "\n").encode())
+        mixture_planes = {}
+        for name in ("amount", "mobile", "tooth", "tracer", "bound", "bound_tracer",
+                     "ground_um", "free_surface_um", "firm_surface_um", "ridge_pressure",
+                     "buried","buried_tracer","mobile_tracer"):
+            if name not in fields:
+                continue
+            values = engine.surface(name, (x, y, w, h))
+            if name == "amount":
+                mask = bytes(v > 0 for v in values)
+                write_plane(archive, "occupied", "|b1", w, h, mask)
+            if pair is not None and name in ("amount","tracer"):
+                mixture_planes[name] = values
+            if sys.byteorder != "little":
+                values = values[:]
+                values.byteswap()
+            write_plane(archive, name, "<f4", w, h, values)
+        archive.writestr(entry("appearance.png"), png(engine.pixels((x, y, w, h))))
+        if layers:
+            types = {"layer_offsets":"<u8","layer_amount":"<f8","layer_donor":"<f8","layer_kind":"|u1"}
+            for name, values in engine.layers((x,y,w,h)).items():
+                if sys.byteorder != "little" and values.itemsize > 1:
                     values.byteswap()
-                write_plane(archive, name, "<f4", w, h, values)
-            archive.writestr(entry("appearance.png"), png(engine.pixels((x, y, w, h))))
-            if layers:
-                types = {"layer_offsets":"<u8","layer_amount":"<f8","layer_donor":"<f8","layer_kind":"|u1"}
-                for name, values in engine.layers((x,y,w,h)).items():
-                    if sys.byteorder != "little" and values.itemsize > 1:
-                        values.byteswap()
-                    with archive.open(entry(name+".npy"),"w") as stream:
-                        stream.write(npy_header(types[name],(len(values),)))
-                        stream.write(values)
-            if pair is not None:
-                proof = oil_mixture.paint_columns(w,h,mixture_planes["amount"],mixture_planes["tracer"],pair)
-                archive.writestr(entry("opaque_mixture.png"),proof)
-            if trace is not None:
-                archive.writestr(entry("contact.csv"), trace.encode())
-        os.replace(temporary, path)
-    finally:
-        Path(temporary).unlink(missing_ok=True)
+                with archive.open(entry(name+".npy"),"w") as stream:
+                    stream.write(npy_header(types[name],(len(values),)))
+                    stream.write(values)
+        if pair is not None:
+            proof = oil_mixture.paint_columns(w,h,mixture_planes["amount"],mixture_planes["tracer"],pair)
+            archive.writestr(entry("opaque_mixture.png"),proof)
+        if trace is not None:
+            archive.writestr(entry("contact.csv"), trace.encode())
     return dict(measurement=str(path.resolve()), revision=revision, revision_id=digest)
 
 

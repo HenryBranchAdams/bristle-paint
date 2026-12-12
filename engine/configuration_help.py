@@ -250,7 +250,7 @@ def setup_schema(starter):
          "brush_heads": brush_heads_schema(),
          "wet_rework": wet,
          "optical_depth_scale": quantity("Multiply the optical thickness of deposited paint.", "ratio", 1e-6, 1e6, default=starter["optical_depth_scale"]),
-         "coat_extinction": choice("Use equal attenuation for all three color channels.", ("uniform-rgb-v1",)),
+         "coat_extinction": choice("New panels reveal the underlying color equally in all three channels as paint thins.", ("uniform-rgb-v1",)),
          "oil_film_response": film_response_schema(),
          "brush_blend": brush_blend_schema(),
          "brush_tint": brush_tint_schema(),

@@ -1,6 +1,7 @@
 """Headless bristle paint bindings and the version-one gesture format. Python 3.9+."""
 import ctypes as ct
 from array import array
+from contextlib import contextmanager
 import base64
 import binascii
 import hashlib
@@ -1378,7 +1379,7 @@ class Engine:
 
     def pixels(self, crop=None, *, albedo=False, light=None):
         rect = self.rectangle(crop)
-        x, y, w, h = rect
+        w, h = rect[2:]
         buf = (ct.c_uint8 * (w*h*3))()
         if light is None:
             light = self.current_light()
@@ -1616,13 +1617,29 @@ def png(pixels):
             chunk(b"IDAT", zlib.compress(scanlines, 4))+chunk(b"IEND", b""))
 
 
-def atomic_write(path, data):
+def is_sqlite(path: Path) -> bool:
+    if not path.is_file():
+        return False
+    with path.open("rb") as stream:
+        return stream.read(16) == b"SQLite format 3\0"
+
+
+@contextmanager
+def atomic_output(path):
+    """Only publish a finished file. Never replace an existing SQLite journal."""
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     fd, tmp = tempfile.mkstemp(dir=path.parent, prefix="."+path.name+".")
     try:
         with os.fdopen(fd, "wb") as out:
-            out.write(data)
+            yield out
+        if is_sqlite(path):
+            raise ValueError(f"refusing to overwrite a SQLite database: {path}")
         os.replace(tmp, path)
     finally:
         Path(tmp).unlink(missing_ok=True)
+
+
+def atomic_write(path, data):
+    with atomic_output(path) as out:
+        out.write(data)
