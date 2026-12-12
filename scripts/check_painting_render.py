@@ -11,7 +11,7 @@ from PIL import Image
 import png
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "engine"))
-from paint import Session
+from painting import Session
 
 
 def matches_native_samples(stream, expected):

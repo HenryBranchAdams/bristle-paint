@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "engine"))
 
 from fixtures.canvas_wiping_pad import PAD, WINDOWS, panel, wipe_path
-from paint import Session, new_session, session_engine
+from painting import Session, new_session, session_engine
 
 
 class CanvasWipingPad(unittest.TestCase):

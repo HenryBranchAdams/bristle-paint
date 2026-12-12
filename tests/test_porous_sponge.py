@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "engine"))
 
 from engine import config_of
-from paint import Session, new_session, session_engine
+from painting import Session, new_session, session_engine
 from fixtures.porous_sponge import SPONGE, dab, gesture, ledger, load, pad_control, panel, wipe
 
 

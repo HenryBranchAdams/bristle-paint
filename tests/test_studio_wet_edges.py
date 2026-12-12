@@ -6,7 +6,7 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "engine"))
 from engine import Engine
-from paint import oil_starter
+from painting import oil_starter
 
 
 class StudioWetEdges(unittest.TestCase):

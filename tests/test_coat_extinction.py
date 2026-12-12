@@ -11,7 +11,7 @@ from unittest.mock import patch
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "engine"))
 from engine import Engine, config_of, encode, png
-import paint
+import painting as paint
 
 from fixtures.oil import legacy_study
 from test_relief_replay import cli

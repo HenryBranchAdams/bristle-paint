@@ -39,6 +39,14 @@ jobs:
           python -m venv "$smoke/venv"
           "$smoke/venv/bin/python" -m pip install --no-deps "$smoke"/*.whl
           cd "$smoke"
+          "$smoke/venv/bin/python" - <<'PY'
+          from bristle_paint.paint import create
+          with create("panel.sqlite", 90, 60, brushes={"tip": (8, "round-v2")}) as p:
+              p.stroke((9, 15), (40, 38), (78, 21), color="#164961")
+              p.render("live.png")
+          PY
+          "$smoke/venv/bin/bristle-paint" render panel.sqlite replay.png
+          cmp live.png replay.png
           printf '{"op":"quit"}\n' | "$smoke/venv/bin/bristle-paint" serve smoke.sqlite --setup '{"canvas":{"width":40,"height":30}}'
       - uses: actions/setup-node@v5
         with:

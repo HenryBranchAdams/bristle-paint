@@ -10,7 +10,7 @@ from test_relief_replay import cli, ROOT
 
 sys.path.insert(0, str(ROOT / "engine"))
 from fixtures.blade_profiles import Engine, SLOPE, heights, measure_profiles, panel, stroke
-from paint import BLADE_PROFILE_ENGINE, session_binding, session_engine
+from painting import BLADE_PROFILE_ENGINE, session_binding, session_engine
 
 
 class BladeProfiles(unittest.TestCase):

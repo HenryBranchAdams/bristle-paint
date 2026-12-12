@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "engine"))
 
 from engine import Engine, FORMAT, HAIR_FIELDS, LEGACY_FORMAT, config_of
-from paint import Session, new_session
+from painting import Session, new_session
 
 
 def study(width, scale, study_format=FORMAT):

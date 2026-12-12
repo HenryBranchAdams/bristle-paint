@@ -14,7 +14,7 @@ from test_relief_replay import ROOT, cli, fields
 sys.path.insert(0, str(ROOT / "engine"))
 from fixtures.brush_profiles import Engine, PROFILES, panel, run_panel, run_return, reversal, stroke, study
 from engine import BRUSH_PROFILES, HAIR_FIELDS, config_of
-from paint import Session, new_session, session_binding
+from painting import Session, new_session, session_binding
 
 FIRM, DENSE = PROFILES[1:]
 

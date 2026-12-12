@@ -685,7 +685,7 @@ def capabilities(config=None, history_engine=None, *, operation=None, brush=None
             study_schema="engine/engine.py#config_of",
             action_schema="engine/engine.py#Engine.apply",
             wet_tool_action_schema="engine/engine.py#Engine.apply_wet_tool",
-            session_request_schema="engine/paint.py#Session.handle",
+            session_request_schema="engine/painting.py#Session.handle",
             stroke_preview="preview-stroke",
             stroke_preview_options=dict(max_variants=MAX_PREVIEW_VARIANTS, overlay=True),
             brush_pressure_displacement="pressure_displacement",
@@ -761,7 +761,7 @@ def checkpoint_binary_identity():
     return local_observation_key()
 
 
-AUTO_CHECKPOINT_MIB = 64
+AUTO_CHECKPOINT_MIB = 256
 AUTO_CHECKPOINT_SECONDS = 10.
 
 
@@ -905,6 +905,7 @@ class Session:
         self.on_commit = None
         self.set_live_appearance = None
         self._live_writer = False
+        self._closed = False
         self._engine = None
         self.revision = 0
         self.root_digest = revision_id(self.history_engine, encode(self.config))
@@ -912,6 +913,8 @@ class Session:
 
     @property
     def engine(self):
+        if self._closed:
+            raise ValueError("painting session is closed")
         if self._engine is None:
             self._engine = session_engine(self.config)
         return self._engine
@@ -1062,6 +1065,19 @@ class Session:
             self.uncached_paint_seconds = 0.
             return saved
 
+    def finish(self) -> dict[str, object]:
+        """An optional checkpoint must never turn a successful save into an error."""
+        closed: dict[str, object] = dict(ok=True, closed=True)
+        try:
+            saved = self.checkpoint(at_close=True)
+            if saved is not None:
+                closed["checkpoint"] = saved
+        except (OSError, ValueError, sqlite3.Error, zlib.error) as exc:
+            closed["checkpoint_error"] = str(exc)
+            if self.progress:
+                print(f"Skipped automatic paint checkpoint: {exc}", file=sys.stderr, flush=True)
+        return closed
+
     def reset(self):
         if self._engine is not None:
             self._engine.close()
@@ -1075,6 +1091,7 @@ class Session:
             self._engine.close()
             self._engine = None
         self.db.close()
+        self._closed = True
 
     def validate_crop(self, crop):
         if crop is not None:
@@ -1449,6 +1466,18 @@ class Session:
                 result["preview_error"] = str(exc)
         return result
 
+    def append(self, *actions: dict) -> int:
+        """Apply one gesture atomically at this panel's current revision."""
+        try:
+            result, _ = self._commit_actions(actions, None, self.revision, self.digest)
+        except Exception:
+            if self._engine is None:  # A rejected action rolled back the live paint.
+                self.sync()
+            raise
+        if result["repeated"]:
+            self.sync()
+        return result["revision"]
+
     def _commit_actions(self, actions, request_id, guard, parent_guard, *, legacy_path=None):
         """Store a direct edit or a preview's ordinary actions in one transaction."""
         bodies = [encode(action) for action in actions]
@@ -1755,6 +1784,14 @@ def oil_starter(*, leveling=False, scumble=False):
     return document
 
 
+def studio_document(setup, *, leveling=False, scumble=False):
+    document = oil_starter(leveling=leveling, scumble=scumble)
+    if setup is not None:
+        apply_setup(document, setup)
+    document["canvas"]["light"] = runtime.default_surface_light()
+    return document
+
+
 def serve(path, initial, oil=False, oil_fast=False, context=False, checkpoint_mib=None, progress=False, *,
           live_assets=None, live_port=0, live_crop=None, live_metrics=False, live_uhd=False,
           ground_peak_control=False, scumble_relief=False, studio_setup=None):
@@ -1772,10 +1809,7 @@ def serve(path, initial, oil=False, oil_fast=False, context=False, checkpoint_mi
     if initial is not None and not isinstance(document, dict):
         raise ConfigurationError("The study must be a JSON object", "study", configuration_request("study"))
     if oil or oil_fast or studio_setup is not None or (initial is None and create):
-        document = oil_starter(leveling=oil, scumble=scumble_relief)
-        if studio_setup is not None:
-            apply_setup(document, studio_setup)
-        document["canvas"]["light"] = runtime.default_surface_light()
+        document = studio_document(studio_setup, leveling=oil, scumble=scumble_relief)
     if create:
         try:
             new_session(path, document)
@@ -1869,15 +1903,7 @@ def serve(path, initial, oil=False, oil_fast=False, context=False, checkpoint_mi
             send(response)
         # A quit acknowledgement guarantees that the next painter can already
         # use a completed save. EOF also ends a healthy interactive session.
-        closed: dict[str, object] = dict(ok=True, closed=True)
-        try:
-            saved = session.checkpoint(at_close=True)
-            if saved is not None:
-                closed["checkpoint"] = saved
-        except (OSError, ValueError, sqlite3.Error, zlib.error) as exc:
-            closed["checkpoint_error"] = str(exc)
-            if progress:
-                print(f"Skipped automatic paint checkpoint: {exc}", file=sys.stderr, flush=True)
+        closed = session.finish()
         if quit_requested:
             print(encode(closed), flush=True)
     finally:
@@ -1888,7 +1914,7 @@ def serve(path, initial, oil=False, oil_fast=False, context=False, checkpoint_mi
             session.close()
 
 
-def main():
+def dispatch():
     p = argparse.ArgumentParser(description=__doc__)
     sub = p.add_subparsers(dest="op",required=True)
     g = sub.add_parser("regrid", help="set the material sampling density of a replayable study")
@@ -2202,9 +2228,8 @@ def main():
         print(encode(dict(kernel=str(path),id=NATIVE_ID)))
 
 
-if __name__=="__main__":
+def main() -> None:
     try:
-        main()
-    except (ValueError,KeyError,TypeError,RuntimeError,OSError,sqlite3.Error) as error:
-        print(str(error),file=sys.stderr)
-        sys.exit(1)
+        dispatch()
+    except (ValueError, KeyError, TypeError, RuntimeError, OSError, sqlite3.Error) as error:
+        raise SystemExit(str(error)) from None

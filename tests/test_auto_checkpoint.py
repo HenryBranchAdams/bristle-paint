@@ -12,7 +12,7 @@ from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "engine"))
-import paint
+import painting as paint
 from restart import HEADER_BYTES, capture_paint_state, restore_paint_state
 
 LOAD = dict(op="load", brush="small", amount=.83, color="#992734")
@@ -37,7 +37,7 @@ class AutomaticCheckpoint(unittest.TestCase):
         # A smaller threshold keeps the slow-session cases inexpensive on CI.
         command = [sys.executable, str(ROOT/"paint.py")]
         if fast_threshold:
-            script = "import paint; paint.AUTO_CHECKPOINT_SECONDS = 1e-9; paint.main()"
+            script = "import painting as paint; paint.AUTO_CHECKPOINT_SECONDS = 1e-9; paint.main()"
             command = [sys.executable, "-c", script]
         result = subprocess.run([*command, "serve", str(self.journal), "--context", *map(str, options)],
                                 cwd=ROOT/"engine", capture_output=True, text=True, check=True,

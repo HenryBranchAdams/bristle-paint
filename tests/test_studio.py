@@ -1,0 +1,109 @@
+"""A brush mark made in Python is an ordinary, editable journal event."""
+import json
+from pathlib import Path
+import sqlite3
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
+import unittest
+from unittest.mock import patch
+
+from paint import create, resume
+
+
+class StudioTest(unittest.TestCase):
+    def test_from_blank_canvas_through_a_saved_revision(self):
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            path = root / "panel.sqlite"
+            with create(path, 144, 86, brushes={"flat": 26}) as p:
+                self.assertEqual(p.stroke((10, 65), (80, 43), (124, 60), color="#ac322b"), 2)
+                p.render(root / "first.png")
+                # Neither a fresh load nor a broken stroke should survive a failed gesture.
+                with self.assertRaises(ValueError):
+                    p.stroke((1, 4), (24, 10), brush="missing", color="#112233")
+                self.assertEqual(p.stroke((112, 28), (50, 22), (33, 34), pressure=(.2, .72, .04)), 3)
+                p.render(root / "second.png")
+            self.assertNotEqual((root / "first.png").read_bytes(), (root / "second.png").read_bytes())
+            with self.assertRaises(FileExistsError):
+                with create(path, 98, 68):
+                    self.fail("creating a new panel must not replace a painting")
+            with resume(path) as p:
+                self.assertEqual(p.revision, 3)
+                p.render(root / "resumed.png")
+                p.wait(65)
+                p.stroke((18, 25), (78, 53), color="#995332", ms=216)
+            self.assertEqual((root / "resumed.png").read_bytes(), (root / "second.png").read_bytes())
+            with sqlite3.connect(path) as db:
+                actions = [json.loads(row[0]) for row in db.execute("select action from events order by rev")]
+            db.close()
+            self.assertEqual([a["op"] for a in actions], ["load", "stroke", "stroke", "wait", "load", "stroke"])
+            self.assertEqual(actions[-1]["points"][-1][0], 216)
+            command = [sys.executable, str(Path(__file__).resolve().parents[1] / "paint.py")]
+            for rev, file in ((2, "first"), (3, "second")):
+                output = root / f"at-{rev}.png"
+                subprocess.run([*command, "render", path, output, "--at", str(rev)], check=True, capture_output=True)
+                self.assertEqual(output.read_bytes(), (root / f"{file}.png").read_bytes())
+
+    def test_a_stale_brush_cannot_silently_paint_over_new_work(self):
+        with TemporaryDirectory() as folder:
+            path = Path(folder) / "panel.sqlite"
+            with create(path, 100, 60) as p, resume(path) as second:
+                p.stroke((20, 32), (56, 18), color="#293c70")
+                with self.assertRaisesRegex(ValueError, "revision"):
+                    second.stroke((15, 41), (84, 27), color="#e35c2a")
+            with resume(path) as reopened:
+                self.assertEqual(reopened.revision, 2)
+
+    def test_named_round_partial_charge_and_fork_after_reopening(self):
+        with TemporaryDirectory() as folder, patch("painting.AUTO_CHECKPOINT_SECONDS", 0):
+            path = Path(folder) / "panel.sqlite"
+            other = path.with_name("alternate.sqlite")
+            with self.assertRaises(FileNotFoundError), resume(path):
+                self.fail("resuming must not create a blank journal")
+            self.assertFalse(path.exists())
+            with create(path, 90, 60, brushes={"small": (8, "round-v2")}) as p:
+                mark = p.stroke((5, 15), (81, 40), color="#337740", amount=.6, pressure=.52)
+                p.render(path.with_name("first.png"))
+                with self.assertRaisesRegex(ValueError, "color"):
+                    p.stroke((3, 4), (40, 21), amount=.5)
+                self.assertEqual(p.revision, mark)
+                p.wait(65)
+                p.fork(other, at=mark)
+                with self.assertRaises(FileExistsError):
+                    p.fork(other)
+                with self.assertRaises(ValueError):
+                    p.render(path)
+            with self.assertRaisesRegex(ValueError, "closed"):
+                p.render(path.with_name("late.png"))
+            self.assertTrue(path.with_suffix(".sqlite.checkpoint").exists())
+            with resume(other) as alternate:
+                self.assertEqual(alternate.revision, mark)
+                alternate.render(path.with_name("fork.png"))
+                alternate.stroke((13, 28), (29, 48), color="#ac322b")
+            self.assertEqual(path.with_name("first.png").read_bytes(), path.with_name("fork.png").read_bytes())
+            with resume(path) as original:
+                self.assertEqual(original.revision, mark + 1)
+            with sqlite3.connect(other) as db:
+                load = json.loads(db.execute("select action from events where rev=1").fetchone()[0])
+                canvas = json.loads(db.execute("select config from meta").fetchone()[0])["canvas"]
+            db.close()
+            self.assertEqual((load["amount"], load["brush"]), (.6, "small"))
+            self.assertEqual(canvas.get("pixels_per_unit", 1), 1)
+            self.assertEqual(canvas["ground_map"]["mm_per_unit"], canvas["ground_map"]["pitch_mm"][0])
+
+    def test_a_rejected_stroke_rolls_back_the_fresh_load(self):
+        with TemporaryDirectory() as folder:
+            path = Path(folder) / "panel.sqlite"
+            with create(path, 100, 60) as p:
+                p.stroke((10, 25), (80, 25), color="#1f433b")
+                with self.assertRaises(ValueError):
+                    p._session.append(dict(op="load", color="#fdfeff"),
+                                      dict(op="stroke", brush="missing", points=[]))
+                self.assertEqual(p.revision, 2)
+                p.stroke((20, 40), (70, 40))
+                p.render(path.with_name("live.png"))
+            with resume(path) as restored:
+                self.assertEqual(restored.revision, 3)
+                restored.render(path.with_name("restored.png"))
+            self.assertEqual(path.with_name("live.png").read_bytes(), path.with_name("restored.png").read_bytes())

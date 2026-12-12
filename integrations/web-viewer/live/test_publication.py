@@ -22,7 +22,7 @@ from fixtures.wire_sample import study
 from journal_discovery import DiscoveryError
 from live_appearance import SOFT_LIGHT
 from native_surface import Snapshot, Update, apply, decode, encode, extract, make_update
-from paint import Session, new_session, oil_starter
+from painting import Session, new_session, oil_starter
 from publication import LiveSurface, cursor, validate_live_view
 
 CROP = (12, 40, 110, 40)

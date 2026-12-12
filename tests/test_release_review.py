@@ -20,7 +20,7 @@ from fixtures.oil import legacy_study, studio_study
 from fixtures.wire_sample import study as wire_study
 from material_grid import regrid
 import relief_replay
-from paint import (PRE_PAD_ALLOCATION_ENGINE, Session, export_study, measure,
+from painting import (PRE_PAD_ALLOCATION_ENGINE, Session, export_study, measure,
                    new_session, revise_stroke, revise_strokes)
 
 FIXTURE = ROOT / "tests/fixtures/pre-pad-allocation.sqlite.gz"
