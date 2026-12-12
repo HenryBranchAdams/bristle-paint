@@ -30,6 +30,7 @@ from planner import (
     atmospheric_crossgrain_pass,
     connected_ribbon_fill_pass,
     curvature_tapered_foam_pass,
+    pressure_branching_lightning_pass,
     compute_edge_and_tangents,
     maulstick_line_pass,
     mop_scumble_pass,
@@ -78,6 +79,30 @@ def _small_doc(w=128, h=128):
 
 
 class RepoUpgradesTest(unittest.TestCase):
+    def test_pressure_branching_lightning_decays_and_repeats(self):
+        def render():
+            measured = []
+            with Engine(_small_doc(180, 220)) as eng:
+                count = pressure_branching_lightning_pass(
+                    eng, (42.0, 8.0), (116.0, 205.0), trunk_width_px=6.0,
+                    generations=4, rng_seed=920,
+                    on_segment=lambda width, angle, generation: measured.append(
+                        (width, angle, generation)
+                    ),
+                )
+                rgb = np.frombuffer(eng.pixels(albedo=True)[2], np.uint8).reshape(220, 180, 3).copy()
+            self.assertEqual(count, len(measured))
+            return measured, rgb
+
+        measured, rgb = render()
+        trunk = [width for width, _, generation in measured if generation == 0]
+        branches = [width for width, _, generation in measured if generation > 0]
+        angles = np.array([angle for _, angle, generation in measured if generation > 0])
+        self.assertGreaterEqual(len(branches), 3)
+        self.assertLess(np.median(branches), np.median(trunk) * 0.62)
+        self.assertGreater(float(np.ptp(angles)), 0.55)
+        np.testing.assert_array_equal(render()[1], rgb)
+
     def test_atmospheric_crossgrain_reduces_parallel_rib_bias_deterministically(self):
         from scipy.ndimage import gaussian_filter, sobel
 

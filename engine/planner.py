@@ -759,6 +759,119 @@ def atmospheric_crossgrain_pass(
     return placed
 
 
+def pressure_branching_lightning_pass(
+    eng,
+    start_xy,
+    end_xy,
+    color: str = "#d7e6ff",
+    core_color: str = "#fff3c7",
+    trunk_width_px: float = 5.0,
+    generations: int = 4,
+    width_decay: float = 0.56,
+    branch_probability: float = 0.68,
+    rng_seed: int = 92,
+    telemetry: ActTelemetryRecorder | None = None,
+    on_segment=None,
+) -> int:
+    """Paint a jagged lightning tree whose pressure and branch width decay.
+
+    The main channel is split into independently tapered physical strokes, so
+    it narrows toward ground instead of reading as one constant-width wire.
+    Side channels recurse with shorter reach, lower opacity, and deterministic
+    angular jitter. ``on_segment`` receives ``(width, angle, generation)`` for
+    measurement without exposing the random generator.
+    """
+    start = np.asarray(start_xy, dtype=np.float64)
+    end = np.asarray(end_xy, dtype=np.float64)
+    if start.shape != (2,) or end.shape != (2,) or np.linalg.norm(end - start) < 2.0:
+        raise ValueError("start_xy and end_xy must be distinct 2D points")
+    if trunk_width_px <= 0.0 or generations < 1 or not 0.0 < width_decay < 1.0:
+        raise ValueError("lightning width and generation controls are invalid")
+    if not 0.0 <= branch_probability <= 1.0:
+        raise ValueError("branch_probability must be between zero and one")
+
+    rng = np.random.default_rng(rng_seed)
+    delta = end - start
+    distance = float(np.linalg.norm(delta))
+    tangent = delta / distance
+    normal = np.array([-tangent[1], tangent[0]])
+    nodes = [start]
+    for i in range(1, 11):
+        t = i / 10.0
+        envelope = math.sin(math.pi * t) ** 0.65
+        nodes.append(start + delta * t + normal * rng.normal(0.0, distance * 0.045 * envelope))
+
+    segments: list[tuple[np.ndarray, np.ndarray, float, int, float]] = []
+    for i in range(len(nodes) - 1):
+        t = i / max(1, len(nodes) - 2)
+        width = trunk_width_px * (1.0 - 0.68 * t)
+        segments.append((nodes[i], nodes[i + 1], width, 0, 1.0 - 0.24 * t))
+
+    frontier = [(nodes[i], nodes[i + 1] - nodes[i], trunk_width_px * (1.0 - 0.68 * i / 9.0), 1)
+                for i in range(2, 9)]
+    for generation in range(1, generations):
+        next_frontier = []
+        for origin, parent_vec, parent_width, _ in frontier:
+            if rng.random() > branch_probability * (0.88 ** (generation - 1)):
+                continue
+            parent_angle = math.atan2(float(parent_vec[1]), float(parent_vec[0]))
+            sign = -1.0 if rng.random() < 0.5 else 1.0
+            angle = parent_angle + sign * rng.uniform(0.42, 1.08)
+            length = distance * rng.uniform(0.055, 0.15) * (0.66 ** (generation - 1))
+            finish = origin + length * np.array([math.cos(angle), math.sin(angle)])
+            width = max(0.55, parent_width * width_decay)
+            segments.append((origin, finish, width, generation, 0.76 * (0.82 ** generation)))
+            next_frontier.append((finish, finish - origin, width, generation + 1))
+        frontier = next_frontier
+
+    placed = 0
+    # A lightning channel is one continuous discharge, even when its pressure
+    # varies sharply.  Ground the independently tapered trunk marks with a
+    # hairline channel so their naturally soft stroke ends cannot open into
+    # conspicuous dotted gaps at acute joints.  Successively shorter passes
+    # retain the broad-to-fine hierarchy without reverting to a uniform wire.
+    trunk_path = np.asarray(nodes, dtype=np.float64)
+    scaffold_passes = (
+        (trunk_path, trunk_width_px * 0.28, 0.70),
+        (trunk_path[:8], trunk_width_px * 0.39, 0.42),
+        (trunk_path[:5], trunk_width_px * 0.50, 0.30),
+    )
+    for scaffold_index, (path, width, opacity) in enumerate(scaffold_passes):
+        eng.broad_wash_stroke(
+            path, core_color, width_px=width, depth_um=104.0,
+            opacity=opacity, bristle_rib_strength=0.0,
+            seed=rng_seed * 811 + scaffold_index,
+        )
+
+    for index, (p0, p1, width, generation, opacity) in enumerate(segments):
+        midpoint = 0.5 * (p0 + p1)
+        vec = p1 - p0
+        length = max(1e-6, float(np.linalg.norm(vec)))
+        side = np.array([-vec[1], vec[0]]) / length
+        midpoint = midpoint + side * rng.normal(0.0, length * 0.07)
+        path = np.vstack((p0, midpoint, p1))
+        angle = math.atan2(float(vec[1]), float(vec[0]))
+        if generation == 0:
+            eng.broad_wash_stroke(path, color, width_px=width * 1.75,
+                                  depth_um=72.0, opacity=0.22 * opacity,
+                                  bristle_rib_strength=0.0,
+                                  seed=rng_seed * 1009 + index)
+        touched = eng.broad_wash_stroke(
+            path, core_color if generation == 0 else color,
+            width_px=width, depth_um=128.0 * (0.88 ** generation),
+            opacity=opacity, bristle_rib_strength=0.0,
+            seed=rng_seed * 2027 + index,
+        )
+        if touched <= 0:
+            continue
+        placed += 1
+        if telemetry:
+            telemetry.record_stroke(float(p0[0]), float(p0[1]), brush_width_px=width)
+        if on_segment:
+            on_segment(width, angle, generation)
+    return placed
+
+
 def lost_and_found_glaze_pass(
     eng,
     ref_rgb: np.ndarray,
