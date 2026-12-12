@@ -408,3 +408,50 @@ are more drawn than naturally discovered. Provisional still `4.9/10` versus
    retaining terminal ratio below `0.30` and deterministic branch topology.
 4. Add and test the FFrames first-frame decode preflight before resuming replay
    work; do not score replay without the decoded audit and contact sheet.
+
+## Iteration 95 — The Stone Light Against the Surge
+
+Use `polygonal_oil_plane_pass` when a long trapezoid or architectural facet
+must remain angular without being assembled from visible parallel lanes. The
+native `Engine.polygonal_oil_plane` operation clips a continuous wet pigment
+film to the supplied polygon while retaining physical paint amount, relief,
+wet age and later pickup. Broad low-frequency thickness and coverage variation
+keeps the film from becoming a sterile bitmap fill. In
+`architectural_beacon_pass(..., polygonal_facets=True)`, three overlapping
+trapezoids replace the rounded longitudinal washes; staggered surf strokes
+occlude the plane ends at the water contact.
+
+Run `python scripts/iter95_polygonal_oil_planes.py --width 2160`. The matched
+control is Iteration 94's retained crisp-masonry arm with identical storm,
+breaker, foam, lightning, lantern, optics and seeds. Two ribbon-based attempts
+were rejected: the first exposed three tapered legs and reduced 540p plane
+separation to `19.10`; denser overlap restored separation to `36.54` but left
+an unmistakable vertical comb and raised paint time to `6.01 s`. The retained
+continuous-film candidate repeats byte-identically at 540x960 (render SHA-256
+`efa3ae0d...04af385`). It raises tower-plane separation from `26.77` to
+`33.20` (`+24.0%`) while paint time remains within noise (`4.02 -> 3.90 s`,
+single final runs). At 2160x3840, separation rises from `28.48` to `30.00`
+(`+5.35%`), lantern/tower contrast changes from `71.43` to `70.66` (`-1.08%`),
+and paint time improves from `132.32` to `131.89 s` (`-0.33%`, single runs).
+The scanline gate passes (`7.329 / 4.689`).
+
+The full render and 4K macro now read as one tapered, planar masonry body rather
+than a softly cylindrical tower with drawn-on edges. Subtle underpaint and film
+variation survive inside the planes, and the wave still overlaps the lantern
+without erasing it. The improvement is real but narrow: the planes remain too
+geometrically clean against the violent sea, the base contact still has a faint
+horizontal concealment band, and there is no reflected vertical color tying
+the tower into the water. Provisional still `5.0/10` versus `4.9` control. No
+replay score is claimed for this direct-engine study.
+
+## Next experiments for Iteration 96
+
+1. Break the tower-water contact with mask-clipped vertical reflections and
+   irregular foam overlap; remove the remaining horizontal band while keeping
+   at least `28` luma levels of 4K tower-plane separation.
+2. Add a restrained broken scumble or irregular polygon boundary mode so large
+   planes inherit more oil-paint variation without reviving longitudinal combs.
+3. Replace lightning lozenges with one variable-width continuous channel while
+   retaining terminal ratio below `0.30` and deterministic branch topology.
+4. Add and test the FFrames first-frame decode preflight before resuming replay
+   work; do not score replay without the decoded audit and contact sheet.

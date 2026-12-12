@@ -49,6 +49,7 @@ def beacon_metrics(rgb: np.ndarray, scale: float) -> dict:
 
 
 def paint(width: int, mode: str, out: Path, *, crisp_masonry: bool = False,
+          polygonal_facets: bool = False,
           iteration: int = 93, title: str = "The Watchtower in the Undertow") -> dict:
     height = width * 16 // 9
     res = PlannerResolution(width, height)
@@ -93,7 +94,8 @@ def paint(width: int, mode: str, out: Path, *, crisp_masonry: bool = False,
                 np.array((432.0, 580.0)) * scale,
                 base_width_px=res.px(98.0), top_width_px=res.px(55.0),
                 beam_end_xy=np.array((252.0, 500.0)) * scale,
-                crisp_masonry=crisp_masonry, rng_seed=930, on_plane=plane_labels.append,
+                crisp_masonry=crisp_masonry, polygonal_facets=polygonal_facets,
+                rng_seed=930, on_plane=plane_labels.append,
             )
         for index, (start, end) in enumerate(ROOTS):
             pressure_branching_lightning_pass(
@@ -112,6 +114,7 @@ def paint(width: int, mode: str, out: Path, *, crisp_masonry: bool = False,
     result = {
         "iteration": iteration, "title": title, "mode": mode,
         "crisp_masonry": crisp_masonry,
+        "polygonal_facets": polygonal_facets,
         "resolution": [width, height], "paint_seconds": perf_counter() - started,
         "architectural_planes": len(plane_labels), **beacon_metrics(hero, scale),
         "scanline": check_scanline_periodicity(hero),
