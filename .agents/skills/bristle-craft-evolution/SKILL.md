@@ -281,3 +281,49 @@ No replay score is claimed for this direct-engine study.
 4. Add the FFrames first-frame media-decode preflight before the next replay
    study and fail before expensive rendering when source dimensions or
    orientation cannot be decoded.
+
+## Iteration 92 — The Beacon's Last Warning
+
+Use `pressure_branching_lightning_pass` when an energetic sky needs a physical
+discharge rather than a constant-width polyline. It builds a deterministic
+jagged trunk, decays pressure toward the terminal, recursively grows shorter
+and thinner side channels, and grounds independently tapered marks with a thin
+continuous channel so acute joins do not open into dotted gaps. The optional
+segment callback exposes width, angle and generation for study telemetry.
+
+Run `python scripts/iter92_branching_lightning.py --width 2160`. The retained
+candidate reuses Iteration 91's exact cross-grain atmosphere, sea, traced crest,
+540 tapered foam marks, beacon, palette, optics and seeds; only the three
+lightning constructions change. At 540x960 the unchanged control reproduced
+Iteration 91's retained SHA-256 exactly. The branching candidate rendered 54
+measured segments with width CV `0.482`, branch-angle entropy `2.717 bits`, and
+a terminal/trunk width ratio of `0.257`; two runs reproduced SHA-256
+`19406d9e...a0bdc4` exactly. At 2160x3840 it rendered 67 segments, width CV
+`0.621`, angle entropy `3.031 bits`, and terminal ratio `0.116`. Paint time was
+`126.96 s` versus the retained Iteration 91 control's `124.71 s` (`+1.81%`,
+single runs). The scanline gate passed and directional ratios improved from
+`8.682 / 6.837` to `8.019 / 4.577` (horizontal / vertical).
+
+The matched full view and 4K lightning crop show a visible change from three
+smooth uniform glowing wires to pressure-decaying, asymmetric trees with fine
+secondary channels. An initial candidate exposed gaps between tapered trunk
+segments; the retained thin scaffold fixes continuity without erasing the
+width hierarchy. At 1:1, several overlaid trunk segments still produce pale
+lozenge-like thickness knots and some branches terminate too abruptly. The
+lighthouse remains the scene's weakest form: a soft black column without a
+lantern room or connected lit/shadow planes. Provisional still `4.6/10` versus
+`4.4` control. No replay score is claimed for this direct-engine study.
+
+## Next experiments for Iteration 93
+
+1. Build the beacon from connected architectural planes, separating light,
+   midtone and shadow with a readable lantern room and wave occlusion. Measure
+   local value separation and inspect a 4K focal crop.
+2. Replace the lightning trunk's overlapping tapered lozenges with a truly
+   variable-width continuous physical stroke or junction-aware cap; preserve
+   the terminal ratio below `0.30` and deterministic branch ordering.
+3. Apply a lighter cross-grain cleanup to the upper pale cloud bank while
+   preserving its value range; compare the same fixed 4K crop.
+4. Add the FFrames first-frame media-decode preflight before resuming replay
+   work, and award no replay score without a decoded-frame audit and 20-frame
+   visual contact sheet.
