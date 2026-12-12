@@ -1,0 +1,70 @@
+---
+name: bristle-craft-evolution
+description: Iteratively invent, paint, render, critique, and refine original physical oil painting styles in Bristle Paint. Use when asked to invent a new original Bristle Paint style, run an hourly craft-evolution painting iteration, visually critique a Bristle Paint render and macro crop, or sharpen physical oil painting craft across iterations.
+---
+# Bristle Craft Evolution
+
+A living craft manual and self-critique loop for inventing bold, museum-grade physical oil painting styles, painting them in the headless Bristle Paint engine with authentic Old Master studio choreography, rendering true 4K stills (`2160x3840`) and crisp 2K 60 fps vertical 9:16 (`1440x2560`) multi-scene FFrames edits with 3D optical lens camera work, and sharpening technique after every iteration.
+
+## High-Temperature Subject Mandate (USER DIRECTIVE — Post-Iteration 65)
+
+**No polite, safe, or sleepy subjects** (no quiet tabletop florals, tame birds, or static still-lifes). Every iteration must choose a **visceral, dramatic, high-stakes, kinetic, or emotionally charged subject** with extreme lighting, tension, or physical energy—e.g. molten-steel foundry pours, glassblowing molten amber, swordsmith blade quenching, storm-lashed tall ships cutting towering moonlight waves, candlelit musicians/luthiers/fencers/dancers/boxers, volcanic magma waterfalls, galloping horses in surf, alchemical chiaroscuro drama, or roaring alpine lightning.
+
+## Recalibrated Real-World Master Grading Rubric (USER-CALIBRATED -2.0 HAIRCUT — ZERO GRADE INFLATION)
+
+Anchor every 1–10 score strictly against real human master painters—**Daria Callie** (velvety luminous skin & soft optical transitions), **Amarins Lyklema** (Dutch Golden Age botanical/wildlife micro-clarity), **Caravaggio / Thorsten Bechtluft** (seamless matte-velvet tenebrism & translucent glazing), **Chris Fornataro / Paint Coach** (clean architectural planes & crisp value shapes even in loose alla prima), **Lena Danya** (glassy smooth water caustics & seamless gradients), **Michael James Smith** (crisp foliage hierarchy & mirror reflections), **Ivan Aivazovsky / J.M.W. Turner / Frederic Edwin Church** (backlit translucent storm waves, volcanic drama & maritime chiaroscuro), **Ilya Repin / John Singer Sargent** (electric alla prima firelight & bold kinetic authority), and **Chuck Black** (seamless sunrise skies & razor-sharp alpine forms).
+
+**User Calibration Law (Post-Iteration 62 & Post-Iteration 79 Replay Audit):** Any score that felt like `8.0` internally is actually **`6.0`** to a discerning human eye. For replays, ALWAYS run `audit_replay_video()` AND visually inspect a 20-frame contact sheet before scoring or delivering—pre-Iter-80 replays were rightly calibrated to **`3.0/10`** due to 4 fps duplicate-frame stuttering, `155 px` Act 2 mosaic tiles, zoomed-in Act 1 corners, violent un-crossfaded quadrant teleports, and 15+ s of dead air.
+- **3.0–4.5:** Robotic, algorithmic, or visibly computer-generated brushwork; or stuttering slideshow replays with hard-cut teleports and dead air.
+- **4.5–5.5:** Competent digital/physical oil study with clear value structure and lighting, but still reads as an algorithmic painter at 1:1 4K.
+- **5.5–6.9:** Strong physical-paint study (`6,000–11,000` strokes) with convincing chiaroscuro, real impasto relief, zero confetti dots, and bold painterly energy, approaching gallery standard.
+- **7.0–7.5:** Genuine emerging gallery standard: effortless continuous directional brushwork with wet-on-wet bristle drag, clean angular planar shifts, smooth blended transitions with zero bare gaps or speckles, and fluid 60 fps calm-framed replays.
+- **7.5–8.5:** Convincing living-master gallery oil painting & studio replay: buttery cohesive oil-flat brushwork (zero comb-teeth lift-off), unbroken laser-straight maulstick geometry, zero rice-grain micro-speckles, chromatic soft-edge dark anatomical drawing, proud sculptural fat-over-lean impasto, gleaming gloss-vs-matte contrast (`>=0.43`), and hypnotic Turner-grade fluid 60 fps replays (**Iter 83 holds BOTH ALL-TIME HIGH-WATER MARKS: Still `8.0/10` and Replay `8.3/10`!**).
+- **9.0–9.5:** Indistinguishable from a museum master's studio piece at both full view and 1:1 4K macro.
+
+**Never inflate scores.** Always inspect BOTH a 1:1 backdrop crop AND 1:1 focal crops at full 4K, PLUS the 20-frame replay contact sheet.
+
+## Repo Engine Infrastructure (Use First in Every Iteration!)
+
+All 9 core modules are live inside the repository:
+1. **Native C++ Anti-Comb `oil-flat-v3` & Oval-Endcap Broad Wash (`engine/src/bristle.cpp` & `engine/src/soft_mop.hpp` — UPGRADED in Iter 81!):**
+   - Cohesive Oil-Flat Lift-Off Meniscus (`OilFlatToe::radius=0.74`, `cluster=0.040`, `print_between` floor `2.95`): zero parallel bristle-comb lift-off dots (`-10.6%` dark-valley RMSE, `-9.6%` ridge RMSE).
+   - Soft Oval-Endcap Broad Wash (`bp_broad_wash_stroke`, `-95.7%` corner harshness), Full-Film Local Gaussian Relief Leveling (`bp_soft_mop_stroke`), `bp_fold_pass_into_exposed`, `bp_glaze_stroke`.
+2. **Semantic & Structural Painting Planner (`engine/planner.py` — UPGRADED in Iter 71–83!):**
+   - **Two-Phase Tack-and-Crown Sculptural Knife Stacking (`impasto_crest_pass(..., stack_passes=2)` — NEW in Iter 83!):** Folds/tacks the base knife ridge via `fold_pass_into_exposed()` and crowns bright crests (`lum >= p45`) with a slightly offset, lighter-touch crowning knife pass (`+14.1%` p90 crest relief, `+14.0%` fat/lean ratio in benchmark; pair with full-capacity `knife_detail: depth=18.0, capacity=450.0`).
+   - **Automatic Mid-Scale Planar Bridge (`focal_micro_detail_pass(..., miniature_mode="auto", auto_mid_bridge=True)` — NEW in Iter 83!):** Automatically detects `chisel_4` in `eng.brushes` when bridging from `>=5.5 px` planar cover to `<=2.6 px` `sable_2`, cutting compact focal RMSE `-6.7%` standalone and pushing the Iter 82 compact face benchmark from `-12.9%` to **`-19.2%`** (`28.50 -> 23.02`, eyes/mouth `-24.3%`)!
+   - **Seamless Atmospheric Imprimatura Curtain (`organic_backdrop_pass(..., sweeping_curtain=True)` — Iter 82):** `0.0%` bare ground across all regions, `-98.4%` focal breather, Turner-grade atmospheric Act 2 emergence.
+   - `_smooth_and_clamp_path`, `calm_framing=True, crossfade_sec=0.35`, chromatic `anatomical_liner_pass`, `specular_ribbon_pass`, `strict_ribbon_gate=True`, `velvet_relief_level_pass`, `auto_maulstick_pass`, `wet_seam_knit_pass`, `silhouette_tuck_pass`, `selective_gloss_glaze_pass`.
+3. **Fluid 60 fps Replay Recorder & 3D Studio-Lens Director (`engine/replay_director.py` — UPGRADED in Iter 80–81!):**
+   - `FluidFrameRecorder` (`540x960` fast live GGX), `write_act_clip(..., smooth_blend=True)`, calm `write_studio_lens_reveal` (`zoom_start=1.06 -> 1.00`, `relight_stride=4`).
+4. **Native OpenMP C++ GGX, Pressure Solver & 3D Studio Lens (`engine/src/ggx_shader.hpp`, `pressure_rim.hpp`, `studio_lens.hpp`, `engine/oil_optics.py`)**.
+5. **1.0 px Minimum Brush Floor & Kubelka-Munk Oil Mixing (`engine/engine.py`, `engine/oil_mixture.py`)**.
+6. **Data-Driven 2K Rust FFrames Director (`integrations/fframes/src/bin/bristle_director.rs`):** Native 60 fps overlapping cosine opacity cross-dissolves (`0.35 s`), `1440x2560 @ 60 fps`, strictly silent, zero text.
+7. **Automated Still + Replay Quality Gate (`engine/diagnostics.py`):** `audit_painting()` + `audit_replay_video()` with 20-frame contact sheet export.
+
+## Verified Engine Craft Rules
+
+- **Surface:** Smooth canvas-free gessoed panel (`smooth_ground: True`, `0 um` ground, native `1080 x 1920`).
+- **Two-Phase Knife Stacking & Full-Capacity Knife Law (PROVEN in Iter 83!):** Always configure `knife_detail` with `depth=18.0, capacity=450.0` (never `depth=4.0, capacity=24.0`), call `impasto_crest_pass(..., stack_passes=2)`, and **strictly exclude human skin masks from `impasto_crest_pass`** (reserve palette-knife stacking for flame, metal glints, wax, water foam, snow, magma, and thick varnish/highlight crests—never foreheads or cheeks!).
+- **Automatic Mid-Scale Bridge Law (PROVEN in Iter 83!):** Keep `chisel_4` registered in `brushes` so `focal_micro_detail_pass(..., auto_mid_bridge=True)` automatically bridges `chisel_6 -> chisel_4 -> sable_2 (liner-v1)` (`-19.2%` compact face RMSE).
+- **Seamless Atmospheric Imprimatura & Miniature `liner-v1` Head Laws (PROVEN in Iter 82!)**.
+- **Fluid Silent Replay, Cohesive C++ Oil-Flat, Anti-Comb Curvature, Chromatic Liner, Dual-Mode Specular Ribbon, Global Anti-Rice-Grain, Porcelain-Skin Relief & Auto-Maulstick Laws (PROVEN in Iter 69–81!)**.
+- **Resolution Standard:** True **4K (`2160 x 3840`)** stills; **2K (`1440 x 2560 @ 60 fps`)** silent, zero-text replays.
+- **Strict exclusions:** No canvas weave, watercolor bleeds, solvent drips, ink washes, airbrush mist, spray splatter, crackle, resin, gold leaf, frames, borders, or text.
+
+## Craft Ledger (User-Calibrated Real-World Master Standard — -2.0 Haircut Applied)
+
+- **Iter 1–78:** `2.5–7.7 / 10` (Still), replays recalibrated to `3.0 / 10` pre-Iter-80.
+- **Iter 79 — The Crucible of Amber:** `8,914` strokes, `global_rmse=17.69`, `val_corr=0.9780`, `impasto_max=523.2 um`, `fat_over_lean=1.90` (record), `roughness_dr=0.426`. Scores: `7.8` (Still), `3.0` (Replay).
+- **Iter 80 — Tempest at the Glacier's Crown:** `9,623` strokes, `global_rmse=22.56`. Replay Audit PASS (`23.73 s`, `unique_frame_ratio=0.778`). Scores: `7.4` (Still), `7.0` (Replay).
+- **Iter 81 — The Duel at Torchlight:** `8,047` strokes, `global_rmse=22.03`, `roughness_dr=0.435` (record). Replay Audit PASS (`max_frame_jump=8.24`). Scores: `7.7` (Still), `7.6` (Replay).
+- **Iter 82 — The Emerald Squall:** `8,262` strokes, `bare=0.0%` all 4 regions, `breather=0.7%`, `global_rmse=24.69`, `val_corr=0.9543`, `roughness_dr=0.417`. Replay Audit PASS (`unique=0.771`). Scores: `7.4` (Still), `8.1` (Replay).
+- **Iter 83 — The Luthier's Flame (TWO-PHASE STACKED KNIFE IMPASTO + AUTO MID-SCALE BRIDGE — DOUBLE ALL-TIME RECORD: `8.0/10` STILL & `8.3/10` REPLAY!!):** `9,342` strokes (`402.3 s`), **`AUDIT: passed=True` (`0` warnings)**, **`bare=0.0%` across ALL FIVE regions** (`bg=12.29`, `face=22.25`, `hands=27.69`, `violin=27.69`, `candle=26.42`), `global_rmse=18.81`, `val_corr=0.9662`, `focal_edge_coherence=0.4816`, `breather=0.43%`, `impasto_max=307.8 um`, `fat_over_lean=1.18`, `roughness_dr=0.431`. `27/27` repo unit tests PASS (`22.88 s`). **Replay Audit PASS (`0` warnings):** `1440x2560 @ 60 fps`, `23.73 s`, strictly silent, **`unique_frame_ratio=0.784`** (record), `dead_air_ratio=0.0`, `max_frame_jump=13.67`. User-calibrated scores: **`8.6 / 7.6 / 8.3 / 7.9 / 8.0`** (Still — **NEW ALL-TIME STILL RECORD, FIRST STILL >= 8.0/10!!**), **`8.3`** (Fluid Replay — **NEW ALL-TIME REPLAY RECORD!!**). **Breakthroughs:** Two-phase tack-and-crown knife stacking (`+14.1%` p90 relief, `+14.0%` fat/lean) sculpted luminous candle flame & molten wax drips; `auto_mid_bridge(chisel_4)` boosted compact face RMSE reduction from `-12.9%` to `-19.2%` and lifted full-canvas `focal_edge_coherence` to `0.4816`; matte workshop crop (`bg RMSE=12.29`) is museum-velvet clean. **Remaining 1:1 Flaws Identified:** (1) `impasto_crest_pass` touched the forehead highlight (`face` included in `impasto` mask), creating a slightly stiff pale oval patch on the brow—human skin must ALWAYS be excluded from palette-knife impasto; (2) At 1:1 4K macro on the cheek and knuckles, a few short peach highlight dashes (`chisel_4`/`sable_2`) still read slightly pill-like rather than fused Daria Callie wet-on-wet skin planes.
+
+## Next Experiments (Priority for Iteration 84 — PUSHING TOWARD `8.4/10` STILL & `8.5/10` REPLAY!)
+
+1. **Engine Upgrade #1 — Directional Wet-Fused Skin & Flesh Scumble Pass (`flesh_fusion_pass` in `engine/planner.py`):**
+   - Add a dedicated Daria Callie–inspired directional optical-blending pass for curved organic/skin midtones that fuses short `chisel_4`/`sable_2` highlight pills along the smooth structure tensor (`min_len_px=22`, low-opacity translucent scumble + micro soft-mop edge fusion strictly preserving eyes, eyelids, nostrils, and sharp anatomical rims), slashing 1:1 macro "pill-dash" energy while keeping `RMSE < 18`!
+2. **Engine Upgrade #2 — True Sub-Surface Skin Protection in `impasto_crest_pass` (`exclude_mask` parameter):**
+   - Add an explicit `exclude_mask` parameter to `impasto_crest_pass` so skin/face masks are structurally protected from stiff palette-knife ridges, concentrating sculptural stacked fat paint exclusively on fire, metal, glass, water, fabric highlights, and jewelry (`fat_over_lean >= 1.65`).
+3. **High-Temperature Iteration 84 Subject:** Choose a dramatic, luminous, kinetic masterpiece showcasing both glass/metal/fire impasto AND velvety Daria Callie flesh/atmosphere — e.g. **Daria Callie × Caravaggio Candlelit Alchemist / Harpist / Fencer**, or **Chuck Black × Ivan Aivazovsky Volcanic Magma Waterfall Pouring into Boiling Pacific Surf at Twilight**.

@@ -114,8 +114,8 @@ class SetupDiscovery(unittest.TestCase):
     def test_every_compact_setting_is_reachable_with_family_specific_limits(self):
         # Independent inventory of inputs accepted by --setup.
         children = {
-            "": {"canvas", "brushes", "brush_heads", "brush_profiles", "brush_blend", "brush_tint", "tools", "oil_film_response"},
-            "canvas": {"width", "height", "origin", "paper"},
+            "": {"canvas", "brushes", "brush_heads", "brush_profiles", "brush_blend", "brush_tint", "tools", "oil_film_response", "wet_rework", "optical_depth_scale", "coat_extinction"},
+            "canvas": {"width", "height", "origin", "paper", "resolution_scale", "smooth_ground", "preserve_physical_size"},
             "canvas.origin": {"0", "1"},
             "brushes": {"<name>"}, "brush_profiles": {"<name>"}, "brush_heads": {"<name>"},
             "brush_blend": {"<name>"}, "brush_tint": {"<name>"},
@@ -148,7 +148,7 @@ class SetupDiscovery(unittest.TestCase):
         self.assertEqual(root["input_schema"]["additionalProperties"], False)
         for path, bounds in {
                 "canvas.width": ("integer", 1, 4096), "canvas.height": ("integer", 1, 4096),
-                "brushes.<name>": ("number", 2, 1024), "tools.knife.width": ("number", 4, 1024),
+                "brushes.<name>": ("number", 1, 1024), "tools.knife.width": ("number", 4, 1024),
                 "tools.pad.depth": ("number", 4, 1024), "tools.brayer.width": ("integer", 1, 160),
                 "tools.brayer.rolling.radius_px": ("number", 1, 128),
                 "tools.brayer.rolling.sectors": ("integer", 2, 256),

@@ -54,11 +54,11 @@ class FineBrush(unittest.TestCase):
         for broad, fine in zip(charges, charges[1:]):
             self.assertLess(fine, .6*broad)
 
-        for width in (.49, 256.1):
+        for width in (.249, 256.1):
             with self.assertRaisesRegex(ValueError, "detail.*requested"):
                 config_of(study(width, 4))
         with Engine(study(.5, 4)) as engine:
-            for width in (0, .499, 257, math.nan, math.inf):
+            for width in (0, .249, 257, math.nan, math.inf):
                 self.assertEqual(engine.lib.bp_add_brush(engine.handle, width, 9), -1)
                 self.assertEqual(engine.lib.bp_add_profile_brush(engine.handle, width, 9, 1, 1, 1), -1)
 

@@ -24,7 +24,7 @@ def study_implements():
         "brushes": named_map("Map 1 to 64 names to nominal ferrule widths. Names are 1 to 64 ASCII letters, "
                             "digits, underscores or dashes. The default brush is the one named 'flat' if present, otherwise "
                             "the lexicographically first name. Omit to create 'flat' at 48 × pixels_per_unit.",
-                            quantity("Ferrule width in native pixels, from 0.5 × pixels_per_unit through "
+                            quantity("Ferrule width in native pixels, from 0.25 × pixels_per_unit through "
                                      "256 × pixels_per_unit inclusive.", "native pixels",
                                      MIN_BRUSH_WIDTH_UNITS, 256 * 8, examples=[8]),
                             minProperties=1, maxProperties=64),
@@ -48,6 +48,8 @@ def study_conditions():
         "not": {"properties": {"kind": {"const": "brayer"}}, "required": ["kind"]}}}}}
     no_buried = {"properties": {"wet_rework": {"not": {"required": ["buried_optics"]}}}}
     rules = [
+        {"if": {"allOf": [no_ground, {"not": {"required": ["charge_calibration"]}}]},
+         "then": {"properties": {"wet_rework": {"not": {"required": ["peak_slump_um"]}}}}},
         {"if": {"properties": {"tools": {"maxProperties": 0}}}, "then": {
             "properties": {"actions": {"items": {"not": {"required": ["tool"]}}}}}},
         {"if": {"not": {"required": ["brushes"]}}, "then": {

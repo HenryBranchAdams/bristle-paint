@@ -232,6 +232,37 @@ void bp_surface(const Engine *e, float *out, int plane, int x, int y, int w, int
                 *pixel++ = float(RidgeFlow::available(c.buried,RidgeFlow::undercoat(c),c.buried_at,t,e->open_seconds)*c.buried.color.tracer+
                                RidgeFlow::available(c.exposed,RidgeFlow::lower(c),c.exposed_at,t,e->open_seconds)*c.exposed.color.tracer+
                                RidgeFlow::available(c.pass,RidgeFlow::upper(c),c.pass_at,t,e->open_seconds)*c.pass.color.tracer);
+            else if (plane == 13) {
+                double amt = (e->ridge.enabled() || e->full_rework_depth > 0 || c.buried.amount > 0)
+                             ? RidgeFlow::height(c) : double(c.bound + c.exposed.amount + c.pass.amount);
+                double film = double(c.pass_film) + double(c.exposed_film) + double(c.buried_film);
+                *pixel++ = (amt > 1e-6) ? float(std::clamp(film / amt, 0.0, 1.0)) : 0.f;
+            } else if (plane == 14) {
+                double amt = (e->ridge.enabled() || e->full_rework_depth > 0 || c.buried.amount > 0)
+                             ? RidgeFlow::height(c) : double(c.bound + c.exposed.amount + c.pass.amount);
+                double alpha = 0.55;
+                if (amt > 1e-6) {
+                    double mobile = double(e->mobile_depth(c, t));
+                    double wet_frac = std::clamp(mobile / amt, 0.0, 1.0);
+                    double film = double(c.pass_film) + double(c.exposed_film) + double(c.buried_film);
+                    double film_frac = std::clamp(film / amt, 0.0, 1.0);
+                    double coverage = std::clamp(amt / 1.5, 0.0, 1.0);
+                    double paint_alpha = std::clamp(0.50 - 0.28 * wet_frac - 0.10 * film_frac, 0.12, 0.50);
+                    alpha = 0.55 * (1.0 - coverage) + paint_alpha * coverage;
+                }
+                if (c.glaze_um > 0.f) {
+                    double glaze_blend = 1.0 - std::exp(-double(c.glaze_um) / 18.0);
+                    alpha = alpha * (1.0 - glaze_blend) + 0.05 * glaze_blend;
+                }
+                *pixel++ = float(std::clamp(alpha, 0.05, 0.55));
+            } else if (plane == 15)
+                *pixel++ = c.glaze_um;
+            else if (plane == 16)
+                *pixel++ = c.glaze_abs[0];
+            else if (plane == 17)
+                *pixel++ = c.glaze_abs[1];
+            else if (plane == 18)
+                *pixel++ = c.glaze_abs[2];
             else
                 *pixel++ = float(e->ridge.pressure_at(e->canvas, col, row));
         }

@@ -10,6 +10,7 @@ struct RimPressure {
     std::vector<Neighbors> stencil;
     std::vector<double> solution;
     double energy_cutoff=1e-16;
+    int max_iterations=0;
     RimPressure(int width=0,int height=0) { reset(width,height); }
 
     void reset(int width,int height) {
@@ -76,7 +77,9 @@ struct RimPressure {
             energy+=direction[j]*residual[j];
         }
         double tolerance=energy*energy_cutoff;
-        for (int iteration=0;energy>tolerance && iteration<n;++iteration) {
+        // Preserve summation order across thread counts for exact journal replay.
+        const int limit = max_iterations > 0 ? std::min(n, max_iterations) : n;
+        for (int iteration=0;energy>tolerance && iteration<limit;++iteration) {
             double denominator=0;
             for (int j=0;j<count;++j) {
                 const Neighbors &adj=stencil[j];

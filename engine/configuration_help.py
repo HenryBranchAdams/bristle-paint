@@ -215,6 +215,12 @@ def setup_schema(starter):
                               "The sample mirrors at its edges and retains its physical pitch.",
                   prefixItems=[{"type": "integer", "x-unit": "native pixels", "description": meaning}
                                for meaning in ("Horizontal offset, increasing right.", "Vertical offset, increasing down.")])
+    from study_materials import choice, wet_rework_schema
+    wet = wet_rework_schema()
+    # Setup overrides individual fields on the existing pressure-routed oil kit.
+    for key in ("required", "dependentRequired", "allOf"):
+        wet.pop(key, None)
+    wet["default"] = starter["wet_rework"]
     panel = object_schema(
         f"Oil panel on primed cotton. Width × height must be at most {MAX_PANEL_CELLS:,} native pixels.",
         {"width": quantity("Horizontal count of canvas cells.", "native pixels", 1, MAX_PANEL_SIDE,
@@ -224,6 +230,9 @@ def setup_schema(starter):
          "paper": dict(type="string", pattern="^#[0-9A-Fa-f]{6}$", minLength=7, maxLength=7,
                        description="Ground color under the paint as six hexadecimal RGB digits with a leading #.",
                        default=canvas["paper"]),
+         "preserve_physical_size": dict(type="boolean", default=False, description="Scale ground spacing to preserve panel width."),
+         "smooth_ground": dict(type="boolean", default=False, description="Replace the scanned ground with a flat surface."),
+         "resolution_scale": quantity("Divide the ground spacing by this factor.", "ratio", .25, 4, default=1),
          "origin": origin}, default={})
     families = tool_schemas(scale)
     return object_schema(
@@ -239,6 +248,9 @@ def setup_schema(starter):
                                        "Only names supplied in the replacement brush map are installed."}),
                               minProperties=1, maxProperties=64, default=starter["brushes"]),
          "brush_heads": brush_heads_schema(),
+         "wet_rework": wet,
+         "optical_depth_scale": quantity("Multiply the optical thickness of deposited paint.", "ratio", 1e-6, 1e6, default=starter["optical_depth_scale"]),
+         "coat_extinction": choice("Use equal attenuation for all three color channels.", ("uniform-rgb-v1",)),
          "oil_film_response": film_response_schema(),
          "brush_blend": brush_blend_schema(),
          "brush_tint": brush_tint_schema(),
