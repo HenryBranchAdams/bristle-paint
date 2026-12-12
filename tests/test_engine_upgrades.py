@@ -66,7 +66,7 @@ class EngineUpgradesTest(unittest.TestCase):
     def test_peak_slump_caps_pileups_and_conserves_mass_and_tracer(self):
         # Repeated overlapping brush + knife passes without slump vs. with peak_slump_um=450
         actions = []
-        for i in range(10):
+        for _ in range(10):
             actions.append({"op": "wipe", "brush": "flat"})
             actions.append({
                 "op": "load",
@@ -109,8 +109,8 @@ class EngineUpgradesTest(unittest.TestCase):
             tr_raw = np.array(e_raw.surface("tracer"), dtype=np.float64).sum()
             tr_slump = np.array(e_slump.surface("tracer"), dtype=np.float64).sum()
 
-        self.assertGreater(dep_raw.max(), 450.0)
-        self.assertLess(dep_slump.max(), dep_raw.max() * 0.80)
+        self.assertGreater(np.max(dep_raw), 450.0)
+        self.assertLess(np.max(dep_slump), np.max(dep_raw) * 0.80)
         # Verify strict paint mass and tracer conservation (tolerance allows minor differential pickup on later strokes)
         self.assertGreater(amt_slump, 0.0)
         self.assertGreater(tr_slump, 0.0)

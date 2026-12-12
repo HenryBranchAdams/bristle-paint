@@ -5,7 +5,7 @@ marks a relationship JSON Schema cannot determine from that input alone. Every
 such request still goes through the public engine. No engine modules are imported.
 """
 import ast
-from collections.abc import Callable, Iterator
+from collections.abc import Callable, Generator, Iterator
 from contextlib import contextmanager
 from copy import deepcopy
 import gzip
@@ -53,7 +53,7 @@ OPERATION_LIMITS = (
 
 @contextmanager
 def painting(journal: Path, *options: str | Path,
-             diagnostics: list[str] | None = None) -> Iterator[tuple[Json, Callable[[Json], Json]]]:
+             diagnostics: list[str] | None = None) -> Generator[tuple[Json, Callable[[Json], Json]], None, None]:
     """Keep the public JSON-lines session open for returned tokens, heads and relative capture paths."""
     command = [sys.executable, str(ROOT / "paint.py"), "serve", str(journal), "--context", *map(str, options)]
     with subprocess.Popen(command, cwd=journal.parent, text=True, stdin=subprocess.PIPE,
@@ -164,8 +164,10 @@ class DiscoveryContract(unittest.TestCase):
             if operation == "exists":
                 self.assertEqual(value is not missing, wanted, selector)
                 if wanted and path in {"image", "measurement", "capture"}:
+                    assert isinstance(value, str), selector
                     self.assertTrue((folder / value).exists(), value)
             elif operation == "count":
+                assert isinstance(value, (str, list, dict)), selector
                 self.assertEqual(len(value), wanted, selector)
             else:
                 self.assertEqual(value, wanted, selector)

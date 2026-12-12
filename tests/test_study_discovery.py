@@ -401,7 +401,7 @@ class StudyDiscovery(unittest.TestCase):
                     elif label == "mapped":
                         exchange(journal, options=("--setup", '{"canvas":{"width":8,"height":8}}'))
                     else:
-                        study = dict(format="bristle-paint/2", canvas={"width": 10, "height": 10})
+                        study: dict[str, object] = dict(format="bristle-paint/2", canvas={"width": 10, "height": 10})
                         if label == "calibrated":
                             study["charge_calibration"] = dict(mm_per_unit=.04, paint_unit_um=20,
                                                                base_density_mg_per_mm3=1.2)

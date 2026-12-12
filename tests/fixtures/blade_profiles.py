@@ -151,12 +151,13 @@ def measure_profiles():
     for profile in PROFILES:
         doc, labels = panel(profile)
         rows = {}
+        prepared = {}
         with Engine(doc) as engine:
             for label, action in zip(labels, doc["actions"], strict=True):
                 if label == "return":
                     forward = {}
 
-                    def observe(ms):
+                    def observe(ms, rows=rows, prepared=prepared, forward=forward):
                         if ms == 385:
                             rows["wet"] = wet_measurement(engine, prepared)
                             forward.update((name, heights(engine, crop)) for name, crop in REGIONS.items())

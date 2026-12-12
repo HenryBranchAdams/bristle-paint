@@ -20,3 +20,9 @@ include-package-data = false
 [tool.setuptools.package-data]
 bristle_paint = ["integrations/web-viewer/live/publication.py", "integrations/web-viewer/src/viewer-budgets.json"]
 "bristle_paint.engine" = ["src/*.cpp", "src/*.hpp", "src/*.inc", "materials/*.json", "materials/*.f32le"]
+
+[tool.ty.environment]
+extra-paths = ["engine", "scripts", "tests", "integrations/web-viewer/live"]
+
+[tool.ruff.lint]
+select = ["F", "E9", "RUF059", "PLR1704", "PLE", "ASYNC", "LOG", "RUF100", "ARG001", "B006", "B007", "B008", "B011", "B012", "B018", "B023", "B028", "B904"]

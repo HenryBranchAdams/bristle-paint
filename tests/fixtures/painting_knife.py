@@ -36,7 +36,7 @@ def panel():
                   width=16, height=15, pitch_mm=[1, 1], mm_per_unit=.2, datum_um=0,
                   full_indent_um=500, paint_unit_um=40,
                   height_um_f32le=b64encode(struct.pack("<240f", *samples)).decode())
-    doc = dict(format="bristle-paint/2", seed=2026, open_seconds=4,
+    doc: dict[str, object] = dict(format="bristle-paint/2", seed=2026, open_seconds=4,
                canvas=dict(width=SIZE[0], height=SIZE[1], pixels_per_unit=2,
                            support="primed_canvas", paper="#e8dbca", ground_map=ground),
                brushes=dict(flat=24), tools=dict(knife=dict(kind="knife", width=24, depth=14, capacity=150)),
@@ -123,6 +123,7 @@ def measure_panel():
                     crossing_before = eng.surface("free_surface_um", crop)
                 if label == "crossing":
                     crossing_after = eng.surface("free_surface_um", crop)
+                    assert crossing_before is not None
                     gains = [b - a for a, b in zip(crossing_before, crossing_after, strict=True)]
                     rows[label]["ridge_gain_um"] = max(gains)
                     rows[label]["ridge_pixels_over_quarter_um"] = sum(gain > .25 for gain in gains)

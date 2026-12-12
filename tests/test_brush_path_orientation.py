@@ -44,7 +44,7 @@ class BrushPathOrientation(unittest.TestCase):
             with self.subTest(head=head), Engine(study(head)) as engine:
                 observed = []
 
-                def read_edges(ms):
+                def read_edges(ms, observed=observed):
                     states = engine.hair_states("stamp")
                     stride = len(HAIR_FIELDS)
                     y = HAIR_FIELDS.index("y_px")
