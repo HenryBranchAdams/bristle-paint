@@ -9,5 +9,4 @@ is open to revision.
 - [Painting research](.agents/skills/bristle-craft-evolution/SKILL.md)
 - [Build and checks](README.md#checks)
 - [Native paint journals and replay](.agents/skills/bristle-replay/SKILL.md)
-- [Standalone video](.agents/skills/fframes-video/SKILL.md) (optional setup
-  with `make setup-fframes-video`)
+- Optional standalone video setup via `make setup-fframes-video`
