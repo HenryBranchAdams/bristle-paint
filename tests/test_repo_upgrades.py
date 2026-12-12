@@ -1,4 +1,4 @@
-"""Unit tests verifying all 6 Bristle Paint repo upgrades."""
+"""Exercise painting tools independently of any particular subject."""
 from __future__ import annotations
 
 from base64 import b64encode
@@ -14,12 +14,6 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT / "engine") not in sys.path:
     sys.path.insert(0, str(ROOT / "engine"))
 
-sys.path.append(str(ROOT / "scripts"))
-
-from seascape import (
-    architectural_beacon_pass, breaking_water_pass,
-    curvature_tapered_foam_pass, pressure_branching_lightning_pass,
-)
 from diagnostics import (
     benchmark_painting,
     audit_painting,
@@ -113,99 +107,6 @@ class _RecordingPanel:
 
 
 class RepoUpgradesTest(unittest.TestCase):
-    def test_reflection_follows_wave_without_rerolling_foam(self):
-        def render(slope):
-            with Engine(_small_doc(320, 270)) as eng:
-                reflected = None
-
-                def capture(label):
-                    nonlocal reflected
-                    # Sample before the rest of the fixed diagonal glints
-                    # obscure the direction of the underlying reflection.
-                    if label == "foam" and reflected is None:
-                        reflected = np.frombuffer(eng.pixels(albedo=True)[2], np.uint8)
-
-                breaking_water_pass(
-                    eng, (160, 96), 166, ("#a72311", "#ffe466", "#ff4715"),
-                    reflection_slope=slope, rng_seed=977, on_stroke=capture,
-                )
-                rgb = np.frombuffer(eng.pixels(albedo=True)[2], np.uint8).reshape(270, 320, 3)
-                relief = np.asarray(eng.surface("free_surface_um")).reshape(270, 320)
-                assert reflected is not None
-                return rgb.copy(), relief.copy(), reflected.reshape(270, 320, 3)
-
-        def tilt(rgb):
-            # The gradient is normal to the reflected marks. Its cross term
-            # should change sign when the direction of the wave reverses.
-            dy, dx = np.gradient(rgb[111:235, 80:240].mean(axis=2))
-            return (dx*dy).sum() / (dx*dx+dy*dy).sum()
-
-        left, height, rising = render(-.4)
-        right, _, falling = render(.4)
-        control, _, _ = render(None)
-        again, repeat, _ = render(-.4)
-        np.testing.assert_array_equal(left, again)
-        np.testing.assert_array_equal(height, repeat)
-        np.testing.assert_array_equal(left[:90], control[:90])
-        np.testing.assert_array_equal(left[:90], right[:90])
-        self.assertGreater(tilt(rising), .1)
-        self.assertLess(tilt(falling), -.1)
-        self.assertGreater(tilt(left), tilt(right))
-        with self.assertRaises(ValueError):
-            render(float("nan"))
-
-    def test_breaking_water_follows_contact_and_repeats(self):
-        def render(left):
-            labels = []
-            reflection = None
-            with Engine(_small_doc(256, 200)) as eng:
-                def capture(label):
-                    nonlocal reflection
-                    labels.append(label)
-                    if label == "reflection":
-                        reflection = np.frombuffer(eng.pixels(albedo=True)[2], np.uint8).copy()
-
-                initial = np.frombuffer(eng.pixels(albedo=True)[2], np.uint8).copy()
-                count = breaking_water_pass(
-                    eng, (128, 95), 86, ("#783011", "#151523"),
-                    impact_left=left, on_stroke=capture,
-                )
-                rgb = np.frombuffer(eng.pixels(albedo=True)[2], np.uint8).copy()
-                depth = np.asarray(eng.surface("free_surface_um")).reshape(200, 256).copy()
-            self.assertEqual(count, len(labels))
-            self.assertIn("reflection", labels)
-            self.assertIn("swell", labels)
-            self.assertIn("foam", labels)
-            delta = np.abs(rgb.astype(int)-initial).reshape(200, 256, 3)
-            self.assertFalse(delta[:40].any())
-            self.assertGreater(np.count_nonzero(depth[110:150, 100:156] > 2), 500)
-            return delta, depth, reflection
-
-        delta, depth, reflection = render(False)
-        repeat, relief, _ = render(False)
-        np.testing.assert_array_equal(repeat, delta)
-        np.testing.assert_array_equal(relief, depth)
-        mirrored, _, reflected = render(True)
-        # The high shoulder follows the impact side. Its reflection below
-        # the waterline must keep the original left-to-right color order.
-        self.assertGreater(delta[55:80, 128:].sum(), delta[55:80, :128].sum())
-        self.assertGreater(mirrored[55:80, :128].sum(), mirrored[55:80, 128:].sum())
-        np.testing.assert_array_equal(reflected, reflection)
-
-    def test_breaking_water_interrupts_a_straight_silhouette(self):
-        with Engine(_small_doc(256, 200)) as eng:
-            def aligned_columns():
-                rgb = np.frombuffer(eng.pixels(albedo=True)[2], np.uint8).reshape(200, 256, 3)
-                band = rgb[82:108, 93:163].mean(axis=2)
-                peak = abs(np.diff(band, axis=0)).argmax(axis=0)
-                return np.count_nonzero(abs(peak + 1 - 13) <= 1)
-
-            eng.polygonal_oil_plane([(85, 20), (171, 20), (171, 95), (85, 95)], "#171828")
-            before = aligned_columns()
-            breaking_water_pass(eng, (128, 95), 86, ("#171828", "#322438"))
-            self.assertGreater(before, 60)
-            self.assertLess(aligned_columns(), before / 2)
-
     def test_polygonal_oil_plane_is_bounded_and_repeats(self):
         polygon = np.array(((42.0, 204.0), (72.0, 40.0), (112.0, 44.0), (144.0, 202.0)))
 
@@ -239,76 +140,6 @@ class RepoUpgradesTest(unittest.TestCase):
         self.assertLessEqual(xs.max(), 151)
         self.assertGreaterEqual(ys.min(), 32)
         self.assertLessEqual(ys.max(), 210)
-        np.testing.assert_array_equal(render()[1], rgb)
-
-    def test_crisp_beacon_edges_and_waterline_repeat(self):
-        def render():
-            labels = []
-            with Engine(_small_doc(180, 220)) as eng:
-                architectural_beacon_pass(
-                    eng, (92.0, 214.0), (96.0, 82.0),
-                    base_width_px=58.0, top_width_px=34.0,
-                    crisp_masonry=True, edge_brush="rigger_1px", rng_seed=940,
-                    on_plane=labels.append,
-                )
-                rgb = np.frombuffer(eng.pixels(albedo=True)[2], np.uint8).reshape(220, 180, 3).copy()
-            return labels, rgb
-
-        labels, rgb = render()
-        self.assertIn("edge_light", labels)
-        self.assertIn("facet_seam", labels)
-        self.assertIn("edge_shadow", labels)
-        self.assertEqual(labels.count("waterline"), 3)
-        np.testing.assert_array_equal(render()[1], rgb)
-
-    def test_architectural_beacon_has_value_planes_and_repeats(self):
-        def render():
-            labels = []
-            with Engine(_small_doc(180, 220)) as eng:
-                count = architectural_beacon_pass(
-                    eng, (92.0, 214.0), (96.0, 82.0),
-                    base_width_px=58.0, top_width_px=34.0,
-                    beam_end_xy=(18.0, 54.0), rng_seed=930,
-                    on_plane=labels.append,
-                )
-                rgb = np.frombuffer(eng.pixels(albedo=True)[2], np.uint8).reshape(220, 180, 3).copy()
-            self.assertEqual(count, len(labels))
-            return labels, rgb
-
-        labels, rgb = render()
-        self.assertIn("light", labels)
-        self.assertIn("shadow", labels)
-        self.assertGreaterEqual(labels.count("mullion"), 3)
-        lantern = rgb[34:82, 72:120].mean()
-        tower = rgb[118:192, 68:124].mean()
-        left_plane = rgb[118:188, 66:91].mean()
-        right_plane = rgb[118:188, 103:128].mean()
-        self.assertGreater(lantern, tower + 22.0)
-        self.assertGreater(left_plane, right_plane + 2.0)
-        np.testing.assert_array_equal(render()[1], rgb)
-
-    def test_pressure_branching_lightning_decays_and_repeats(self):
-        def render():
-            measured = []
-            with Engine(_small_doc(180, 220)) as eng:
-                count = pressure_branching_lightning_pass(
-                    eng, (42.0, 8.0), (116.0, 205.0), trunk_width_px=6.0,
-                    generations=4, rng_seed=920,
-                    on_segment=lambda width, angle, generation: measured.append(
-                        (width, angle, generation)
-                    ),
-                )
-                rgb = np.frombuffer(eng.pixels(albedo=True)[2], np.uint8).reshape(220, 180, 3).copy()
-            self.assertEqual(count, len(measured))
-            return measured, rgb
-
-        measured, rgb = render()
-        trunk = [width for width, _, generation in measured if generation == 0]
-        branches = [width for width, _, generation in measured if generation > 0]
-        angles = np.array([angle for _, angle, generation in measured if generation > 0])
-        self.assertGreaterEqual(len(branches), 3)
-        self.assertLess(np.median(branches), np.median(trunk) * 0.62)
-        self.assertGreater(float(np.ptp(angles)), 0.55)
         np.testing.assert_array_equal(render()[1], rgb)
 
     def test_atmospheric_crossgrain_reduces_parallel_rib_bias_deterministically(self):
@@ -353,35 +184,6 @@ class RepoUpgradesTest(unittest.TestCase):
         candidate = render(True)
         self.assertLess(directional_bias(candidate), directional_bias(baseline) * 0.88)
         np.testing.assert_array_equal(render(True), candidate)
-
-    def test_curvature_foam_tapers_open_tips_deterministically(self):
-        w, h = 240, 160
-        u = np.linspace(0.0, 1.0, 121)
-        path = np.column_stack((20.0 + 200.0 * u, 82.0 - 42.0 * np.sin(np.pi * u)))
-        yy, xx = np.mgrid[:h, :w]
-
-        def render(tip_fraction):
-            calls = []
-            with Engine(_small_doc(w, h)) as eng:
-                count = curvature_tapered_foam_pass(
-                    eng, path, ("#d9eadb", "#f5dfaf"), n_strokes=160,
-                    width_px=9.0, length_px=17.0, normal_jitter_px=4.0,
-                    tip_fraction=tip_fraction, rng_seed=900, on_stroke=calls.append,
-                )
-                rgb = np.frombuffer(eng.pixels(albedo=True)[2], np.uint8).reshape(h, w, 3).copy()
-            self.assertEqual(calls, list(range(1, count + 1)))
-            ground = np.array([0x55, 0x66, 0x77], dtype=np.int16)
-            return np.max(np.abs(rgb.astype(np.int16) - ground), axis=2) > 10, rgb
-
-        uniform, _ = render(0.0)
-        tapered, rgb = render(0.20)
-        tips = ((xx - path[0, 0]) ** 2 + (yy - path[0, 1]) ** 2 < 25 ** 2) | (
-            (xx - path[-1, 0]) ** 2 + (yy - path[-1, 1]) ** 2 < 25 ** 2
-        )
-        middle = (xx - path[len(path) // 2, 0]) ** 2 + (yy - path[len(path) // 2, 1]) ** 2 < 25 ** 2
-        self.assertLess(np.count_nonzero(tapered & tips), np.count_nonzero(uniform & tips) * 0.72)
-        self.assertGreater(np.count_nonzero(tapered & middle), np.count_nonzero(uniform & middle) * 0.72)
-        np.testing.assert_array_equal(render(0.20)[1], rgb)
 
     def test_traced_ribbon_follows_both_bends_at_coarse_stride(self):
         from planner import _trace_ribbon
