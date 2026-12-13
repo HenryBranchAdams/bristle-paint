@@ -888,6 +888,7 @@ class Session:
         self.checkpoint_status = None
         self.auto_checkpoint = auto_checkpoint
         self.uncached_paint_seconds = 0.
+        self.borrowed_revision = 0
         self.progress = progress
         self.on_commit = None
         self.set_live_appearance = None
@@ -1042,15 +1043,23 @@ class Session:
             self._copy_wet_state(source)
         if self._engine is None and self.checkpoint_budget is not None:
             self._restore((row["digest"] for row in self.pending_events(from_start=True)), source=source)
+        inherited = source if cold and self.revision else None
         end = head(self.db) if cold and self.progress else None
         for r in replay_steps(self.pending_events(), "saved painting", end, self.revision):
             self.apply_paint(json.loads(r["action"]))
             self.revision = r["rev"]
             self.digest = r["digest"]
+        # The parent can save minutes on this open only. Count edits from
+        # the requested revision, after replaying any tail past its checkpoint.
+        if inherited is not None:
+            restored = any((s.checkpoint_status or {}).get("status") == "restored" for s in (self, inherited))
+            if restored or inherited.borrowed_revision or inherited.uncached_paint_seconds >= AUTO_CHECKPOINT_SECONDS:
+                self.borrowed_revision = self.revision
 
     def checkpoint(self, *, at_close=False):
+        edited_copy = 0 < self.borrowed_revision < self.revision
         if at_close and (not self.auto_checkpoint or self._engine is None or self.revision == 0
-                         or self.uncached_paint_seconds < AUTO_CHECKPOINT_SECONDS):
+                         or (not edited_copy and self.uncached_paint_seconds < AUTO_CHECKPOINT_SECONDS)):
             return None
         if self.checkpoint_budget is None:
             raise ValueError("enable a local disk budget with serve --checkpoint-mib")
@@ -1075,6 +1084,7 @@ class Session:
                                     binary=binary, identity=self.identity, root=self.root_digest,
                                     revision=self.revision, revision_id=self.digest)
             self.uncached_paint_seconds = 0.
+            self.borrowed_revision = 0
             return saved
 
     def finish(self) -> dict[str, object]:
@@ -1097,6 +1107,7 @@ class Session:
         self.revision = 0
         self.digest = self.root_digest
         self.uncached_paint_seconds = 0.
+        self.borrowed_revision = 0
 
     def close(self):
         if self._engine is not None:
