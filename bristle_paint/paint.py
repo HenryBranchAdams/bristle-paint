@@ -6,6 +6,7 @@ from contextlib import AbstractContextManager, closing, contextmanager
 from math import dist
 from pathlib import Path
 
+from .brush_path import MAX_PATH_POSES
 from .engine import (BRUSH_HEADS as BRUSH_HEADS, atomic_write, check_position, check_tool_load, check_wait,
                      dry_time, glaze_absorption, glaze_path, number, png, wait_seconds)
 from .film_view import turned_light
@@ -15,6 +16,15 @@ from .stroke_edit import expand_stroke_path
 Point = tuple[float, float]
 Brush = float | tuple[float, str]
 Paint = str | Mapping[str, float]
+Control = float | Sequence[float]
+
+
+def _travel(value: Control, name: str) -> float | list[list[float]]:
+    if not isinstance(value, Sequence):
+        return value
+    if not 2 <= len(value) <= MAX_PATH_POSES:
+        raise ValueError(f"give one {name} or 2 to {MAX_PATH_POSES} values")
+    return [[i / (len(value) - 1), v] for i, v in enumerate(value)]
 
 
 class Panel:
@@ -44,36 +54,30 @@ class Panel:
 
     def stroke(
         self, *points: Point, brush: str | None = None, color: Paint | tuple[Paint, Paint] | None = None,
-        amount: float | None = None, pressure: float | Sequence[float] = (.08, .68, .55, .03),
-        ms: float | None = None, turn: float = 0., lean: float = 0.,
+        amount: float | None = None, pressure: Control = (.08, .68, .55, .03),
+        ms: float | None = None, turn: Control = 0., lean: Control = 0.,
     ) -> int:
         """Follow a smooth curve. Omit color to reuse the paint on the brush.
 
         Use a #rrggbb color, or parts by weight such as {"yellow": 3,
         "blue": 1} on a Winton panel. A pair loads opposite sides of a
         clean brush. On a flat moving right without a turn, the first
-        color runs along the top. A liner
-        keeps its orientation when you change direction.
+        color runs along the top. Set ms for the duration in milliseconds.
 
-        Amount and pressure range from 0 to 1. A sequence of pressures follows
-        equal fractions of travel. Set ms for the duration in milliseconds.
-        Turn rotates the brush across its path (−180 to 180 degrees). Lean
-        shifts pressure toward one edge (−1 to 1). Zero keeps it level.
+        Amount and pressure range from 0 to 1. Turn rotates a flat, fan or
+        tool across its path (−180 to 180 degrees). Other heads steer
+        themselves. Lean shifts contact toward one edge (−1 to 1).
+        Pressure, turn and lean each take a number or a sequence at equal
+        fractions of travel. Try turn=(0, 90) to roll a flat onto its edge.
         """
         if len(points) < 2:
             raise ValueError("a moving stroke needs at least two points")
         selected = self._select(brush)
-        if isinstance(pressure, Sequence):
-            if len(pressure) < 2:
-                raise ValueError("give one pressure or at least two values")
-            force = [[i / (len(pressure) - 1), value] for i, value in enumerate(pressure)]
-        else:
-            force = pressure
         if ms is None:
             length = sum(dist(a, b) for a, b in zip(points, points[1:]))
             ms = max(25., length * 2)
-        path = dict(smooth=[list(p) for p in points], duration_ms=ms, pressure=force,
-                    ferrule_offset_deg=turn, lean=lean)
+        path = dict(smooth=[list(p) for p in points], duration_ms=ms, pressure=_travel(pressure, "pressure"),
+                    ferrule_offset_deg=_travel(turn, "turn"), lean=_travel(lean, "lean"))
         gesture = expand_stroke_path(dict(op="stroke", path=path, **selected))
         # Validate the curve before its load changes any live paint. Rolling
         # back a gesture that has begun can require replaying the whole panel.

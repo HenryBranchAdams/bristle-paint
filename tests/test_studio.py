@@ -14,6 +14,34 @@ from paint import create, resume
 
 
 class StudioTest(unittest.TestCase):
+    def test_one_pull_can_roll_from_face_to_edge(self):
+        from bristle_paint.painting import open_painting
+
+        for brush in ("flat", "knife"):
+            with self.subTest(brush=brush), TemporaryDirectory() as folder:
+                path = Path(folder) / "roll.sqlite"
+                with create(path, 340, 64, paper="#252f37", brushes={"flat": 32, "knife": (32, "knife")}) as p:
+                    for turn, lean in (((), 0), (0, [.1]), ([0, 181], 0), (0, [0, True])):
+                        with self.assertRaises(ValueError):
+                            p.stroke((24, 32), (316, 32), brush=brush, color="#ff0000", turn=turn, lean=lean)
+                    self.assertEqual(p.revision, 0)
+                    p.stroke((24, 32), (316, 32), brush=brush, color="#f4d993", ms=600,
+                             pressure=.88, turn=(0, 45, 90), lean=(-.1, 0, 0, .1))
+                    self.assertEqual(p.revision, 2)
+                    p.render(path.with_suffix(".png"))
+                stroke = open_painting(path).actions[-1]
+                self.assertNotIn("path", stroke)
+                self.assertEqual([q[0] for q in stroke["points"]], [0, 200, 300, 400, 600])
+                self.assertEqual([q[4] for q in stroke["points"]], [90, 120, 135, 150, 180])
+                self.assertEqual([q[5] for q in stroke["points"]], [-.1, 0, 0, 0, .1])
+                with resume(path) as p:
+                    p.render(path.with_name("reopened.png"))
+                self.assertEqual(path.with_suffix(".png").read_bytes(), path.with_name("reopened.png").read_bytes())
+                with Image.open(path.with_suffix(".png")) as image:
+                    broad, narrow = [sum(image.getpixel((x, y))[0] > 100 for y in range(64)) for x in (50, 298)]
+                    self.assertGreater(narrow, 0)
+                    self.assertGreater(broad, 2 * narrow)
+
     def test_wet_tools_carry_color_across_a_restart(self):
         for head in ("sponge", "knife", "card"):
             with self.subTest(head=head), TemporaryDirectory() as folder:

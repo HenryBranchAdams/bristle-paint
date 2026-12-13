@@ -61,37 +61,30 @@ def expand_stroke_path(action, *, _legacy_following=False):
         centerline = cubic_centerline(xy)
     else:
         centerline = xy
-    pressure = path.get("pressure")
-    if not isinstance(pressure, list):
-        force = number(pressure, "path pressure", 0, 1)
-        pressure = [(0, force), (1, force)]
-    else:
-        if not 2 <= len(pressure) <= MAX_PATH_POSES:
-            raise ValueError("give 2 to 8192 pressure knots from 0 to 1")
-        for i, knot in enumerate(pressure):
+
+    def control(field, label, low, high, default=None):
+        value = path.get(field, default)
+        if field != "timing" and not isinstance(value, list):
+            return number(value, "path pressure" if field == "pressure" else label, low, high)
+        if not isinstance(value, list) or not 2 <= len(value) <= MAX_PATH_POSES:
+            raise GestureValueError(f"give 2 to {MAX_PATH_POSES} {field} knots", f"path.{field}")
+        for i, knot in enumerate(value):
+            at = f"path.{field}[{i}]"
             if not isinstance(knot, list) or len(knot) != 2:
-                raise GestureValueError("a pressure knot is [fraction of travel, pressure]", f"path.pressure[{i}]")
-            for j, label in enumerate(("fraction of travel", "pressure")):
+                raise GestureValueError(f"a {field} knot is [fraction of travel, {label}]", at)
+            for j, bounds in enumerate((("fraction of travel", 0, 1), (label, low, high))):
                 try:
-                    number(knot[j], label, 0, 1)
+                    number(knot[j], *bounds)
                 except ValueError as exc:
-                    raise GestureValueError(str(exc), f"path.pressure[{i}][{j}]") from exc
-    timing = path.get("timing")
-    if "timing" in path:
-        if not isinstance(timing, list) or not 2 <= len(timing) <= MAX_PATH_POSES:
-            raise GestureValueError("give 2 to 8192 timing knots", "path.timing")
-        for i, knot in enumerate(timing):
-            if not isinstance(knot, list) or len(knot) != 2:
-                raise GestureValueError("a timing knot is [fraction of travel, fraction of elapsed time]", f"path.timing[{i}]")
-            for j, label in enumerate(("fraction of travel", "fraction of elapsed time")):
-                try:
-                    number(knot[j], label, 0, 1)
-                except ValueError as exc:
-                    raise GestureValueError(str(exc), f"path.timing[{i}][{j}]") from exc
+                    raise GestureValueError(str(exc), f"{at}[{j}]") from exc
+        return value
+
+    pressure = control("pressure", "pressure", 0, 1)
+    timing = control("timing", "fraction of elapsed time", 0, 1) if "timing" in path else None
     angle = number(path["ferrule_deg"], "ferrule angle", -36000, 36000) if "ferrule_deg" in path else None
     points = timed_path(centerline, duration_ms=number(path.get("duration_ms"), "duration in ms", 0, 3600000),
-                        pressure=pressure, ferrule_deg=angle, lean=number(path.get("lean", 0), "lean", -1, 1),
-                        ferrule_offset_deg=number(path.get("ferrule_offset_deg", 0), "ferrule offset", -180, 180),
+                        pressure=pressure, ferrule_deg=angle, lean=control("lean", "lean", -1, 1, 0),
+                        ferrule_offset_deg=control("ferrule_offset_deg", "ferrule offset", -180, 180, 0),
                         timing=timing, _legacy_following=_legacy_following)
     return {**{key:value for key,value in action.items() if key != "path"}, "points":points}
 

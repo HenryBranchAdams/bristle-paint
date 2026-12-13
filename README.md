@@ -28,13 +28,15 @@ Open `work/first.png`. Inside the block, try
 to see the ridges lit from the other side. The crop gives left, top,
 width and height in pixels. The light turns in degrees for that print only.
 
-The second mark uses blue left on the brush. Pass
-`amount=.4` with a color for a partial load. Pressure values follow the curve
-at equal intervals. Brush widths are in pixels. A width alone gives a flat,
-so a kit might be `{"flat": 48, "tip": (8, "round-v3")}`. Use `brush="tip"`
-for a fine line that widens under pressure.
-For head names and brush controls, run `from bristle_paint import BRUSH_HEADS, Panel`,
-then `print(BRUSH_HEADS)` and `help(Panel.stroke)`.
+The second mark uses blue left on the brush. Pass `amount=.4` with a color
+for a partial load. Brush widths are in pixels. A width alone gives a flat,
+so a kit might be `{"flat": 48, "tip": (8, "round-v3")}`.
+
+Try `brush="flat", turn=(0, 90)` to go from a broad face to a narrow edge
+in one pull. Add `lean=(-.5, .5)` to shift the weight from one side to
+the other. Pressure, turn and lean each take one value or a sequence spaced
+evenly along the curve. Turn works on flats, fans and wet tools. Rounds,
+filberts, rakes and mops follow the path. A liner holds its angle.
 
 Try `color=("#ffb83d", "#ae2036")` for a sunlit edge and a shadow in one pull.
 On a flat moving right, the gold runs along the top. The two colors meet

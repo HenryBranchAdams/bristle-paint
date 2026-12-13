@@ -89,6 +89,7 @@ class GestureDiscovery(unittest.TestCase):
             dict(points=[[0, -4096, 4137, 0, -36000, -1]]),
             dict(points=[[0, 10, 20, 0, 36000], [15, 10, 20, 1, 90, 1]], pressure_displacement=False),
             dict(path=path), dict(path=dict(path, pressure=[[0, 1], [1, 0]], ferrule_deg=35, ferrule_offset_deg=0)),
+            dict(path=dict(path, lean=[[0, -1], [1, 1]], ferrule_offset_deg=[[0, 170], [.5, -170], [1, 30]])),
         ]
         bad = [
             dict(points=[]), dict(points=[[0, 0, 0, 1]]), dict(points=[[0, 0, 4138, 0, 90]]),
@@ -96,6 +97,9 @@ class GestureDiscovery(unittest.TestCase):
             dict(points=[[0, 5, 3, 1, 90], [0, 6, 4, .5, 90]]),
             dict(points=[[0, 5, 3, 1, 90]], path=path), {},
             dict(path=dict(path, pressure=[[0, 1], [1, 1.01]])),
+            dict(path=dict(path, lean=[[0, -1], [.5, 0]])),
+            dict(path=dict(path, ferrule_offset_deg=[[0, 1], [1, 190]])),
+            dict(path=dict(path, ferrule_deg=90, ferrule_offset_deg=[[0, 0], [1, 30]])),
             dict(path=dict(path, polyline=[[2, -4097], [18, 4]])),
             dict(path=dict(cubic=[[0, 0], [2, 0], [3, 0], [1, 4138]], duration_ms=1, pressure=0)),
             dict(path=dict(path, duration_ms=0)), dict(path=dict(path, ferrule_deg=0, ferrule_offset_deg=1)),
@@ -307,6 +311,9 @@ class GestureDiscovery(unittest.TestCase):
         bad = [
             (dict(brush, path=dict(line, polyline=[[1, 2], [False, 3]])), "path.polyline[1][0]", "brush", "sable"),
             (dict(brush, path=dict(line, density=.4)), "path.density", "brush", "sable"),
+            (dict(brush, path=dict(line, lean=[[0, 1], [1, 1.1]])), "path.lean[1][1]", "brush", "sable"),
+            (dict(brush, path=dict(line, ferrule_offset_deg=[[0, 60], [.7, 0], [.2, 0], [1, 90]])),
+             "path.ferrule_offset_deg", "brush", "sable"),
             (dict(op="orient", rotation_fraction=.5, stroke=dict(op="stroke", brush="sable",
                   path=dict(line, pressure=[[0, .5], [1, 2]]))), "stroke.path.pressure[1][1]", "brush", "sable"),
             (dict(brush, points=[[0, 1, 2, .5, 0], [0, 9, 2, 0, 0]]), "points[1][0]", "brush", "sable"),
