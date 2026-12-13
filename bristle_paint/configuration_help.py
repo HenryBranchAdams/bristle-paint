@@ -6,6 +6,7 @@ from .engine import (BRUSH_BLEND_FRACTIONAL_VERSION, BRUSH_BLEND_LIMITS, BRUSH_B
                     BRUSH_BLEND_VERSION, BRUSH_HEADS, BRUSH_PROFILES, BRUSH_TINT_MODEL, KNIFE_PROFILES,
                     MIN_BRUSH_WIDTH_UNITS, WET_TOOL_KINDS)
 from .journal_discovery import CLI, lookup_command
+from .oil_mixture import TUBES, WINTON
 from .studio_setup import MAX_PANEL_CELLS, MAX_PANEL_SIDE
 
 DRAFT = "https://json-schema.org/draft/2020-12/schema"
@@ -139,6 +140,12 @@ def tool_schemas(scale=None):
     return result
 
 
+def palette_schema():
+    return dict(type="string", enum=[WINTON], description=
+                "Use parts by weight of " + ", ".join(TUBES) + " for every load. Omit for #rrggbb loads. "
+                "Paper and glazes use #rrggbb in either case.")
+
+
 def film_response_schema():
     return dict(type="string", enum=["layered-coverage-v1"],
                 description="Map oil film thickness to coverage of the cell's own layered pigment and paper. "
@@ -241,6 +248,7 @@ def setup_schema(starter):
         "The example illustrates the fields and units. All settings are fixed at journal creation. "
         "Omit the object or use {} for the stock blank kit. Supply whole-number fields as JSON integers.",
         {"canvas": panel,
+         "palette": palette_schema(),
          "brushes": named_map("Set the widths of 1 to 64 named brushes. Names use 1 to 64 ASCII letters, "
                               "digits, dashes or underscores. The default brush is the one named 'flat' if present, otherwise "
                               "the lexicographically first name.",

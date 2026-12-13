@@ -1,7 +1,7 @@
 """Bare actions accepted when importing a study, before a live session exists."""
 from itertools import combinations
 
-from .charge_discovery import ferrule_range
+from .charge_discovery import ferrule_range, paint_schema
 from .configuration_help import object_schema, quantity
 from .gesture_discovery import position_from_start
 from .journal_discovery import EDIT_OPS, glaze_schema
@@ -62,10 +62,10 @@ def action_schema(op):
         props["feather"] = quantity("Soften the ferrule-range edges. Brush only.", "fraction of ferrule width",
                                     0, .5, default=0)
     if op == "load":
-        rgb = dict(type="string", minLength=7, maxLength=7, pattern="^#[a-fA-F0-9]{6}$", examples=["#a45438"])
+        paint = dict(oneOf=[paint_schema(False), paint_schema(True)], examples=["#a45438"])
         props.update(
-            color=dict(rgb, description="RGB color of the fresh load."),
-            donor_color=dict(rgb, description="Color of the tagged fraction. Requires tracer. Omit for the same "
+            color=dict(paint, description="Use a recipe when palette is set and #rrggbb otherwise."),
+            donor_color=dict(paint, description="Color of the tagged fraction. Requires tracer. Omit for the same "
                                               "color as the base. Brush only."),
             amount=quantity("Fresh dose relative to capacity, per selected bin on a brayer. Choose at most "
                             "one of amount, volume_mm3 and mass_mg.", "fraction of capacity", 0, 1, default=1),

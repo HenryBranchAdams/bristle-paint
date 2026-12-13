@@ -10,29 +10,35 @@ struct RidgeFlow {
     // Extensive quantities for an upwind update. The mobile and stationary
     // fractions keep their inventory when differently aged coats meet.
     struct Mixture {
-        double amount = 0, wet = 0, film = 0, red = 0, green = 0, blue = 0, tag = 0;
+        double amount = 0, wet = 0, film = 0, tag = 0;
+        std::array<double, 4> parts{};
         float workable_until = 0;
+        void add_color(const Tint &color, double q) {
+            amount += q;
+            tag += q * color.tracer;
+            for (size_t i = 0; i < parts.size(); ++i) parts[i] += q * color.parts[i];
+        }
         void add(const Paint &p, float film_depth, double q, double mobile_part) {
             if (q <= 0 || p.amount <= 0)
                 return;
             if (mobile_part>0) workable_until=std::max(workable_until,p.workable_until);
-            amount += q;
+            add_color(p.color, q);
             wet += mobile_part;
             film += q * std::clamp(double(film_depth) / p.amount, 0., 1.);
-            red += q * p.color.r;
-            green += q * p.color.g;
-            blue += q * p.color.b;
-            tag += q * p.color.tracer;
         }
         void add_fraction(const Mixture &p,double share) {
             if (share>0 && p.wet>0) workable_until=std::max(workable_until,p.workable_until);
             amount+=share*p.amount;
             wet+=share*p.wet;
             film+=share*p.film;
-            red+=share*p.red;
-            green+=share*p.green;
-            blue+=share*p.blue;
+            for (size_t i = 0; i < parts.size(); ++i) parts[i] += share * p.parts[i];
             tag+=share*p.tag;
+        }
+        Tint color() const {
+            Tint result;
+            for (size_t i = 0; i < parts.size(); ++i) result.parts[i] = float(parts[i] / amount);
+            result.tracer = float(std::clamp(tag / amount, 0., 1.));
+            return result;
         }
         void store(Paint &p, double &roundoff, float &thin, float &at, double time, double lifetime) const {
             if (amount <= 0) {
@@ -45,8 +51,7 @@ struct RidgeFlow {
             p.workable_until=workable_until;
             p.amount = float(amount);
             roundoff = amount - p.amount;
-            p.color = {float(red / amount), float(green / amount), float(blue / amount),
-                       float(std::clamp(tag / amount, 0., 1.))};
+            p.color = color();
             thin = float(std::min(film, amount));
             at = timestamp(amount, wet, time, lifetime);
         }

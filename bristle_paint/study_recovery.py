@@ -132,6 +132,8 @@ def native_study_constraint(document, message):
     if rate is not None:
         return rate
     key = message.partition(" ")[0]
+    if key == "palette":
+        return key, key
     if key.startswith("cast_shadow."):
         return f"canvas.light.{key}", f"canvas.light.{key}"
     if message.startswith("unknown cast_shadow fields: "):

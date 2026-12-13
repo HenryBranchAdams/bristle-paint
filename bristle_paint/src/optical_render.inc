@@ -17,9 +17,9 @@ Color Engine::surface_color(const Cell &c,size_t i,Color base) const {
         under=coats[1].render(coating(),under,c.exposed,c.exposed_film);
         return coats[2].render(coating(),under,c.pass,c.pass_film);
     }
-    Color under=optics.coat(base,c.buried.color,c.buried.amount,c.buried_film,coating());
-    under=optics.coat(under,c.exposed.color,c.exposed.amount,c.exposed_film,coating());
-    return optics.coat(under,c.pass.color,c.pass.amount,c.pass_film,coating());
+    Color under=optics.coat(base,c.buried.color.parts,c.buried.amount,c.buried_film,coating());
+    under=optics.coat(under,c.exposed.color.parts,c.exposed.amount,c.exposed_film,coating());
+    return optics.coat(under,c.pass.color.parts,c.pass.amount,c.pass_film,coating());
 }
 float Engine::film_coverage(const Cell &c, double height, double bound_film) const {
     // Measured single-pigment response. Interior bins span one quarter octave

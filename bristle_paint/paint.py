@@ -1,19 +1,19 @@
 """Author and reopen Bristle oil paintings. Each gesture is an ordinary journal edit."""
 from __future__ import annotations
 
-from collections.abc import Generator, Sequence
+from collections.abc import Generator, Mapping, Sequence
 from contextlib import AbstractContextManager, closing, contextmanager
 from math import dist
 from pathlib import Path
 
 from .engine import BRUSH_HEADS as BRUSH_HEADS, atomic_write, number, png
-from .engine import color as parse_color
 from .film_view import turned_light
 from .painting import AUTO_CHECKPOINT_MIB, MIB, Session, fork, new_session, studio_document
 from .stroke_edit import expand_stroke_path
 
 Point = tuple[float, float]
 Brush = float | tuple[float, str]
+Paint = str | Mapping[str, float]
 
 
 class Panel:
@@ -42,14 +42,16 @@ class Panel:
         return self._session.append(dict(op="wipe", **self._select(brush)))
 
     def stroke(
-        self, *points: Point, brush: str | None = None, color: str | tuple[str, str] | None = None,
+        self, *points: Point, brush: str | None = None, color: Paint | tuple[Paint, Paint] | None = None,
         amount: float | None = None, pressure: float | Sequence[float] = (.08, .68, .55, .03),
         ms: float | None = None, turn: float = 0., lean: float = 0.,
     ) -> int:
         """Follow a smooth curve. Omit color to reuse the paint on the brush.
 
-        A pair loads opposite sides of a clean brush. On a flat moving
-        right without a turn, the first color runs along the top. A liner
+        Use a #rrggbb color, or parts by weight such as {"yellow": 3,
+        "blue": 1} on a Winton panel. A pair loads opposite sides of a
+        clean brush. On a flat moving right without a turn, the first
+        color runs along the top. A liner
         keeps its orientation when you change direction.
 
         Amount and pressure range from 0 to 1. A sequence of pressures follows
@@ -79,22 +81,25 @@ class Panel:
         load: dict[str, object] = dict(op="load", **selected)
         if amount is not None:
             load["amount"] = number(amount, "amount", 0, 1)
+
+        def checked(paint: Paint) -> str | dict[str, float]:
+            value = dict(paint) if isinstance(paint, Mapping) else paint
+            self._session.engine.load_color(value)
+            return value
+
         if isinstance(color, tuple):
             if len(color) != 2 or "brush" not in selected:
                 raise ValueError("a split load needs a brush and exactly two colors")
-            for paint in color:
-                parse_color(paint)
             # Complementary coverage keeps the dose constant across the join.
             # Replacing paint twice would wipe part of the first color away.
             load.update(mode="topup", feather=.2)
             return self._session.append(
                 dict(op="wipe", **selected),
-                dict(load, color=color[0], range=[0, .5]),
-                dict(load, color=color[1], range=[.5, 1]),
+                dict(load, color=checked(color[0]), range=[0, .5]),
+                dict(load, color=checked(color[1]), range=[.5, 1]),
                 gesture,
             )
-        parse_color(color)
-        return self._session.append(dict(load, color=color), gesture)
+        return self._session.append(dict(load, color=checked(color)), gesture)
 
     def glaze(self, *points: Point, width: float, color: str, opacity: float = .12) -> int:
         """Tint a strip of the finished painting without disturbing its relief.
@@ -147,7 +152,7 @@ def _open(journal: Path, source: Session | None = None) -> Generator[Panel, None
 @contextmanager
 def create(
     path: str | Path, width: int, height: int, *, paper: str = "#f1e9d9",
-    brushes: dict[str, Brush] | None = None,
+    brushes: Mapping[str, Brush] | None = None, palette: str | None = None,
 ) -> Generator[Panel, None, None]:
     """Start a new cotton panel. An existing painting is never replaced.
 
@@ -155,8 +160,13 @@ def create(
     tuft, for example {"flat": 32, "point": (6, "round-v2")}. See BRUSH_HEADS.
     Alongside a brush, add (diameter, "pad") to lift wet paint or
     (width, "sponge") to pick up and print color. A pad takes no color.
+
+    Set palette="winton-v1" to carry red, yellow, blue, umber and white
+    through wet mixtures. Paper and glazes always take #rrggbb colors.
     """
     setup: dict[str, object] = dict(canvas=dict(width=width, height=height, paper=paper))
+    if palette is not None:
+        setup["palette"] = palette
     if brushes is not None:
         widths: dict[str, float] = {}
         heads: dict[str, str] = {}

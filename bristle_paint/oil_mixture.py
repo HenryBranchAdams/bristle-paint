@@ -1,4 +1,4 @@
-"""Opaque oil mixtures on the palette and in a measured paint column."""
+"""Winton oil mixtures on the palette, in moving paint and in a measured column."""
 from collections.abc import Iterable
 from functools import lru_cache
 import hashlib
@@ -6,20 +6,54 @@ import json
 import math
 from operator import mul
 from pathlib import Path
-
-from .engine import png
-
+import sys
 
 STEPS = 4096
+WINTON = "winton-v1"
+WINTON_SHA256 = "10827488f69b8f55d4cb2a645a8e717f2778a46b9b7eba2123153b0d9d18a264"
+# Volume order in the native recipe. White fills the remaining volume.
+TUBES = {"red": "CR", "yellow": "CY", "blue": "CB", "umber": "BU", "white": "TW"}
 
 
 @lru_cache(maxsize=1)
 def calibration():
     source = (Path(__file__).parent / "materials/winton-opaque.json").read_bytes()
-    data = json.loads(source)
-    if data.get("format") != "bristle-opaque-oil-mixture/1":
-        raise ValueError("unexpected opaque oil calibration format")
-    return data, hashlib.sha256(source).hexdigest()
+    if hashlib.sha256(source).hexdigest() != WINTON_SHA256:
+        raise ValueError(f"the packaged paint measurements do not match {WINTON}")
+    return json.loads(source), WINTON_SHA256
+
+
+def _weights(recipe: dict[str, float]) -> list[float]:
+    if not isinstance(recipe, dict) or recipe.keys() - TUBES.keys():
+        raise ValueError("use parts by weight of " + ", ".join(TUBES))
+    values = [recipe.get(name, 0) for name in TUBES]
+    for mass in values:
+        if isinstance(mass, bool) or not isinstance(mass, (float, int)) or not 0 <= mass <= sys.float_info.max:
+            raise ValueError("use finite nonnegative weights")
+    scale = max(values)
+    if not scale:
+        raise ValueError("include at least one paint")
+    return [mass / scale for mass in values]
+
+
+def volumes(recipe: dict[str, float]) -> list[float]:
+    """Convert parts by mass to volume fractions before paint enters a brush."""
+    tubes = calibration()[0]["paints"]
+    parts = [w / tubes[key]["density_g_per_ml"] for w, key in zip(_weights(recipe), TUBES.values(), strict=True)]
+    total = sum(parts)
+    return [v / total for v in parts[:-1]]
+
+
+def optical_rows() -> list[float]:
+    """Return absorption and scattering per volume and the three daylight weights at each wavelength."""
+    data, _ = calibration()
+    paints = [data["paints"][key] for key in TUBES.values()]
+    rows = []
+    for i in range(len(data["wavelength_nm"])):
+        for attr in ("relative_absorption", "relative_scattering"):
+            rows.extend(p[attr][i] * p["density_g_per_ml"] for p in paints)
+        rows.extend(axis[i] for axis in data["spectrum_to_linear_srgb"])
+    return rows
 
 
 def named_pair(value):
@@ -65,23 +99,17 @@ def mix(*, umber: float = 0, red: float = 0, yellow: float = 0,
     """Opaque Winton tube paints in parts by weight. Return an sRGB #rrggbb color.
 
     Burnt Umber, Cadmium Red Deep Hue, Cadmium Yellow Pale Hue, Cobalt Blue Hue
-    and Titanium White. The brush receives the resulting color only.
+    and Titanium White. Pass the weights directly to a Winton panel to
+    keep the pigments available for wet mixing.
     """
-    parts = (("BU", umber), ("CR", red), ("CY", yellow), ("CB", blue), ("TW", white))
-    for _, mass in parts:
-        if isinstance(mass, bool) or not math.isfinite(mass) or mass < 0:
-            raise ValueError("use finite nonnegative weights")
-    scale = max(mass for _, mass in parts)
-    if not scale:
-        raise ValueError("include at least one paint")
+    weights = _weights(dict(umber=umber, red=red, yellow=yellow, blue=blue, white=white))
     data, _ = calibration()
     bands = len(data["wavelength_nm"])
     absorption, scattering = [0.] * bands, [0.] * bands
-    for name, mass in parts:
-        if not mass:
+    for name, weight in zip(TUBES.values(), weights, strict=True):
+        if not weight:
             continue
         paint = data["paints"][name]
-        weight = mass / scale
         for i, (k, s) in enumerate(zip(paint["relative_absorption"], paint["relative_scattering"], strict=True)):
             absorption[i] += weight * k
             scattering[i] += weight * s
@@ -105,6 +133,8 @@ def color_table(tagged, untagged):
 
 
 def paint_columns(width, height, amounts, donors, pair):
+    from .engine import png
+
     if len(amounts) != width * height or len(donors) != len(amounts):
         raise ValueError("paint and donor planes must match the requested rectangle")
     lut = color_table(*pair)

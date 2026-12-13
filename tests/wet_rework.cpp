@@ -57,8 +57,8 @@ static void squeeze_controls(int scale,bool pressure=false,double offset=0) {
     ++brush.stroke_number;
     brush.pressure_rim=pressure;
     for (Cell &c : brush.canvas) {
-        c.exposed.add(.25f,{1,0,0,0});
-        c.buried.add(1.5f,{0,0,1,1});
+        c.exposed.add(.25f,{{1,0,0},0});
+        c.buried.add(1.5f,{{0,0,1},1});
         c.bound=.125f;
     }
     double mass=bp_canvas_amount(&brush), donor=bp_canvas_donor(&brush);
@@ -94,7 +94,7 @@ static void squeeze_controls(int scale,bool pressure=false,double offset=0) {
     print.pressure_rim=pressure;
     Cell &source=print.canvas[n*(n/2)+n/2];
     source.contact=print.stroke_number;
-    source.pass.add(1,{0,0,1,1});
+    source.pass.add(1,{{0,0,1},1});
     print.squeeze({tip},0,0,8);
     assert(print.squeezed_donor>0);
     for (Cell &c : print.canvas) {
@@ -138,7 +138,7 @@ static double empty_brush_pickup(bool lower, bool workable) {
     assert(flat >= 0);
     for (Cell &c : engine.canvas) {
         Paint &bed = lower ? c.buried : c.exposed;
-        bed.add(.4f, {0, 0, 1, 1});
+        bed.add(.4f, {{0, 0, 1}, 1});
     }
     Pose path[] = {{0, 8, 18, .7, 90, 0}, {480, 56, 18, .7, 90, 0}};
     double initial = bp_canvas_donor(&engine);
@@ -181,7 +181,7 @@ static void aging_order(bool reversed,bool deep,int n,float through) {
     bp_rework_depth(&e,1);
     assert(bp_record_layers(&e,1,1,1,1));
     Cell &c=e.canvas[4];
-    Color blue=pigment(rgb(0x0000ff)), red=pigment(rgb(0xff0000));
+    Tint blue=pigment(rgb(0x0000ff)), red=pigment(rgb(0xff0000));
     blue.tracer=1;
     Paint &lower=deep ? c.buried : c.exposed;
     Paint &upper=deep ? c.exposed : c.pass;
@@ -220,7 +220,7 @@ static void rework_aged_stack() {
     bp_rework_depth(&e,8);
     assert(bp_record_layers(&e,1,1,1,1));
     Cell &c=e.canvas[4];
-    Color blue=pigment(rgb(0x0000ff)), red=pigment(rgb(0xff0000)), green=pigment(rgb(0x00ff00));
+    Tint blue=pigment(rgb(0x0000ff)), red=pigment(rgb(0xff0000)), green=pigment(rgb(0x00ff00));
     blue.tracer=1;
     c.exposed.add(2,blue); c.pass.add(3,red);
     c.exposed_film=.25f; c.pass_film=.5f;
@@ -246,9 +246,9 @@ static void rework_aged_stack() {
         traced+=donor[i]; untagged+=amount[i]-donor[i];
     }
     close_to(traced,2); close_to(untagged,4-removed.amount);
-    Color expected=optics.coat(c.base,blue,2,.25f);
-    expected=optics.coat(expected,red,float(3-accessible),float(.5*(1-std::exp(-.5))));
-    expected=optics.coat(expected,green,1);
+    Color expected=optics.coat(c.base,blue.parts,2,.25f);
+    expected=optics.coat(expected,red.parts,float(3-accessible),float(.5*(1-std::exp(-.5))));
+    expected=optics.coat(expected,green.parts,1);
     auto actual=e.surface_color(c,4);
     close_to(actual.r,expected.r,2e-6); close_to(actual.g,expected.g,2e-6); close_to(actual.b,expected.b,2e-6);
 }
@@ -261,8 +261,8 @@ static void ordered_buried_coat(int steps) {
     bp_ordered_buried_optics(&e);
     assert(bp_record_layers(&e,1,1,1,1));
     Cell &c=e.canvas[4];
-    Color blue=pigment(rgb(0x152438)), pale=pigment(rgb(0xdadfe1));
-    Color green=pigment(rgb(0x426d42));
+    Tint blue=pigment(rgb(0x152438)), pale=pigment(rgb(0xdadfe1));
+    Tint green=pigment(rgb(0x426d42));
     blue.tracer=1;
     c.buried.add(2,blue);
     c.exposed.add(.83f,pale);
@@ -293,10 +293,10 @@ static void ordered_buried_coat(int steps) {
     c.pass.add(.4f,green);
     c.pass_at=3;
     float proportion=float(1.-.60/2.83);
-    Color expected=optics.coat(c.base,blue,2*proportion,.2f*proportion);
-    expected=optics.coat(expected,pale,.83f*proportion,.14f*proportion);
-    expected=optics.coat(expected,blue,.01f);
-    expected=optics.coat(expected,green,.4f);
+    Color expected=optics.coat(c.base,blue.parts,2*proportion,.2f*proportion);
+    expected=optics.coat(expected,pale.parts,.83f*proportion,.14f*proportion);
+    expected=optics.coat(expected,blue.parts,.01f);
+    expected=optics.coat(expected,green.parts,.4f);
     for (double delay : {0.,800.}) {
         for (int i=0;i<steps;++i) bp_wait(&e,delay/steps);
         auto actual=e.surface_color(c,4);
@@ -334,9 +334,9 @@ static void confined_charge() {
     for (auto &c:e.canvas) c.bound=.125;
     for (int x=4;x<=6;++x) {
         auto &c=e.canvas[3*11+x];
-        c.pass.add(.5,{1,0,0,0});
+        c.pass.add(.5,{{1,0,0},0});
         c.contact=e.stroke_number;
-        c.buried.add(.5,{0,0,1,1});
+        c.buried.add(.5,{{0,0,1},1});
     }
     auto &f=e.contact_gap;
     f.reset(0,0,11,7);
@@ -369,7 +369,7 @@ static void gap_tip_controls(bool pressure_layers=false) {
         for (int y=0;y<24;++y) for (int x=0;x<24;++x) {
             auto &c=e.canvas[y*24+x];
             c.ground_um=x>=12 ? 20 : 0;
-            c.exposed.add(.6f,{0,0,1,1});
+            c.exposed.add(.6f,{{0,0,1},1});
         }
         double mass=bp_canvas_amount(&e);
         SqueezePatch::Tip disk{12.2,12.,3.,.25,100};
@@ -403,12 +403,12 @@ static void sliding_controls() {
         bp_rework_depth(&e,2);
         e.stroke_number=1;
         Cell &source=e.canvas[9*e.w+12];
-        source.exposed.add(1,{0,0,1,1});
+        source.exposed.add(1,{{0,0,1},1});
         source.bound=2;
         e.paint_unit_um=40; e.gap_pixel_um=50;
         // A flat platen over a uniform-depth wet film, with a compact donor.
         for (Cell &c:e.canvas) {
-            c.exposed.add(&c==&source ? 2 : 3,{1,0,0,0});
+            c.exposed.add(&c==&source ? 2 : 3,{{1,0,0},0});
             c.bound=2;
         }
         SqueezePatch::Tip tip{12,9,60,100,200,1.2,-.6,true};
@@ -449,7 +449,7 @@ static void layered_slide_control() {
             c.contact=1;
             auto slots=e.wet_slots(c);
             for (int k=0;k<3;++k)
-                slots[k].paint.add(depth[k],{float(k==2),float(k==1),float(k==0),float(k==tag && x==32)});
+                slots[k].paint.add(depth[k],{{float(k==2),float(k==1),float(k==0)},float(k==tag && x==32)});
         }
         double amount=bp_canvas_amount(&e), donor=bp_canvas_donor(&e);
         SqueezePatch::Tip tip{32,2,120,200,190,mirror*.2,0,true};
@@ -476,8 +476,8 @@ static void pressure_pigment_control() {
     for (int x=1;x<13;++x) {
         Cell &c=e.canvas[x];
         c.contact=1;
-        c.buried.add(2,{0,0,1,float(x==1 || x==12)});
-        c.pass.add(3,{1,0,0,0});
+        c.buried.add(2,{{0,0,1},float(x==1 || x==12)});
+        c.pass.add(3,{{1,0,0},0});
     }
     auto &f=e.contact_gap;
     f.reset(0,0,14,1);
@@ -496,8 +496,8 @@ static void pressure_pigment_control() {
     // Outside the occupied footprint the upper surface is shear-free.
     Engine open(1,1,2,0xffffff,60,false,1);
     open.stroke_number=1; bp_rework_depth(&open,2);
-    open.canvas[0].buried.add(2,{0,0,1,1});
-    open.canvas[0].exposed.add(3,{1,0,0,0});
+    open.canvas[0].buried.add(2,{{0,0,1},1});
+    open.canvas[0].exposed.add(3,{{1,0,0},0});
     Engine::Layers parcel{};
     close_to(open.draw_pressure_layers(0,0,1,false,parcel,0,0,8),1);
     close_to(parcel[0].tag,.208);
@@ -507,7 +507,7 @@ static void pressure_pigment_control() {
 static void independent_optical_depths() {
     Engine normal(3,3,11,0xffffff,60,false,1),strong(3,3,11,0xffffff,60,false,1);
     assert(bp_set_optical_depth(&strong,2) && !bp_set_optical_depth(&normal,0));
-    Color red=pigment(rgb(0xe74025)),blue=pigment(rgb(0x254ce0));
+    Tint red=pigment(rgb(0xe74025)),blue=pigment(rgb(0x254ce0));
     blue.tracer=1;
     for (auto *e : {&normal,&strong}) {
         e->stroke_number=1;
@@ -667,7 +667,7 @@ static void traveling_age(bool deep, int wait_steps) {
     bp_rework_depth(&e,1);
     bp_deposition_clock(&e);
     e.ridge.configure(3,1,1,.001,0);
-    Color blue=pigment(rgb(0x22499b)), red=pigment(rgb(0xc04435));
+    Tint blue=pigment(rgb(0x22499b)), red=pigment(rgb(0xc04435));
     blue.tracer=1;
     for (int x=0;x<3;++x) {
         Cell &c=e.canvas[x];
@@ -723,7 +723,7 @@ static void displaced_age() {
     Engine e(3,1,7,0xffffff,60,false,1);
     bp_rework_depth(&e,1);
     bp_deposition_clock(&e);
-    Color blue=pigment(rgb(0x22499b)), red=pigment(rgb(0xc04435));
+    Tint blue=pigment(rgb(0x22499b)), red=pigment(rgb(0xc04435));
     blue.tracer=1;
     e.canvas[0].exposed.add(2,blue);
     e.finish_wait(300);
@@ -754,7 +754,7 @@ static void peeling_sources() {
         a.skin_share=.8f;
         a.tip_capacity=a.skin_capacity=a.belly_capacity=8;
         Paint *stores[]={&a.skin,&a.tip,&a.belly};
-        Color blue=pigment(rgb(0x22499b));
+        Tint blue=pigment(rgb(0x22499b));
         blue.tracer=1;
         stores[supply]->add(4,blue);
         e.current_pose_ms=42;
@@ -875,8 +875,8 @@ static void receiving_film() {
         bp_pressure_rim(&e,1);
         bp_min_conducting_film(&e,threshold_um);
         ++e.stroke_number;
-        for (auto &c:e.canvas) c.exposed.add(film,{1,0,0,0});
-        e.canvas[4].exposed.add(1,{0,0,1,1});
+        for (auto &c:e.canvas) c.exposed.add(film,{{1,0,0},0});
+        e.canvas[4].exposed.add(1,{{0,0,1},1});
         double mass=bp_canvas_amount(&e),blue=bp_canvas_donor(&e);
         e.squeeze({{4.5,.5,1.25,.5}},0,0,8);
         close_to(bp_canvas_amount(&e),mass,1e-6);
@@ -907,11 +907,11 @@ static void pressure_over_set_paint() {
         ++e.stroke_number;
         for (int y=0;y<n;++y) for (int x=0;x<n;++x) {
             Cell &c=e.canvas[size_t(y)*n+x];
-            if (x<edge) c.exposed.add(.1f,{0,0,1,1});
+            if (x<edge) c.exposed.add(.1f,{{0,0,1},1});
             else {
                 if (set) c.bound=.5f;
                 else c.ground_um=20;
-                if (coat) c.exposed.add(1.5f,{1,0,0,0});
+                if (coat) c.exposed.add(1.5f,{{1,0,0},0});
             }
         }
         double started=bp_canvas_amount(&e), blue=bp_canvas_donor(&e);
@@ -950,11 +950,11 @@ static void overlapping_receding_tips(bool reverse) {
     engine.paint_unit_um = 40;
     bp_shared_receding_contact(&engine, 1000);
     Cell &cell = engine.canvas[4*9+4];
-    cell.pass.add(.07f, {0,0,0,0});
+    cell.pass.add(.07f, {{0,0,0},0});
     Hair a{}, b{};
     a.radius = b.radius = .4f;
-    a.tip.add(.08f,{1,0,0,1});
-    b.skin.add(.32f,{0,0,1,0});
+    a.tip.add(.08f,{{1,0,0},1});
+    b.skin.add(.32f,{{0,0,1},0});
     std::vector<Engine::Opening> openings{{&a,4.5f,4.5f,1,0}, {&b,4.5f,4.5f,1,0}};
     if (reverse) std::reverse(openings.begin(), openings.end());
     engine.split_receding_beads(openings,3,0,0,.01f,0);
@@ -1009,8 +1009,8 @@ int main() {
         Engine brush(4,4,13,0xffffff,60,false,1);
         if (workable) bp_rework_depth(&brush,8);
         Cell &cell=brush.canvas[5];
-        cell.exposed.add(2,{0,0,1,1});
-        cell.pass.add(3,{1,0,0,0});
+        cell.exposed.add(2,{{0,0,1},1});
+        cell.pass.add(3,{{1,0,0},0});
         ++brush.stroke_number;
         brush.expose(cell,0,0,4);
         close_to(RidgeFlow::height(cell),5);
@@ -1023,7 +1023,7 @@ int main() {
             close_to(shallow.second,0);
             close_to(deep.first,3);
             close_to(deep.second,2);
-            cell.pass.add(1,{0,1,0,0});
+            cell.pass.add(1,{{0,1,0},0});
             ++brush.stroke_number;
             brush.expose(cell,0,0,4);
             close_to(RidgeFlow::undercoat(cell),5);
@@ -1033,7 +1033,7 @@ int main() {
             close_to(brush.mobile_depth(cell,780),0);
             close_to(cell.bound,6);
             close_to(cell.bound_tracer,2);
-            cell.pass.add(2,{1,0,0,0});
+            cell.pass.add(2,{{1,0,0},0});
             cell.pass_at=780;
             ++brush.stroke_number;
             brush.expose(cell,780,0,4);
@@ -1048,8 +1048,8 @@ int main() {
     ridge.ridge.configure(12,9,1,.05,0);
     for (int y=0;y<9;++y) for (int x=0;x<12;++x) {
         Cell &c=ridge.canvas[y*12+x];
-        c.buried.add(x==5?1.4f:.8f,{0,0,1,1});
-        c.exposed.add(.1f,{1,0,0,0});
+        c.buried.add(x==5?1.4f:.8f,{{0,0,1},1});
+        c.exposed.add(.1f,{{1,0,0},0});
         ridge.ridge.mark(x,y);
     }
     double mass=bp_canvas_amount(&ridge), tag=bp_canvas_donor(&ridge);

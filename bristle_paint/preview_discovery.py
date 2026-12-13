@@ -1,5 +1,5 @@
 """Help for trying paint actions and keeping an actual returned choice."""
-from .charge_discovery import charge_schema
+from .charge_discovery import charge_schema, example_color
 from .gesture_discovery import stroke_schema
 from .journal_discovery import DiscoveryError, HEAD_FIELDS, edit_fields, error_reply, lookup, request_schema
 from .passage_help import example_crop, region_field, surface_light_field
@@ -85,7 +85,7 @@ def trial_examples(canvas, actions, lifting):
 def preview_detail(config, selector, stroke, max_variants, max_pixels, divider_width):
     canvas = config["canvas"]
     lifting = "tool" in selector and config["tools"][selector["tool"]]["kind"] == "pad"
-    actions = [stroke] if lifting else [dict(op="load", color="#ad6343", amount=.8, **selector), stroke]
+    actions = [stroke] if lifting else [dict(op="load", color=example_color(config), amount=.8, **selector), stroke]
     guard = "With guard_crop, rgb_equal and amount_equal report exact equality of the rendered pixels and paint amount."
     material = ("Material inside the crop, including positive_cells, native_volume of paint and "
                 "native_mobile_volume of workable paint.")
