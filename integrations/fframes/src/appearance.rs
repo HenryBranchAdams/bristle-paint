@@ -21,8 +21,10 @@ pub struct FreshOil {
 pub fn fresh_oil() -> &'static FreshOil {
     static FINISH: OnceLock<FreshOil> = OnceLock::new();
     FINISH.get_or_init(|| {
-        serde_json::from_str(include_str!("../../../bristle_paint/materials/fresh-oil.json"))
-            .expect("bundled fresh-oil finish")
+        serde_json::from_str(include_str!(
+            "../../../bristle_paint/materials/fresh-oil.json"
+        ))
+        .expect("bundled fresh-oil finish")
     })
 }
 

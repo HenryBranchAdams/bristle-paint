@@ -14,6 +14,8 @@ python3 paint.py relief-replay capture "$journal" work/relief --journal
 python3 paint.py relief-replay render work/relief work/pacing.mp4 --fps "$fps" --long-edge 480
 ```
 
+3D replay starts at the captured lamp angle and balances the light to keep painted colors close. Captures without an angle start at 225° azimuth and 28° elevation. Use `--light 90 35` to move the lamp, or `--profile studio-v2 --finish fresh-oil-v2` for the previous fixed studio.
+
 Keep the delivery FPS in reduced-resolution pacing renders. For a stroke check, choose a short revision window with `--after` and `--at` and hold the camera fixed through contact and release. For a moving reveal, review the entire shot with its planned camera motion. Render the approved shot at delivery resolution.
 
 Hand the native MP4 to a standalone FFrames project for optional edits, captions and finishing. Use the [official fframes-video skill](https://github.com/dmtrKovalenko/fframes/tree/v1.4.2/skills/fframes-video) for that work.

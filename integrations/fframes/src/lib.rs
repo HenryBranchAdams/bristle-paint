@@ -60,6 +60,7 @@ struct Field {
 struct Manifest {
     format: String,
     revision: Option<usize>,
+    light_direction: Option<[f32; 2]>,
     canvas_wh: [usize; 2],
     source_canvas_wh: Option<[usize; 2]>,
     view_xywh: Option<Rect>,
@@ -611,6 +612,11 @@ impl Replay {
 
     pub fn canvas_wh(&self) -> [usize; 2] {
         self.archive.manifest.canvas_wh
+    }
+
+    /// Direction of the painter's lamp in degrees, when the capture records it.
+    pub fn light_direction(&self) -> Option<[f32; 2]> {
+        self.archive.manifest.light_direction
     }
 
     pub fn pitch_m(&self) -> f32 {

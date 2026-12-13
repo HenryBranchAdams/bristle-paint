@@ -14,7 +14,7 @@ from time import monotonic
 from zipfile import BadZipFile, ZipFile
 import zlib
 
-from .engine import ENGINE_ID, NATIVE_ID, Engine, number
+from .engine import ENGINE_ID, NATIVE_ID, Engine, default_surface_light, number
 from .measurement import npy_header
 from .replay_ground import restored_ground
 from .texture_replay import MAX_CROP_SITES, MAX_FRAMES, action_duration, f32le, height_halo, observe_actions
@@ -127,6 +127,16 @@ def write_archive(destination, size, record, *, codec="zlib"):
                 view_xywh=manifest["view_xywh"], pitch_um=manifest["pitch_um"], **manifest["source"]["history"])
 
 
+def light_direction(lamp):
+    if lamp is None:
+        return None
+    if not isinstance(lamp, dict):
+        raise ValueError("a recorded light must give its azimuth and elevation")
+    # Native paint permits a horizontal lamp. The shadow map needs at least one degree.
+    return [number(lamp.get("azimuth_deg"), "azimuth", -360, 360),
+            max(1, number(lamp.get("elevation_deg"), "elevation", 0, 90))]
+
+
 def capture(document, history, destination, crop, interval, *, current=None, codec="zlib"):
     number(interval, "capture interval in ms", .1, 3600000)
     if current is not None and history["start_revision"] != history["end_revision"]:
@@ -180,7 +190,7 @@ def capture(document, history, destination, crop, interval, *, current=None, cod
             report(end, done=True)
             return dict(source=dict(engine=ENGINE_ID, kernel=NATIVE_ID, history=history), source_canvas_wh=canvas,
                         capture_xywh=list(halo), view_xywh=view, revision=history["end_revision"],
-                        ground_f32le=prepared_ground, **display,
+                        light_direction=light_direction(brush.current_light()), ground_f32le=prepared_ground, **display,
                         datum_um=ground["datum_um"], pitch_um=1000 * ground["mm_per_unit"] / brush.pixels_per_unit,
                         start_time_ms=start_ms, interval_ms=interval)
 
@@ -282,6 +292,7 @@ def import_numbered(read, destination):
         if scale is not None:
             source.update(display_calibration=manifest["scale_provenance"], paint_depth_um_per_unit=scale)
         return dict(source=source, source_canvas_wh=[cw, ch], capture_xywh=list(halo), view_xywh=[left, top, w, h],
+                    light_direction=None if from_amount else light_direction(manifest.get("light")),
                     pitch_um=pitch, datum_um=datum, revision=manifest["history"].get("end_revision", frames[-1]["revision"]),
                     start_time_ms=manifest["start_time_ms"], interval_ms=manifest["interval_ms"], **ground)
 
@@ -331,11 +342,11 @@ def add_cli(sub):
                             help="detail relative to the captured view")
         render.add_argument("--long-edge", type=int, help="output long edge in pixels (default: native dimensions)")
         render.add_argument("--light", type=float, nargs=2, metavar=("AZIMUTH", "ELEVATION"),
-                            help="override the appearance profile’s key direction in degrees")
+                            help="override the captured lamp direction in degrees")
         render.add_argument("--finish", choices=("profile", "fresh-oil-v1", "fresh-oil-v2"),
                             help="fresh oil on subdued canvas by default, or a historical finish")
         render.add_argument("--profile",
-                            help="lighting profile (default: studio-v2); a named profile alone replays its original material")
+                            help="use fixed studio lighting and the named profile’s material unless a finish is specified")
         render.add_argument("--tilt", type=float, default=0, help="camera angle away from top-down in degrees")
         render.add_argument("--camera-azimuth", type=float, default=55, help="direction of camera tilt in degrees")
         render.add_argument("--cpu", action="store_true", help="use the software 3D renderer")
@@ -368,8 +379,8 @@ def add_cli(sub):
                                 help="tag a relit sRGB still (default), preserve the legacy PNG, or write the unlit grid")
 
 
-def renderer_command(cpu, finish, *, zstd_archive=False, painting=False):
-    required = set()
+def renderer_command(cpu, finish, *, zstd_archive=False, painting=False, meter=False):
+    required = {"studio-meter-v1"} if meter else set()
     if finish != "profile":
         required.add("fresh-oil-ground-v2" if finish == "fresh-oil-v2" else "fresh-oil-restoration-v1")
     if zstd_archive:
@@ -404,6 +415,9 @@ def render(args):
         raise FileExistsError(f"destination already exists: {args.output}")
 
     options["finish"] = args.finish or ("profile" if args.profile else "fresh-oil-v2")
+    meter = args.profile is None and options["finish"] != "profile"
+    if meter:
+        options["studio_light"] = light_direction(default_surface_light())
     args.output.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=args.output.parent.resolve(), prefix=".bristle-relief-") as temp:
         archive = prepare_source(source, Path(temp))
@@ -411,7 +425,7 @@ def render(args):
         # to a small prefix, with fallback to its own format rejection.
         with (archive / "manifest.json").open("rb") as manifest:
             prefix = manifest.read(256)
-        driver = renderer_command(args.cpu, options["finish"],
+        driver = renderer_command(args.cpu, options["finish"], meter=meter,
                                   zstd_archive=b'bristle-native-tile-replay/2' in prefix,
                                   painting=options.get("timing") == "painting")
         options["source"] = str(archive)
