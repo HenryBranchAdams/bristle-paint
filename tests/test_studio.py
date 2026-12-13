@@ -14,31 +14,37 @@ from paint import create, resume
 
 
 class StudioTest(unittest.TestCase):
-    def test_a_sponge_carries_wet_color_across_a_restart(self):
-        with TemporaryDirectory() as folder:
-            root = Path(folder)
-            journal = root / "wash.sqlite"
-            with self.assertRaisesRegex(ValueError, "alongside"), create(journal, 156, 70, brushes={"dab": (26, "sponge")}):
-                self.fail("a tool needs a brush in the kit")
-            self.assertFalse(journal.exists())
-            with create(journal, 156, 70, brushes={"flat": 24, "dab": (26, "sponge")}) as p:
-                p.stroke((10, 32), (64, 32), brush="dab", color="#264e86", pressure=.86)
-                p.wipe("dab")
-                p.stroke((16, 32), (56, 32), brush="dab", pressure=.9)
-                p.render(root / "wet.png")
-            with resume(journal) as p:
-                with self.assertRaisesRegex(ValueError, "split load"):
-                    p.stroke((88, 32), (140, 32), brush="dab", color=("#8e452a", "#478d67"))
-                self.assertEqual(p.stroke((88, 32), (140, 32), brush="dab", pressure=.9), 5)
-                p.render(root / "carried.png")
-            with Image.open(root / "wet.png") as before, Image.open(root / "carried.png") as after:
-                receiver = (80, 15, 154, 49)
-                # Picked-up blue darkens previously bare cotton across the gap.
-                red = before.crop(receiver).getchannel("R").getextrema()[0]
-                self.assertLess(after.crop(receiver).getchannel("R").getextrema()[0], red - 10)
-            with resume(journal) as p:
-                p.render(root / "replay.png")
-            self.assertEqual((root / "replay.png").read_bytes(), (root / "carried.png").read_bytes())
+    def test_wet_tools_carry_color_across_a_restart(self):
+        for head in ("sponge", "knife", "card"):
+            with self.subTest(head=head), TemporaryDirectory() as folder:
+                root = Path(folder)
+                journal = root / "wash.sqlite"
+                tool = (26, head)
+                with self.assertRaisesRegex(ValueError, "alongside"), create(journal, 156, 70, brushes={"edge": tool}):
+                    self.fail("a tool needs a brush in the kit")
+                self.assertFalse(journal.exists())
+                with create(journal, 156, 70, brushes={"flat": 24, "edge": tool}) as p:
+                    p.stroke((10, 32), (64, 32), brush="edge", color="#264e86", pressure=.86)
+                    p.wipe("edge")
+                    p.stroke((16, 32), (56, 32), brush="edge", pressure=.9, lean=1)
+                    p.render(root / "wet.png")
+                with resume(journal) as p:
+                    with self.assertRaisesRegex(ValueError, "split load"):
+                        p.stroke((88, 32), (140, 32), brush="edge", color=("#8e452a", "#478d67"))
+                    self.assertEqual(p.stroke((88, 32), (140, 32), brush="edge", pressure=.9), 5)
+                    p.render(root / "carried.png")
+                with Image.open(root / "wet.png") as before, Image.open(root / "carried.png") as after:
+                    receiver = (80, 15, 154, 49)
+                    # Picked-up blue darkens previously bare cotton across the gap.
+                    red = before.crop(receiver).getchannel("R").getextrema()[0]
+                    self.assertLess(after.crop(receiver).getchannel("R").getextrema()[0], red - 10)
+                with resume(journal) as p:
+                    p.render(root / "replay.png")
+                    self.assertEqual((root / "replay.png").read_bytes(), (root / "carried.png").read_bytes())
+                    p.wipe("edge")
+                    p.dry()
+                    p.stroke((16, 32), (56, 32), brush="edge", pressure=.9, lean=1)
+                    self.assertEqual(p._session.engine.wet_tool_inventory("edge")["load"], 0)
 
     def test_a_quick_edit_to_a_slow_copy_can_reopen_without_the_original(self):
         with TemporaryDirectory() as folder:

@@ -38,7 +38,7 @@ class Panel:
         raise ValueError(f"unknown brush {name!r}")
 
     def wipe(self, brush: str) -> int:
-        """Empty a brush, pad or sponge. The next pass starts clean."""
+        """Empty a brush or tool. The next pass starts clean."""
         return self._session.append(dict(op="wipe", **self._select(brush)))
 
     def stroke(
@@ -167,8 +167,9 @@ def create(
 
     Each named brush takes a width in pixels, or (width, head) for a shaped
     tuft, for example {"flat": 32, "point": (6, "round-v3")}. See BRUSH_HEADS.
-    Alongside a brush, add (diameter, "pad") to lift wet paint or
-    (width, "sponge") to pick up and print color. A pad takes no color.
+    Alongside a brush, add (width, "knife") for a flexible palette knife
+    or (width, "card") for a rigid edge. Try pressure=.9 to spread color.
+    A "sponge" picks up and prints color. A "pad" only lifts wet paint.
 
     Set palette="winton-v1" to carry red, yellow, blue, umber and white
     through wet mixtures. Paper and glazes always take #rrggbb colors.
@@ -185,19 +186,19 @@ def create(
                 widths[name] = item
                 continue
             size, head = item
-            if head not in ("pad", "sponge"):
+            if head not in ("pad", "sponge", "knife", "card"):
                 widths[name], heads[name] = size, head
                 continue
             span = number(size, f"{head} size", 1, 256)
             # Room for a film one paint unit deep along a 192-pixel pull.
-            tool = dict(kind=head, width=span, depth=span, capacity=192 * span)
+            tool = dict(kind=head, width=span, depth=max(1., .36 * span), capacity=192 * span)
             if head == "pad":
-                tool["pickup_allocation"] = "proportional"
-            else:
-                tool["depth"] = max(1., .36 * span)
+                tool.update(depth=span, pickup_allocation="proportional")
+            elif head in ("knife", "card"):
+                tool.update(kind="knife", profile="card" if head == "card" else "compliant_edge")
             tools[name] = tool
         if tools and not widths:
-            raise ValueError("include a brush alongside a pad or sponge")
+            raise ValueError("include a brush alongside the wet tools")
         setup["brushes"] = widths
         if heads:
             setup["brush_heads"] = heads

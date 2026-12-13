@@ -69,6 +69,12 @@ To soften the edge where two wet colors meet, put `"soft": (24, "mop-v1")`
 in your kit. Draw along the join with `brush="soft"` and no color. Pressure
 controls the mixing. A loaded mop paints like a round.
 
+For a broad plane of color, put `"edge": (36, "knife")` alongside a brush.
+Use `brush="edge", color="#c9c39d", pressure=.9` to spread paint with the
+flexible face. To pick some up, wipe the knife and draw through wet paint
+with `lean=1` and no color. Lay it flat again to leave a trace elsewhere.
+A rigid `(36, "card")` catches more of the cotton weave.
+
 For broken highlights, add `"dab": (28, "sponge")` alongside a brush.
 Try `p.stroke((64, 72), (129, 60), brush="dab", color="#ffefc6")`.
 After `p.wipe("dab")`, pass the sponge over wet paint to pick up a trace
