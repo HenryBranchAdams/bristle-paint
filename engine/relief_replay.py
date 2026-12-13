@@ -345,7 +345,7 @@ def add_cli(sub):
             render.add_argument("--speed", type=float, default=5, help="native time multiplier (default: 5×)")
             render.add_argument("--hold", type=float, default=1, help="seconds to hold the last state (default: 1)")
             render.add_argument("--timing", choices=("painting", "native"), default="painting",
-                                help="painting keeps every stroke ending, shares simultaneous contacts "
+                                help="painting fits motion to the frame rate, keeps every stroke ending "
                                      "and limits unsampled waits to one frame. "
                                      "Native shows every sample and keeps the drying clock")
             start = render.add_mutually_exclusive_group()
@@ -375,7 +375,7 @@ def renderer_command(cpu, finish, *, zstd_archive=False, painting=False):
     if zstd_archive:
         required.add("zstd-shuffle-v1")
     if painting:
-        required.add("painting-timing-v2")
+        required.add("painting-timing-v3")
     installed = shutil.which("bristle-relief")
     if installed:
         probe = subprocess.run([installed, "--protocol-version"], input="", capture_output=True, text=True)

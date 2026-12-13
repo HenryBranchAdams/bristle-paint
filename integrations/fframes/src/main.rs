@@ -465,6 +465,32 @@ struct ExposurePlan {
     shortened_waits: usize,
 }
 
+/// Fit a fully sampled pull between the opening state and release. When there
+/// are too many samples, pick the nearest real paint state at each display tick.
+fn fit_pull(samples: &[Sample], dwell: &mut [f64], fps: usize, speed: f64) {
+    let end = dwell.len();
+    let t0 = samples[0].native_ms;
+    let ms = samples[end].native_ms - t0;
+    let ticks = (ms * fps as f64 / (1000. * speed)).round().max(1.) as usize;
+    if ticks >= end {
+        return;
+    }
+    dwell.fill(0.);
+    dwell[0] = 1.;
+    let mut cursor = 1;
+    for tick in 1..ticks {
+        let target = t0 + ms * tick as f64 / ticks as f64;
+        // Leave room for each remaining tick, even on irregular samples.
+        while cursor < end - (ticks - tick)
+            && target - samples[cursor].native_ms > samples[cursor + 1].native_ms - target
+        {
+            cursor += 1;
+        }
+        dwell[cursor] = 1.;
+        cursor += 1;
+    }
+}
+
 /// Preserve every finished gesture. Native timing also displays every contact sample.
 fn exposures(
     samples: &[Sample],
@@ -487,6 +513,7 @@ fn exposures(
     }
     let start = samples[0].native_ms;
     let mut previous_frame = 0.;
+    let mut anchor = 0;
     let mut skipped_wait_ms = 0.;
     let mut shortened_waits = 0;
     let mut dwell = Vec::with_capacity(samples.len());
@@ -515,6 +542,19 @@ fn exposures(
             && samples[index - 1].native_ms == before.native_ms;
         let ticks = (frame - previous_frame).max(1.);
         dwell.push(if shared { ticks - 1. } else { ticks });
+        if timing == Timing::Painting {
+            if !shared && before.phase != "stroke" {
+                anchor = index;
+            }
+            if after.phase == "stroke-end" && before.phase == "stroke" {
+                fit_pull(
+                    &samples[anchor..=index + 1],
+                    &mut dwell[anchor..],
+                    fps,
+                    speed,
+                );
+            }
+        }
         previous_frame = frame;
     }
     dwell.push((hold * fps as f64).round().max(1.));
@@ -705,6 +745,15 @@ fn run(command: Command, scratch: &Path) -> Result<()> {
                 .filter(|s| s.phase == "stroke-end")
                 .count();
             let frame_count: usize = timeline.exposures.iter().sum();
+            let skipped = |phase: &str| {
+                samples
+                    .iter()
+                    .zip(&timeline.exposures)
+                    .filter(|(s, n)| s.phase == phase && **n == 0)
+                    .count()
+            };
+            let contacts = skipped("stroke-start");
+            let motion_samples = skipped("stroke");
             let native_seconds = (samples.last().unwrap().native_ms - samples[0].native_ms) / 1000.;
             let duration_seconds = frame_count as f64 / fps as f64;
             let play_seconds = (native_seconds - plan.skipped_wait_ms / 1000.) / speed;
@@ -742,7 +791,8 @@ fn run(command: Command, scratch: &Path) -> Result<()> {
                     "renderer": backend, "video": view.output, "size": projection.size, "fps": fps,
                     "frames": frame_count, "from_sample": from_sample, "to_sample": end,
                     "samples": timeline.exposures.len(), "stroke_endings": strokes,
-                    "coalesced_contacts": timeline.exposures.iter().filter(|&&n| n == 0).count(),
+                    "coalesced_contacts": contacts,
+                    "coalesced_motion": motion_samples,
                     "sample_revision_range": revision_range, "timing": timing,
                     "shortened_waits": plan.shortened_waits, "skipped_wait_seconds": plan.skipped_wait_ms / 1000.,
                     "native_seconds": native_seconds, "duration_seconds": duration_seconds,
@@ -804,7 +854,7 @@ fn main() -> Result<()> {
     }
     if scratch == "--replay-features" {
         println!(
-            "fresh-oil-restoration-v1\nfresh-oil-ground-v2\nzstd-shuffle-v1\npainting-timing-v2"
+            "fresh-oil-restoration-v1\nfresh-oil-ground-v2\nzstd-shuffle-v1\npainting-timing-v2\npainting-timing-v3"
         );
         return Ok(());
     }
@@ -836,6 +886,37 @@ mod tests {
                 .frames,
             [1, 1, 1, 19, 30]
         );
+    }
+
+    #[test]
+    fn speed_fits_a_dense_pull_to_the_clock_without_losing_its_ends() {
+        let mut samples = vec![sample(0, "start", 0), sample(2, "stroke-start", 0)];
+        samples.extend((1..10).map(|i| sample(2, "stroke", i * 10)));
+        samples.extend([
+            sample(2, "stroke-end", 100),
+            sample(4, "stroke", 109),
+            sample(4, "stroke-end", 110),
+        ]);
+        let visible = |s: &[Sample], speed, timing| {
+            exposures(s, 100, speed, 0., timing)
+                .unwrap()
+                .frames
+                .into_iter()
+                .enumerate()
+                .filter_map(|(i, count)| (count > 0).then_some(s[i].native_ms as usize))
+                .collect::<Vec<_>>()
+        };
+        assert_eq!(
+            visible(&samples, 2., Timing::Painting),
+            [0, 20, 40, 60, 80, 100, 110]
+        );
+        assert_eq!(visible(&samples, 5., Timing::Painting), [0, 50, 100, 110]);
+        assert_eq!(visible(&samples, 50., Timing::Painting), [0, 100, 110]);
+        assert_eq!(
+            visible(&samples[4..], 50., Timing::Painting),
+            [30, 100, 110]
+        );
+        assert_eq!(visible(&samples, 50., Timing::Native).len(), samples.len());
     }
 
     #[test]
