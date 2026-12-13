@@ -243,6 +243,34 @@ class StudioTest(unittest.TestCase):
                 self.assertIs(p._session.engine, wet)
                 self.assertEqual(p.stroke((10, 23), (62, 23), brush="rag"), 3)
 
+    def test_two_colors_ride_one_brush_and_replay_from_the_journal(self):
+        from bristle_paint.painting import open_painting
+
+        with TemporaryDirectory() as folder:
+            path = Path(folder) / "ribbon.sqlite"
+            with create(path, 130, 56, brushes={"flat": 24, "rag": (4, "pad")}) as p:
+                red, blue = "#cc2616", "#104bbc"
+                p.stroke((5, 27), (125, 27), color=(red, blue), pressure=.8, amount=.7)
+                p.render(path.with_suffix(".png"))
+                wet = p._session.engine
+                self.assertEqual(wet.stats()["wiped"], 0)
+                for brush, pair in [("flat", (red, "bad")), ("rag", (red, blue))]:
+                    with self.assertRaises(ValueError):
+                        p.stroke((15, 12), (100, 22), brush=brush, color=pair)
+                self.assertIs(p._session.engine, wet)
+                self.assertEqual(p.revision, 4)
+            actions = open_painting(path).actions
+            self.assertEqual([row["op"] for row in actions], ["wipe", "load", "load", "stroke"])
+            self.assertEqual([row["amount"] for row in actions[1:3]], [.7, .7])
+            with Image.open(path.with_suffix(".png")) as image:
+                top = image.getpixel((60, 21))
+                bottom = image.getpixel((60, 33))
+                self.assertGreater(top[0], top[2] + 50)
+                self.assertGreater(bottom[2], bottom[0] + 50)
+            with resume(path) as restored:
+                restored.render(path.with_name("restored.png"))
+            self.assertEqual(path.with_suffix(".png").read_bytes(), path.with_name("restored.png").read_bytes())
+
     def test_a_rejected_stroke_rolls_back_the_fresh_load(self):
         with TemporaryDirectory() as folder:
             path = Path(folder) / "panel.sqlite"

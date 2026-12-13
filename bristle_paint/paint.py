@@ -7,6 +7,7 @@ from math import dist
 from pathlib import Path
 
 from .engine import BRUSH_HEADS as BRUSH_HEADS, atomic_write, number, png
+from .engine import color as parse_color
 from .painting import AUTO_CHECKPOINT_MIB, MIB, Session, fork, new_session, studio_document
 from .stroke_edit import expand_stroke_path
 
@@ -40,11 +41,15 @@ class Panel:
         return self._session.append(dict(op="wipe", **self._select(brush)))
 
     def stroke(
-        self, *points: Point, brush: str | None = None, color: str | None = None,
+        self, *points: Point, brush: str | None = None, color: str | tuple[str, str] | None = None,
         amount: float | None = None, pressure: float | Sequence[float] = (.08, .68, .55, .03),
         ms: float | None = None, turn: float = 0., lean: float = 0.,
     ) -> int:
         """Follow a smooth curve. Omit color to reuse the paint on the brush.
+
+        A pair loads opposite sides of a clean brush. On a flat moving
+        right without a turn, the first color runs along the top. A liner
+        keeps its orientation when you change direction.
 
         Amount and pressure range from 0 to 1. A sequence of pressures follows
         equal fractions of travel. Set ms for the duration in milliseconds.
@@ -70,10 +75,25 @@ class Panel:
             if amount is not None:
                 raise ValueError("amount needs a fresh color")
             return self._session.append(gesture)
-        load: dict[str, object] = dict(op="load", color=color, **selected)
+        load: dict[str, object] = dict(op="load", **selected)
         if amount is not None:
-            load["amount"] = amount
-        return self._session.append(load, gesture)
+            load["amount"] = number(amount, "amount", 0, 1)
+        if isinstance(color, tuple):
+            if len(color) != 2 or "brush" not in selected:
+                raise ValueError("a split load needs a brush and exactly two colors")
+            for paint in color:
+                parse_color(paint)
+            # Complementary coverage keeps the dose constant across the join.
+            # Replacing paint twice would wipe part of the first color away.
+            load.update(mode="topup", feather=.2)
+            return self._session.append(
+                dict(op="wipe", **selected),
+                dict(load, color=color[0], range=[0, .5]),
+                dict(load, color=color[1], range=[.5, 1]),
+                gesture,
+            )
+        parse_color(color)
+        return self._session.append(dict(load, color=color), gesture)
 
     def glaze(self, *points: Point, width: float, color: str, opacity: float = .12) -> int:
         """Tint a strip of the finished painting without disturbing its relief.
