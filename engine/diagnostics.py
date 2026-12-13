@@ -200,14 +200,10 @@ def benchmark_painting(
         depth_ratio = round(float(dep[lum_r >= light].mean()) / shadow_depth, 2)
     breather_gap_pct = float(100.0 * np.mean(dep[fm] < 18.0))
 
-    # 5. Gloss-vs-matte micro-roughness dynamic range
+    # The measured top surface already includes any glaze.
     rgh_stats = {}
     if roughness is not None:
         r_arr = _field(roughness, dep.shape, "roughness")
-        if glaze_um is not None:
-            g_arr = np.maximum(0.0, _field(glaze_um, dep.shape, "glaze"))
-            g_blend = 1.0 - np.exp(-g_arr / 18.0)
-            r_arr = np.clip(r_arr * (1.0 - g_blend) + 0.05 * g_blend, 0.05, 0.55)
         p10_r, p50_r, p90_r = [float(x) for x in np.percentile(r_arr, [10, 50, 90])]
         rgh_stats = {
             "p10": round(p10_r, 3),
@@ -229,6 +225,9 @@ def benchmark_painting(
             "highlight_to_shadow_depth_ratio": depth_ratio,
         },
         "roughness": rgh_stats,
+        "glaze_um": None if glaze_um is None else {
+            "p90": round(float(np.percentile(_field(glaze_um, dep.shape, "glaze"), 90)), 3)
+        },
     }
 
 
