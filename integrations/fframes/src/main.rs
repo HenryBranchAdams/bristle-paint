@@ -863,7 +863,11 @@ fn main() -> Result<()> {
         return Ok(());
     }
     let command = serde_json::from_reader(std::io::stdin().lock())?;
-    run(command, Path::new(&scratch))
+    // Staged files are hard-linked to the finished prints. Reusing even a
+    // single staging name could overwrite an earlier, differently named work.
+    let stage = Path::new(&scratch).join(format!("render-{}", std::process::id()));
+    fs::create_dir(&stage)?;
+    run(command, &stage)
 }
 
 #[cfg(test)]
