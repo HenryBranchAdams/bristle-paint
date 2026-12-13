@@ -1,6 +1,7 @@
 """Checkpoint expensive interactive paint sessions on quit and EOF."""
 from contextlib import closing, redirect_stderr, redirect_stdout
-from io import StringIO
+import gzip
+from io import BytesIO, StringIO
 import json
 from pathlib import Path
 import shutil
@@ -172,6 +173,36 @@ painting.main()
                 source.apply(follow)
                 target.apply(follow)
                 self.assert_paint_equal(target, source, tracer)
+
+    def test_wet_layers_fit_in_less_space_and_keep_painting(self):
+        from bristle_paint import create
+
+        def state(engine):
+            stream = BytesIO()
+            capture_paint_state(engine, stream)
+            return stream.getvalue()
+
+        # Overlap the same wet strip past the buried layer limit. Leave
+        # untouched cells around it and taper both ends of the strip.
+        with create(self.journal, 103, 37, brushes={"flat": 23}, palette="winton-v1") as panel:
+            for i, hue in enumerate(("red", "yellow", "blue", "white") * 3):
+                panel.stroke((6, 17), (50, 20 + i % 4), (93, 17), color={hue: 1})
+            revision = panel.wait(3)
+            original = state(panel._session.engine)
+        with closing(paint.Session(self.journal, checkpoint_budget=8 * paint.MIB)) as session:
+            session.sync()
+            self.assertEqual(state(session.engine), original)
+            size = session.checkpoint()["bytes"] - HEADER_BYTES
+            self.assertLess(size, len(gzip.compress(original, compresslevel=1, mtime=0)))
+            with closing(paint.Session(self.journal, checkpoint_budget=8 * paint.MIB)) as reopened:
+                reopened.sync()
+                self.assertEqual(reopened.checkpoint_status, {"status": "restored", "revision": revision})
+                self.assertEqual(state(reopened.engine), original)
+                for engine in (session.engine, reopened.engine):
+                    engine.apply(dict(STROKE, brush="flat"))
+                    engine.apply({"op": "wait", "seconds": 730})
+                self.assertEqual(state(session.engine), state(reopened.engine))
+                self.assertEqual(session.engine.pixels(), reopened.engine.pixels())
 
     def assert_paint_equal(self, resumed, direct, tracer):
         self.assertNotIn("leveling", direct.config)

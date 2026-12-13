@@ -235,6 +235,7 @@ struct ReleaseTiming {
 struct WetFoot {
     float x = 0, y = 0, capacity = 0, delivered = 0, share = 0, demand = 0;
     bool attached = false, breaking = false;
+    uint16_t reserved = 0; // Keep the checkpoint free of uninitialised padding.
     void release(float fraction) {
         demand = std::max(0.f, capacity * share * fraction - delivered);
     }
@@ -252,15 +253,15 @@ struct Hair {
     float bridge_threshold = 0, film = 0, outer = 0, compression = 0, deflection = 0;
     float exterior_share = 1;
     float rim_side = 1;
-    bool bridged_left = false;
     Paint lateral_in;
     float lateral_out = 0;
-    bool down = false;
     WetFoot foot;
     Paint belly, tip, skin, pocket; // Picked-up color may also sit between touching hairs.
+    float nominal_approach = 0, tip_overlap = 0;
+    bool bridged_left = false, down = false, sheltered = false;
     bool mechanical_contact = false; // Distinguishes a pressed tip from a stretched liquid bridge.
     bool immersed_only = false;
-    float nominal_approach = 0, tip_overlap = 0;
+    uint8_t reserved[3]{};
     double center_clearance_um = 0; // At the predicted hair center before this pose exchanges paint.
     void update_bend(float x, float y, float cs, float sn, float approach, bool pressed,
                      float indentation, float limit) {
@@ -317,7 +318,6 @@ struct Hair {
         take(skin, skin_mobility);
         take(pocket, pocket_mobility);
     }
-    bool sheltered = false;
     bool supported() const { return down && (mechanical_contact || immersed_only); }
     // In a suspended tuft only a previously formed pocket can draw in oil.
     // For fixed topology the equilibrium and exponential approach compose over time.

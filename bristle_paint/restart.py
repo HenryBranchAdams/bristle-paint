@@ -21,7 +21,7 @@ CHUNK = 1 * MIB
 TRANSFER = ct.CFUNCTYPE(ct.c_int, ct.c_void_p, ct.c_int)
 
 
-def native_stream(engine, stream, writing):
+def native_stream(engine, stream, writing, *, packed=False):
     checkpoint = engine.lib.bp_checkpoint
     checkpoint.argtypes = (ct.c_void_p, TRANSFER, ct.c_int, ct.POINTER(ct.c_uint64))
     checkpoint.restype = ct.c_int
@@ -36,15 +36,17 @@ def native_stream(engine, stream, writing):
             failures.append(error)
             return -1
 
-    if not checkpoint(engine.handle, exchange, int(writing), None):
+    # Reads infer the layout from the header. Forks copy records directly.
+    mode = (2 if packed else 1) if writing else 0
+    if not checkpoint(engine.handle, exchange, mode, None):
         if failures:
             raise failures[0]
         raise ValueError("invalid native checkpoint")
 
 
-def capture_paint_state(engine, stream):
+def capture_paint_state(engine, stream, *, packed=False):
     """Write native state and return the tracer reporting flag to save with it."""
-    native_stream(engine, stream, writing=True)
+    native_stream(engine, stream, writing=True, packed=packed)
     return engine.tracer_in_use
 
 
@@ -84,7 +86,7 @@ def save_checkpoint(path, engine, *, budget, binary, identity, root, revision, r
             stream.seek(HEADER_BYTES)
             payload = BudgetedPayload(stream, capacity - HEADER_BYTES)
             with gzip.GzipFile(filename="", fileobj=payload, mode="wb", compresslevel=1, mtime=0) as compressed:
-                tracer_in_use = capture_paint_state(engine, compressed)
+                tracer_in_use = capture_paint_state(engine, compressed, packed=True)
             metadata = dict(revision=revision, revision_id=revision_id, root=root, identity=identity,
                             binary=binary, tracer=tracer_in_use,
                             size=payload.size, sha256=payload.digest.hexdigest())
