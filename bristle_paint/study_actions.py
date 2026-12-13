@@ -4,7 +4,7 @@ from itertools import combinations
 from .charge_discovery import ferrule_range, paint_schema
 from .configuration_help import object_schema, quantity
 from .gesture_discovery import position_from_start
-from .journal_discovery import EDIT_OPS, glaze_schema
+from .journal_discovery import EDIT_OPS, glaze_schema, wait_fields
 from .study_materials import choice, pair
 
 
@@ -46,8 +46,7 @@ def action_schema(op):
     extras: dict = {}
     example = {"op": op}
     if op == "wait":
-        props["seconds"] = quantity("Elapsed simulation time. Waiting may dry or level the paint.",
-                                    "seconds", 0, 86400)
+        props.update(wait_fields())
         required.append("seconds")
         example["seconds"] = .5
     else:

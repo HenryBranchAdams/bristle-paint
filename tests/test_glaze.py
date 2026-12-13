@@ -25,6 +25,64 @@ def rgb(engine):
 
 
 class GlazeTest(unittest.TestCase):
+    def test_dry_keeps_the_glazed_color_under_an_opaque_highlight(self):
+        with TemporaryDirectory() as folder:
+            journal = Path(folder) / "pond.sqlite"
+            with create(journal, 74, 68, brushes={"one": (12, "round-v3")}) as panel:
+                panel.stroke((6, 30), (66, 30), color="#d59231", pressure=.8)
+                panel.glaze((6, 30), (66, 30), width=27, color="#28185b", opacity=.66)
+                engine = panel._session.engine
+                tinted = rgb(engine)
+                height = engine.surface("free_surface_um")
+                panel.dry()
+                np.testing.assert_allclose(rgb(engine), tinted, atol=1)
+                np.testing.assert_allclose(engine.surface("free_surface_um"), height, atol=.0001)
+                self.assertFalse(any(engine.surface("glaze_um")))
+                self.assertFalse(any(engine.surface("mobile")))
+                self.assertLess(tinted[30, 36].max(), 150)
+                panel.stroke((36, 5), (36, 62), color="#ffffff", pressure=.8)
+                final = rgb(engine)
+                self.assertGreater(final[30, 36].min(), 225)
+                np.testing.assert_allclose(final[30, 13], tinted[30, 13], atol=1)
+            with resume(journal) as panel:
+                np.testing.assert_array_equal(rgb(panel._session.engine), final)
+
+    def test_short_wait_cannot_trap_wet_paint_under_a_glaze(self):
+        with Engine(ground()) as e:
+            e.apply(dict(op="glaze", thickness_um=15, color="#552283", opacity=.38))
+            before = e.stats(), e.pixels()
+            for seconds, setting in ((0, True), (60, True), (800, 1), (800, "yes")):
+                with self.subTest(seconds=seconds, setting=setting), self.assertRaisesRegex(ValueError, "set_glaze"):
+                    e.apply(dict(op="wait", seconds=seconds, set_glaze=setting))
+                self.assertEqual((e.stats(), e.pixels()), before)
+            e.apply(dict(op="wait", seconds=780))
+            self.assertEqual(min(e.surface("glaze_um")), 15.)
+
+    def test_each_dried_wash_retains_more_precision_than_a_print(self):
+        # A single faint wash is invisible at eight bits. Together they darken the ground.
+        with Engine(ground()) as wet, Engine(ground()) as dry:
+            for _ in range(24):
+                coat = dict(op="glaze", color="#001934", opacity=.001, thickness_um=1)
+                wet.apply(coat)
+                dry.apply(coat)
+                dry.apply(dict(op="wait", seconds=780, set_glaze=True))
+            self.assertLess(rgb(wet).max(), 253)
+            np.testing.assert_allclose(rgb(dry), rgb(wet), atol=1)
+
+    def test_drying_reaches_paint_moved_during_the_wait(self):
+        doc = dict(format="bristle-paint/2", canvas=dict(width=42, height=32, paper="#b59855"),
+                   brushes={"b": 7}, open_seconds=60, leveling=dict(capillary_rate=.0002, yield_threshold=.0002))
+        with Engine(doc) as wet, Engine(doc) as dry:
+            for e in (wet, dry):
+                e.apply(dict(op="load", color="#d66734", amount=.88))
+                e.apply(dict(op="stroke", points=[[0, 8, 21, .8, 68], [174, 35, 10, .56, 123]]))
+                e.apply(dict(op="load", color="#34ae96", amount=.83))
+                e.apply(dict(op="stroke", points=[[0, 11, 10, .72, 84], [101, 38, 26, .8, 78]]))
+                e.apply(dict(op="glaze", thickness_um=14, color="#324d83", opacity=.75))
+                e.apply(dict(op="wait", seconds=780, set_glaze=e is dry))
+            self.assertFalse(any(dry.surface("mobile")))
+            np.testing.assert_allclose(rgb(dry), rgb(wet), atol=1)
+
     def test_one_pass_has_one_strength_even_over_a_crossing_or_extra_points(self):
         with Engine(ground()) as e:
             e.apply(dict(op="glaze", region=[0, 0, 2, 2], thickness_um=14, color="#84341a", opacity=.4))
@@ -88,6 +146,12 @@ class GlazeTest(unittest.TestCase):
             e.apply(doc["actions"][-1])
             _, after = view.diffuse_reading()
             np.testing.assert_allclose(after, np.asarray(before) / 4, rtol=1e-6)
+            dry = dict(op="wait", seconds=780, set_glaze=True)
+            with self.assertRaisesRegex(ValueError, "dried glaze"):
+                FilmView(e, PALETTE, [*doc["actions"], dry])
+        with Engine(dict(ground(), oil_film_response="layered-coverage-v1")) as film:
+            with self.assertRaisesRegex(ValueError, "oil_film_response"):
+                film.apply(dry)
 
     def test_successive_filters_combine_in_linear_light_and_preserve_the_paint(self):
         glaze = dict(op="glaze", region=[20, 9, 40, 38], thickness_um=18, color="#ff0000", opacity=.5)

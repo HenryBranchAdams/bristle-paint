@@ -335,7 +335,8 @@ class DiscoveryContract(unittest.TestCase):
                   dict(op="wipe", tool="linen", fraction=.1), stroke, dict(op="stroke", tool="press", points=poses),
                   dict(op="stroke", path=path), dict(op="wait", seconds=0),
                   dict(op="glaze", thickness_um=9, region=[1, 2, 4, 7], color="#2255ae", opacity=.1),
-                  dict(op="glaze", thickness_um=14, points=[[3, 6], [21, 9]], width=7)]
+                  dict(op="glaze", thickness_um=14, points=[[3, 6], [21, 9]], width=7),
+                  dict(op="wait", seconds=780, set_glaze=True)]
         envelope = {"id", "if_revision", "if_revision_id", "preview", "view_divisor"}
         study = Draft202012Validator(offline({"configuration": "study"})["input_schema"])
         imported = [body for body in bodies if "path" not in body]

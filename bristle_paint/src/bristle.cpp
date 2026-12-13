@@ -19,6 +19,12 @@ struct TransferCurve {
     static double linear(double encoded) {
         return encoded <= .04045 ? encoded / 12.92 : std::pow((encoded + .055) / 1.055, 2.4);
     }
+    // Carry even a wash too faint to see in an eight-bit print.
+    static float glazed(float value, float depth) {
+        if (depth <= 0) return value;
+        const double light = linear(value) * std::exp(-2. * depth);
+        return float(light <= .0031308 ? 12.92 * light : 1.055 * std::pow(light, 1. / 2.4) - .055);
+    }
     TransferCurve() {
         for (int i = 0; i < 256; ++i) decoded[i] = linear(i / 255.);
         for (int i = 0; i < 255; ++i) boundaries[i] = linear((i + .5) / 255.);
@@ -211,6 +217,11 @@ struct Cell {
     double buried_roundoff = 0;
     float glaze_um = 0; // Translucent glaze/varnish layer thickness above free_surface_um.
     float glaze_abs[3] = {0, 0, 0}; // Per-channel Beer-Lambert optical absorption (tau) in the glaze layer.
+    void set_glaze() {
+        base = {srgb.glazed(base.r, glaze_abs[0]), srgb.glazed(base.g, glaze_abs[1]), srgb.glazed(base.b, glaze_abs[2])};
+        glaze_um = 0;
+        for (float &depth : glaze_abs) depth = 0;
+    }
 };
 #include "ridge.hpp"
 #include "aging.hpp"
@@ -1112,12 +1123,15 @@ struct Engine {
         }
         time = now;
     }
-    void finish_wait(double now) {
+    void finish_wait(double now, bool set_glaze = false) {
         finish_time(now);
-        if (ordered_aging && full_rework_depth>0)
-            for (Cell &cell : canvas)
-                if (cell.pass.amount>0 || cell.exposed.amount>0 || cell.buried.amount>0)
-                    settle_workable(cell,float(now));
+        if (!set_glaze && !(ordered_aging && full_rework_depth > 0)) return;
+        for (Cell &cell : canvas) {
+            const bool glazed = set_glaze && cell.glaze_um > 0;
+            if (glazed || cell.pass.amount > 0 || cell.exposed.amount > 0 || cell.buried.amount > 0)
+                settle_workable(cell, float(now), set_glaze);
+            if (glazed) cell.set_glaze();
+        }
     }
     void discard(Paint &paint, float fraction) {
         float removed = paint.remove(paint.amount * fraction);
@@ -1312,11 +1326,11 @@ struct Engine {
         for (const auto &slice : coat.recorded_slices())
             layers.bind(i,w,slice.amount,slice.donor);
     }
-    void age_coat(Cell &c, int slot, Paint &paint, double &remainder, float &film, float &at, float t) {
+    void age_coat(Cell &c, int slot, Paint &paint, double &remainder, float &film, float &at, float t, bool dry) {
         if (paint.amount<=0) return;
         if (deposition_clock && paint.workable_until==0)
             paint.workable_until=at+12.f*open_seconds;
-        if (t<=at) return;
+        if (!dry && t<=at) return;
         size_t i=size_t(&c-canvas.data());
         auto &cell=curing_cell(i);
         auto &coat=cell.strata[slot];
@@ -1325,7 +1339,7 @@ struct Engine {
             coat.expires=paint.workable_until;
         else if (initial!=coat.last_wet || at!=coat.last_at)
             coat.expires=at+12.f*open_seconds;
-        double wet=t>=coat.expires ? 0 : RidgeFlow::mobile(initial,at,t,open_seconds);
+        double wet=dry || t>=coat.expires ? 0 : RidgeFlow::mobile(initial,at,t,open_seconds);
         double fixed=initial-wet, thin=film*(fixed/initial);
         const bool record=layers.contains(int(i%w),int(i/w),1,1);
         if (slot==0 && cell.buried) {
@@ -1351,11 +1365,11 @@ struct Engine {
         remainder=wet-paint.amount;
         at=t;
     }
-    void settle_stratum(Cell &c, Paint &p, double &correction, float &film, float &at, float t) {
-        if (p.amount<=0 || t<=at)
+    void settle_stratum(Cell &c, Paint &p, double &correction, float &film, float &at, float t, bool dry) {
+        if (p.amount<=0 || (!dry && t<=at))
             return;
         double total=double(p.amount)+correction;
-        double wet=RidgeFlow::mobile(total,at,t,open_seconds);
+        double wet=dry ? 0 : RidgeFlow::mobile(total,at,t,open_seconds);
         float fixed=float(total-wet);
         float fixed_film=film*float(1.-wet/total);
         bind_optics(c,[&](Color under) { return optics.coat(under,p.color.parts,fixed,fixed_film,coating()); });
@@ -1368,12 +1382,13 @@ struct Engine {
         correction=wet-p.amount;
         at=t;
     }
-    void settle_workable(Cell &c,float t) {
+    // Setting a glaze also binds paint moved by the last leveling step.
+    void settle_workable(Cell &c,float t,bool dry=false) {
         before_surface_write(c);
         if (ordered_aging) {
-            age_coat(c,0,c.buried,c.buried_roundoff,c.buried_film,c.buried_at,t);
-            age_coat(c,1,c.exposed,c.exposed_roundoff,c.exposed_film,c.exposed_at,t);
-            age_coat(c,2,c.pass,c.pass_roundoff,c.pass_film,c.pass_at,t);
+            age_coat(c,0,c.buried,c.buried_roundoff,c.buried_film,c.buried_at,t,dry);
+            age_coat(c,1,c.exposed,c.exposed_roundoff,c.exposed_film,c.exposed_at,t,dry);
+            age_coat(c,2,c.pass,c.pass_roundoff,c.pass_film,c.pass_at,t,dry);
             if (c.buried.amount==0 && c.exposed.amount==0 && c.pass.amount==0) {
                 size_t i=size_t(&c-canvas.data());
                 if (auto &cell=curing[i]) {
@@ -1385,9 +1400,9 @@ struct Engine {
             }
             return;
         }
-        settle_stratum(c,c.buried,c.buried_roundoff,c.buried_film,c.buried_at,t);
-        settle_stratum(c,c.exposed,c.exposed_roundoff,c.exposed_film,c.exposed_at,t);
-        settle_stratum(c,c.pass,c.pass_roundoff,c.pass_film,c.pass_at,t);
+        settle_stratum(c,c.buried,c.buried_roundoff,c.buried_film,c.buried_at,t,dry);
+        settle_stratum(c,c.exposed,c.exposed_roundoff,c.exposed_film,c.exposed_at,t,dry);
+        settle_stratum(c,c.pass,c.pass_roundoff,c.pass_film,c.pass_at,t,dry);
     }
     static void lift_wet(Paint &p,double &roundoff,float &film,double &budget,RidgeFlow::Mixture &parcel) {
         double total=double(p.amount)+roundoff;
@@ -4283,10 +4298,14 @@ void bp_wet_tool_stroke(Engine *e, int index, const Pose *poses, int count, Obse
     e->surface_tiles.invalidate();
     e->wet_tool_stroke(e->wet_tools[index],poses,count,observe,interval);
 }
-void bp_wait(Engine *e, double seconds) {
+void bp_wait(Engine *e, double seconds, int set_glaze = 0, Observer observer = nullptr, double interval_ms = 0) {
+    if (observer) observer(0);
     e->surface_tiles.invalidate();
-    e->ridge.advance(e->canvas, e->time + seconds, e->open_seconds);
-    if (seconds>0) e->finish_wait(e->time + seconds);
+    e->ridge.advance(e->canvas, e->time + seconds, e->open_seconds, observer, interval_ms);
+    if (seconds > 0) {
+        e->finish_wait(e->time + seconds, set_glaze);
+        if (observer) observer(seconds * 1000);
+    }
 }
 // A single pass lays one film. Measure distance to the path so adding input
 // samples, backtracking or changing resolution never multiplies the dose.
@@ -4351,14 +4370,6 @@ int bp_apply_glaze(Engine *e, int x, int y, int w, int h,
         }
     }
     return 1;
-}
-void bp_observe_wait(Engine *e, double seconds, Observer observer, double interval_ms) {
-    observer(0);
-    e->surface_tiles.invalidate();
-    e->ridge.advance(e->canvas, e->time + seconds, e->open_seconds, observer, interval_ms);
-    if (seconds>0) e->finish_wait(e->time + seconds);
-    if (seconds > 0)
-        observer(seconds * 1000);
 }
 void bp_stroke(Engine *e, int tool, const Pose *points, int count) {
     e->stroke(tool, points, count);
