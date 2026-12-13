@@ -44,9 +44,9 @@ alone saves it for later. Keep `mark = p.revision` to return to a particular mom
 `p.fork(path, at=mark)`. Revisions count actions. A fresh load and a stroke count as
 two. A stroke with paint left on the brush counts as one.
 
-After ten seconds of paint work, closing the panel saves a local shortcut
-for reopening it (a checkpoint, up to 256 MiB). Only the SQLite journal is
-needed to continue on another machine.
+After ten seconds of paint work, closing the panel can save a local shortcut
+for reopening it (a checkpoint, up to 512 MiB). You can discard this file.
+The SQLite journal alone holds the painting.
 
 ## Use the journal from a shell
 

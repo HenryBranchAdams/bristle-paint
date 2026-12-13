@@ -763,7 +763,7 @@ def checkpoint_binary_identity():
     return local_observation_key()
 
 
-AUTO_CHECKPOINT_MIB = 256
+AUTO_CHECKPOINT_MIB = 512
 AUTO_CHECKPOINT_SECONDS = 10.
 
 
