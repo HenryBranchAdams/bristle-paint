@@ -48,102 +48,6 @@ from .study_recovery import action_rejection, study_rejection
 from .setup_recovery import setup_rejection
 from .restart import MIB, capture_paint_state, restore_checkpoint, restore_paint_state, save_checkpoint
 
-# The layer observer adds a readout to the accepted paint simulation. Old journals retain
-# their original chain roots, including when an artist forks or appends an action.
-STORE_ORIGIN_ENGINE = "416a3691c63cc09bcf44b62d17f5706b75581cab9567143d780436a662c173c0"
-# First combined brush, knife and pad release.
-PRE_TOOL_PROFILE_ENGINE = "f97fa41deef850459615d1ddc81b4a05c9edde37d1d62b2243bc941e71b90f1e"
-# Published card and compliant-edge studies at e9f62f0.
-BLADE_PROFILE_ENGINE = "e9a6e830bfeb968b991b04809c7631c6c1e77ff7fd029abce8ee8b327b88ef2d"
-PRE_PAD_ALLOCATION_ENGINE = "5eab7e9542fcae8c8134b83ac4b8156fcc1b7213a0be96ffe249c1fe614bafd2"
-# Record a superseded build in the group that matches the settings it could save.
-# Versioned oil tools and lighting shipped before sampled brush tint.
-PRE_SETTLING_FLAT_ENGINE = "5496cc52b92a39d6fa999e3890e80df81bc3f516c220909109d3d85c4a3b7ed6"
-PRE_CAST_SHADOW_ENGINE = "8c0a5eaea96566a9ff67cf5eb124c9750797faa19960d6da82a7efb93659afd9"
-PRE_DEFAULT_FINISH_ENGINE = "05efbcd8cb5d4337fc7b3fbcd672d44138f340f59e1ca94c17d2a3345af86d4d"
-OIL_HEAD_JOURNAL_ENGINES = ("eccea26129979e3cc881d3b767b6670d299483ad65d2a3c6a31b836782f2a32b",)
-
-# BRAYER_JOURNAL_ENGINES covers builds with brayers that predate named brush heads.
-BRAYER_JOURNAL_ENGINES = (
-    "8933e63873ab6f704a03e5cc532c87c9fce988d81910a19689d6ab0d2cbe1244",  # before named brush heads
-)
-COAT_EXTINCTION_JOURNAL_ENGINES = (
-    "28e24c0514c7b84721c2e193e9bc240f9c57836ce03640a61ee80c90f40d5062",  # d752085
-)
-RECENT_PRE_EXTINCTION_ENGINES = (
-    "569ec3b5203ae2dd263751262db931f622b614a3489910b20fa2a4619242115e",  # RGB density coating
-    "e5d8f13cbde7e627be93761e67b9f3cbdafab1c4dea420177f75c0ec11455bf9",  # metered studio flat
-    "1a2ce3e5f8300e70a024e3d6fac79b462ac06076c858a4fc35c4f505fb866585",  # independent receding tips
-    "277fc1f111aaf09ee2b00f0b84df6ace2f51cc75f8f5f897fc28232a16e8ad70",  # last coated-contact starter
-    "f22973417e349783244c2291c12b7d24a641df8af094d07c540ce8068a6abf34",  # a716e4d
-    "77ee2b14f25f3006222b2a987f095f9aad46e097e5a3807d2699b495a9c622e8",  # 67da6e8
-    "e15c1e728805ec99a3a602ffa0a4b44265eb33f04931dc4fbb0694a82fc99528",  # 42904b1
-    "7d68293892a5c7a34cc6c2536d430daa0fd143a008854dda4edc3afad925809c",  # 299662a
-    "b77d07d3aa46cb07aedd70d0e763716d041e8271aac16678497e6f5a949a9b6f",  # 1e09027
-    "3058905bd79dcc69ed615b85c2adf7b6f0e9d6afad143fea80663baacdd5b652",  # 6629e56
-    "ae6b50389f911ab36bfbb6eaa42ebb049951adef75f9a181f74716643df627d8",  # b665839
-    "84444ff2ca73624488446a6a87d5295e389d2ddbb11545acfefb898925d6af5b",  # 153ca3c
-    "9c1dc08383febbb4ba0734b92c0992c8185b52dbeaa980a820c7f1bdcc32143f",  # 7a98f47
-    "d05228992f613f51ce4d263acd50613cede5545989abcf4d97e9fc25f2a1ce8d",  # d8686f4
-    "9ca044e8cdfdf3f754a8e46acd8a8c555088b66ec51fac6d49135e03ef9cc609",  # 3401af7
-    "850d769bde39d1023cfeb049c1af25600da453d3ce0d5b083a9b2fe6d723149d",  # e0a9c84
-    "47d5efc6ddee7ef6199e00aa06c5977064dd72b290462141e8c716aa5c48c823",  # 9932012
-    "ebb770753126c4781eb0466c121ba50197bccb0c4741b1a3f7f94b326418bcf9",  # 103c61a
-    "aa898018d563815bc4d084e8f1cf8d1ebec9da2d745bfc65a61ba46fda8e2a90",  # 1bc74b1
-    "6d4998e97d662fba1465990e799c4cdf04100a06f23f2dda455f0c7bd0a3c35b",  # 4eb9aa2
-    "e716097bddd286c9898748f0ab8ab9c142ca5d63f6f526c72836179b688315f2",  # 22cf148
-)
-RANGE_WIPE_ENGINE = "26c9da4eeb3eef0eacfe4acc500aa06ddf8557027df26dcef1066bc7263cf4b0"
-PRE_RANGE_WIPE_ENGINE = "4f7fbfa07b3878cdf9b75fc39ea3f086ebe59e13ac472c37f71f33e22ff3581c"
-SWEPT_PRESSURE_ENGINE = "82235d80319d1cc2fb0195d1e92822943a7719b451bc0facc5431e944d2fad43"
-RESOLVED_CONTACT_ENGINE = "50f2b07a4390223e18b943ae2d218f85b60ddeba5a4bdb5c26c44265405ba8ba"
-PRIOR_BUNDLE_ENGINE = "7ebf31bd6a5979c96b56ee9cf5910ffd61cd4403c4e3417fa00bfb2dfbb7c404"
-MIXED_LOAD_REFERENCE_ENGINE = "f752a30345603654c770d976c4ce64a389759133e619c646fb049484808920b0"
-WET_TIP_REFERENCE_ENGINE = "88497655b211c1844165377788a836762eed52d9e6b0610994a35071584485da"
-LIFT_BOUNDARY_REFERENCE_ENGINE = "b1882faa7b4ef1836ed1efba20215fb7c6b5a602d607ce9124846ceaaf4b5cdf"
-FIRM_TOUCHDOWN_REFERENCE_ENGINE = "2a443b3898c66ec06e3ffa9eb14df8649973469c7c8c23ac20c09e1c30569605"
-TRAILING_COAT_REFERENCE_ENGINE = "adc4bbab99f04b9dbe838863cf1905c3b49cb6984f004f7112052625de9e17fc"
-PEELING_SUPPLY_REFERENCE_ENGINE = "c5053d9d6ca79fdf0f70e089341a3fda9564191216f51085ce868fa43b32fc98"
-DEPOSITION_CLOCK_REFERENCE_ENGINE = "4cf77835f7ee1946325ceba50afe1ef7940871d3f989b52102709cb4932100c5"
-SURFACE_LIGHT_REFERENCE_ENGINE = "c5e253ae158a617c301fffcf9f42c46bc9dd878cacfc758e1541de0f13753456"
-FIRM_TUFT_REFERENCE_ENGINE = "d48d45593b847027d4b908e5a0cdef890a3fe6cfe3dd53a5331cf519e837b09a"
-SWEPT_TRANSFER_REFERENCE_ENGINE = "23e7053bfd004f519d9b3eb5c40e20be17afc347d60df05540980b59dc6e1d4a"
-OPTICAL_DEPTH_REFERENCE_ENGINE = "87b3403abd3c13e978d85586b44257493666743fc7c915cec07acb38700c18a4"
-LAYERED_FLOW_REFERENCE_ENGINE = "dddb859b82f05b68d5b52a4a89374c18164ca15c169c3222815a4c21c68d617c"
-LAYERED_SLIDE_REFERENCE_ENGINE = "808fd3b3707d54b5f0387a3b63dd466ba057ef182765104675986eb02f49e12b"
-SLIDING_REFERENCE_ENGINE = "d2c9f70ccd18779984be4953562d641d912da51ab502ef81e8bafacbe9818d0b"
-GAP_REFERENCE_ENGINE = "cbf4f0416b3b62ec4861642fefa240aa0931f1bb589edf91b16e7a5757195376"
-ORDERED_REFERENCE_ENGINE = "f7b8392b64c0f24ff9634c7e0a0f6830b537c164ced146d57a111d067c585cfd"
-COLOR_REFERENCE_ENGINE = "4d09d94b3c6cff0bb8c190d91672605f5f42cd03cf111e192dbd8ffb556af3c1"
-LAYER_REFERENCE_ENGINE = "20421a1f7cb2bec18b037b530feb8c25e5a7c22a3ed70f3ceabe827ea8d3c255"
-CHARGE_REFERENCE_ENGINE = "7a6fab0f130c432b5d22c5bc45e3d64af7c9f33c21d98faf7d825ee594286d9e"
-CONTACT_REFERENCE_ENGINE = "c7766b97e636a0ff52c819fb6be9dead3a4d00362c084ad38708831cd20860d9"
-FEED_REFERENCE_ENGINE = "43c9cfbf1dfe64cd2458729905e241ebbeddb9d61730ccfb7e2a63b94fadbeb9"
-TIP_REFERENCE_ENGINE = "d1d8e232ea6c89663e91e109769de397239f677e17d0368d211609e60d4cdc7e"
-DIP_REFERENCE_ENGINE = "50106ccacf9cf44341e1c976d797bc230a423aba7ce3c5e83fd908e84fce97c4"
-BEND_REFERENCE_ENGINE = "863fe67f479550d69f127a0ebdd24e2f4195a5c2b11661118bde7d1ba05b119a"
-TIP_PROFILE_REFERENCE_ENGINE = "cd76f95b5cfc3786bb02108cc7810ade3b1f9194e75a69943d07f3033fe047d2"
-MATERIAL_GRID_REFERENCE_ENGINE = "e0d6bfc09b4c6127d1dac9f46e9b97b67d55b242dc34a26c972c1c600df22a1d"
-WORKABLE_REFERENCE_ENGINE = "11eaad93bb9859da313e52a64b09996735eec612cfc062ecfe9071b140293256"
-PRESSURE_REFERENCE_ENGINE = "6fcfc30be082e9dbe85e3b6612dfbf50eae4fe5161e24b2bff38e0403099db4a"
-SQUEEZE_REFERENCE_ENGINE = "45a924c47c7b1f8040745742ebd5623b06ff5ebdac39e1163f6dfa5e9e69a5a6"
-REWORK_REFERENCE_ENGINE = "4d148523de1227b19ad12348389ea8f1fa08069834b97ab2e736dde68e267586"
-
-PRE_EXTINCTION_JOURNAL_ENGINES = (
-    *RECENT_PRE_EXTINCTION_ENGINES, STORE_ORIGIN_ENGINE, PRE_TOOL_PROFILE_ENGINE,
-    BLADE_PROFILE_ENGINE, PRE_PAD_ALLOCATION_ENGINE, RANGE_WIPE_ENGINE, PRE_RANGE_WIPE_ENGINE,
-    SWEPT_PRESSURE_ENGINE, RESOLVED_CONTACT_ENGINE, PRIOR_BUNDLE_ENGINE, MIXED_LOAD_REFERENCE_ENGINE,
-    WET_TIP_REFERENCE_ENGINE, LIFT_BOUNDARY_REFERENCE_ENGINE, FIRM_TOUCHDOWN_REFERENCE_ENGINE,
-    TRAILING_COAT_REFERENCE_ENGINE, PEELING_SUPPLY_REFERENCE_ENGINE, DEPOSITION_CLOCK_REFERENCE_ENGINE,
-    SURFACE_LIGHT_REFERENCE_ENGINE, FIRM_TUFT_REFERENCE_ENGINE, SWEPT_TRANSFER_REFERENCE_ENGINE,
-    OPTICAL_DEPTH_REFERENCE_ENGINE, LAYERED_FLOW_REFERENCE_ENGINE, LAYERED_SLIDE_REFERENCE_ENGINE,
-    SLIDING_REFERENCE_ENGINE, GAP_REFERENCE_ENGINE, ORDERED_REFERENCE_ENGINE, COLOR_REFERENCE_ENGINE,
-    LAYER_REFERENCE_ENGINE, CHARGE_REFERENCE_ENGINE, CONTACT_REFERENCE_ENGINE, FEED_REFERENCE_ENGINE,
-    TIP_REFERENCE_ENGINE, DIP_REFERENCE_ENGINE, REWORK_REFERENCE_ENGINE, SQUEEZE_REFERENCE_ENGINE,
-    PRESSURE_REFERENCE_ENGINE, WORKABLE_REFERENCE_ENGINE, MATERIAL_GRID_REFERENCE_ENGINE,
-    TIP_PROFILE_REFERENCE_ENGINE, BEND_REFERENCE_ENGINE,
-)
-
 
 def read(path):
     with Path(path).open("rb") as stream:
@@ -343,91 +247,149 @@ def measure(source: Painting | dict, path, through=None, crop=None, trace_ms=Non
                                  stream.getvalue() if trace_ms is not None else None, pair, layers)
 
 
+# Journal roots include the writer's exact build. Group builds by the newest
+# settings they could save. A new build belongs here before release, even if
+# the only change was to a checkpoint or a comment in the bindings.
 PRE_CURING_PLANE_ENGINE = "0d79e02d6a45e01e00e5f464d26926dcbf7b2c7f36219d1b2a04d3c47f670acb"
 PRE_MOP_ENGINE = "61255441a3142f3b058df302423e90a5ffc69c98af65ed7b3e1c6cd9b651028d"
-PRE_GLAZE_PATH_ENGINE = "49ceef2bdc069a4fac05aef031750789b9c8f3b2c181bc8fedcb35f28cd77612"
-PRE_GLAZE_COLOR_ENGINE = "737dd915b50b9303a1d3dd1d1c2d249059d532d649c9ade812ab4105c3042bc8"
 PRE_GLAZE_LIGHT_ENGINE = "a8c09a80de929b9d7199e9f61b337d6ddb12dee94af780ae83b85d3458ae60ff"
 PRE_METERED_ROUND_ENGINE = "5a80d09642754e1bc44e591416c37fc858d3c33035004fc1f234313473bc504d"
-
-# These builds differ only in file handling, row partitioning, source layout
-# or checkpoint encoding. Checkpoints still validate the binary ID.
-PRE_OUTPUT_GUARD_ENGINE = "1f66f29152447878404f74abad4d123985a649de5d82746dd061ef216fe1ef80"
 PRE_RENDER_ROWS_ENGINE = "7e8ede5e2d099d811aabc3964a46967293ceee1ef35309c6cd891b1df0f3cb8b"
-
 PRE_OPTICAL_MODULE_ENGINE = "35f46c57bb2b67df0a77d0f31114bf838d8c75468087eaf0652587428fffca12"
+PRE_DEFAULT_FINISH_ENGINE = "05efbcd8cb5d4337fc7b3fbcd672d44138f340f59e1ca94c17d2a3345af86d4d"
+PRE_CAST_SHADOW_ENGINE = "8c0a5eaea96566a9ff67cf5eb124c9750797faa19960d6da82a7efb93659afd9"
+PRE_SETTLING_FLAT_ENGINE = "5496cc52b92a39d6fa999e3890e80df81bc3f516c220909109d3d85c4a3b7ed6"
+PRE_PAD_ALLOCATION_ENGINE = "5eab7e9542fcae8c8134b83ac4b8156fcc1b7213a0be96ffe249c1fe614bafd2"
+BLADE_PROFILE_ENGINE = "e9a6e830bfeb968b991b04809c7631c6c1e77ff7fd029abce8ee8b327b88ef2d"
+PRE_TOOL_PROFILE_ENGINE = "f97fa41deef850459615d1ddc81b4a05c9edde37d1d62b2243bc941e71b90f1e"
+OIL_HEAD_ENGINE = "eccea26129979e3cc881d3b767b6670d299483ad65d2a3c6a31b836782f2a32b"
+COAT_EXTINCTION_ENGINE = "28e24c0514c7b84721c2e193e9bc240f9c57836ce03640a61ee80c90f40d5062"
+
+_EARLY, _COAT, _BRAYER, _HEADS, _TINT, _FILM, _SHADOW, _FINISH, _ROUND, _MOP = range(10)
+_SAVED_SETUP = {
+    "75275516f22d4c6afe914c98f4a271a2227b70fc8a14a546b51114bdeae74eae": _MOP,  # curing plane
+    PRE_CURING_PLANE_ENGINE: _MOP,
+    PRE_MOP_ENGINE: _ROUND,
+    "49ceef2bdc069a4fac05aef031750789b9c8f3b2c181bc8fedcb35f28cd77612": _ROUND,
+    "737dd915b50b9303a1d3dd1d1c2d249059d532d649c9ade812ab4105c3042bc8": _ROUND,
+    PRE_GLAZE_LIGHT_ENGINE: _ROUND,
+    PRE_METERED_ROUND_ENGINE: _FINISH,
+    "1f66f29152447878404f74abad4d123985a649de5d82746dd061ef216fe1ef80": _FINISH,
+    PRE_RENDER_ROWS_ENGINE: _FINISH,
+    PRE_OPTICAL_MODULE_ENGINE: _FINISH,
+    "5765f3d55e27c7d2b18ec168d848f58c949c44718f0ec606ae767b9b640e267c": _FINISH,
+    "26aaf3b3b56bdf1c9c96a7e6ea18b1ade39bebcf74d4ec2b5f528dc1743d88e8": _FINISH,
+    PRE_DEFAULT_FINISH_ENGINE: _SHADOW,
+    PRE_CAST_SHADOW_ENGINE: _FILM,
+    PRE_SETTLING_FLAT_ENGINE: _TINT,
+    OIL_HEAD_ENGINE: _HEADS,
+    "8933e63873ab6f704a03e5cc532c87c9fce988d81910a19689d6ab0d2cbe1244": _BRAYER,  # before named brush heads
+    COAT_EXTINCTION_ENGINE: _COAT,  # d752085
+    "416a3691c63cc09bcf44b62d17f5706b75581cab9567143d780436a662c173c0": _EARLY,
+    PRE_TOOL_PROFILE_ENGINE: _EARLY,
+    BLADE_PROFILE_ENGINE: _EARLY,
+    PRE_PAD_ALLOCATION_ENGINE: _EARLY,
+    "569ec3b5203ae2dd263751262db931f622b614a3489910b20fa2a4619242115e": _EARLY,  # RGB density coating
+    "e5d8f13cbde7e627be93761e67b9f3cbdafab1c4dea420177f75c0ec11455bf9": _EARLY,  # metered studio flat
+    "1a2ce3e5f8300e70a024e3d6fac79b462ac06076c858a4fc35c4f505fb866585": _EARLY,  # independent receding tips
+    "277fc1f111aaf09ee2b00f0b84df6ace2f51cc75f8f5f897fc28232a16e8ad70": _EARLY,  # last coated-contact starter
+    "f22973417e349783244c2291c12b7d24a641df8af094d07c540ce8068a6abf34": _EARLY,  # a716e4d
+    "77ee2b14f25f3006222b2a987f095f9aad46e097e5a3807d2699b495a9c622e8": _EARLY,  # 67da6e8
+    "e15c1e728805ec99a3a602ffa0a4b44265eb33f04931dc4fbb0694a82fc99528": _EARLY,  # 42904b1
+    "7d68293892a5c7a34cc6c2536d430daa0fd143a008854dda4edc3afad925809c": _EARLY,  # 299662a
+    "b77d07d3aa46cb07aedd70d0e763716d041e8271aac16678497e6f5a949a9b6f": _EARLY,  # 1e09027
+    "3058905bd79dcc69ed615b85c2adf7b6f0e9d6afad143fea80663baacdd5b652": _EARLY,  # 6629e56
+    "ae6b50389f911ab36bfbb6eaa42ebb049951adef75f9a181f74716643df627d8": _EARLY,  # b665839
+    "84444ff2ca73624488446a6a87d5295e389d2ddbb11545acfefb898925d6af5b": _EARLY,  # 153ca3c
+    "9c1dc08383febbb4ba0734b92c0992c8185b52dbeaa980a820c7f1bdcc32143f": _EARLY,  # 7a98f47
+    "d05228992f613f51ce4d263acd50613cede5545989abcf4d97e9fc25f2a1ce8d": _EARLY,  # d8686f4
+    "9ca044e8cdfdf3f754a8e46acd8a8c555088b66ec51fac6d49135e03ef9cc609": _EARLY,  # 3401af7
+    "850d769bde39d1023cfeb049c1af25600da453d3ce0d5b083a9b2fe6d723149d": _EARLY,  # e0a9c84
+    "47d5efc6ddee7ef6199e00aa06c5977064dd72b290462141e8c716aa5c48c823": _EARLY,  # 9932012
+    "ebb770753126c4781eb0466c121ba50197bccb0c4741b1a3f7f94b326418bcf9": _EARLY,  # 103c61a
+    "aa898018d563815bc4d084e8f1cf8d1ebec9da2d745bfc65a61ba46fda8e2a90": _EARLY,  # 1bc74b1
+    "6d4998e97d662fba1465990e799c4cdf04100a06f23f2dda455f0c7bd0a3c35b": _EARLY,  # 4eb9aa2
+    "e716097bddd286c9898748f0ab8ab9c142ca5d63f6f526c72836179b688315f2": _EARLY,  # 22cf148
+    "26c9da4eeb3eef0eacfe4acc500aa06ddf8557027df26dcef1066bc7263cf4b0": _EARLY,
+    "4f7fbfa07b3878cdf9b75fc39ea3f086ebe59e13ac472c37f71f33e22ff3581c": _EARLY,
+    "82235d80319d1cc2fb0195d1e92822943a7719b451bc0facc5431e944d2fad43": _EARLY,
+    "50f2b07a4390223e18b943ae2d218f85b60ddeba5a4bdb5c26c44265405ba8ba": _EARLY,
+    "7ebf31bd6a5979c96b56ee9cf5910ffd61cd4403c4e3417fa00bfb2dfbb7c404": _EARLY,
+    "f752a30345603654c770d976c4ce64a389759133e619c646fb049484808920b0": _EARLY,
+    "88497655b211c1844165377788a836762eed52d9e6b0610994a35071584485da": _EARLY,
+    "b1882faa7b4ef1836ed1efba20215fb7c6b5a602d607ce9124846ceaaf4b5cdf": _EARLY,
+    "2a443b3898c66ec06e3ffa9eb14df8649973469c7c8c23ac20c09e1c30569605": _EARLY,
+    "adc4bbab99f04b9dbe838863cf1905c3b49cb6984f004f7112052625de9e17fc": _EARLY,
+    "c5053d9d6ca79fdf0f70e089341a3fda9564191216f51085ce868fa43b32fc98": _EARLY,
+    "4cf77835f7ee1946325ceba50afe1ef7940871d3f989b52102709cb4932100c5": _EARLY,
+    "c5e253ae158a617c301fffcf9f42c46bc9dd878cacfc758e1541de0f13753456": _EARLY,
+    "d48d45593b847027d4b908e5a0cdef890a3fe6cfe3dd53a5331cf519e837b09a": _EARLY,
+    "23e7053bfd004f519d9b3eb5c40e20be17afc347d60df05540980b59dc6e1d4a": _EARLY,
+    "87b3403abd3c13e978d85586b44257493666743fc7c915cec07acb38700c18a4": _EARLY,
+    "dddb859b82f05b68d5b52a4a89374c18164ca15c169c3222815a4c21c68d617c": _EARLY,
+    "808fd3b3707d54b5f0387a3b63dd466ba057ef182765104675986eb02f49e12b": _EARLY,
+    "d2c9f70ccd18779984be4953562d641d912da51ab502ef81e8bafacbe9818d0b": _EARLY,
+    "cbf4f0416b3b62ec4861642fefa240aa0931f1bb589edf91b16e7a5757195376": _EARLY,
+    "f7b8392b64c0f24ff9634c7e0a0f6830b537c164ced146d57a111d067c585cfd": _EARLY,
+    "4d09d94b3c6cff0bb8c190d91672605f5f42cd03cf111e192dbd8ffb556af3c1": _EARLY,
+    "20421a1f7cb2bec18b037b530feb8c25e5a7c22a3ed70f3ceabe827ea8d3c255": _EARLY,
+    "7a6fab0f130c432b5d22c5bc45e3d64af7c9f33c21d98faf7d825ee594286d9e": _EARLY,
+    "c7766b97e636a0ff52c819fb6be9dead3a4d00362c084ad38708831cd20860d9": _EARLY,
+    "43c9cfbf1dfe64cd2458729905e241ebbeddb9d61730ccfb7e2a63b94fadbeb9": _EARLY,
+    "d1d8e232ea6c89663e91e109769de397239f677e17d0368d211609e60d4cdc7e": _EARLY,
+    "50106ccacf9cf44341e1c976d797bc230a423aba7ce3c5e83fd908e84fce97c4": _EARLY,
+    "863fe67f479550d69f127a0ebdd24e2f4195a5c2b11661118bde7d1ba05b119a": _EARLY,
+    "cd76f95b5cfc3786bb02108cc7810ade3b1f9194e75a69943d07f3033fe047d2": _EARLY,
+    "e0d6bfc09b4c6127d1dac9f46e9b97b67d55b242dc34a26c972c1c600df22a1d": _EARLY,
+    "11eaad93bb9859da313e52a64b09996735eec612cfc062ecfe9071b140293256": _EARLY,
+    "6fcfc30be082e9dbe85e3b6612dfbf50eae4fe5161e24b2bff38e0403099db4a": _EARLY,
+    "45a924c47c7b1f8040745742ebd5623b06ff5ebdac39e1163f6dfa5e9e69a5a6": _EARLY,
+    "4d148523de1227b19ad12348389ea8f1fa08069834b97ab2e736dde68e267586": _EARLY,
+}
 
 
-# Sectioning only changes cached state bytes, not journal gestures.
-PRE_SECTIONED_CHECKPOINT_ENGINE = "5765f3d55e27c7d2b18ec168d848f58c949c44718f0ec606ae767b9b640e267c"
-
-
-PRE_SURFACE_TILES_ENGINE = "26aaf3b3b56bdf1c9c96a7e6ea18b1ade39bebcf74d4ec2b5f528dc1743d88e8"
-
-
-def validate_saved_setup(config, saved_engine):
-    if saved_engine in (ENGINE_ID, PRE_CURING_PLANE_ENGINE):
+def validate_saved_setup(config: dict, saved_engine: str) -> None:
+    if saved_engine == ENGINE_ID:
         return
-    if "mop-v1" in config.get("brush_heads", {}).values():
-        raise ValueError("session configuration uses mop-v1 unavailable in its saved kernel")
-    if saved_engine in (PRE_MOP_ENGINE, PRE_GLAZE_PATH_ENGINE, PRE_GLAZE_COLOR_ENGINE, PRE_GLAZE_LIGHT_ENGINE):
-        return
-    if "round-v2" in config.get("brush_heads", {}).values():
-        raise ValueError("session configuration uses round-v2 unavailable in its saved kernel")
-    if saved_engine in (PRE_METERED_ROUND_ENGINE, PRE_OUTPUT_GUARD_ENGINE, PRE_RENDER_ROWS_ENGINE, PRE_OPTICAL_MODULE_ENGINE,
-                        PRE_SECTIONED_CHECKPOINT_ENGINE, PRE_SURFACE_TILES_ENGINE):
-        return
-    if "light" in config["canvas"] and "ground_map" not in config["canvas"]:
-        raise ValueError("session configuration uses unmapped lighting unavailable in its saved kernel")
-    if "ground_gain" in config["canvas"].get("light", {}):
-        raise ValueError("session configuration uses ground_gain unavailable in its saved kernel")
-    if saved_engine == PRE_DEFAULT_FINISH_ENGINE:
-        return
-    if saved_engine not in (PRE_CAST_SHADOW_ENGINE, PRE_SETTLING_FLAT_ENGINE, *OIL_HEAD_JOURNAL_ENGINES, *BRAYER_JOURNAL_ENGINES,
-                            *COAT_EXTINCTION_JOURNAL_ENGINES, *PRE_EXTINCTION_JOURNAL_ENGINES):
+    version = _SAVED_SETUP.get(saved_engine)
+    if version is None:
         raise ValueError(f"session belongs to another kernel build {saved_engine!r}. "
-                         "Use that build for exact replay. Export preserves the gestures, but the image may change.")
-    if "cast_shadow" in config["canvas"].get("light", {}):
-        raise ValueError("session configuration uses cast_shadow unavailable in its saved kernel")
-    if saved_engine == PRE_CAST_SHADOW_ENGINE:
-        return
-    if "oil_film_response" in config:
-        raise ValueError("session configuration uses oil_film_response unavailable in its saved kernel")
-    if "oil-flat-v3" in config.get("brush_heads", {}).values():
-        raise ValueError("session configuration uses oil-flat-v3 unavailable in its saved kernel")
-    if saved_engine == PRE_SETTLING_FLAT_ENGINE:
-        return
-    if "brush_tint" in config:
-        raise ValueError("session configuration uses brush_tint unavailable in its saved kernel")
-    if saved_engine in OIL_HEAD_JOURNAL_ENGINES:
-        return
-    if "brush_heads" in config:
-        raise ValueError("session configuration uses brush_heads unavailable in its saved kernel")
-    if "brush_blend" in config:
-        raise ValueError("session configuration uses brush_blend unavailable in its saved kernel")
-    if config["canvas"].get("light", {}).get("model"):
-        raise ValueError("session configuration uses a surface light model unavailable in its saved kernel")
-    if saved_engine in BRAYER_JOURNAL_ENGINES:
-        return
-    if any(spec["kind"] == "brayer" for spec in config.get("tools", {}).values()):
-        raise ValueError("session configuration uses a brayer unavailable in its saved kernel")
-    if saved_engine in COAT_EXTINCTION_JOURNAL_ENGINES:
-        return
-    if "coat_extinction" in config:
-        raise ValueError("session configuration uses coat_extinction unavailable in its saved kernel")
+                         "Use that build for exact replay. Export preserves the gestures. "
+                         "This build may lack some tools and the image may change.")
+
+    def require(first: int, setting: str, used: bool) -> None:
+        if used and version < first:
+            raise ValueError(f"session configuration uses {setting} unavailable in its saved kernel")
+
+    heads = config.get("brush_heads", {}).values()
+    canvas = config["canvas"]
+    light = canvas.get("light", {})
+    tools = config.get("tools", {}).values()
+    require(_MOP, "mop-v1", "mop-v1" in heads)
+    require(_ROUND, "round-v2", "round-v2" in heads)
+    require(_FINISH, "unmapped lighting", "light" in canvas and "ground_map" not in canvas)
+    require(_FINISH, "ground_gain", "ground_gain" in light)
+    require(_SHADOW, "cast_shadow", "cast_shadow" in light)
+    require(_FILM, "oil_film_response", "oil_film_response" in config)
+    require(_FILM, "oil-flat-v3", "oil-flat-v3" in heads)
+    require(_TINT, "brush_tint", "brush_tint" in config)
+    require(_HEADS, "brush_heads", "brush_heads" in config)
+    require(_HEADS, "brush_blend", "brush_blend" in config)
+    require(_HEADS, "a surface light model", bool(light.get("model")))
+    require(_BRAYER, "a brayer", any(spec["kind"] == "brayer" for spec in tools))
+    require(_COAT, "coat_extinction", "coat_extinction" in config)
+
+    # Three early builds had narrower tool sets.
     if saved_engine == PRE_PAD_ALLOCATION_ENGINE:
-        if any("pickup_allocation" in spec for spec in config.get("tools", {}).values()):
+        if any("pickup_allocation" in spec for spec in tools):
             raise ValueError("session configuration uses pad pickup unavailable in its saved kernel")
     if saved_engine in (PRE_TOOL_PROFILE_ENGINE, BLADE_PROFILE_ENGINE):
-        later_fields = {"pattern_seed", "pickup_allocation"}
+        later = {"pattern_seed", "pickup_allocation"}
         if saved_engine == PRE_TOOL_PROFILE_ENGINE:
-            later_fields.update(("profile", "profile_version", "profile_flex_um"))
-        has_new_tools = "brush_profiles" in config or any(
-            spec["kind"] not in ("knife", "pad") or
-            bool(later_fields.intersection(spec))
-            for spec in config.get("tools", {}).values()
-        )
-        if has_new_tools:
+            later.update(("profile", "profile_version", "profile_flex_um"))
+        if "brush_profiles" in config or any(
+            spec["kind"] not in ("knife", "pad") or not later.isdisjoint(spec) for spec in tools
+        ):
             raise ValueError("session configuration uses tools unavailable in its saved kernel")
 
 

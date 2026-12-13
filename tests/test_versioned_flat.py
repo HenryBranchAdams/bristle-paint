@@ -149,7 +149,7 @@ class VersionedFlatTests(unittest.TestCase):
         legacy = panel({"flat": "oil-flat-v2"})
         paint.validate_saved_setup(legacy, owner)
         paint.validate_saved_setup(dict(legacy, brush_tint={"flat": "pressure-release-v1"}), owner)
-        for build in (owner, *paint.OIL_HEAD_JOURNAL_ENGINES):
+        for build in (owner, paint.OIL_HEAD_ENGINE):
             for config, message in [(panel({"flat": "oil-flat-v3"}), "oil-flat-v3"),
                                     (panel({"flat": "oil-flat-v2"}, film=True), "oil_film_response")]:
                 with self.subTest(build=build, message=message), self.assertRaisesRegex(ValueError, message):

@@ -85,7 +85,7 @@ class CoatExtinction(unittest.TestCase):
                      brushes={"flat": 12}, coat_extinction="uniform-rgb-v1", actions=actions)
         # Use the released extinction-capable identity even when the running
         # engine has since changed. Only the writing identity is simulated here.
-        author = paint.COAT_EXTINCTION_JOURNAL_ENGINES[0]
+        author = paint.COAT_EXTINCTION_ENGINE
         with TemporaryDirectory() as temp, Engine(study) as direct:
             source, branch = (Path(temp) / name for name in ("source.sqlite", "fork.sqlite"))
             with patch.object(paint, "ENGINE_ID", author):
