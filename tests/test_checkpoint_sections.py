@@ -4,7 +4,7 @@ import struct
 import unittest
 
 from test_brush_heads import Engine
-from restart import capture_paint_state, restore_paint_state
+from bristle_paint.restart import capture_paint_state, restore_paint_state
 
 
 U32 = struct.Struct("=I")

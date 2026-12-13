@@ -4,17 +4,15 @@ import gzip
 import json
 from math import fsum
 from pathlib import Path
-import sys
 from tempfile import TemporaryDirectory
 import unittest
 
 from test_relief_replay import cli
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "engine"))
 
-from engine import config_of
-from painting import Session, new_session, session_engine
+from bristle_paint.engine import config_of
+from bristle_paint.painting import Session, new_session, session_engine
 from fixtures.porous_sponge import SPONGE, dab, gesture, ledger, load, pad_control, panel, wipe
 
 

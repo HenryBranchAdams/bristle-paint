@@ -10,10 +10,10 @@ from tempfile import TemporaryDirectory
 from time import perf_counter
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "engine"))
+sys.path.insert(0, str(ROOT))
 
-from native_surface import apply, decode, encode, extract, make_update
-from painting import Session, new_session
+from bristle_paint.native_surface import apply, decode, encode, extract, make_update
+from bristle_paint.painting import Session, new_session
 
 VIEW = (12, 40, 110, 40)
 PAINTING = "brush-knife-pad"

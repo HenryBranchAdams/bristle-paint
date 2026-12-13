@@ -3,18 +3,16 @@
 from contextlib import closing
 import json
 from pathlib import Path
-import sys
 import struct
 from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
-from test_relief_replay import ROOT, cli, fields
+from test_relief_replay import cli, fields
 
-sys.path.insert(0, str(ROOT / "engine"))
 from fixtures.brush_profiles import Engine, PROFILES, panel, run_panel, run_return, reversal, stroke, study
-from engine import BRUSH_PROFILES, HAIR_FIELDS, config_of
-from painting import Session, new_session, session_binding
+from bristle_paint.engine import BRUSH_PROFILES, HAIR_FIELDS, config_of
+from bristle_paint.painting import Session, new_session, session_binding
 
 FIRM, DENSE = PROFILES[1:]
 

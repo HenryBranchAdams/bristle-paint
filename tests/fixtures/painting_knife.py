@@ -3,7 +3,7 @@ from base64 import b64encode
 from hashlib import sha256
 from math import cos, pi
 import struct
-from engine import Engine
+from bristle_paint.engine import Engine
 
 
 SIZE = (160, 150)

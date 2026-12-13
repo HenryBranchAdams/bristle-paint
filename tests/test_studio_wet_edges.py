@@ -1,12 +1,9 @@
 """A pressure-driven trickle beside a stroke must preserve underpaint colors."""
 from copy import deepcopy
-from pathlib import Path
-import sys
 import unittest
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "engine"))
-from engine import Engine
-from painting import oil_starter
+from bristle_paint.engine import Engine
+from bristle_paint.painting import oil_starter
 
 
 class StudioWetEdges(unittest.TestCase):

@@ -1,13 +1,11 @@
 """Native blade contact and public journal checks."""
 import json
 from pathlib import Path
-import sys
 from tempfile import TemporaryDirectory
 import unittest
 
-from test_relief_replay import cli, ROOT
+from test_relief_replay import cli
 
-sys.path.insert(0, str(ROOT / "engine"))
 from fixtures.painting_knife import Engine, crop_summary, measure_panel, panel, return_control
 
 

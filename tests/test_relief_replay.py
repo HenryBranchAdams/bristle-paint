@@ -58,15 +58,14 @@ def fields(stream, manifest, frame):
 class ReliefReplay(unittest.TestCase):
     def test_older_installed_renderer_cannot_claim_the_new_default(self):
         # The installed v1 binary reports the same wire protocol and its original feature.
-        sys.path.insert(0, str(ROOT / "engine"))
-        from relief_replay import renderer_command
+        from bristle_paint.relief_replay import renderer_command
         paths = {"bristle-relief": "/bin/example-renderer", "cargo": "/bin/example-cargo"}
 
         def probe(command, **_):
             text = "bristle-relief-cli/2" if command[-1] == "--protocol-version" else "fresh-oil-restoration-v1"
             return subprocess.CompletedProcess(command, 0, stdout=text)
 
-        with patch("relief_replay.shutil.which", side_effect=paths.get), patch("relief_replay.subprocess.run", side_effect=probe):
+        with patch("bristle_paint.relief_replay.shutil.which", side_effect=paths.get), patch("bristle_paint.relief_replay.subprocess.run", side_effect=probe):
             self.assertEqual(renderer_command(True, "fresh-oil-v1"), [paths["bristle-relief"]])
             self.assertEqual(renderer_command(True, "fresh-oil-v2")[0], paths["cargo"])
             self.assertEqual(renderer_command(True, "profile", painting=True)[0], paths["cargo"])

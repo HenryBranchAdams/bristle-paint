@@ -2,14 +2,12 @@
 import json
 import math
 from pathlib import Path
-import sys
 from tempfile import TemporaryDirectory
 import unittest
 
-from test_relief_replay import ROOT, cli
+from test_relief_replay import cli
 
-sys.path.insert(0, str(ROOT / "engine"))
-from engine import Engine, config_of
+from bristle_paint.engine import Engine, config_of
 
 
 def coupon(scale=2):

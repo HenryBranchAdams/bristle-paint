@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 
 FIXTURES = Path(__file__).resolve().parent
-MATERIALS = FIXTURES.parents[1] / "engine" / "materials"
+MATERIALS = FIXTURES.parents[1] / "bristle_paint" / "materials"
 
 
 def ground_field(name):

@@ -11,7 +11,7 @@ from test_brush_heads import config_of, coupon
 from test_painter_setup import exchange
 from test_relief_replay import cli
 from test_setup_discovery import offline
-import painting as paint
+from bristle_paint import painting as paint
 
 
 BLEND = dict(version=1, span=1, length=.7, travel_gain=.7, falloff=2, leading_bias=.2)

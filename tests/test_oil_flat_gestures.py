@@ -1,14 +1,10 @@
 """Check deposited paint from a turning flat and a moving lift."""
-from pathlib import Path
-import sys
 import unittest
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "engine"))
 
-from engine import Engine
+from bristle_paint.engine import Engine
 from fixtures.oil import studio_study
-from studio_setup import apply_setup
+from bristle_paint.studio_setup import apply_setup
 
 
 def studio_panel():

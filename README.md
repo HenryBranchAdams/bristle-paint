@@ -5,11 +5,11 @@ and drying time. Open it again to keep painting or replay any earlier state.
 
 ## Make a mark
 
-Run this with Python 3.10+ from the checkout. A C++17 compiler builds the
+Run this with Python 3.10+ in the checkout or after installation. A C++17 compiler builds the
 engine on first use.
 
 ```python
-from paint import create
+from bristle_paint import create
 
 with create("work/first.sqlite", 336, 180, brushes={"tip": (24, "round-v2")}) as p:
     p.stroke((36, 128), (116, 58), (214, 49), (300, 112), color="#164961")
@@ -21,7 +21,7 @@ Open `work/first.png`. The second mark uses blue left on the brush. Pass
 `amount=.4` with a color for a partial load. Pressure values follow the curve
 at equal intervals. Brush widths are in pixels. A width alone gives a flat,
 so a kit might be `{"flat": 48, "tip": (8, "round-v2")}`. Select with `brush="tip"`.
-For head names and brush controls, run `from paint import BRUSH_HEADS, Panel`,
+For head names and brush controls, run `from bristle_paint import BRUSH_HEADS, Panel`,
 then `print(BRUSH_HEADS)` and `help(Panel.stroke)`.
 
 ## Come back to a painting
@@ -30,7 +30,7 @@ Each stroke saves immediately. `create` refuses to replace a file. To try
 something at the current revision, paint on a copy.
 
 ```python
-from paint import resume
+from bristle_paint import resume
 
 with resume("work/first.sqlite") as p:
     with p.fork("work/second.sqlite") as study:
@@ -40,9 +40,9 @@ with resume("work/first.sqlite") as p:
 ```
 
 The copy can start with the paint already in memory. Calling `p.fork(path)`
-alone saves it for later. Keep `mark = p.revision` to return to a particular moment with
-`p.fork(path, at=mark)`. Revisions count actions. A fresh load and a stroke count as
-two. A stroke with paint left on the brush counts as one.
+alone saves it for later. Keep `mark = p.revision` to return to a particular
+moment with `p.fork(path, at=mark)`. Revisions count actions. A fresh load
+and a stroke count as two. A stroke using leftover paint counts as one.
 
 After ten seconds of paint work, closing the panel can save a local shortcut
 for reopening it (a checkpoint, up to 512 MiB). You can discard this file.
@@ -60,11 +60,12 @@ The SQLite journal alone holds the painting.
 
 ## Install
 
-`python3 -m pip install .` makes `from bristle_paint.paint import create, resume`
-and the `bristle-paint` command available outside the checkout. The installed
-engine still needs a compiler. Use the checkout for the browser or FFrames.
-To prebuild the kernel under `engine/bin`, use `make build-native`. Set `CXX`
-to choose the compiler.
+Run `python3 -m pip install .` to import `bristle_paint` or use the
+`bristle-paint` command outside the checkout. The installed engine still
+needs a compiler. Use the checkout for the browser or FFrames.
+
+`make build-native` prebuilds the kernel under `bristle_paint/bin`.
+Set `CXX` to choose the compiler.
 
 ## Checks
 

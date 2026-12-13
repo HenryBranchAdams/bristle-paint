@@ -5,16 +5,14 @@ from io import BytesIO
 from math import fsum, nextafter, tau
 from pathlib import Path
 import sqlite3
-import sys
 from tempfile import TemporaryDirectory
 import unittest
 
-from test_relief_replay import ROOT, cli
+from test_relief_replay import cli
 
-sys.path.insert(0, str(ROOT / "engine"))
 from fixtures.blade_profiles import document
-from engine import Engine, config_of
-from restart import capture_paint_state, restore_paint_state
+from bristle_paint.engine import Engine, config_of
+from bristle_paint.restart import capture_paint_state, restore_paint_state
 
 
 ROLLER = "roller"

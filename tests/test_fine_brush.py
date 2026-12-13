@@ -2,15 +2,12 @@
 from contextlib import closing
 import math
 from pathlib import Path
-import sys
 from tempfile import TemporaryDirectory
 import unittest
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "engine"))
 
-from engine import Engine, FORMAT, HAIR_FIELDS, LEGACY_FORMAT, config_of
-from painting import Session, new_session
+from bristle_paint.engine import Engine, FORMAT, HAIR_FIELDS, LEGACY_FORMAT, config_of
+from bristle_paint.painting import Session, new_session
 
 
 def study(width, scale, study_format=FORMAT):

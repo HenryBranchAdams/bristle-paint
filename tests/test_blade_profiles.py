@@ -2,15 +2,13 @@
 import gzip
 import json
 from pathlib import Path
-import sys
 from tempfile import TemporaryDirectory
 import unittest
 
 from test_relief_replay import cli, ROOT
 
-sys.path.insert(0, str(ROOT / "engine"))
 from fixtures.blade_profiles import Engine, SLOPE, heights, measure_profiles, panel, stroke
-from painting import BLADE_PROFILE_ENGINE, session_binding, session_engine
+from bristle_paint.painting import BLADE_PROFILE_ENGINE, session_binding, session_engine
 
 
 class BladeProfiles(unittest.TestCase):

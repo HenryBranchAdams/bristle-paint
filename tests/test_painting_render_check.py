@@ -10,9 +10,8 @@ from PIL import Image
 from png import Writer
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "engine"))
 from fixtures.oil import studio_study
-from painting import Session, new_session
+from bristle_paint.painting import Session, new_session
 
 
 class PaintingRenderCheck(unittest.TestCase):

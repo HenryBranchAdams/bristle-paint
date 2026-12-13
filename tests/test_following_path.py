@@ -5,17 +5,15 @@ from math import remainder
 from pathlib import Path
 from contextlib import closing
 import sqlite3
-import sys
 from tempfile import TemporaryDirectory
 import unittest
 from zipfile import ZipFile
 
 from test_painter_setup import exchange
-from test_relief_replay import ROOT, cli
+from test_relief_replay import cli
 from test_stroke_preview import rgb_rows
 
-sys.path.insert(0, str(ROOT / "engine"))
-from brush_path import cubic_centerline, smooth_centerline, timed_path
+from bristle_paint.brush_path import cubic_centerline, smooth_centerline, timed_path
 
 
 def pose_at(poses, time):

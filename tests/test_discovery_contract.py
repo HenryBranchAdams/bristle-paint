@@ -175,7 +175,7 @@ class DiscoveryContract(unittest.TestCase):
     def test_handler_inputs_absent_from_discovery_are_rejected(self) -> None:
         # Only use source literals as candidate spellings. Membership comes from the public serve
         # and configuration validators, independent of where or how the engine dispatches a request.
-        spellings = {node.value for path in (ROOT / "engine").rglob("*.py")
+        spellings = {node.value for path in (ROOT / "bristle_paint").rglob("*.py")
                      for node in ast.walk(ast.parse(path.read_text()))
                      if isinstance(node, ast.Constant) and isinstance(node.value, str)
                      and re.fullmatch(r"[a-z][a-z0-9_-]{0,63}", node.value)}

@@ -3,7 +3,7 @@ import struct
 import unittest
 
 from test_brush_heads import Engine, coupon
-from engine import TRANSFER_KINDS
+from bristle_paint.engine import TRANSFER_KINDS
 
 
 BLEND = {"version": 1, "span": 1.2, "length": 1.1, "travel_gain": 2.,

@@ -11,9 +11,8 @@ import unittest
 from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "engine"))
-import painting as paint
-from restart import HEADER_BYTES, capture_paint_state, restore_paint_state
+from bristle_paint import painting as paint
+from bristle_paint.restart import HEADER_BYTES, capture_paint_state, restore_paint_state
 
 LOAD = dict(op="load", brush="small", amount=.83, color="#992734")
 STROKE = dict(op="stroke", brush="small", points=[[0, 7, 18, .6, 80], [160, 37, 13, .68, 65]])
@@ -37,10 +36,10 @@ class AutomaticCheckpoint(unittest.TestCase):
         # A smaller threshold keeps the slow-session cases inexpensive on CI.
         command = [sys.executable, str(ROOT/"paint.py")]
         if fast_threshold:
-            script = "import painting as paint; paint.AUTO_CHECKPOINT_SECONDS = 1e-9; paint.main()"
+            script = "from bristle_paint import painting as paint; paint.AUTO_CHECKPOINT_SECONDS = 1e-9; paint.main()"
             command = [sys.executable, "-c", script]
         result = subprocess.run([*command, "serve", str(self.journal), "--context", *map(str, options)],
-                                cwd=ROOT/"engine", capture_output=True, text=True, check=True,
+                                cwd=ROOT, capture_output=True, text=True, check=True,
                                 input="".join(json.dumps(req)+"\n" for req in requests))
         return [json.loads(row) for row in result.stdout.splitlines()]
 

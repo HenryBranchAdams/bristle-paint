@@ -6,14 +6,14 @@ NATIVE_FP_FLAGS := -O3 -fno-fast-math -ffp-contract=off
 .PHONY: build-native check check-artifacts check-static check-engine check-viewer check-browser check-fframes
 
 build-native:
-	CXX="$(CXX)" $(PYTHON) scripts/build_native.py
+	CXX="$(CXX)" $(PYTHON) -m bristle_paint build
 
 check: check-artifacts check-engine check-browser
 
 check-artifacts:
 	$(PYTHON) scripts/check_artifacts.py
 
-PYTHON_SOURCES := paint.py engine scripts tests $(VIEWER)/live
+PYTHON_SOURCES := paint.py bristle_paint scripts tests $(VIEWER)/live
 check-static:
 	ruff check $(PYTHON_SOURCES)
 	ty check $(PYTHON_SOURCES)

@@ -4,7 +4,7 @@ on:
     paths:
       - '.github/workflows/fframes.yml'
       - 'Makefile'
-      - 'engine/**'
+      - 'bristle_paint/**'
       - 'integrations/fframes/**'
       - 'paint.py'
       - 'tests/fixtures/**'
@@ -14,7 +14,7 @@ on:
     paths:
       - '.github/workflows/fframes.yml'
       - 'Makefile'
-      - 'engine/**'
+      - 'bristle_paint/**'
       - 'integrations/fframes/**'
       - 'paint.py'
       - 'tests/fixtures/**'

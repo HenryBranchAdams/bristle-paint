@@ -13,14 +13,13 @@ from unittest.mock import patch
 from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "engine"))
 
-from engine import Engine, compile_native, png
+from bristle_paint.engine import Engine, compile_native, png
 from fixtures.oil import legacy_study, studio_study
 from fixtures.wire_sample import study as wire_study
-from material_grid import regrid
-import relief_replay
-from painting import (PRE_PAD_ALLOCATION_ENGINE, Session, export_study, measure,
+from bristle_paint.material_grid import regrid
+from bristle_paint import relief_replay
+from bristle_paint.painting import (PRE_PAD_ALLOCATION_ENGINE, Session, export_study, measure,
                    new_session, revise_stroke, revise_strokes)
 
 FIXTURE = ROOT / "tests/fixtures/pre-pad-allocation.sqlite.gz"
@@ -231,7 +230,7 @@ class ReleaseReview(unittest.TestCase):
             library.write_bytes(b"winner")
             winner.append(library.stat().st_ino)
 
-        with patch("engine.subprocess.run", side_effect=compile_with_competitor) as build:
+        with patch("bristle_paint.engine.subprocess.run", side_effect=compile_with_competitor) as build:
             compile_native(library)
             compile_native(library)
         self.assertEqual(build.call_count, 1)

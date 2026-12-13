@@ -6,19 +6,17 @@
 """
 import json
 from pathlib import Path
-import sys
 import unittest
 
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "engine"))
-from engine import Engine
-import studio_setup
+from bristle_paint.engine import Engine
+from bristle_paint import studio_setup
 
 
 def make_studio_doc(width=180, height=180, **extra_setup):
-    doc = json.loads((ROOT / "engine" / "materials" / "studio-oil.json").read_text())
+    doc = json.loads((ROOT / "bristle_paint" / "materials" / "studio-oil.json").read_text())
     setup = {
         "canvas": {
             "width": width,

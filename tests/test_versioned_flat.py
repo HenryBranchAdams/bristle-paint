@@ -3,15 +3,13 @@ from contextlib import closing
 from hashlib import sha256
 import io
 from pathlib import Path
-import sys
 from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "engine"))
-import painting as paint
-from engine import Engine
-from restart import native_stream
+from bristle_paint import painting as paint
+from bristle_paint.engine import Engine
+from bristle_paint.restart import native_stream
 
 
 def panel(heads, *, film=False):
@@ -60,7 +58,7 @@ class VersionedFlatTests(unittest.TestCase):
             self.assertNotEqual(blank, e.pixels(albedo=True))
 
     def test_film_allocation_failure_releases_the_native_canvas(self):
-        with patch("engine.binding") as binding:
+        with patch("bristle_paint.engine.binding") as binding:
             lib = binding.return_value
             lib.bp_create.return_value = 123
             lib.bp_local_film_response.return_value = 0

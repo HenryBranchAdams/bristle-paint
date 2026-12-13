@@ -10,8 +10,8 @@ from tempfile import TemporaryDirectory
 from PIL import Image
 import png
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "engine"))
-from painting import Session
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from bristle_paint.painting import Session
 
 
 def matches_native_samples(stream, expected):
