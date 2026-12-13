@@ -150,6 +150,7 @@ def brush_heads_schema():
                      "Set the bristle profile independently. Portable studies require bristle-paint/2.",
                      dict(type="string", enum=list(BRUSH_HEADS),
                           description="round-v2 meters paint across a circular tuft. round-v1 preserves the original flow. filbert-v1 has an oval tuft with rounded ends. "
+                                      "mop-v1 softens touching wet colors when clean and paints like round-v2 when loaded. "
                                       "rake-v1 groups the bristles into a row of tufts. fan-v1 spreads the tips into a fan. "
                                       "liner-v1 tapers to a point for narrow oil lines that thin as pressure falls. "
                                       "Oil-flat heads turn with the barrel. oil-flat-v1 seats more of its working edge "

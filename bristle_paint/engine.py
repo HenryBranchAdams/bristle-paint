@@ -39,7 +39,7 @@ BRUSH_PROFILES = {
     "compliant-dense-v1": (1.35, 1.22, 1.45),
 }
 # Persisted head versions map in order to the native BrushHead enum after flat.
-BRUSH_HEADS = ("round-v1", "filbert-v1", "rake-v1", "fan-v1", "liner-v1", "oil-flat-v1", "oil-flat-v2", "oil-flat-v3", "round-v2")
+BRUSH_HEADS = ("round-v1", "filbert-v1", "rake-v1", "fan-v1", "liner-v1", "oil-flat-v1", "oil-flat-v2", "oil-flat-v3", "round-v2", "mop-v1")
 BRUSH_TINT_MODEL = "pressure-release-v1"
 BRUSH_BLEND_VERSION = 1
 BRUSH_BLEND_FRACTIONAL_VERSION = 2
@@ -47,7 +47,7 @@ BRUSH_BLEND_TRANSFER_RATE = (.01, 32)
 BRUSH_BLEND_LIMITS = {"span": (.15, 4), "length": (.15, 4), "travel_gain": (.001, 16),
                       "falloff": (.10, 8), "leading_bias": (-1, 1)}
 # Match Brush::follows_stroke in the native kernel when compacting poses.
-PATH_FOLLOWING_BRUSH_HEADS = ("round-v1", "round-v2", "filbert-v1", "rake-v1")
+PATH_FOLLOWING_BRUSH_HEADS = ("round-v1", "round-v2", "mop-v1", "filbert-v1", "rake-v1")
 SOURCE = ROOT / "src" / "bristle.cpp"
 _KERNEL = b"\x00".join(p.read_bytes() for p in (SOURCE, SOURCE.parent / "ridge.hpp", SOURCE.parent / "transfer.hpp",
                                                 SOURCE.parent / "footprint.hpp", SOURCE.parent / "ground_contact.hpp",
@@ -56,7 +56,7 @@ _KERNEL = b"\x00".join(p.read_bytes() for p in (SOURCE, SOURCE.parent / "ridge.h
                                                 SOURCE.parent / "sliding_contact.hpp", SOURCE.parent / "pickup_rate.hpp",
                                                 SOURCE.parent / "checkpoint.hpp", SOURCE.parent / "wet_tools.hpp",
                                                 SOURCE.parent / "wet_tool_engine.inc", SOURCE.parent / "optical_render.inc"))
-for extra_source in ("knife_contact.inc", "pad_contact.inc", "sponge_contact.inc", "brayer_contact.inc", "cast_shadow.hpp", "parallel_rows.hpp", "ggx_shader.hpp", "studio_lens.hpp", "soft_mop.hpp"):
+for extra_source in ("knife_contact.inc", "pad_contact.inc", "sponge_contact.inc", "brayer_contact.inc", "cast_shadow.hpp", "parallel_rows.hpp", "ggx_shader.hpp", "studio_lens.hpp"):
     path = SOURCE.parent / extra_source
     if path.is_file():
         _KERNEL += b"\x00" + extra_source.encode() + b"\x00" + path.read_bytes()
@@ -232,18 +232,6 @@ def binding():
             number, number, number,
             number, number, number,
             number, number, number, number,
-        ]),
-        "bp_broad_wash_stroke": (integer, [
-            ptr, ptr, integer, u32,
-            number, number, number, number, u32,
-        ]),
-        "bp_polygonal_oil_plane": (integer, [
-            ptr, ptr, integer, u32,
-            number, number, number, number, u32,
-        ]),
-        "bp_soft_mop_stroke": (integer, [
-            ptr, ptr, integer,
-            number, number, number,
         ]),
         "bp_glaze_stroke": (integer, [
             ptr, ptr, integer,
@@ -1309,64 +1297,6 @@ class Engine:
         if self.handle:
             token = ct.c_uint64(generation)
             self.lib.bp_surface_tiles(self.handle, ct.byref(token), 0, 0, 0, 0, 0, None, 0)
-
-    def broad_wash_stroke(self, points_xy, color_hex: str, width_px: float = 120.0,
-                          depth_um: float = 24.0, opacity: float = 0.85,
-                          bristle_rib_strength: float = 0.22, seed: int = 1) -> int:
-        """Fast C++ broad oiled-wash / imprimatura flat brush directly on Cell::exposed."""
-        import numpy as _np
-        arr = _np.ascontiguousarray(points_xy, dtype=_np.float32).reshape(-1, 2)
-        if len(arr) < 2:
-            return 0
-        c_hex = int(color_hex.lstrip("#"), 16)
-        return int(self.lib.bp_broad_wash_stroke(
-            self.handle,
-            arr.ctypes.data_as(ct.c_void_p),
-            int(len(arr)),
-            c_hex,
-            float(width_px),
-            float(depth_um),
-            float(opacity),
-            float(bristle_rib_strength),
-            int(seed) & 0xFFFFFFFF,
-        ))
-
-    def soft_mop_stroke(self, points_xy, radius_px: float = 28.0,
-                        strength: float = 0.34, ridge_leveling: float = 0.14) -> int:
-        """Physical C++ badger-hair soft-mop wet-on-wet blender on Cell::exposed."""
-        import numpy as _np
-        arr = _np.ascontiguousarray(points_xy, dtype=_np.float32).reshape(-1, 2)
-        if len(arr) < 2:
-            return 0
-        return int(self.lib.bp_soft_mop_stroke(
-            self.handle,
-            arr.ctypes.data_as(ct.c_void_p),
-            int(len(arr)),
-            float(radius_px),
-            float(strength),
-            float(ridge_leveling),
-        ))
-
-    def polygonal_oil_plane(self, polygon_xy, color_hex: str, depth_um: float = 48.0,
-                            opacity: float = 0.90, edge_feather_px: float = 1.5,
-                            texture_strength: float = 0.08, seed: int = 1) -> int:
-        """Lay a continuous physical oil film clipped to a polygon."""
-        import numpy as _np
-        arr = _np.ascontiguousarray(polygon_xy, dtype=_np.float32).reshape(-1, 2)
-        if len(arr) < 3:
-            return 0
-        c_hex = int(color_hex.lstrip("#"), 16)
-        return int(self.lib.bp_polygonal_oil_plane(
-            self.handle,
-            arr.ctypes.data_as(ct.c_void_p),
-            int(len(arr)),
-            c_hex,
-            float(depth_um),
-            float(opacity),
-            float(edge_feather_px),
-            float(texture_strength),
-            int(seed) & 0xFFFFFFFF,
-        ))
 
     def glaze_stroke(self, points_xy, width_px: float = 24., thickness_um: float = 14.,
                      color_hex: str = "#ffffff", opacity: float = 0., cap_um: float = 28.) -> int:

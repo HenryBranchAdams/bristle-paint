@@ -337,6 +337,7 @@ def measure(source: Painting | dict, path, through=None, crop=None, trace_ms=Non
                                  stream.getvalue() if trace_ms is not None else None, pair, layers)
 
 
+PRE_MOP_ENGINE = "61255441a3142f3b058df302423e90a5ffc69c98af65ed7b3e1c6cd9b651028d"
 PRE_GLAZE_PATH_ENGINE = "49ceef2bdc069a4fac05aef031750789b9c8f3b2c181bc8fedcb35f28cd77612"
 PRE_GLAZE_COLOR_ENGINE = "737dd915b50b9303a1d3dd1d1c2d249059d532d649c9ade812ab4105c3042bc8"
 PRE_GLAZE_LIGHT_ENGINE = "a8c09a80de929b9d7199e9f61b337d6ddb12dee94af780ae83b85d3458ae60ff"
@@ -358,7 +359,11 @@ PRE_SURFACE_TILES_ENGINE = "26aaf3b3b56bdf1c9c96a7e6ea18b1ade39bebcf74d4ec2b5f52
 
 
 def validate_saved_setup(config, saved_engine):
-    if saved_engine in (ENGINE_ID, PRE_GLAZE_PATH_ENGINE, PRE_GLAZE_COLOR_ENGINE, PRE_GLAZE_LIGHT_ENGINE):
+    if saved_engine == ENGINE_ID:
+        return
+    if "mop-v1" in config.get("brush_heads", {}).values():
+        raise ValueError("session configuration uses mop-v1 unavailable in its saved kernel")
+    if saved_engine in (PRE_MOP_ENGINE, PRE_GLAZE_PATH_ENGINE, PRE_GLAZE_COLOR_ENGINE, PRE_GLAZE_LIGHT_ENGINE):
         return
     if "round-v2" in config.get("brush_heads", {}).values():
         raise ValueError("session configuration uses round-v2 unavailable in its saved kernel")

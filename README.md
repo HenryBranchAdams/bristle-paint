@@ -34,6 +34,10 @@ so a kit might be `{"flat": 48, "tip": (8, "round-v2")}`. Select with `brush="ti
 For head names and brush controls, run `from bristle_paint import BRUSH_HEADS, Panel`,
 then `print(BRUSH_HEADS)` and `help(Panel.stroke)`.
 
+To soften the edge where two wet colors meet, put `"soft": (24, "mop-v1")`
+in your kit. Draw along the join with `brush="soft"` and no color. Pressure
+controls the mixing. A loaded mop paints like a round.
+
 ## Come back to a painting
 
 Each stroke saves immediately. `create` refuses to replace a file. To try

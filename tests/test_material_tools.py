@@ -36,38 +36,56 @@ def _rgb(eng):
 
 
 class MaterialToolsTest(unittest.TestCase):
-    def test_wash_covers_fresh_chalk_and_soft_mop_blends_a_wet_edge(self):
-        with Engine(make_studio_doc(160, 160)) as eng:
-            def line(y):
-                eng.apply(dict(op="load", brush="liner", color="#e8c8a0"))
-                eng.apply(dict(op="stroke", brush="liner", points=[
-                    [0, 30, y, .45, 0], [100, 130, y, .45, 0],
-                ]))
+    def test_clean_mop_exchanges_wet_color_without_scraping_the_paint(self):
+        doc = make_studio_doc(160, 96, brushes={"flat": 38, "mop": 28},
+                              brush_heads={"flat": "filbert-v1", "mop": "mop-v1"}, brush_profiles={})
+        with Engine(doc) as eng:
+            def across(brush, y):
+                eng.apply(dict(op="stroke", brush=brush, points=[[0, 12, y, .54, 0], [400, 148, y, .54, 0]]))
 
-            line(80)
-            chalk = paint_depth_um(eng) > 15
-            self.assertGreater(np.count_nonzero(chalk), 20)
-            self.assertGreater(_rgb(eng)[chalk].mean(), 100)
-            for y in range(-10, 180, 32):
-                eng.broad_wash_stroke([(-40, y), (200, y)], "#281c14", width_px=64, depth_um=32,
-                                      opacity=.88, seed=y)
-            self.assertGreater(np.mean(paint_depth_um(eng) >= 2), .99)
-            self.assertLess(_rgb(eng)[chalk].mean(), 65)
-            line(40)
+            for y, color in ((36, "#16345c"), (60, "#ebc587")):
+                eng.apply(dict(op="load", brush="flat", color=color, tracer=int(y == 60)))
+                across("flat", y)
             before = _rgb(eng).astype(float)
-            eng.soft_mop_stroke([(30, 40), (120, 40)], radius_px=10, strength=.45, ridge_leveling=.15)
+            height = np.array(eng.surface("free_surface_um"))
+            marker = sum(eng.surface("tracer"))
+            self.assertGreater(marker, 100)
+            across("mop", 48)
             after = _rgb(eng).astype(float)
-            self.assertGreater(np.abs(after - before)[34:46, 30:120].mean(), 3)
-            np.testing.assert_array_equal(after[65:], before[65:])
 
-            def sharpness(img):
-                return np.abs(np.diff(img[30:50, 40:115], axis=0)).max(axis=0).mean()
+            def sharpness(rgb):
+                return np.abs(np.diff(rgb[38:58, 44:116], axis=0)).max(axis=0).mean()
 
-            self.assertLess(sharpness(after), sharpness(before) * .88)
+            self.assertLess(sharpness(after), .8 * sharpness(before))
+            np.testing.assert_array_equal(after[:34], before[:34])
+            np.testing.assert_array_equal(after[62:], before[62:])
+            np.testing.assert_allclose(eng.surface("free_surface_um"), height, atol=.001)
+            self.assertAlmostEqual(sum(eng.surface("tracer")), marker, delta=marker * 1e-6)
+            eng.apply(dict(op="wait", seconds=2000))
+            dry = _rgb(eng)
+            across("mop", 48)
+            np.testing.assert_array_equal(_rgb(eng), dry)
+            eng.apply(dict(op="load", brush="mop", color="#b71e0a"))
+            across("mop", 48)
+            self.assertGreater(np.count_nonzero(_rgb(eng) != dry), 500)
+
+    def test_mop_cannot_carry_color_over_a_bare_strip(self):
+        doc = make_studio_doc(96, 72, brushes={"flat": 18, "soft": 60},
+                              brush_heads={"soft": "mop-v1", "flat": "oil-flat-v3"}, brush_profiles={})
+        with Engine(doc) as eng:
+            for y, color in ((20, "#c54025"), (52, "#27334b")):
+                eng.apply(dict(op="load", brush="flat", color=color, tracer=int(y == 20)))
+                eng.apply(dict(op="stroke", brush="flat", points=[[0, 4, y, .58, 0], [280, 92, y, .58, 0]]))
+            paint = np.array(eng.surface("amount")).reshape(72, 96)
+            self.assertFalse(paint[34:38].any())
+            self.assertTrue(paint[14:26, 24:72].any() and paint[46:58, 24:72].any())
+            original = np.array(eng.surface("tracer")).reshape(72, 96)
+            self.assertGreater(original.sum(), 10)
+            eng.apply(dict(op="stroke", brush="soft", points=[[0, 12, 36, .8, 0], [500, 84, 36, .8, 0]]))
+            np.testing.assert_allclose(np.array(eng.surface("tracer")).reshape(72, 96), original, atol=1e-5)
 
     def test_glaze_stays_local_and_stops_at_the_cap(self):
         with Engine(make_studio_doc(160, 160)) as eng:
-            eng.broad_wash_stroke([(-40, 80), (200, 80)], "#302620", width_px=210, depth_um=28)
             eng.apply(dict(op="load", brush="flat", color="#e8c088", amount=.9, coat_fraction=.08))
             eng.apply(dict(op="stroke", brush="flat", points=[[0, 35, 80, .5, 0], [65, 125, 80, .5, 0]]))
             base = np.asarray(eng.surface("roughness")).reshape(160, 160)
@@ -97,41 +115,21 @@ class MaterialToolsTest(unittest.TestCase):
                 self.assertEqual(pigment["last_deposited"] > 0, not reload)
                 self.assertEqual(pigment["wiped"] == 0, not reload)
 
-    def test_polygonal_oil_plane_is_bounded_and_repeats(self):
-        polygon = np.array(((42.0, 204.0), (72.0, 40.0), (112.0, 44.0), (144.0, 202.0)))
+    def test_a_fresh_load_accounts_for_the_wet_color_it_covers(self):
+        with Engine(make_studio_doc(120, 80)) as eng:
+            for color, tracer in (("#f4ead8", 1), ("#241914", 0)):
+                eng.apply(dict(op="load", brush="flat", color=color, tracer=tracer))
+                eng.apply(dict(op="stroke", brush="flat", points=[[0, 4, 40, .67, 0], [360, 116, 40, .67, 0]]))
+                if tracer:
+                    first = _rgb(eng).astype(float)
+            self.assertLess(_rgb(eng)[38:42, 40:80].mean(), first[38:42, 40:80].mean())
+            marker = eng.stats()["tracer"]
+            picked = marker["on_brushes"]["flat"]
+            self.assertGreater(picked, 0)
+            left = sum(eng.surface("tracer")) / eng.pixels_per_unit**2
+            self.assertAlmostEqual(left + marker["wiped"] + picked, marker["supplied"], delta=.001)
 
-        def render():
-            with Engine(make_studio_doc(180, 220)) as eng:
-                before = _rgb(eng).copy()
-                count = eng.polygonal_oil_plane(
-                    polygon, "#b56f3c", depth_um=52.0, opacity=.91,
-                    edge_feather_px=1.25, texture_strength=.18, seed=950,
-                )
-                self.assertGreater(count, 0)
-                return before, _rgb(eng).copy()
-
-        before, rgb = render()
-        changed = np.max(np.abs(rgb.astype(int) - before.astype(int)), axis=2) > 4
-        ys, xs = np.where(changed)
-        self.assertGreater(len(xs), 2600)
-        y_grid, x_grid = np.mgrid[:220, :180]
-        inside = np.zeros((220, 180), dtype=bool)
-        previous = polygon[-1]
-        for current in polygon:
-            x0, y0 = previous
-            x1, y1 = current
-            crosses = (y0 > y_grid + .5) != (y1 > y_grid + .5)
-            x_at_y = (x1 - x0) * (y_grid + .5 - y0) / (y1 - y0 + 1e-12) + x0
-            inside ^= crosses & (x_grid + .5 < x_at_y)
-            previous = current
-        self.assertEqual(np.count_nonzero(changed & ~inside), 0)
-        self.assertGreaterEqual(xs.min(), 35)
-        self.assertLessEqual(xs.max(), 151)
-        self.assertGreaterEqual(ys.min(), 32)
-        self.assertLessEqual(ys.max(), 210)
-        np.testing.assert_array_equal(render()[1], rgb)
-
-    def test_flat_lift_and_oval_wash_endcaps(self):
+    def test_flat_lift_leaves_a_continuous_mark(self):
         doc = make_studio_doc(160, 160, canvas={"paper": "#121216"},
                               brushes={"chisel_9": 9.0, "chisel_16": 16.0},
                               brush_heads={"chisel_9": "oil-flat-v3", "chisel_16": "oil-flat-v3"},
@@ -153,17 +151,7 @@ class MaterialToolsTest(unittest.TestCase):
         dx2 = np.abs(lum[:, 2:] - 2.0 * lum[:, 1:-1] + lum[:, :-2])
         comb_chatter_pct = float(np.mean(dx2 > 18.0) * 100.0)
 
-        # The oval end of a wash should leave its corner near the background.
-        eng2 = Engine(doc)
-        self.addCleanup(eng2.close)
-        eng2.broad_wash_stroke([(30.0, 80.0), (130.0, 80.0)], "#d8b48a", width_px=56.0, depth_um=22.0, opacity=0.88, seed=81)
-        lum2 = _rgb(eng2).mean(axis=2)
-        corner_lum = float(np.mean(lum2[54:64, 28:40]))
-        center_lum = float(np.mean(lum2[72:88, 65:95]))
-
         self.assertLess(comb_chatter_pct, 5.0)
-        self.assertLess(corner_lum, 24.0)
-        self.assertGreater(center_lum, 130.0)
 
     def test_kubelka_munk_subtractive_mixing(self):
         # Round-trip sanity

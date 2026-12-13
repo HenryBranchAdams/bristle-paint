@@ -201,6 +201,7 @@ BRUSH_MARKS = {
     "oil-flat": "Flat tuft with pressure-dependent shoulder contact. Versions 2 and 3 spread during lateral travel. Version 3 seats gradually.",
     "flat": "Flat tuft with a broad face and narrow edge.",
     "round": "Circular tuft that follows the direction of travel.",
+    "mop": "A clean mop softens an edge between touching wet colors. Load it to paint with a round tuft.",
     "liner": "Pointed tuft with a small contact area.",
     "filbert": "Oval tuft with a rounded face that follows the stroke.",
     "rake": "Row of bristle tufts that follows the stroke and deposits parallel ridges.",
