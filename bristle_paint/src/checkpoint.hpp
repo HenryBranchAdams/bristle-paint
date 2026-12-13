@@ -3,6 +3,7 @@
 #include <cstddef>
 #include <cstring>
 #include <type_traits>
+#include <tuple>
 
 namespace {
 using RestartIO = int (*)(void *, int);
@@ -92,6 +93,55 @@ struct RestartStream {
 
     template<class... T> void fields(T &...value) { (array(&value), ...); }
 
+    // Group like bytes in a small block for gzip. A single row is the
+    // original layout, also used by in-memory copies and previews.
+    static constexpr size_t batch = 128;  // One block of wet cells fits the 32 KiB deflate window.
+    bool packed = false;
+    std::vector<unsigned char> block{};
+
+    template<class Row> bool rows(size_t n, Row row) {
+        if (!ok || !n) return ok;
+        const size_t stride = std::apply([](auto &...v) { return (sizeof(v) + ...); }, row(0));
+        if (counting) {
+            position += n * stride;
+            return true;
+        }
+        if (n == 1) {
+            std::apply([&](auto &...v) { fields(v...); }, row(0));
+            return ok;
+        }
+        block.resize(n * stride);
+        if (!writing) {
+            bytes(block.data(), block.size());
+            if (!ok) return false;
+        }
+        for (size_t i = 0; i < n; ++i) {
+            size_t pos = i;
+            auto transfer = [&](auto &value) {
+                static_assert(std::is_trivially_copyable_v<std::remove_reference_t<decltype(value)>>);
+                auto *raw = reinterpret_cast<unsigned char *>(&value);
+                for (size_t j = 0; j < sizeof(value); ++j, pos += n) {
+                    if (writing) block[pos] = raw[j];
+                    else raw[j] = block[pos];
+                }
+            };
+            std::apply([&](auto &...v) { (transfer(v), ...); }, row(i));
+        }
+        if (writing) bytes(block.data(), block.size());
+        return ok;
+    }
+
+    template<class T> bool plane(std::vector<T> &values) {
+        if (!packed || counting) {
+            array(values.data(), values.size());
+            return ok;
+        }
+        for (size_t i = 0; i < values.size(); i += batch)
+            if (!rows(std::min(batch, values.size() - i),
+                      [&](size_t j) { return std::tie(values[i+j]); })) return false;
+        return ok;
+    }
+
     bool finish() {
         if (!ok)
             return false;
@@ -140,7 +190,7 @@ bool restart_payload(Engine &e, RestartStream &out, uint64_t *sections) {
     // ABI metadata remains mandatory; this is not a portable saved study.
     constexpr uint32_t legacy_magic = 0x42525354, framed_magic = 0x42525355;
     constexpr uint32_t format_version = 1;
-    enum : uint32_t { brayer = 1u, film = 2u, settling_flat = 4u, ordered_buried = 8u, spectrum = 16u };
+    enum : uint32_t { brayer = 1u, film = 2u, settling_flat = 4u, ordered_buried = 8u, spectrum = 16u, columns = 32u };
     const uint32_t features = (has_brayer ? brayer : 0u) |
         (e.film_backings.empty() ? 0u : film) | (has_settling_flat ? settling_flat : 0u) |
         (e.ordered_buried_optics ? ordered_buried : 0u) | (e.palette ? spectrum : 0u);
@@ -151,9 +201,10 @@ bool restart_payload(Engine &e, RestartStream &out, uint64_t *sections) {
     out.framed = magic == framed_magic;
     if (version != (out.framed ? format_version : legacy_version) || (!out.writing && !out.framed && e.palette)) return false;
     if (out.framed) {
-        uint32_t flags = features;
+        uint32_t flags = features | (out.packed ? columns : 0u);
         out.fields(flags);
-        if (!out.ok || flags != features) return false;
+        if (!out.ok || (flags & ~columns) != features) return false;
+        out.packed = flags & columns;
     }
     const std::array<uint32_t, 8> expected = {uint32_t(e.w), uint32_t(e.h), e.seed,
         uint32_t(e.pixels_per_unit), uint32_t(e.brushes.size()), uint32_t(sizeof(Cell)),
@@ -181,9 +232,9 @@ bool restart_payload(Engine &e, RestartStream &out, uint64_t *sections) {
     if (!out.ok || !std::isfinite(e.time) || e.time < 0 || !std::isfinite(r.time) || r.time < 0 ||
         !std::isfinite(e.last_sample_time) || !std::isfinite(e.current_pose_ms))
         return false;
-    out.array(e.canvas.data(), e.canvas.size());
+    if (!out.plane(e.canvas)) return false;
     if (!e.film_backings.empty()) {
-        out.array(e.film_backings.data(),e.film_backings.size());
+        if (!out.plane(e.film_backings)) return false;
         if (!out.writing && !std::all_of(e.film_backings.begin(),e.film_backings.end(),
                 [](const auto &b) { return std::isfinite(b.bound_film) && b.bound_film>=0.; })) return false;
     }
@@ -231,50 +282,68 @@ bool restart_payload(Engine &e, RestartStream &out, uint64_t *sections) {
     if (!out.ok || count > e.canvas.size())
         return false;
     if (sections) sections[3] = out.position;
-    const auto transfer_optics = [&](CoatOptics &coat) {
-        if (coat.history) return false;
-        out.fields(coat.additive, coat.transmission, coat.last, coat.amount, coat.film);
-        return out.ok;
+    const auto optics_fields = [](CoatOptics &coat) {
+        return std::tie(coat.additive, coat.transmission, coat.last, coat.amount, coat.film);
     };
-    const auto transfer_coat = [&](CuringCell &cell) {
-        out.fields(cell.bound, cell.donor);
-        for (auto &coat : cell.strata) {
-            if (!transfer_optics(coat)) return false;
-            out.fields(coat.last_wet, coat.last_at, coat.expires);
-        }
-        if (!e.ordered_buried_optics) return out.ok;
-        uint32_t size=cell.buried ? uint32_t(cell.buried->size()) : 0;
-        out.fields(size);
-        if (!out.ok || size>CuringCell::max_buried_coats) return false;
-        if (size>0) {
-            if (!out.writing) cell.buried=std::make_unique<std::vector<BuriedCoat>>(size);
-            for (auto &coat : *cell.buried) {
-                out.fields(coat.color,coat.wet,coat.film);
-                if (!transfer_optics(coat.fixed) || !std::isfinite(coat.wet) || coat.wet<0 ||
-                    !std::isfinite(coat.film) || coat.film<0) return false;
+    const auto fixed_fields = [&](FixedCoat &coat) {
+        return std::tuple_cat(optics_fields(coat), std::tie(coat.last_wet, coat.last_at, coat.expires));
+    };
+    if (!out.writing)
+        for (auto &cell : e.curing) cell.reset();
+    size_t next = 0;
+    const size_t limit = out.packed ? out.batch : 1;
+    std::array<uint64_t, RestartStream::batch> indices;
+    std::array<uint32_t, RestartStream::batch> sizes{};
+    std::array<BuriedCoat *, RestartStream::batch> level;
+    while (count && out.ok) {
+        const size_t n = std::min<size_t>(limit, count);
+        count -= n;
+        if (out.writing) {
+            for (size_t i = 0; i < n; ++i) {
+                while (next < e.curing.size() && !e.curing[next]) ++next;
+                if (next == e.curing.size()) return false;
+                indices[i] = next++;
             }
         }
-        return out.ok;
-    };
-    if (out.writing) {
-        for (uint64_t i = 0; i < e.curing.size(); ++i) {
-            if (!e.curing[i]) continue;
-            out.fields(i);
-            if (!transfer_coat(*e.curing[i]))
-                return false;
+        if (!out.rows(n, [&](size_t i) { return std::tie(indices[i]); })) return false;
+        for (size_t i = 0; i < n; ++i) {
+            const auto index = indices[i];
+            if (!out.writing) {
+                if (index < next || index >= e.curing.size()) return false;
+                next = index + 1;
+                e.curing[index] = std::make_unique<CuringCell>();
+            }
+            auto &cell = *e.curing[index];
+            for (const auto &coat : cell.strata)
+                if (coat.history) return false;
+            if (out.writing) sizes[i] = cell.buried ? uint32_t(cell.buried->size()) : 0;
         }
-    } else {
-        for (auto &cell : e.curing) cell.reset();
-        uint64_t previous = 0;
-        for (uint64_t row = 0; row < count; ++row) {
-            uint64_t index = 0;
-            out.fields(index);
-            if (!out.ok || index >= e.canvas.size() || (row && index <= previous))
-                return false;
-            previous = index;
-            e.curing[index] = std::make_unique<CuringCell>();
-            if (!transfer_coat(*e.curing[index]))
-                return false;
+        if (!out.rows(n, [&](size_t i) {
+            auto &cell = *e.curing[indices[i]];
+            return std::tuple_cat(std::tie(cell.bound, cell.donor), fixed_fields(cell.strata[0]),
+                                  fixed_fields(cell.strata[1]), fixed_fields(cell.strata[2]));
+        })) return false;
+        if (!e.ordered_buried_optics) continue;
+        if (!out.rows(n, [&](size_t i) { return std::tie(sizes[i]); })) return false;
+        for (size_t i = 0; i < n; ++i) {
+            if (sizes[i] > CuringCell::max_buried_coats) return false;
+            if (!out.writing && sizes[i])
+                e.curing[indices[i]]->buried = std::make_unique<std::vector<BuriedCoat>>(sizes[i]);
+        }
+        for (size_t j = 0; ; ++j) {
+            size_t used = 0;
+            for (size_t i = 0; i < n; ++i)
+                if (sizes[i] > j) level[used++] = &(*e.curing[indices[i]]->buried)[j];
+            if (!used) break;
+            if (!out.rows(used, [&](size_t i) {
+                auto &coat = *level[i];
+                return std::tuple_cat(std::tie(coat.color, coat.wet, coat.film), optics_fields(coat.fixed));
+            })) return false;
+            for (size_t i = 0; i < used; ++i) {
+                const auto &coat = *level[i];
+                if (coat.fixed.history || !std::isfinite(coat.wet) || coat.wet < 0 ||
+                    !std::isfinite(coat.film) || coat.film < 0) return false;
+            }
         }
     }
     if (sections) sections[4] = out.position;
@@ -282,14 +351,16 @@ bool restart_payload(Engine &e, RestartStream &out, uint64_t *sections) {
 }
 } // namespace
 
-extern "C" int bp_checkpoint(Engine *engine, RestartIO io, int writing, uint64_t *sections) {
-    if (!engine || !io)
+// Mode 0 reads either layout, 1 copies paint and 2 prepares it for compression.
+extern "C" int bp_checkpoint(Engine *engine, RestartIO io, int mode, uint64_t *sections) {
+    if (!engine || !io || mode < 0 || mode > 2)
         return 0;
     try {
-        if (!writing) engine->surface_tiles.invalidate_ground();
-        RestartStream stream{io, bool(writing)};
+        if (!mode) engine->surface_tiles.invalidate_ground();
+        RestartStream stream{io, mode != 0};
+        stream.packed = mode == 2;
         std::array<uint64_t, 3> sizes;
-        if (writing) {
+        if (stream.writing) {
             // Count without copying large planes.
             stream.counting = true;
             uint64_t offsets[5]{};
