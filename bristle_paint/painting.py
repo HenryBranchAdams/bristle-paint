@@ -187,20 +187,40 @@ def replay_steps(steps: Iterable[Step], subject: str, end: int | None, start: in
             next_notice = monotonic() + 2
 
 
-def render(document, destination, frames=None, through=None, motion=None, fps=None, film_palette=None, view_divisor=1,
-           *, progress=False, speed=None):
+@contextmanager
+def _render_state(document, through, *, still, progress):
+    """Only a plain still can start partway through a verified journal."""
+    if isinstance(document, Path):
+        if still and document.is_file() and runtime.is_sqlite(document):
+            with closing(Session(document, read_only=True, checkpoint_budget=AUTO_CHECKPOINT_MIB * MIB,
+                                 progress=progress)) as panel:
+                painting = read_history(panel.db, through)
+                panel._restore(painting.ids[1:])
+                yield panel.engine, painting.actions, panel.revision
+            return
+        document = open_painting(document, through).document
+        through = None
     actions = document.get("actions", [])
     if not isinstance(actions, list):
         raise ValueError("study actions must be an array")
     stop = len(actions) if through is None else number(through, "revision", 0, len(actions), True)
     with Engine(document) as engine:
-        view = FilmView(engine, film_palette, actions[:stop]) if film_palette is not None else None
+        yield engine, actions[:stop], 0
+
+
+def render(document, destination, frames=None, through=None, motion=None, fps=None, film_palette=None, view_divisor=1,
+           *, progress=False, speed=None):
+    movie = Path(destination).suffix.lower() == ".mp4"
+    still = not (frames or motion or movie) and film_palette is None
+    with _render_state(document, through, still=still, progress=progress) as (engine, actions, start):
+        stop = len(actions)
+        view = FilmView(engine, film_palette, actions) if film_palette is not None else None
         number(view_divisor, "view divisor", 1, 4096, True)
         native_pixels = view.pixels if view is not None else engine.pixels
         def pixels():
             return reduce_view(native_pixels(), view_divisor)
-        steps = replay_steps(actions[:stop], "painting", stop if progress else None)
-        if Path(destination).suffix.lower() == ".mp4":
+        steps = replay_steps(actions[start:], "painting", stop if progress else None, start)
+        if movie:
             if frames or motion:
                 raise ValueError("use a PNG destination for --frames or --motion")
             result = write_movie(Path(destination), engine, steps, pixels, fps, speed)
@@ -221,8 +241,7 @@ def render(document, destination, frames=None, through=None, motion=None, fps=No
         if frames:
             frames.mkdir(parents=True, exist_ok=True)
             atomic_write(frames/"00000.png", png(pixels()))
-        strokes = 0
-        for i, action in enumerate(steps, 1):
+        for i, action in enumerate(steps, start + 1):
             if motion and (action.get("op")=="stroke" or action.get("op")=="wait" and "leveling" in engine.config):
                 def capture(ms, i=i, clock_ms=clock_ms):
                     record(i, clock_ms+ms)
@@ -230,7 +249,6 @@ def render(document, destination, frames=None, through=None, motion=None, fps=No
             else:
                 engine.apply(action)
             if action["op"] == "stroke":
-                strokes += 1
                 clock_ms += action["points"][-1][0]
                 if frames:
                     atomic_write(frames/f"{i:05d}.png", png(pixels()))
@@ -242,7 +260,8 @@ def render(document, destination, frames=None, through=None, motion=None, fps=No
         atomic_write(destination, data)
         if motion:
             atomic_write(motion/"timeline.json",(json.dumps(timeline,indent=2)+"\n").encode())
-        result = dict(image=str(Path(destination).resolve()), revision=stop, strokes=strokes,
+        result = dict(image=str(Path(destination).resolve()), revision=stop,
+                      strokes=sum(action["op"] == "stroke" for action in actions),
                       image_sha256=hashlib.sha256(data).hexdigest(), **engine.stats())
         if view_divisor != 1:
             result["view"] = dict(divisor=view_divisor, width=(engine.width+view_divisor-1)//view_divisor,
@@ -1043,26 +1062,30 @@ class Session:
         except (OSError, ValueError):
             self.reset()
 
+    def _restore(self, digests: Iterable[str], *, source=None):
+        """A local checkpoint must belong to the verified prefix being opened."""
+        cache = source if source is not None and not self.checkpoint_path.exists() else self
+        try:
+            if self.progress and cache.checkpoint_path.is_file():
+                print("Restoring local paint checkpoint", file=sys.stderr, flush=True)
+            self._engine, self.revision, self.digest = restore_checkpoint(
+                cache.checkpoint_path, budget=self.checkpoint_budget, identity=cache.identity,
+                root=self.root_digest, digests=digests,
+                create_engine=lambda: session_engine(self.config), binary_identity=checkpoint_binary_identity)
+        except FileNotFoundError:
+            if not self.auto_checkpoint:
+                self.checkpoint_status = dict(status="missing")
+        except (OSError, ValueError, EOFError, zlib.error) as exc:
+            self.checkpoint_status = dict(status="ignored", reason=str(exc))
+        else:
+            self.checkpoint_status = dict(status="restored", revision=self.revision)
+
     def sync(self, *, source=None):
         cold = self._engine is None
         if cold and source is not None:
             self._copy_wet_state(source)
         if self._engine is None and self.checkpoint_budget is not None:
-            cache = source if source is not None and not self.checkpoint_path.exists() else self
-            try:
-                if self.progress and cache.checkpoint_path.is_file():
-                    print("Restoring local paint checkpoint", file=sys.stderr, flush=True)
-                self._engine, self.revision, self.digest = restore_checkpoint(
-                    cache.checkpoint_path, budget=self.checkpoint_budget, identity=cache.identity,
-                    root=self.root_digest, events=self.pending_events(from_start=True),
-                    create_engine=lambda: session_engine(self.config), binary_identity=checkpoint_binary_identity)
-            except FileNotFoundError:
-                if not self.auto_checkpoint:
-                    self.checkpoint_status = dict(status="missing")
-            except (OSError, ValueError, EOFError, zlib.error) as exc:
-                self.checkpoint_status = dict(status="ignored", reason=str(exc))
-            else:
-                self.checkpoint_status = dict(status="restored", revision=self.revision)
+            self._restore((row["digest"] for row in self.pending_events(from_start=True)), source=source)
         end = head(self.db) if cold and self.progress else None
         for r in replay_steps(self.pending_events(), "saved painting", end, self.revision):
             self.apply_paint(json.loads(r["action"]))
@@ -2179,8 +2202,7 @@ def dispatch():
     elif a.op=="render":
         if a.study.resolve()==a.output.resolve() or (a.film_palette and a.film_palette.resolve()==a.output.resolve()):
             raise ValueError("use a separate destination for the rendered image or video")
-        document = open_painting(a.study, a.at).document
-        print(encode(render(document, a.output, a.frames, None, a.motion, a.fps, a.film_palette, a.view_divisor,
+        print(encode(render(a.study, a.output, a.frames, a.at, a.motion, a.fps, a.film_palette, a.view_divisor,
                             speed=a.speed, progress=sys.stderr.isatty() or a.output.suffix.lower() == ".mp4")))
     elif a.op == "texture-replay":
         lamp = dict(zip(("azimuth_deg", "elevation_deg", "ambient"), a.light)) if a.light is not None else None
