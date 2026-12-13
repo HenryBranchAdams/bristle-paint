@@ -4,16 +4,8 @@
 // unmoved film evaluates its combined optical thickness just once.
 struct CoatOptics {
     struct Slice { double amount; float donor; };
-    // These RGB operators never use tracer. Material and the optional layer
-    // observer keep their own tracer fractions.
-    struct RGB {
-        float r=0, g=0, b=0;
-        RGB() = default;
-        RGB(float r,float g,float b) : r(r),g(g),b(b) {}
-        RGB(Color color) : RGB(color.r,color.g,color.b) {}
-        operator Color() const { return {r,g,b}; }
-    };
-    RGB additive{}, transmission{1,1,1}, last{};
+    Color additive{}, transmission{1,1,1};
+    Recipe last{};
     double amount=0, film=0;
     std::unique_ptr<std::vector<Slice>> history;
 
@@ -22,11 +14,8 @@ struct CoatOptics {
         return history ? *history : empty;
     }
 
-    static bool same(Color a,Color b) {
-        return a.r==b.r && a.g==b.g && a.b==b.b;
-    }
     bool present() const {
-        return amount>0 || !same(transmission,{1,1,1});
+        return amount>0 || transmission.r!=1 || transmission.g!=1 || transmission.b!=1;
     }
     Color prefix(Color ground) const {
         return {additive.r+ground.r*transmission.r,additive.g+ground.g*transmission.g,
@@ -34,23 +23,24 @@ struct CoatOptics {
     }
     Color render(CoatingResponse response,Color ground,const Paint &wet={},float wet_film=0) const {
         Color under=prefix(ground);
-        if (amount && same(last,wet.color))
+        if (amount && last==wet.color.parts)
             return optics.coat(under,last,float(amount+wet.amount),float(film+wet_film),response);
-        return optics.coat(optics.coat(under,last,float(amount),float(film),response),wet.color,wet.amount,wet_film,response);
+        return optics.coat(optics.coat(under,last,float(amount),float(film),response),wet.color.parts,wet.amount,wet_film,response);
     }
     void fold_last(CoatingResponse response) {
         if (!amount) return;
-        auto white=optics.coat({1,1,1},last,float(amount),float(film),response);
-        auto black=optics.coat({},last,float(amount),float(film),response);
-        additive=optics.coat(additive,last,float(amount),float(film),response);
+        auto coat=optics.layer(last,float(amount),float(film),response);
+        auto white=coat.over({1,1,1});
+        auto black=coat.over({});
+        additive=coat.over(additive);
         transmission={transmission.r*(white.r-black.r),transmission.g*(white.g-black.g),
                       transmission.b*(white.b-black.b)};
         amount=film=0;
     }
-    void add(CoatingResponse response,double q,double thin,Color color,bool record) {
+    void add(CoatingResponse response,double q,double thin,Tint color,bool record) {
         if (q<=0) return;
-        if (amount && !same(color,last)) fold_last(response);
-        last=color;
+        if (amount && color.parts!=last) fold_last(response);
+        last=color.parts;
         amount+=q;
         film+=thin;
         if (record) {
@@ -89,7 +79,7 @@ struct FixedCoat : CoatOptics {
 // each layer in the same proportion as the aggregate supply.
 struct BuriedCoat {
     CoatOptics fixed;
-    Color color{};
+    Tint color{};
     double wet=0, film=0;
 
     Color render(CoatingResponse response,Color under) const {

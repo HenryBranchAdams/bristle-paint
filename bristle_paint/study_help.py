@@ -3,7 +3,7 @@ from functools import lru_cache
 
 from .configuration_help import (
     MISSING, brush_blend_schema, brush_heads_schema, brush_tint_schema, film_response_schema, configuration_card, configuration_request,
-    inherited_implement_names, named_map, object_schema,
+    inherited_implement_names, named_map, object_schema, palette_schema,
     path_value, quantity, setup_example, tool_schemas,
 )
 from .engine import BRUSH_PROFILES, FORMAT, GAP_ROUTING, LEGACY_FORMAT, MIN_BRUSH_WIDTH_UNITS, RECEDING_CONTACT
@@ -44,11 +44,18 @@ def study_implements():
 
 def study_conditions():
     """Relationships between distinct sections of the document."""
+    def load_colors(kind):
+        fields = {key: {"type": kind} for key in ("color", "donor_color")}
+        action = {"if": {"properties": {"op": {"const": "load"}}}, "then": {"properties": fields}}
+        return {"properties": {"actions": {"items": action}}}
+
     no_ground = {"properties": {"canvas": {"not": {"required": ["ground_map"]}}}}
     no_brayer = {"properties": {"tools": {"additionalProperties": {
         "not": {"properties": {"kind": {"const": "brayer"}}, "required": ["kind"]}}}}}
     no_buried = {"properties": {"wet_rework": {"not": {"required": ["buried_optics"]}}}}
     rules = [
+        {"if": {"required": ["palette"]}, "then": load_colors("object"), "else": load_colors("string")},
+        {"not": {"required": ["palette", "charge_calibration"]}},
         {"if": {"allOf": [no_ground, {"not": {"required": ["charge_calibration"]}}]},
          "then": {"properties": {"wet_rework": {"not": {"required": ["peak_slump_um"]}}}}},
         {"if": {"properties": {"tools": {"maxProperties": 0}}}, "then": {
@@ -64,7 +71,7 @@ def study_conditions():
                                "by_brush": {"propertyNames": {"const": "flat"}}}}}}}}},
         {"if": {"properties": {"format": {"const": LEGACY_FORMAT}}}, "then": {
             "not": {"anyOf": [{"required": [k]} for k in ("brush_profiles", "brush_heads", "brush_blend", "brush_tint",
-                                                         "tools", "coat_extinction", "oil_film_response")]},
+                                                         "tools", "palette", "coat_extinction", "oil_film_response")]},
             "properties": {"wet_rework": {"not": {"anyOf": [{"required": ["drying_clock"]},
                                                             {"required": ["buried_optics"]}]}}}}},
         {"if": no_ground, "then": {
@@ -113,6 +120,7 @@ def study_schema():
                           "legacy aging. Named profiles, Brush Blend, brush tint, wet tools, uniform coat extinction, "
                           "deposition drying and ordered buried optics require version 2.", (FORMAT, LEGACY_FORMAT)),
          "canvas": canvas_schema(),
+         "palette": palette_schema(),
          "seed": quantity("Seed for reproducible support and paint simulation.", "seed", 0, 0xffffffff,
                           integer=True, default=1),
          "open_seconds": quantity("Time scale for paint to lose mobility as the drying clock advances.",

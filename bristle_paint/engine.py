@@ -18,6 +18,8 @@ import sys
 import tempfile
 import zlib
 
+from .oil_mixture import WINTON, calibration, optical_rows, volumes
+
 ROOT = Path(__file__).resolve().parent
 WET_TOOL_KINDS = {"knife": 0, "pad": 1, "sponge": 2, "brayer": 3}
 GAP_ROUTING = {"gap":0,"sliding-gap":1,"layered-slide":2,"layered-flow":3}
@@ -61,7 +63,7 @@ for extra_source in ("knife_contact.inc", "pad_contact.inc", "sponge_contact.inc
     if path.is_file():
         _KERNEL += b"\x00" + extra_source.encode() + b"\x00" + path.read_bytes()
 NATIVE_ID = hashlib.sha256(_KERNEL).hexdigest()[:16]
-ENGINE_ID = hashlib.sha256(_KERNEL+b"\x00"+Path(__file__).read_bytes()).hexdigest()
+ENGINE_ID = hashlib.sha256(b"\x00".join((_KERNEL, Path(__file__).read_bytes(), (ROOT / "oil_mixture.py").read_bytes()))).hexdigest()
 _BINDING = None
 
 
@@ -159,6 +161,7 @@ def binding():
     if binary_id != native_observation_key(Path(lib._name)):
         binary_id = None
     ptr, number, integer, u32 = ct.c_void_p, ct.c_float, ct.c_int, ct.c_uint32
+    tint = ct.POINTER(number)
     declarations = {
         "bp_create": (ptr, [integer, integer, u32, u32, number, integer, integer]),
         "bp_surface_tiles": (integer, [ptr, ct.POINTER(ct.c_uint64), integer, integer, integer, integer,
@@ -211,17 +214,15 @@ def binding():
         "bp_set_tip_affinity": (None, [ptr, integer, ct.c_double]),
         "bp_set_local_light_contact": (None, [ptr, integer]),
         "bp_charge_capacity": (integer, [ptr, integer, ct.c_double]),
-        "bp_load_coated": (integer, [ptr, integer, u32, ct.c_double, number, number, integer, number, number,
-                                     ct.c_double, ct.c_double, integer, ct.POINTER(ct.c_double)]),
-        "bp_load_mixture": (integer, [ptr, integer, u32, u32, ct.c_double, number, number, integer, number, number,
+        "bp_oil_spectrum": (integer, [ptr, ct.POINTER(ct.c_double), integer]),
+        "bp_charge_brush": (integer, [ptr, integer, tint, tint, ct.c_double, number, number, integer, number, number,
                                      ct.c_double, ct.c_double, integer, ct.POINTER(ct.c_double)]),
         "bp_begin_store_origin": (integer, [ptr, integer, integer, integer]),
         "bp_begin_origin": (integer, [ptr, integer, integer, integer, integer, integer]),
         "bp_canvas_donor": (ct.c_double, [ptr]),
-        "bp_wipe": (None, [ptr, integer, number]),
         "bp_wipe_range": (None, [ptr, integer, number, number, number, number]),
         "bp_add_wet_tool": (integer, [ptr, integer, ct.c_double, ct.c_double, ct.c_double, integer, ct.c_double, u32, integer]),
-        "bp_load_wet_tool": (None, [ptr, integer, u32, ct.c_double, number, integer]),
+        "bp_charge_tool": (None, [ptr, integer, tint, ct.c_double, number, integer]),
         "bp_wipe_wet_tool": (None, [ptr, integer, ct.c_double]),
         "bp_wet_tool_stroke": (None, [ptr, integer, ct.POINTER(Pose), integer, Observer, ct.c_double]),
         "bp_wet_tool_stats": (None, [ptr, integer, ct.POINTER(ct.c_double)]),
@@ -279,8 +280,8 @@ def binding():
     if hasattr(lib, "bp_add_brayer"):
         lib.bp_add_brayer.restype = integer
         lib.bp_add_brayer.argtypes = [ptr, integer, integer, ct.c_double, ct.c_double, ct.c_double]
-        lib.bp_load_brayer.restype = None
-        lib.bp_load_brayer.argtypes = [ptr, integer, u32, ct.c_double, number, integer, integer, integer]
+        lib.bp_charge_brayer.restype = None
+        lib.bp_charge_brayer.argtypes = [ptr, integer, tint, ct.c_double, number, integer, integer, integer]
         lib.bp_brayer_phase.restype = ct.c_double
         lib.bp_brayer_phase.argtypes = [ptr, integer]
     _BINDING = lib, binary_id
@@ -480,7 +481,7 @@ def light_config(light, canvas):
 
 
 def config_of(document):
-    fields(document, ("format", "canvas", "seed", "open_seconds", "brushes", "brush_profiles", "brush_heads", "brush_blend", "brush_tint", "tools", "actions", "leveling", "footprint",
+    fields(document, ("format", "canvas", "palette", "seed", "open_seconds", "brushes", "brush_profiles", "brush_heads", "brush_blend", "brush_tint", "tools", "actions", "leveling", "footprint",
                       "charge_calibration", "wet_exchange", "brush_feed", "wet_rework", "tip_recession_um", "retained_bend_mm", "optical_depth_scale", "coat_extinction", "oil_film_response", "pose_sampling", "wet_tip_shape", "bundle_contact"), "study")
     if document.get("format") not in (FORMAT, LEGACY_FORMAT):
         raise ValueError(f"expected format {FORMAT}")
@@ -628,6 +629,13 @@ def config_of(document):
         if "ground_map" not in surface and "charge_calibration" not in document:
             raise ValueError("oil_film_response requires paint_unit_um from canvas.ground_map or charge_calibration")
         config["oil_film_response"] = document["oil_film_response"]
+    if "palette" in document:
+        if document["palette"] != WINTON or document["format"] != FORMAT:
+            raise ValueError(f"palette requires {WINTON} and {FORMAT}")
+        if "charge_calibration" in document:
+            raise ValueError("palette uses tube densities and cannot use a two-density charge_calibration")
+        calibration()
+        config["palette"] = WINTON
     if "coat_extinction" in document:
         if document["coat_extinction"] != "uniform-rgb-v1" or document["format"] != FORMAT:
             raise ValueError("coat_extinction requires uniform-rgb-v1 and bristle-paint/2")
@@ -804,6 +812,11 @@ class Engine:
                                          self.pixels_per_unit)
         if not self.handle:
             raise MemoryError("could not allocate the canvas")
+        if "palette" in c:
+            rows = optical_rows()
+            if not self.lib.bp_oil_spectrum(self.handle, (ct.c_double * len(rows))(*rows), len(rows)):
+                self.close()
+                raise ValueError("could not initialize oil palette")
         if "oil_film_response" in c:
             units = c["canvas"].get("ground_map") or c["charge_calibration"]
             if not self.lib.bp_local_film_response(self.handle, units["paint_unit_um"]):
@@ -995,6 +1008,17 @@ class Engine:
     def __exit__(self, *_):
         self.close()
 
+    def load_color(self, value, field="color"):
+        """Validate the panel's color format before a load can empty the brush."""
+        if "palette" in self.config:
+            try:
+                parts = volumes(value)
+            except ValueError as exc:
+                raise ValueError(f"{field} needs a {WINTON} recipe. {exc}") from exc
+            return (ct.c_float * 4)(*parts)
+        rgb = color(value)
+        return (ct.c_float * 4)(*((rgb >> shift & 255) / 255 for shift in (16, 8, 0)))
+
     def apply(self, action, observer=None, interval_ms=40, transfer_sink=None, transfer_crop=None):
         if not isinstance(action, dict):
             raise ValueError("action must be an object")
@@ -1036,8 +1060,8 @@ class Engine:
         if op == "load":
             fields(action, ("op", "brush", "color", "donor_color", "amount", "mass_mg", "volume_mm3", "range", "mode", "feather", "tracer",
                             "tip_fraction", "coat_fraction"), "load")
-            tint = color(action["color"])
-            donor_tint = color(action["donor_color"]) if "donor_color" in action else tint
+            tint = self.load_color(action["color"])
+            donor_tint = self.load_color(action["donor_color"], "donor_color") if "donor_color" in action else tint
             if "donor_color" in action and "tracer" not in action:
                 raise ValueError("a two-color load needs tracer, the donor volume fraction")
             lo, hi, feather = ferrule_range(action)
@@ -1068,7 +1092,7 @@ class Engine:
             else:
                 dose = number(action.get("amount", 1), "amount", 0, 1)
             available = ct.c_double()
-            if not self.lib.bp_load_mixture(self.handle,tool,tint,donor_tint,dose,lo,hi,mode=="replace",feather,tracer,
+            if not self.lib.bp_charge_brush(self.handle,tool,tint,donor_tint,dose,lo,hi,mode=="replace",feather,tracer,
                                            tip_fraction,coat_fraction,absolute,ct.byref(available)):
                 raise ValueError(f"cannot add {quantity:g} {unit} within the available capacity and dosing precision "
                                  f"({available.value*per_native:.9g} {unit} available)")
@@ -1178,7 +1202,7 @@ class Engine:
                 raise ValueError("load mode must be replace or topup")
             tracer = number(action.get("tracer", 0), "tracer", 0, 1)
             amount = number(action.get("amount", 1), "amount", 0, 1)
-            args = (self.handle, index, color(action["color"]), amount, tracer, mode == "replace")
+            args = (self.handle, index, self.load_color(action["color"]), amount, tracer, mode == "replace")
             if brayer:
                 count = spec["rolling"]["sectors"]
                 span = action.get("sectors", [0, count])
@@ -1186,9 +1210,9 @@ class Engine:
                     raise ValueError("sectors must be [first, end]")
                 first = number(span[0], "first sector", 0, count-1, True)
                 end = number(span[1], "sector end", first+1, count, True)
-                self.lib.bp_load_brayer(*args, first, end)
+                self.lib.bp_charge_brayer(*args, first, end)
             else:
-                self.lib.bp_load_wet_tool(*args)
+                self.lib.bp_charge_tool(*args)
             self.tracer_in_use = self.tracer_in_use or tracer > 0
         elif op == "wipe":
             fields(action, ("op", "tool", "fraction"), "tool cleaning")

@@ -28,7 +28,9 @@ def mirrored_heightmap(ground, width, height, *, origin=(0, 0)):
 
 def apply_setup(document, setup):
     """Customize a fresh studio document, keeping the physical spacing of its cotton scan."""
-    fields(setup, ("canvas", "brushes", "brush_profiles", "brush_heads", "brush_blend", "brush_tint", "tools", "oil_film_response", "coat_extinction", "optical_depth_scale", "wet_rework"), "studio setup")
+    settings = ("palette", "brushes", "brush_profiles", "brush_heads", "brush_blend", "brush_tint", "tools",
+                "oil_film_response", "coat_extinction", "optical_depth_scale")
+    fields(setup, ("canvas", "wet_rework", *settings), "studio setup")
     panel = setup.get("canvas", {})
     fields(panel, ("width", "height", "paper", "origin", "preserve_physical_size", "smooth_ground", "resolution_scale"), "studio canvas")
     canvas = document["canvas"]
@@ -63,7 +65,7 @@ def apply_setup(document, setup):
             ground["mm_per_unit"] = ground["mm_per_unit"] / res_scale
     if "paper" in panel:
         canvas["paper"] = panel["paper"]
-    for key in ("brushes", "brush_profiles", "brush_heads", "brush_blend", "brush_tint", "tools", "oil_film_response", "coat_extinction", "optical_depth_scale"):
+    for key in settings:
         if key in setup:
             document[key] = setup[key]
     if "wet_rework" in setup:

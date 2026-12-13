@@ -265,8 +265,9 @@ PRE_TOOL_PROFILE_ENGINE = "f97fa41deef850459615d1ddc81b4a05c9edde37d1d62b2243bc9
 OIL_HEAD_ENGINE = "eccea26129979e3cc881d3b767b6670d299483ad65d2a3c6a31b836782f2a32b"
 COAT_EXTINCTION_ENGINE = "28e24c0514c7b84721c2e193e9bc240f9c57836ce03640a61ee80c90f40d5062"
 
-_EARLY, _COAT, _BRAYER, _HEADS, _TINT, _FILM, _SHADOW, _FINISH, _ROUND, _MOP = range(10)
+_EARLY, _COAT, _BRAYER, _HEADS, _TINT, _FILM, _SHADOW, _FINISH, _ROUND, _MOP, _PALETTE = range(11)
 _SAVED_SETUP = {
+    "903586f7d85859bf34df931a80928fb5e722d79d25f7711afabb4621569c7ff3": _PALETTE,
     "f2799ea38b36929fba61d4823d1a342efb07a7b30393d38bf09dba5d1e59e320": _MOP,  # subpixel sponge contact
     "75275516f22d4c6afe914c98f4a271a2227b70fc8a14a546b51114bdeae74eae": _MOP,  # curing plane
     PRE_CURING_PLANE_ENGINE: _MOP,
@@ -366,6 +367,7 @@ def validate_saved_setup(config: dict, saved_engine: str) -> None:
     canvas = config["canvas"]
     light = canvas.get("light", {})
     tools = config.get("tools", {}).values()
+    require(_PALETTE, "palette", "palette" in config)
     require(_MOP, "mop-v1", "mop-v1" in heads)
     require(_ROUND, "round-v2", "round-v2" in heads)
     require(_FINISH, "unmapped lighting", "light" in canvas and "ground_map" not in canvas)
@@ -431,9 +433,10 @@ def example_brush_path(canvas):
                                        pressure=[[0, 0], [.18, .6], [.7, .48], [1, 0]]))
 
 
-def brayer_example(operation, name, spec, canvas):
+def brayer_example(operation, name, config):
+    spec, canvas = config["tools"][name], config["canvas"]
     if operation == "load":
-        return dict(example=dict(op="load", color="#ad6343", amount=.8, tool=name, id="brayer-load-1",
+        return dict(example=dict(op="load", color=charge_discovery.example_color(config), amount=.8, tool=name, id="brayer-load-1",
                                  sectors=[0, spec["rolling"]["sectors"]]),
                     controls="A sector span includes the first index and excludes the end. Omit sectors for the "
                              "whole cylinder. Amount is a fraction of each selected bin's capacity. Replace clears "
@@ -460,7 +463,7 @@ def proposed_stroke(config, selector):
         name = selector["tool"]
         spec = config["tools"][name]
         if spec["kind"] == "brayer":
-            stroke = brayer_example("stroke", name, spec, config["canvas"])["example"]
+            stroke = brayer_example("stroke", name, config)["example"]
             del stroke["id"]
             return stroke
     return dict(example_stroke(config["canvas"]), **selector)
@@ -473,8 +476,9 @@ def painting_request(operation, config):
         return dict(example=dict(op="context"),
                     returns="Canvas, brush sizes and recent edits. Set action_revision for one exact action.")
     if operation == "load":
-        card = dict(example=dict(op="load", color="#ad6343", amount=.8, id="load-1"),
-                    controls="Use a #rrggbb color and an amount from 0 to 1. The default replaces paint in the "
+        tone = "parts by weight" if "palette" in config else "a #rrggbb color"
+        card = dict(example=dict(op="load", color=charge_discovery.example_color(config), amount=.8, id="load-1"),
+                    controls=f"Use {tone} and an amount from 0 to 1. The default replaces paint in the "
                              "selected ferrule range (0 to 1). Use mode topup to add to the retained color, "
                              "or stroke again with the same brush to carry its remaining paint.",
                     optional_brush_fields=dict(range=[.7, 1], feather=.1, tip_fraction=1, coat_fraction=.2))
@@ -532,7 +536,7 @@ def operation_detail(operation, config, selector):
         if operation in ("load", "stroke", "wipe", "inventory"):
             if family == "brayer":
                 name = selector["tool"]
-                card.update(brayer_example(operation, name, config["tools"][name], config["canvas"]))
+                card.update(brayer_example(operation, name, config))
             card["example"].update(selector)
             if "path_example" in card:
                 card["path_example"].update(selector)
@@ -543,7 +547,7 @@ def operation_detail(operation, config, selector):
                     card["lean_range"] = [0, 0]
                     card["path_controls"] = "Use a path that expands to valid axle poses. " + card["controls"]
             if "tool" in selector and operation == "load" and family != "brayer":
-                card["controls"] = "Choose a #rrggbb color, a fractional amount, optional tracer and replace or topup mode."
+                card["controls"] = "Choose a color, a fractional amount, optional tracer and replace or topup mode."
             if "tool" in selector:
                 for key in ("optional_brush_fields", "volume_dose", "calibrated_dose"):
                     card.pop(key, None)
@@ -552,7 +556,7 @@ def operation_detail(operation, config, selector):
     elif operation in ("load", "stroke", "wipe", "inventory"):
         for name, spec in config.get("tools", {}).items():
             if spec["kind"] == "brayer":
-                card.setdefault("brayers", {})[name] = brayer_example(operation, name, spec, config["canvas"])
+                card.setdefault("brayers", {})[name] = brayer_example(operation, name, config)
     if operation == "stroke":
         card.update(gesture_discovery.stroke_detail(config, selector))
         if "tool" not in selector:
@@ -646,10 +650,9 @@ def capabilities(config=None, history_engine=None, *, operation=None, brush=None
             tools=config.get("tools", {}),
             calibrated_charge="charge_calibration" in config,
         )
-        if "oil_film_response" in config:
-            saved["oil_film_response"] = config["oil_film_response"]
-        if "coat_extinction" in config:
-            saved["coat_extinction"] = config["coat_extinction"]
+        for key in ("palette", "oil_film_response", "coat_extinction"):
+            if key in config:
+                saved[key] = config[key]
         if "ground_map" in canvas:
             saved.update(physical_panel(canvas))
     return dict(

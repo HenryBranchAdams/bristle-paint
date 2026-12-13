@@ -39,12 +39,30 @@ Try `color=("#ffb83d", "#ae2036")` for a sunlit edge and a shadow in one pull.
 On a flat moving right, the gold runs along the top. The two colors meet
 in the middle. The journal saves a wipe, two loads and one stroke together.
 
-For a green mixed from equal weights of blue and yellow, use
-`from bristle_paint import mix` and set `color=mix(blue=1, yellow=1)`.
-Try adding `white=1`. The palette uses [five measured Winton oils](https://www.aic-publishing.org/ojs/index.php/JAIC/article/view/277)
-called `umber`, `red`, `yellow`, `blue` and `white`. It estimates an opaque
-color in daylight. The journal stores that color. Paint on the canvas
-continues to blend as before.
+## Mix wet paint
+
+Watch a blue brush pick up yellow and carry green across a gap.
+
+```python
+from bristle_paint import create
+
+kit = {"flat": (30, "filbert-v1"), "tip": (18, "round-v2")}
+with create("work/wet.sqlite", 180, 44, palette="winton-v1", brushes=kit) as p:
+    p.stroke((8, 20), (86, 20), color={"yellow": 1}, pressure=.84)
+    p.stroke((89, 20), (8, 20), color={"yellow": 1}, pressure=.84)
+    p.stroke((36, 20), (101, 20), brush="tip", color={"blue": 1}, amount=.2, pressure=.78)
+    p.stroke((119, 20), (167, 20), brush="tip", pressure=.75)
+    p.render("work/wet.png")
+```
+
+Use parts by weight of [five measured oils](https://www.aic-publishing.org/ojs/index.php/JAIC/article/view/277)
+for every load on this panel. Try `color={"yellow": 3, "blue": 1}`,
+then add `white`, `red` or `umber`. The measurements estimate the color
+of an opaque mixture in daylight. Bristle approximates thinner layers.
+Paper and glazes still use hex colors.
+
+For an ordinary panel, `from bristle_paint import mix` gives you
+`color=mix(blue=1, yellow=1)` as a single hex color.
 
 To soften the edge where two wet colors meet, put `"soft": (24, "mop-v1")`
 in your kit. Draw along the join with `brush="soft"` and no color. Pressure

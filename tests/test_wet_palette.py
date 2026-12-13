@@ -1,0 +1,87 @@
+"""Pigment proportions survive loading, lifting, a pause and the next stroke."""
+from io import BytesIO
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+
+from bristle_paint import create, mix, resume
+from bristle_paint.engine import Engine, FORMAT, png
+from bristle_paint.oil_mixture import calibration
+from bristle_paint.painting import open_painting, operation_detail, validate_saved_setup
+from bristle_paint.restart import capture_paint_state, restore_paint_state
+
+
+class WetPalette(unittest.TestCase):
+    panel = dict(format=FORMAT, canvas=dict(width=32, height=20), brushes={"flat": 12})
+
+    def test_volume_in_the_brush_and_weight_on_the_palette_agree(self):
+        tubes = calibration()[0]["paints"]
+        with Engine(dict(self.panel, palette="winton-v1")) as brush, Engine(self.panel) as rgb:
+            for first, second in (("yellow", "blue"), ("umber", "white"), ("red", "blue")):
+                codes = {"yellow": "CY", "blue": "CB", "umber": "BU", "white": "TW", "red": "CR"}
+                expected = mix(**{key: tubes[codes[key]]["density_g_per_ml"] for key in (first, second)})
+                for a, b in ((first, second), (second, first)):
+                    brush.apply(dict(op="load", color={a: 1}, amount=.35))
+                    brush.apply(dict(op="load", color={b: 1}, amount=.35, mode="topup", tracer=1))
+                    self.assertEqual(brush.stats()["brushes"]["flat"]["tip_color"], expected)
+                    brush.apply(dict(op="load", color={a: 1}, donor_color={b: 1}, tracer=.5))
+                    self.assertEqual(brush.stats()["brushes"]["flat"]["tip_color"], expected)
+            saved = BytesIO()
+            tagged = capture_paint_state(brush, saved)
+            with self.assertRaisesRegex(ValueError, "checkpoint"):
+                restore_paint_state(rgb, BytesIO(saved.getvalue()), tagged)
+            with self.assertRaises(ValueError):
+                rgb.apply(dict(op="load", color={"red": 1}))
+
+    def test_a_blue_brush_picks_up_yellow_and_leaves_green_across_a_gap(self):
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            source = root / "wash.sqlite"
+            kit = {"flat": (30, "filbert-v1"), "carry": (18, "round-v2"), "dab": (12, "sponge")}
+            with create(source, 180, 44, palette="winton-v1", brushes=kit) as p:
+                for a, b in ((8, 86), (89, 8)):
+                    p.stroke((a, 20), (b, 20), color={"yellow": 1}, pressure=.84)
+                p.stroke((36, 20), (101, 20), brush="carry", color={"blue": 1}, amount=.2, pressure=.78)
+                with p.fork(root / "copy.sqlite") as copy:
+                    copy.stroke((119, 20), (167, 20), brush="carry", pressure=.75)
+                    copy.render(root / "live.png")
+            with resume(source) as p:
+                p.stroke((119, 20), (167, 20), brush="carry", pressure=.75)
+                p.render(root / "resumed.png")
+                self.assertEqual((root / "live.png").read_bytes(), (root / "resumed.png").read_bytes())
+                p.wait(1200)
+                pixels = p._session.engine.pixels((119, 10, 48, 20), albedo=True)[2]
+                green = sum(g > max(r, b) + 18 for r, g, b in zip(pixels[::3], pixels[1::3], pixels[2::3]))
+                self.assertGreater(green, 100)
+                p.stroke((9, 6), (58, 6), color=({"white": 2, "red": 1}, {"umber": 1}))
+                p.stroke((80, 34), (111, 33), brush="dab", color={"red": 1})
+                p.glaze((8, 5), (77, 5), width=3, color="#ead9a7")
+                p.render(root / "dry.png")
+            doc = open_painting(source).document
+            self.assertEqual(doc["palette"], "winton-v1")
+            self.assertEqual(doc["actions"][0]["color"], {"yellow": 1})
+            with Engine(doc) as check:
+                for action in doc["actions"]:
+                    check.apply(action)
+                self.assertEqual(png(check.pixels()), (root / "dry.png").read_bytes())
+                for which in ({"brush": "flat"}, {"tool": "dab"}):
+                    load = operation_detail("load", check.config, which)
+                    self.assertEqual(load["input_schema"]["properties"]["color"]["type"], "object")
+                    example = dict(load["example"])
+                    del example["id"]
+                    check.apply(example)
+
+    def test_wrong_palette_and_invalid_weights_cannot_change_a_load(self):
+        config = dict(self.panel, palette="winton-v1")
+        with self.assertRaisesRegex(ValueError, "palette"):
+            validate_saved_setup(config, "f2799ea38b36929fba61d4823d1a342efb07a7b30393d38bf09dba5d1e59e320")
+        with self.assertRaisesRegex(ValueError, "palette"):
+            Engine(dict(config, palette="winton-v2"))
+        with Engine(config) as e:
+            e.apply(dict(op="load", color={"red": 1}))
+            before = e.stats()
+            for bad in ("#fea203", {}, {"black": 1}, {"red": 0}, {"red": True}, {"blue": -1},
+                        {"red": 10 ** 500}, {"red": "1"}, {"red": float("nan")}, {"red": float("inf")}):
+                with self.subTest(recipe=bad), self.assertRaises(ValueError):
+                    e.apply(dict(op="load", color={"red": 1}, donor_color=bad, tracer=.5))
+                self.assertEqual(e.stats(), before)

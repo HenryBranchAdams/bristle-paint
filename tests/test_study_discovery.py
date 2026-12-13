@@ -211,7 +211,7 @@ class StudyDiscovery(unittest.TestCase):
         inventory = {
             "": "format canvas seed open_seconds brushes brush_profiles brush_heads brush_blend brush_tint tools actions leveling footprint "
                 "charge_calibration wet_exchange brush_feed wet_rework tip_recession_um retained_bend_mm "
-                "optical_depth_scale coat_extinction oil_film_response pose_sampling wet_tip_shape bundle_contact",
+                "optical_depth_scale coat_extinction oil_film_response pose_sampling wet_tip_shape bundle_contact palette",
             "canvas": "width height paper support pixels_per_unit ground_map light",
             "canvas.ground_map": "sample_id width height pitch_mm mm_per_unit datum_um full_indent_um paint_unit_um "
                                  "height_um_f32le contact_sampling tuft_surface tip_transfer surface_response",

@@ -23,6 +23,8 @@ def turned_light(lamp, degrees: float):
 
 class FilmView:
     def __init__(self, engine, palette_path, actions, *, diffuse_crop=None):
+        if "palette" in engine.config:
+            raise ValueError("the two-color film view requires RGB loads. Omit film_palette for a tube palette.")
         raw = palette_path if isinstance(palette_path, bytes) else Path(palette_path).read_bytes()
         self.palette_sha256 = hashlib.sha256(raw).hexdigest()
         palette = json.loads(raw)

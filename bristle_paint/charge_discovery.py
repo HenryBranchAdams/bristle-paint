@@ -8,6 +8,7 @@ from typing import Any
 from .configuration_help import quantity
 from .journal_discovery import (BRUSH_MARKS, HEAD_FIELDS, MARKS, brush_family, default_brush, edit_fields, implement_operations,
                                lookup, name_field, request_schema, required_selector, unknown_field)
+from .oil_mixture import TUBES
 
 
 PROFILE_MARKS = {
@@ -119,6 +120,23 @@ def ferrule_range():
                              quantity("End across the ferrule.", unit, 0, 1, exclusiveMinimum=0)])
 
 
+def example_color(config: dict):
+    return {"yellow": 3, "blue": 1} if "palette" in config else "#ad6343"
+
+
+def paint_schema(tubes: bool, description: str = "Fresh paint.") -> dict:
+    if not tubes:
+        return dict(type="string", minLength=7, maxLength=7, pattern="^#[a-fA-F0-9]{6}$",
+                    description=description + " Use #rrggbb.")
+    return {
+        "type": "object",
+        "properties": {key: dict(type="number", minimum=0, description=f"Parts of {key} by weight.") for key in TUBES},
+        "additionalProperties": False,
+        "not": {"additionalProperties": {"const": 0}},
+        "description": description + " Use parts by weight. At least one weight must be positive.",
+    }
+
+
 def brush_fields(operation: str, config: dict) -> dict:
     props = dict(
         range=ferrule_range(),
@@ -127,9 +145,8 @@ def brush_fields(operation: str, config: dict) -> dict:
     if operation == "wipe":
         return props
     props.update(
-        donor_color=dict(type="string", minLength=7, maxLength=7, pattern="^#[a-fA-F0-9]{6}$",
-                         description="Color of the volume tagged by tracer. Omit to use color for both components. "
-                                     "An explicit donor color needs an explicit tracer fraction."),
+        donor_color=paint_schema("palette" in config, "Paint tagged by tracer. Omit to use color for both components. "
+                                                     "An explicit donor color needs an explicit tracer fraction."),
         tip_fraction=quantity("Requested share of fresh internal paint to place in the tips. The belly takes the rest, "
                               "subject to each store's remaining room. Omit for the native model's per-hair allocation.",
                               "fraction of fresh internal volume", 0, 1),
@@ -185,7 +202,7 @@ def charge_schema(operation: str, config: dict, selector: dict | None = None, *,
     if operation == "load":
         required.append("color")
         props.update(
-            color=dict(type="string", minLength=7, maxLength=7, pattern="^#[a-fA-F0-9]{6}$", description="Fresh paint color in #rrggbb."),
+            color=paint_schema("palette" in config),
             amount=quantity("Fresh paint as a fraction of capacity, per selected bin on a roller. "
                             "A topup stops at the remaining room.", "fraction of capacity", 0, 1, default=1),
             tracer=quantity("Donor proportion by volume in the new paint. Inventory reports the retained tagged paint.",
@@ -254,7 +271,7 @@ def charge_detail(operation: str, config: dict, selector: dict) -> dict:
             detail["controls"] = CHARGE[spec["kind"]]
         elif spec["kind"] == "brayer":
             count = spec["rolling"]["sectors"]
-            detail["sector_example"] = dict(op="load", tool=name, id=f"{name}-sector-load-1", color="#ad6343",
+            detail["sector_example"] = dict(op="load", tool=name, id=f"{name}-sector-load-1", color=example_color(config),
                                             amount=.75, tracer=.25, sectors=[count - 1, count])
     elif operation == "load":
         dose_forms: dict[str, object] = dict(available=brush_doses(config),
@@ -267,7 +284,7 @@ def charge_detail(operation: str, config: dict, selector: dict) -> dict:
             dose_forms["capacity_reading"] = "brushes.<name>.internal_capacity_mm3 is the full internal capacity."
         detail["dose_forms"] = dose_forms
         name = selector.get("brush", default_brush(config))
-        detail["edge_example"] = dict(op="load", **selector, id=f"{name}-edge-load-1", color="#ad6343",
+        detail["edge_example"] = dict(op="load", **selector, id=f"{name}-edge-load-1", color=example_color(config),
                                       amount=.65, range=[.6, 1], feather=.03)
     return detail
 
@@ -296,7 +313,8 @@ def charge_failure(request: dict, exc: Exception) -> tuple[str, str] | None:
         base_color = request.get("color")
         return "invalid_value", ("donor_color" if isinstance(base_color, str) and
                                  re.fullmatch("#[0-9a-fA-F]{6}", base_color) else "color")
-    labels = {"load mode ": "mode", "range ": "range", "provide an increasing range": "range",
+    labels = {"color needs ": "color", "donor_color needs ": "donor_color",
+              "load mode ": "mode", "range ": "range", "provide an increasing range": "range",
               "sectors ": "sectors", "first sector ": "sectors[0]", "sector end ": "sectors[1]",
               "fresh paint mass ": "mass_mg", "fresh paint volume ": "volume_mm3"}
     for prefix, field in labels.items():

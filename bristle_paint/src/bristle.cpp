@@ -43,10 +43,25 @@ float blend(float a, float b, float t) {
     return a + (b - a) * t;
 }
 struct Color {
-    float r = 0, g = 0, b = 0, tracer = 0;
+    float r = 0, g = 0, b = 0;
 };
 Color mix(Color a, Color b, float f) {
-    return {blend(a.r, b.r, f), blend(a.g, b.g, f), blend(a.b, b.b, f), blend(a.tracer, b.tracer, f)};
+    return {blend(a.r, b.r, f), blend(a.g, b.g, f), blend(a.b, b.b, f)};
+}
+
+// A panel mixes either three optical densities or four volume fractions.
+// The tracer labels paint for observations and never changes its appearance.
+using Recipe = std::array<float, 4>;
+struct Tint {
+    Recipe parts;
+    float tracer;
+    Tint(Recipe parts = {}, float tracer = 0) : parts(parts), tracer(tracer) {}
+};
+Tint mix(Tint a, Tint b, float f) {
+    for (size_t i = 0; i < a.parts.size(); ++i)
+        a.parts[i] = blend(a.parts[i], b.parts[i], f);
+    a.tracer = blend(a.tracer, b.tracer, f);
+    return a;
 }
 uint32_t hash32(uint32_t n) {
     n ^= n >> 16;
@@ -74,14 +89,42 @@ Color rgb(uint32_t c) {
 float density(float x) {
     return -std::log((x + .02f) / 1.02f);
 }
-Color pigment(Color c) {
-    return {density(c.r), density(c.g), density(c.b)};
+Tint pigment(Color c) {
+    return {{density(c.r), density(c.g), density(c.b)}};
 }
+// Red, yellow, blue and umber travel as volume fractions. White is the
+// balance. Convert to an opaque daylight color at the optical boundary.
+struct OilSpectrum {
+    static constexpr int bands = 31;
+    using Curve = std::array<double, bands>;
+    Curve absorption[5], scattering[5], red, green, blue;
+
+    Color reflectance(const Recipe &p) const {
+        const double white = std::max(0., 1. - p[0] - p[1] - p[2] - p[3]);
+        Curve reflected;
+        for (int i = 0; i < bands; ++i) {
+            auto sum = [&](const Curve *curve) {
+                return curve[0][i]*p[0] + curve[1][i]*p[1] + curve[2][i]*p[2] +
+                       curve[3][i]*p[3] + curve[4][i]*white;
+            };
+            const double ratio = sum(absorption) / sum(scattering);
+            reflected[i] = 1. / (1. + ratio + std::sqrt(ratio * (ratio + 2.)));
+        }
+        double r = 0, g = 0, b = 0;
+        for (int i = 0; i < bands; ++i) {
+            r += reflected[i] * red[i];
+            g += reflected[i] * green[i];
+            b += reflected[i] * blue[i];
+        }
+        return {srgb.encode(r) / 255.f, srgb.encode(g) / 255.f, srgb.encode(b) / 255.f};
+    }
+};
 struct CoatingResponse {
     float depth_scale;
     bool uniform_extinction;
-    CoatingResponse(float scale = 1, bool uniform = false)
-        : depth_scale(scale), uniform_extinction(uniform) {}
+    const OilSpectrum *palette;
+    CoatingResponse(float scale = 1, bool uniform = false, const OilSpectrum *oils = nullptr)
+        : depth_scale(scale), uniform_extinction(uniform), palette(oils) {}
 };
 struct Tables {
     float trans[4097];
@@ -96,42 +139,50 @@ struct Tables {
         int i = int(q);
         return blend(trans[i], trans[i + 1], q - i);
     }
-    Color appearance(Color d) const {
-        return {unit(1.02f * exp_minus(d.r) - .02f), unit(1.02f * exp_minus(d.g) - .02f),
-                unit(1.02f * exp_minus(d.b) - .02f)};
+    Color appearance(const Recipe &d, const OilSpectrum *palette) const {
+        if (palette) return palette->reflectance(d);
+        return {unit(1.02f * exp_minus(d[0]) - .02f), unit(1.02f * exp_minus(d[1]) - .02f),
+                unit(1.02f * exp_minus(d[2]) - .02f)};
     }
-    Color coat(Color under, Color paint, float amount, float film = 0, CoatingResponse response = {}) const {
-        if (amount <= 0)
-            return under;
-        if (response.uniform_extinction) {
-            // One backing transmittance for an RGB paint with unknown band coefficients.
-            return mix(appearance(paint), under, exp_minus((response.depth_scale * 3.9f) * amount));
+    struct Layer {
+        Color color, transmission;
+        Color over(Color under) const {
+            return {blend(color.r, under.r, transmission.r), blend(color.g, under.g, transmission.g),
+                    blend(color.b, under.b, transmission.b)};
         }
-        // Effective three-band attenuation. Weakly absorbed wavelengths still
-        // return from the backing through a loaded stroke's thinner ridges.
-        // The opaque limit is the supplied pigment throughout.
+    };
+    Layer layer(Recipe paint, float amount, float film, CoatingResponse response) const {
+        Color color = appearance(paint, response.palette);
+        float depth = response.depth_scale * 3.9f;
+        if (response.uniform_extinction) {
+            float t = exp_minus(depth * amount);
+            return {color, {t, t, t}};
+        }
+        // Three-band approximation for the return through a thin layer.
+        if (response.palette) paint = pigment(color).parts;
         film = std::clamp(film, 0.f, amount);
-        float mean = .02f + (paint.r + paint.g + paint.b) / 3.f;
-        Color color = appearance(paint);
-        auto channel = [&](float ground, float colorant, float absorption) {
+        float mean = .02f + (paint[0] + paint[1] + paint[2]) / 3.f;
+        auto transmit = [&](float absorption) {
             float relative = (.02f + absorption) / mean;
             float selective = relative * relative;
             float body_depth = (amount - film) * (.20f + .80f * selective);
             float film_depth = film * (.22f + .78f * selective);
-            return blend(colorant, ground, exp_minus((response.depth_scale * 3.9f) * (body_depth + film_depth)));
+            return exp_minus(depth * (body_depth + film_depth));
         };
-        return {channel(under.r, color.r, paint.r), channel(under.g, color.g, paint.g),
-                channel(under.b, color.b, paint.b)};
+        return {color, {transmit(paint[0]), transmit(paint[1]), transmit(paint[2])}};
+    }
+    Color coat(Color under, const Recipe &paint, float amount, float film = 0, CoatingResponse response = {}) const {
+        return amount > 0 ? layer(paint, amount, film, response).over(under) : under;
     }
 };
 const Tables optics;
 struct Paint {
     float amount = 0;
-    Color color{};
+    Tint color{};
     // Absolute cutoff of the youngest constituent on the canvas. Zero uses
     // the original effective timestamp rule. Brush stores have no drying law.
     float workable_until = 0;
-    void add(float q, Color c) {
+    void add(float q, Tint c) {
         if (q <= 0)
             return;
         float total = amount + q;
@@ -148,7 +199,7 @@ struct Paint {
 #include "pickup_rate.hpp"
 struct Cell {
     Color base;          // Paper plus pigment already bound to it.
-    Paint exposed, pass; // Earlier mobile coat and paint laid during this contact.
+    Paint exposed, pass, buried; // Earlier coat, active contact and workable underpaint.
     float exposed_at = 0, pass_at = 0, last_touch = 0, tooth = 0, bound = 0, bed = 0;
     float ground_um = 0; // Relative to the coupon's working datum. Stored separately from paint inventory.
     float rubbed = 0; // Part of the surface inventory lying on crowns from light rubbing.
@@ -156,7 +207,6 @@ struct Cell {
     float bound_tracer = 0;
     uint32_t contact = 0;
     double exposed_roundoff = 0, pass_roundoff = 0; // Sub-float material retained between conservative steps.
-    Paint buried;  // Workable underpaint beneath the most recent completed pass.
     float buried_at = 0, buried_film = 0;
     double buried_roundoff = 0;
     float glaze_um = 0; // Translucent glaze/varnish layer thickness above free_surface_um.
@@ -623,7 +673,7 @@ struct Engine {
     std::vector<Cell> canvas;
     CuringPlane curing;
     struct FilmBacking {
-        CoatOptics::RGB paper, alternate;
+        Color paper, alternate;
         double bound_film = 0;
         static Color opposite(Color paper) {
             return {paper.r < .5f ? 1.f : 0.f, paper.g < .5f ? 1.f : 0.f, paper.b < .5f ? 1.f : 0.f};
@@ -801,8 +851,9 @@ struct Engine {
                     double excess = std::min(mob, (h_self - limit_units) * 0.72);
                     if (excess <= 1e-6) continue;
                     // Draw excess from workable mobile coats (pass -> exposed -> buried) conserving pigment & tracer.
-                    auto take_from = [&](Paint &p, double &roundoff, float &film, float &at, double &need,
-                                         double &got, double &r, double &g, double &b_ch, double &tr, double &got_film) {
+                    RidgeFlow::Mixture parcel;
+                    double need = excess, got_film = 0.;
+                    auto take_from = [&](Paint &p, double &roundoff, float &film, float &at) {
                         if (need <= 0.) return;
                         double avail = RidgeFlow::available(p, double(p.amount) + roundoff, at, t, open_seconds);
                         double q = std::min(need, avail);
@@ -812,24 +863,19 @@ struct Engine {
                         double rem = std::max(0., total - q);
                         double f_take = double(film) * frac;
                         film = float(std::max(0., double(film) - f_take));
-                        const Color saved = p.color;
+                        parcel.add_color(p.color, q);
                         p.amount = float(rem);
                         roundoff = rem - double(p.amount);
                         if (p.amount <= 0.f && roundoff <= 0.) { p = {}; roundoff = 0.; film = 0.f; at = 0.f; }
-                        got += q;
                         got_film += f_take;
-                        r += q * saved.r;
-                        g += q * saved.g;
-                        b_ch += q * saved.b;
-                        tr += q * saved.tracer;
                         need -= q;
                     };
-                    double need = excess, got = 0., r = 0., g = 0., b_ch = 0., tr = 0., got_film = 0.;
-                    take_from(c.pass, c.pass_roundoff, c.pass_film, c.pass_at, need, got, r, g, b_ch, tr, got_film);
-                    take_from(c.exposed, c.exposed_roundoff, c.exposed_film, c.exposed_at, need, got, r, g, b_ch, tr, got_film);
-                    take_from(c.buried, c.buried_roundoff, c.buried_film, c.buried_at, need, got, r, g, b_ch, tr, got_film);
+                    take_from(c.pass, c.pass_roundoff, c.pass_film, c.pass_at);
+                    take_from(c.exposed, c.exposed_roundoff, c.exposed_film, c.exposed_at);
+                    take_from(c.buried, c.buried_roundoff, c.buried_film, c.buried_at);
+                    const double got = parcel.amount;
                     if (got <= 1e-8) continue;
-                    Color moved_col{float(r / got), float(g / got), float(b_ch / got), float(std::clamp(tr / got, 0., 1.))};
+                    Tint moved_col = parcel.color();
                     for (int k = 0; k < n_nb; ++k) {
                         double share = nbs[k].weight / w_sum;
                         float dq = float(got * share);
@@ -1152,7 +1198,7 @@ struct Engine {
         }
         return dose;
     }
-    void load(int tool, Color color, float amount, float lo, float hi, bool replace, float feather,
+    void load(int tool, Tint color, float amount, float lo, float hi, bool replace, float feather,
               bool weighed = false, double tip_fraction = -1, double coat_fraction = 0) {
         if (tracking_origin) color.tracer = 0;
         for (Hair &a : brushes[tool].hairs) {
@@ -1179,7 +1225,7 @@ struct Engine {
             supplied_tracer += double(dose.skin) * color.tracer;
         }
     }
-    bool load_volume(int tool, Color color, double target, float lo, float hi, bool replace,
+    bool load_volume(int tool, Tint color, double target, float lo, float hi, bool replace,
                      float feather, double &available, double tip_fraction = -1, double coat_fraction = 0) {
         // Predict the same bounded per-hair additions as load(). Mutate only after the
         // requested dose is attainable, including for partial replacement over wet paint.
@@ -1245,7 +1291,12 @@ struct Engine {
     float optical_depth_scale = 1;
     bool uniform_extinction = false;
     float peak_slump_um = 0.f;
-    CoatingResponse coating() const { return {optical_depth_scale, uniform_extinction}; }
+    std::unique_ptr<OilSpectrum> palette;
+    CoatingResponse coating() const { return {optical_depth_scale, uniform_extinction, palette.get()}; }
+    Tint tint(const float *c) const {
+        if (palette) return {{c[0], c[1], c[2], c[3]}};
+        return pigment({c[0], c[1], c[2]});
+    }
     bool ordered_aging = true;
     bool ordered_buried_optics = false;
     CuringCell &curing_cell(size_t i) {
@@ -1308,7 +1359,7 @@ struct Engine {
         double wet=RidgeFlow::mobile(total,at,t,open_seconds);
         float fixed=float(total-wet);
         float fixed_film=film*float(1.-wet/total);
-        bind_optics(c,[&](Color under) { return optics.coat(under,p.color,fixed,fixed_film,coating()); });
+        bind_optics(c,[&](Color under) { return optics.coat(under,p.color.parts,fixed,fixed_film,coating()); });
         record_bound_film(c,fixed_film);
         c.bound+=fixed;
         c.bound_tracer+=fixed*p.color.tracer;
@@ -1946,7 +1997,7 @@ struct Engine {
                 if (layered) {
                     bury_exposed(c,t);
                 } else {
-                    bind_optics(c,[&](Color under) { return optics.coat(under, c.exposed.color, c.exposed.amount, c.exposed_film,coating()); });
+                    bind_optics(c,[&](Color under) { return optics.coat(under, c.exposed.color.parts, c.exposed.amount, c.exposed_film,coating()); });
                     record_bound_film(c,c.exposed_film);
                     c.bound += c.exposed.amount;
                     c.bound_tracer += c.exposed.amount * c.exposed.color.tracer;
@@ -1969,7 +2020,7 @@ struct Engine {
             float mobile = age >= 12.f ? 0.f : c.exposed.amount * std::exp(-age);
             float bound_fraction = 1.f - mobile / c.exposed.amount;
             float bound_film = c.exposed_film * bound_fraction;
-            bind_optics(c,[&](Color under) { return optics.coat(under, c.exposed.color, c.exposed.amount - mobile, bound_film,coating()); });
+            bind_optics(c,[&](Color under) { return optics.coat(under, c.exposed.color.parts, c.exposed.amount - mobile, bound_film,coating()); });
             c.exposed_film -= bound_film;
             record_bound_film(c,bound_film);
             c.bound += c.exposed.amount - mobile;
@@ -2277,7 +2328,7 @@ struct Engine {
                 }
                 const float take = contact_canvas_tint ? 0.f : std::min({room, available, entrained});
                 if (take > 0) {
-                    Color picked_color=deep>0 ? mix(c.exposed.color,c.buried.color,deep/depth) : c.exposed.color;
+                    Tint picked_color=deep>0 ? mix(c.exposed.color,c.buried.color,deep/depth) : c.exposed.color;
                     if (trace)
                         trace->record(TransferKind::pickup, ix, iy, a.ordinal, a.ordinal, a.contact_kind(),
                                       take, double(take) * picked_color.tracer);
@@ -3199,8 +3250,8 @@ struct Engine {
         struct Site {
             Paint *layer = nullptr;
             double amount = 0, share = 0, received = 0;
-            Color incoming{};
-            void add(double q, Color color) {
+            Tint incoming{};
+            void add(double q, Tint color) {
                 received += q;
                 incoming = mix(incoming, color, float(q / received));
             }
@@ -3234,7 +3285,7 @@ struct Engine {
                     }
                 }
                 if (above.received > 0) {
-                    Color &color = above.layer->color;
+                    Tint &color = above.layer->color;
                     if (trace)
                         trace->record(TransferKind::blend, x, y-1, -1, -1, -1, above.received * cell_area,
                                       above.received * color.tracer * cell_area);
@@ -4078,46 +4129,42 @@ void bp_set_brush_tint(Engine *e, int tool) {
 void bp_set_brush_blend_rate(Engine *e, int tool, float rate) {
     e->brushes[tool].blend.transfer_rate = rate;
 }
-void bp_load(Engine *e, int tool, uint32_t color, float amount, float lo, float hi, int replace,
-             float feather, float tracer) {
-    Color mixture = pigment(rgb(color));
-    mixture.tracer = tracer;
-    e->load(tool, mixture, amount, lo, hi, replace != 0, feather);
+int bp_oil_spectrum(Engine *e, const double *values, int n) {
+    if (!e || !values || n != OilSpectrum::bands * 13 || e->palette || e->stroke_number || e->supplied)
+        return 0;
+    if (!std::all_of(values, values+n, [](double v) { return std::isfinite(v); })) return 0;
+    std::unique_ptr<OilSpectrum> oil(new(std::nothrow) OilSpectrum);
+    if (!oil) return 0;
+    for (int i = 0; i < OilSpectrum::bands; ++i) {
+        for (auto &k : oil->absorption) {
+            k[i] = *values++;
+            if (k[i] < 0) return 0;
+        }
+        for (auto &s : oil->scattering) {
+            s[i] = *values++;
+            if (s[i] <= 0) return 0;
+        }
+        oil->red[i] = *values++;
+        oil->green[i] = *values++;
+        oil->blue[i] = *values++;
+    }
+    e->palette = std::move(oil);
+    return 1;
 }
 int bp_charge_capacity(Engine *e, int tool, double volume) {
     return e->set_charge_capacity(tool, volume);
 }
-int bp_load_mixture(Engine *e, int tool, uint32_t base, uint32_t donor, double dose, float lo, float hi,
+int bp_charge_brush(Engine *e, int tool, const float *base, const float *donor, double dose, float lo, float hi,
                    int replace, float feather, float tracer, double tip_fraction, double coat_fraction,
                    int weighed, double *available) {
-    Color mixture = pigment(rgb(tracer == 1.f ? donor : base));
+    Tint mixture = e->tint(tracer == 1.f ? donor : base);
     if (base != donor && tracer > 0.f && tracer < 1.f)
-        mixture = mix(mixture, pigment(rgb(donor)), tracer);
+        mixture = mix(mixture, e->tint(donor), tracer);
     mixture.tracer = tracer;
     if (weighed)
         return e->load_volume(tool, mixture, dose, lo, hi, replace != 0, feather, *available, tip_fraction, coat_fraction);
     e->load(tool, mixture, float(dose), lo, hi, replace != 0, feather, false, tip_fraction, coat_fraction);
     return 1;
-}
-int bp_load_coated(Engine *e, int tool, uint32_t color, double dose, float lo, float hi,
-                   int replace, float feather, float tracer, double tip_fraction, double coat_fraction,
-                   int weighed, double *available) {
-    return bp_load_mixture(e, tool, color, color, dose, lo, hi, replace, feather, tracer,
-                           tip_fraction, coat_fraction, weighed, available);
-}
-int bp_load_positioned(Engine *e, int tool, uint32_t color, double dose, float lo, float hi,
-                       int replace, float feather, float tracer, double tip_fraction, int weighed,
-                       double *available) {
-    return bp_load_coated(e, tool, color, dose, lo, hi, replace, feather, tracer, tip_fraction, 0, weighed, available);
-}
-int bp_load_volume(Engine *e, int tool, uint32_t color, double target, float lo, float hi,
-                   int replace, float feather, float tracer, double *available) {
-    Color mixture = pigment(rgb(color));
-    mixture.tracer = tracer;
-    return e->load_volume(tool, mixture, target, lo, hi, replace != 0, feather, *available);
-}
-void bp_wipe(Engine *e, int tool, float fraction) {
-    e->wipe(tool, fraction);
 }
 void bp_wipe_range(Engine *e, int tool, float fraction, float lo, float hi, float feather) {
     e->wipe(tool, fraction, lo, hi, feather);
@@ -4164,11 +4211,11 @@ static void charge_tool_paint(Engine &e, RidgeFlow::Mixture &retained, double ca
     e.supplied += charge;
     e.supplied_tracer += charge*tracer;
 }
-void bp_load_wet_tool(Engine *e, int index, uint32_t tint, double amount, float tracer, int replace) {
+void bp_charge_tool(Engine *e, int index, const float *tint, double amount, float tracer, int replace) {
     auto &tool = e->wet_tools[index];
     if (tool.kind == brayer_kind) return;
     if (replace) bp_wipe_wet_tool(e,index,1.);
-    Color color = pigment(rgb(tint));
+    Tint color = e->tint(tint);
     color.tracer = tracer;
     Paint sample;
     sample.add(1.,color);
@@ -4196,12 +4243,12 @@ int bp_add_brayer(Engine *e, int width, int sectors, double radius, double compl
     return -1;
 #endif
 }
-void bp_load_brayer(Engine *e, int index, uint32_t tint, double amount, float tracer,
+void bp_charge_brayer(Engine *e, int index, const float *tint, double amount, float tracer,
                     int replace, int first, int end) {
     auto &tool = e->wet_tools[index];
     auto &brayer = tool.brayer;
     if (tool.kind != brayer_kind || first < 0 || end <= first || end > brayer.sectors) return;
-    Color color = pigment(rgb(tint));
+    Tint color = e->tint(tint);
     color.tracer = tracer;
     Paint sample;
     sample.add(1.,color);
@@ -4490,7 +4537,7 @@ void bp_stats(const Engine *e, int tool, double *v) {
         skin.add(a.skin.amount, a.skin.color);
         skin.add(a.pocket.amount, a.pocket.color);
     }
-    Color color = optics.appearance(tip.color);
+    Color color = optics.appearance(tip.color.parts, e->palette.get());
     v[0] = held;
     v[1] = capacity;
     v[2] = tip.amount;
@@ -4504,7 +4551,7 @@ void bp_stats(const Engine *e, int tool, double *v) {
     v[10] = e->paper_paint;
     v[11] = e->transferred_out;
     v[12] = e->transferred_in;
-    Color surface = optics.appearance(skin.color);
+    Color surface = optics.appearance(skin.color.parts, e->palette.get());
     v[13] = skin.amount;
     v[14] = std::lround(255 * surface.r);
     v[15] = std::lround(255 * surface.g);
