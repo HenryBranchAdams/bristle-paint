@@ -35,6 +35,13 @@ so a kit might be `{"flat": 48, "tip": (8, "round-v2")}`. Select with `brush="ti
 For head names and brush controls, run `from bristle_paint import BRUSH_HEADS, Panel`,
 then `print(BRUSH_HEADS)` and `help(Panel.stroke)`.
 
+For a green mixed from equal weights of blue and yellow, use
+`from bristle_paint import mix` and set `color=mix(blue=1, yellow=1)`.
+Try adding `white=1`. The palette uses [five measured Winton oils](https://www.aic-publishing.org/ojs/index.php/JAIC/article/view/277)
+called `umber`, `red`, `yellow`, `blue` and `white`. It estimates an opaque
+color in daylight. The journal stores that color. Paint on the canvas
+continues to blend as before.
+
 To soften the edge where two wet colors meet, put `"soft": (24, "mop-v1")`
 in your kit. Draw along the join with `brush="soft"` and no color. Pressure
 controls the mixing. A loaded mop paints like a round.

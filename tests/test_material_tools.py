@@ -18,8 +18,9 @@ from bristle_paint.diagnostics import (
     check_sketch_legibility,
     paint_depth_um,
 )
+from bristle_paint import mix
 from bristle_paint.engine import Engine
-from bristle_paint.oil_mixture import ks_to_rgb, mix_hex_subtractive, mix_oil_subtractive, rgb_to_ks
+from bristle_paint.oil_mixture import STEPS, calibration, color_table
 from bristle_paint.oil_optics import GGXPanelRelighter, shade_oil_ggx, studio_lens_frame
 
 
@@ -153,17 +154,28 @@ class MaterialToolsTest(unittest.TestCase):
 
         self.assertLess(comb_chatter_pct, 5.0)
 
-    def test_kubelka_munk_subtractive_mixing(self):
-        # Round-trip sanity
-        ks = rgb_to_ks((120, 80, 160))
-        back = ks_to_rgb(ks)
-        for a, b in zip((120, 80, 160), back):
-            self.assertLessEqual(abs(a - b), 1)
-        # Ultramarine blue + cadmium yellow must mix subtractively to green (G > R, G > B)
-        green = mix_oil_subtractive((25, 60, 195), (240, 200, 35), 0.5)
-        self.assertGreater(green[1], green[0])
-        self.assertGreater(green[1], green[2])
-        self.assertTrue(mix_hex_subtractive("#193cc3", "#f0c823", 0.5).startswith("#"))
+    def test_palette_by_weight_matches_the_volume_proof(self):
+        self.assertEqual(mix(umber=1), "#463c38")
+        self.assertEqual(mix(blue=1, yellow=1), "#367242")
+        self.assertEqual(mix(blue=1, yellow=1, white=1), "#5c9160")
+        for weight in (1e-310, 1, 1e308):
+            self.assertEqual(mix(blue=weight, red=weight, yellow=weight, umber=weight, white=weight),
+                             "#695b51")
+
+        # Equal volumes come from different weights. A tracer records volume.
+        tubes = calibration()[0]["paints"]
+        blue = tubes["CB"]["density_g_per_ml"]
+        yellow = tubes["CY"]["density_g_per_ml"]
+        table = color_table("CB", "CY")
+        for i in (0, 1, STEPS // 2, STEPS - 1, STEPS):
+            self.assertEqual(mix(blue=i * blue, yellow=(STEPS - i) * yellow), "#" + table[i].hex())
+
+    def test_palette_requires_some_paint_and_valid_weights(self):
+        with self.assertRaises(ValueError):
+            mix()
+        for bad in (-1., float("inf"), float("nan"), True):
+            with self.subTest(weight=bad), self.assertRaises(ValueError):
+                mix(red=1, white=bad)
 
     def test_native_optics_reject_mismatched_buffers(self):
         depth = np.zeros((8, 8), dtype=np.float32)
