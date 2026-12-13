@@ -23,9 +23,10 @@ with create("work/first.sqlite", 336, 180, brushes={"tip": (24, "round-v2")}) as
     p.render("work/first.png")
 ```
 
-Open `work/first.png`. To inspect a detail, use
-`p.render("work/detail.png", crop=(144, 54, 80, 60))` inside the block.
-The four numbers are left, top, width and height in pixels.
+Open `work/first.png`. Inside the block, try
+`p.render("work/detail.png", crop=(144, 54, 80, 60), light_turn=180)`
+to see the ridges lit from the other side. The crop gives left, top,
+width and height in pixels. The light turns in degrees for that print only.
 
 The second mark uses blue left on the brush. Pass
 `amount=.4` with a color for a partial load. Pressure values follow the curve
