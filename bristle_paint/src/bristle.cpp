@@ -296,10 +296,15 @@ struct Hair {
         }
     }
 };
-enum class BrushHead { flat = 0, round = 1, filbert = 2, rake = 3, fan = 4, liner = 5, oil_flat = 6, oil_flat_turn = 7, settling_flat = 8, metered_round = 9 };
+enum class BrushHead { flat = 0, round = 1, filbert = 2, rake = 3, fan = 4, liner = 5,
+                       oil_flat = 6, oil_flat_turn = 7, settling_flat = 8, metered_round = 9, mop = 10 };
+
+bool metered(BrushHead head) {
+    return head == BrushHead::metered_round || head == BrushHead::mop;
+}
 
 bool is_round(BrushHead head) {
-    return head == BrushHead::round || head == BrushHead::metered_round;
+    return head == BrushHead::round || metered(head);
 }
 
 bool is_turning_flat(BrushHead head) {
@@ -433,6 +438,7 @@ struct Pose {
 // Compression relaxes over time. Bent wet hairs can keep their broad contact
 // direction for part of a moving lift even as the ferrule rolls away.
 struct ContactHistory {
+    bool clean_mop = false;
     double flat_seated = 0, flat_command = -1;
     float tint_peak_pressure = 0.f;
     float compression = 0, axis_x = 0, axis_y = 0;
@@ -2006,7 +2012,7 @@ struct Engine {
             ? round_belly_delivery(a.belly.amount, pressure, distance, travel * contact, width) * (1.f - peel)
             : 0.f;
         // Even a full belly can only wet the strip this hair sweeps in contact.
-        if (contact_head == BrushHead::metered_round)
+        if (metered(contact_head))
             pressed_belly = std::min(pressed_belly, a.radius * contact * travel * (1.f - peel));
         if (contact_head == BrushHead::liner && a.mechanical_contact) {
             // A wetted point draws a film from the long hair's own oil channel.
@@ -2541,7 +2547,7 @@ struct Engine {
         // The round should feel the bed it is painting on. Counting the current
         // deposit here makes each hair exaggerate the previous hair's ridges.
         const auto bed = [&](const Cell &site) {
-            return contact_head == BrushHead::metered_round
+            return metered(contact_head)
                 ? site.ground_um + prior_paint(site) : free_surface_um(site);
         };
         double neighbors = bed(canvas[i - dx]) + bed(canvas[i + dx]) +
@@ -3180,6 +3186,67 @@ struct Engine {
             }
         }
     }
+    // Swap equal volumes across each wet edge. A half-pixel step at full
+    // pressure can give each of four neighbors at most a quarter of a cell.
+    void soften(const Pose &pose, double width, double travel, float t) {
+        if (travel == 0 || pose.pressure <= 0) return;
+        const double radius = width * .5;
+        const double dose = .25 * pose.pressure * std::min(1., travel / (.5 * pitch));
+        const int x0 = std::max(0, int(std::floor((pose.x - radius) / pitch)));
+        const int y0 = std::max(0, int(std::floor((pose.y - radius) / pitch)));
+        const int x1 = std::min(w, int(std::ceil((pose.x + radius) / pitch)));
+        const int y1 = std::min(h, int(std::ceil((pose.y + radius) / pitch)));
+        if (x1 <= x0 || y1 <= y0) return;
+
+        struct Site {
+            Paint *layer = nullptr;
+            double amount = 0, share = 0, received = 0;
+            Color incoming{};
+            void add(double q, Color color) {
+                received += q;
+                incoming = mix(incoming, color, float(q / received));
+            }
+            void exchange(Site &other) {
+                const double q = std::min(share, other.share);
+                if (q <= 0) return;
+                add(q, other.layer->color);
+                other.add(q, layer->color);
+            }
+        };
+        // Keep one unfinished row. Once the site below has exchanged with it,
+        // all four neighbors have seen the original color and we can write.
+        std::vector<Site> row(x1 - x0 + 1);
+        for (int y = y0; y <= y1; ++y) {
+            for (int x = x0; x < x1; ++x) {
+                const double dx = (x + .5) * pitch - pose.x, dy = (y + .5) * pitch - pose.y;
+                const double weight = 1 - (dx*dx + dy*dy) / (radius*radius);
+                Site here;
+                Site &above = row[x - x0 + 1];
+                if (y < y1 && weight > 0) {
+                    Cell &c = canvas[size_t(y) * w + x];
+                    const bool top = c.pass.amount > 0;
+                    Paint &paint = top ? c.pass : c.exposed;
+                    if (paint.amount > 0) {
+                        settle_workable(c, t);
+                        here.layer = &paint;
+                        here.amount = top ? RidgeFlow::upper(c) : RidgeFlow::lower(c);
+                        here.share = here.amount * dose * weight;
+                        here.exchange(row[x - x0]);
+                        here.exchange(above);
+                    }
+                }
+                if (above.received > 0) {
+                    Color &color = above.layer->color;
+                    if (trace)
+                        trace->record(TransferKind::blend, x, y-1, -1, -1, -1, above.received * cell_area,
+                                      above.received * color.tracer * cell_area);
+                    color = mix(color, above.incoming, float(above.received / above.amount));
+                }
+                above = here;
+            }
+        }
+    }
+
     void sample(Brush &b, ContactHistory &history, const Pose &p, float distance, float delta, float dx,
                 float dy, float t, double start_ms, bool airborne) {
         current_pose_ms = start_ms + p.ms;
@@ -3189,6 +3256,10 @@ struct Engine {
             trace->ms = current_pose_ms;
         if (b.blend.enabled()) {
             blend_surface(b, p, dx, dy, distance, t);
+            return;
+        }
+        if (history.clean_mop) {
+            soften(p, b.width, std::hypot(dx, dy), t);
             return;
         }
         float pressure = float(p.pressure);
@@ -3646,6 +3717,10 @@ struct Engine {
         }
         float distance = 0;
         ContactHistory history;
+        if (b.head == BrushHead::mop)
+            history.clean_mop = std::none_of(b.hairs.begin(), b.hairs.end(), [](const Hair &a) {
+                return a.tip.amount + a.belly.amount + a.skin.amount + a.pocket.amount > 0;
+            });
         sampled_canvas_tint = {};
         const double start_ms = poses[0].ms;
         if (b.follows_stroke() && count > 1 && (poses[0].pressure > 0 || poses[1].pressure > 0)) {
@@ -3671,7 +3746,8 @@ struct Engine {
             double sweep = length + std::abs(turn) * pi / 180.0 * b.width * .52 +
                            std::abs(z.pressure - a.pressure) * b.width * .32 +
                            std::abs(z.lean - a.lean) * b.width * .12;
-            int n = std::max(1, int(std::ceil(sweep / .72)));
+            const double step = history.clean_mop ? .5 * pitch : .72;
+            int n = std::max(1, int(std::ceil(sweep / step)));
             // A stationary wet foot can still fill and release. Resolve its
             // initial capillary transient in time. Grow the interval as the
             // held brush settles, including for very long commanded holds.
@@ -3987,7 +4063,7 @@ int bp_add_profile_brush(Engine *e, float width, uint32_t seed, float compliance
 }
 int bp_add_shaped_brush(Engine *e, float width, uint32_t seed, float compliance,
                        float splay_response, float density, int head) {
-    if (head < int(BrushHead::round) || head > int(BrushHead::metered_round))
+    if (head < int(BrushHead::round) || head > int(BrushHead::mop))
         return -1;
     try {
         return e->add_brush(width, seed, compliance, splay_response, density, BrushHead(head));
@@ -4162,6 +4238,51 @@ void bp_wait(Engine *e, double seconds) {
     e->ridge.advance(e->canvas, e->time + seconds, e->open_seconds);
     if (seconds>0) e->finish_wait(e->time + seconds);
 }
+// A single pass lays one film. Measure distance to the path so adding input
+// samples, backtracking or changing resolution never multiplies the dose.
+int bp_glaze_stroke(Engine *e, const float *points, int count, float width, float thickness,
+                    float red, float green, float blue, float cap) {
+    if (!e || !points || count < 2 || width <= 0 || thickness <= 0) return 0;
+    const double radius = width * .5;
+    const double r2 = radius * radius;
+    std::vector<float> coverage(e->canvas.size());
+    for (int i = 1; i < count; ++i) {
+        const double ax = points[2*i-2], ay = points[2*i-1];
+        const double bx = points[2*i], by = points[2*i+1];
+        const double dx = bx-ax, dy = by-ay, length2 = dx*dx + dy*dy;
+        if (!length2) continue;
+        const int x0 = std::max(0, int(std::ceil(std::min(ax, bx)-radius)));
+        const int x1 = std::min(e->w-1, int(std::floor(std::max(ax, bx)+radius)));
+        const int y0 = std::max(0, int(std::ceil(std::min(ay, by)-radius)));
+        const int y1 = std::min(e->h-1, int(std::floor(std::max(ay, by)+radius)));
+        for (int y = y0; y <= y1; ++y) {
+            for (int x = x0; x <= x1; ++x) {
+                const double t = std::clamp(((x-ax)*dx + (y-ay)*dy) / length2, 0., 1.);
+                const double u = x-ax-t*dx, v = y-ay-t*dy;
+                const double weight = 1 - (u*u + v*v) / r2;
+                if (weight <= 0) continue;
+                float &coat = coverage[size_t(y)*e->w+x];
+                coat = std::max(coat, float(weight*weight));
+            }
+        }
+    }
+    int touched = 0;
+    for (size_t i = 0; i < coverage.size(); ++i) {
+        float fraction = coverage[i];
+        if (!fraction) continue;
+        Cell &cell = e->canvas[i];
+        if (cap > 0) fraction = std::min(fraction, (cap-cell.glaze_um)/thickness);
+        if (fraction <= 0) continue;
+        cell.glaze_um += thickness * fraction;
+        cell.glaze_abs[0] += red * fraction;
+        cell.glaze_abs[1] += green * fraction;
+        cell.glaze_abs[2] += blue * fraction;
+        ++touched;
+    }
+    if (touched) e->surface_tiles.invalidate();
+    return touched;
+}
+
 int bp_apply_glaze(Engine *e, int x, int y, int w, int h,
                    float thickness_um, float abs_r, float abs_g, float abs_b) {
     if (!e || thickness_um < 0.f || abs_r < 0.f || abs_g < 0.f || abs_b < 0.f)
@@ -4422,4 +4543,3 @@ double bp_pickup_film(const Engine *e) {
 #include "checkpoint.hpp"
 #include "ggx_shader.hpp"
 #include "studio_lens.hpp"
-#include "soft_mop.hpp"

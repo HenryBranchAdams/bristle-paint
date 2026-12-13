@@ -6,7 +6,6 @@ import gzip
 import hashlib
 import json
 import math
-import os
 from pathlib import Path
 import sqlite3
 import struct
@@ -19,6 +18,7 @@ from time import monotonic
 from typing import Iterable, Iterator, TypeVar
 
 from . import engine as runtime
+from .engine import checkpoint_binary_identity, local_observation_key
 from .engine import Engine, ENGINE_ID, NATIVE_ID, atomic_write, compile_native, config_of, encode, fields, light_config, native_name, number, png, reduce_view, ROOT
 from .material_grid import regrid
 from .measurement import paint_summary, brush_inventory, trace_csv, weigh, write_measurement
@@ -337,6 +337,7 @@ def measure(source: Painting | dict, path, through=None, crop=None, trace_ms=Non
                                  stream.getvalue() if trace_ms is not None else None, pair, layers)
 
 
+PRE_MOP_ENGINE = "61255441a3142f3b058df302423e90a5ffc69c98af65ed7b3e1c6cd9b651028d"
 PRE_GLAZE_PATH_ENGINE = "49ceef2bdc069a4fac05aef031750789b9c8f3b2c181bc8fedcb35f28cd77612"
 PRE_GLAZE_COLOR_ENGINE = "737dd915b50b9303a1d3dd1d1c2d249059d532d649c9ade812ab4105c3042bc8"
 PRE_GLAZE_LIGHT_ENGINE = "a8c09a80de929b9d7199e9f61b337d6ddb12dee94af780ae83b85d3458ae60ff"
@@ -358,7 +359,11 @@ PRE_SURFACE_TILES_ENGINE = "26aaf3b3b56bdf1c9c96a7e6ea18b1ade39bebcf74d4ec2b5f52
 
 
 def validate_saved_setup(config, saved_engine):
-    if saved_engine in (ENGINE_ID, PRE_GLAZE_PATH_ENGINE, PRE_GLAZE_COLOR_ENGINE, PRE_GLAZE_LIGHT_ENGINE):
+    if saved_engine == ENGINE_ID:
+        return
+    if "mop-v1" in config.get("brush_heads", {}).values():
+        raise ValueError("session configuration uses mop-v1 unavailable in its saved kernel")
+    if saved_engine in (PRE_MOP_ENGINE, PRE_GLAZE_PATH_ENGINE, PRE_GLAZE_COLOR_ENGINE, PRE_GLAZE_LIGHT_ENGINE):
         return
     if "round-v2" in config.get("brush_heads", {}).values():
         raise ValueError("session configuration uses round-v2 unavailable in its saved kernel")
@@ -743,55 +748,6 @@ def replay_texture(source, output, from_journal, after, at, crop, interval, ligh
     return write_replay(painting.document, output, crop, interval, light, after, painting.passage(after))
 
 
-def existing_native_path():
-    preferred = runtime.ROOT / "bin" / native_name()
-    if preferred.is_file():
-        return preferred
-    return Path(tempfile.gettempdir()) / f"bristle-paint-{os.getuid()}" / native_name()
-
-
-def native_observation_key(path):
-    try:
-        with path.open("rb") as stream:
-            st = os.fstat(stream.fileno())
-            binary = hashlib.sha256(stream.read()).hexdigest()
-    except OSError:
-        return None
-    identity = (ENGINE_ID, str(path), os.uname(), st.st_dev, st.st_ino, st.st_mtime_ns, binary)
-    return hashlib.sha256(encode(identity).encode()).hexdigest()
-
-
-def session_binding():
-    # Bind a cache identity only when the library on disk was checked before
-    # this process loaded it. An already-loaded handle may outlive that file.
-    if runtime._BINDING is None:
-        path = existing_native_path()
-        if not path.is_file():
-            compile_native(path)
-        key = native_observation_key(path)
-        lib = runtime.binding()
-        if key is not None and native_observation_key(Path(lib._name)) == key:
-            lib._observation_key = key
-
-
-def session_engine(document):
-    session_binding()
-    return Engine(document)
-
-
-def local_observation_key():
-    lib = runtime._BINDING
-    if lib is None:
-        return native_observation_key(existing_native_path())
-    key = getattr(lib, "_observation_key", None)
-    return key if key is not None and native_observation_key(Path(lib._name)) == key else None
-
-
-def checkpoint_binary_identity():
-    session_binding()
-    return local_observation_key()
-
-
 AUTO_CHECKPOINT_MIB = 512
 AUTO_CHECKPOINT_SECONDS = 10.
 
@@ -802,7 +758,7 @@ def new_session(path, document):
         raise ValueError("study actions must be an array")
     with new_database(path) as db:
         setup(db, document, ENGINE_ID)
-        with session_engine(document) as engine:
+        with Engine(document) as engine:
             digest=revision_id(ENGINE_ID,encode(engine.config))
             for rev, action in enumerate(actions, 1):
                 try:
@@ -947,7 +903,7 @@ class Session:
         if self._closed:
             raise ValueError("painting session is closed")
         if self._engine is None:
-            self._engine = session_engine(self.config)
+            self._engine = Engine(self.config)
         return self._engine
 
     @contextmanager
@@ -1071,7 +1027,7 @@ class Session:
             self._engine, self.revision, self.digest = restore_checkpoint(
                 cache.checkpoint_path, budget=self.checkpoint_budget, identity=cache.identity,
                 root=self.root_digest, digests=digests,
-                create_engine=lambda: session_engine(self.config), binary_identity=checkpoint_binary_identity)
+                create_engine=lambda: Engine(self.config), binary_identity=checkpoint_binary_identity)
         except FileNotFoundError:
             if not self.auto_checkpoint:
                 self.checkpoint_status = dict(status="missing")
@@ -1281,7 +1237,7 @@ class Session:
                 tracer_in_use = capture_paint_state(reference, snapshot)
             for variant in variants:
                 snapshot.seek(0)
-                with session_engine(self.config) as trial:
+                with Engine(self.config) as trial:
                     restore_paint_state(trial, snapshot, tracer_in_use)
                     for i, action in enumerate(variant["actions"]):
                         try:

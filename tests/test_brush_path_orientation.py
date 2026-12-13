@@ -4,7 +4,7 @@ import unittest
 from bristle_paint.engine import Engine, HAIR_FIELDS
 
 
-HEADS = ("round-v1", "round-v2", "filbert-v1", "rake-v1")
+HEADS = ("round-v1", "round-v2", "mop-v1", "filbert-v1", "rake-v1")
 
 
 def study(head):

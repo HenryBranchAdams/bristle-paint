@@ -14,6 +14,26 @@ from paint import create, resume
 
 
 class StudioTest(unittest.TestCase):
+    def test_an_empty_mop_uses_wet_paint_and_replays_the_same_stroke(self):
+        from bristle_paint.painting import PRE_MOP_ENGINE, open_painting, validate_saved_setup
+
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            journal = root / "paint.sqlite"
+            with create(journal, 112, 72, brushes={"flat": (28, "filbert-v1"), "soft": (26, "mop-v1")}) as panel:
+                panel.stroke((2, 26), (110, 26), color="#113655", pressure=.65)
+                panel.stroke((2, 46), (110, 46), color="#edd597", pressure=.65)
+                panel.render(root / "edge.png")
+                self.assertEqual(panel.stroke((6, 36), (104, 36), brush="soft", pressure=.42), 5)
+                panel.render(root / "wet.png")
+            wet = (root / "wet.png").read_bytes()
+            self.assertNotEqual(wet, (root / "edge.png").read_bytes())
+            with resume(journal) as reopened:
+                reopened.render(root / "reopened.png")
+            self.assertEqual((root / "reopened.png").read_bytes(), wet)
+            with self.assertRaisesRegex(ValueError, "mop-v1"):
+                validate_saved_setup(open_painting(journal).document, PRE_MOP_ENGINE)
+
     def test_details_match_the_lit_panel_across_paint_and_canvas_edges(self):
         with TemporaryDirectory() as folder:
             root = Path(folder)

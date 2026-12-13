@@ -12,16 +12,12 @@ from test_relief_replay import cli, fields
 
 from fixtures.brush_profiles import Engine, PROFILES, panel, run_panel, run_return, reversal, stroke, study
 from bristle_paint.engine import BRUSH_PROFILES, HAIR_FIELDS, config_of
-from bristle_paint.painting import Session, new_session, session_binding
+from bristle_paint.painting import Session, new_session
 
 FIRM, DENSE = PROFILES[1:]
 
 
 class BrushProfiles(unittest.TestCase):
-    @classmethod
-    def setUpClass(cls):
-        session_binding()
-
     def test_saved_profile_validation(self):
         doc = study()
         self.assertNotIn("brush_profiles", config_of(doc))
