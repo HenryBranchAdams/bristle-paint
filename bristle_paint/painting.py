@@ -35,6 +35,7 @@ from . import preview_discovery
 from . import passage_help
 from . import backings
 from .film_view import FilmView
+from .movie import write_movie
 from .texture_replay import write_replay
 from . import relief_replay
 from .replay_ground import MATERIALS, legacy_scan, studio_scan
@@ -186,8 +187,8 @@ def replay_steps(steps: Iterable[Step], subject: str, end: int | None, start: in
             next_notice = monotonic() + 2
 
 
-def render(document, destination, frames=None, through=None, motion=None, fps=24, film_palette=None, view_divisor=1,
-           *, progress=False):
+def render(document, destination, frames=None, through=None, motion=None, fps=None, film_palette=None, view_divisor=1,
+           *, progress=False, speed=None):
     actions = document.get("actions", [])
     if not isinstance(actions, list):
         raise ValueError("study actions must be an array")
@@ -198,6 +199,15 @@ def render(document, destination, frames=None, through=None, motion=None, fps=24
         native_pixels = view.pixels if view is not None else engine.pixels
         def pixels():
             return reduce_view(native_pixels(), view_divisor)
+        steps = replay_steps(actions[:stop], "painting", stop if progress else None)
+        if Path(destination).suffix.lower() == ".mp4":
+            if frames or motion:
+                raise ValueError("use a PNG destination for --frames or --motion")
+            result = write_movie(Path(destination), engine, steps, pixels, fps, speed)
+            return dict(result, revision=stop, **engine.stats())
+        if speed is not None:
+            raise ValueError("--speed needs an MP4 destination")
+        fps = 24 if fps is None else fps
         timeline = []
         clock_ms = 0.0
         if motion:
@@ -209,7 +219,6 @@ def render(document, destination, frames=None, through=None, motion=None, fps=24
             frames.mkdir(parents=True, exist_ok=True)
             atomic_write(frames/"00000.png", png(pixels()))
         strokes = 0
-        steps = replay_steps(actions[:stop], "painting", stop if progress else None)
         for i, action in enumerate(steps, 1):
             if motion and (action.get("op")=="stroke" or action.get("op")=="wait" and "leveling" in engine.config):
                 def capture(ms, i=i, clock_ms=clock_ms):
@@ -1966,11 +1975,13 @@ def dispatch():
     inv.add_argument("--at",type=int)
     inv.add_argument("--tip-profile",action="store_true",help="include free-tip recession in micrometers across the ferrule")
     inv.add_argument("--bins",type=int,help="group stores into equal intervals across the ferrule (1–128)")
-    r = sub.add_parser("render", help="render a painting journal or exported study to PNG")
+    r = sub.add_parser("render", help="render a painting journal or exported study to PNG or MP4")
     r.add_argument("study", type=Path, help="SQLite journal or study JSON (plain or gzip)")
-    r.add_argument("png", type=Path)
+    r.add_argument("output", type=Path, help="PNG or a new MP4 (requires FFmpeg with libx264)")
     r.add_argument("--frames",type=Path,help="save the initial canvas and each completed stroke");r.add_argument("--at",type=int)
-    r.add_argument("--motion",type=Path,help="record the actual mark within each stroke");r.add_argument("--fps",type=int,default=24)
+    r.add_argument("--motion",type=Path,help="record the actual mark within each stroke")
+    r.add_argument("--fps", type=int, help="frames per second (60 for MP4, 24 for --motion)")
+    r.add_argument("--speed", type=float, help="MP4 brush speed multiplier (default 10)")
     r.add_argument("--view-divisor", type=int, default=1, help="resolve each block of material pixels to one output pixel")
     r.add_argument("--film-palette", type=Path, help="render each deposited layer using a fitted two-paint linear RGB calibration")
     texture = sub.add_parser("texture-replay", help="export native color, evolving surface height and directional replay")
@@ -2164,11 +2175,11 @@ def dispatch():
     elif a.op=="inventory":
         print(encode(weigh_study(open_painting(a.study, a.at), a.brush,a.bins,tip_profile=a.tip_profile,tool=a.tool)))
     elif a.op=="render":
-        if a.study.resolve()==a.png.resolve() or (a.film_palette and a.film_palette.resolve()==a.png.resolve()):
-            raise ValueError("use a separate destination for the rendered PNG")
+        if a.study.resolve()==a.output.resolve() or (a.film_palette and a.film_palette.resolve()==a.output.resolve()):
+            raise ValueError("use a separate destination for the rendered image or video")
         document = open_painting(a.study, a.at).document
-        print(encode(render(document, a.png, a.frames, None, a.motion, a.fps, a.film_palette, a.view_divisor,
-                            progress=sys.stderr.isatty())))
+        print(encode(render(document, a.output, a.frames, None, a.motion, a.fps, a.film_palette, a.view_divisor,
+                            speed=a.speed, progress=sys.stderr.isatty() or a.output.suffix.lower() == ".mp4")))
     elif a.op == "texture-replay":
         lamp = dict(zip(("azimuth_deg", "elevation_deg", "ambient"), a.light)) if a.light is not None else None
         print(encode(replay_texture(a.source, a.bundle, a.journal, a.after, a.at, a.crop, a.every_ms, lamp)))
