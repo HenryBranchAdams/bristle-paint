@@ -21,7 +21,11 @@ class Capabilities(unittest.TestCase):
         self.assertEqual(fresh["format"], "bristle-paint/2")
         self.assertCountEqual(fresh["tool_kinds"], ["knife", "pad", "sponge", "brayer"])
         self.assertCountEqual(fresh["knife_profiles"], ["card", "compliant_edge"])
-        self.assertCountEqual(fresh["brush_heads"], ["round-v1", "filbert-v1", "rake-v1", "fan-v1", "liner-v1", "oil-flat-v1", "oil-flat-v2", "oil-flat-v3", "round-v2", "mop-v1"])
+        # The native engine uses this order to identify the tuft.
+        self.assertEqual(fresh["brush_heads"], [
+            "round-v1", "filbert-v1", "rake-v1", "fan-v1", "liner-v1", "oil-flat-v1",
+            "oil-flat-v2", "oil-flat-v3", "round-v2", "mop-v1", "round-v3",
+        ])
         self.assertEqual(fresh["brush_blend"], {"op": "capabilities", "configuration": "setup", "field": "brush_blend"})
         self.assertEqual(fresh["brush_tint"], {"op": "capabilities", "configuration": "setup", "field": "brush_tint"})
         self.assertCountEqual(fresh["brush_profiles"], ["firm-sparse-v1", "compliant-dense-v1"])

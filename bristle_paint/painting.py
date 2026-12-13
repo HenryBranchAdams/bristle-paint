@@ -265,8 +265,9 @@ PRE_TOOL_PROFILE_ENGINE = "f97fa41deef850459615d1ddc81b4a05c9edde37d1d62b2243bc9
 OIL_HEAD_ENGINE = "eccea26129979e3cc881d3b767b6670d299483ad65d2a3c6a31b836782f2a32b"
 COAT_EXTINCTION_ENGINE = "28e24c0514c7b84721c2e193e9bc240f9c57836ce03640a61ee80c90f40d5062"
 
-_EARLY, _COAT, _BRAYER, _HEADS, _TINT, _FILM, _SHADOW, _FINISH, _ROUND, _MOP, _PALETTE = range(11)
+_EARLY, _COAT, _BRAYER, _HEADS, _TINT, _FILM, _SHADOW, _FINISH, _ROUND, _MOP, _PALETTE, _DETAIL = range(12)
 _SAVED_SETUP = {
+    "a6721a16e3f568f51aa28ed1fde0956d33b508df7d5698f71d39ac66e229c378": _DETAIL,
     "f0a127a34f419227b190cddeed2a4da79a16bf037e22a1d1ead991bef3a2798c": _PALETTE,
     "044daa7c383285bea61d0bd58929e3a4ccf7184e9079d790f8e290d9b977c13b": _PALETTE,
     "903586f7d85859bf34df931a80928fb5e722d79d25f7711afabb4621569c7ff3": _PALETTE,
@@ -369,6 +370,7 @@ def validate_saved_setup(config: dict, saved_engine: str) -> None:
     canvas = config["canvas"]
     light = canvas.get("light", {})
     tools = config.get("tools", {}).values()
+    require(_DETAIL, "round-v3", "round-v3" in heads)
     require(_PALETTE, "palette", "palette" in config)
     require(_MOP, "mop-v1", "mop-v1" in heads)
     require(_ROUND, "round-v2", "round-v2" in heads)

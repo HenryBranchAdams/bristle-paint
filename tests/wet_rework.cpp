@@ -622,7 +622,8 @@ static void relative_bed_control(int scale) {
     raised.average_bed(1.f, true);
     for (size_t i = 0; i < ground.size(); ++i) {
         close_to(raised.canvas[i].bed, centered.canvas[i].bed, 2e-6);
-        close_to(raised.local_tip_tooth(raised.canvas[i]), centered.local_tip_tooth(centered.canvas[i]));
+        close_to(raised.local_tip_tooth(raised.canvas[i], BrushHead::flat),
+                 centered.local_tip_tooth(centered.canvas[i], BrushHead::flat));
     }
     assert(centered.canvas[14 * scale].bed - centered.canvas[4 * scale].bed > .04f);
 }
@@ -759,7 +760,7 @@ static void peeling_sources() {
         stores[supply]->add(4,blue);
         e.current_pose_ms=42;
         a.center_clearance_um=5;
-        e.touch(a,12,8,1,1,.7,1,15,0,0,.8,.5,1,0,0,1);
+        e.touch(a,12,8,1,1,.7,1,Brush{15},0,0,.8,.5,1,0,0,1);
         double amounts[3];
         bp_peeling_supply(&e,amounts);
         assert(amounts[supply]>0);
