@@ -477,7 +477,7 @@ fn archived_studio_ground(manifest: &Manifest, field: &Field) -> Result<Option<V
     }
     // An older full capture may carry the original bare plane without a display replacement.
     // A cropped plane alone cannot distinguish other canvases that shared that patch.
-    let bytes = include_bytes!("../../../engine/materials/studio-ground.f32le");
+    let bytes = include_bytes!("../../../bristle_paint/materials/studio-ground.f32le");
     if bytes.len() != 600 * 300 * 4 || format!("{:x}", Sha256::digest(bytes)) != oil.studio_scan {
         return Err("studio ground differs from the registered replay restoration".into());
     }

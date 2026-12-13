@@ -1,7 +1,7 @@
 import { DataTexture, EquirectangularReflectionMapping, FloatType, LinearFilter, Vector3 } from 'three'
-import profiles from '../../../engine/materials/render-profiles.json'
-import oil from '../../../engine/materials/fresh-oil.json'
-import softLight from '../../../engine/materials/soft-light.json'
+import profiles from '../../../bristle_paint/materials/render-profiles.json'
+import oil from '../../../bristle_paint/materials/fresh-oil.json'
+import softLight from '../../../bristle_paint/materials/soft-light.json'
 
 export const appearanceCatalog = profiles
 export const freshOil = oil

@@ -1,4 +1,4 @@
-#include "../engine/src/bristle.cpp"
+#include "../bristle_paint/src/bristle.cpp"
 #include <cassert>
 #include <cmath>
 #include <iostream>

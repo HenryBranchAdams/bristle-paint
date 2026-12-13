@@ -1,12 +1,8 @@
 """Check the wet receiver on a named Liner with a finite, tagged oil supply."""
-from pathlib import Path
 import struct
-import sys
 import unittest
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "engine"))
-from engine import Engine, TRANSFER_KINDS
+from bristle_paint.engine import Engine, TRANSFER_KINDS
 
 EVENT = struct.Struct("<dddiiiiii")
 

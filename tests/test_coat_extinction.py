@@ -3,15 +3,13 @@ from contextlib import closing
 import gzip
 import json
 from pathlib import Path
-import sys
 from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "engine"))
-from engine import Engine, config_of, encode, png
-import painting as paint
+from bristle_paint.engine import Engine, config_of, encode, png
+from bristle_paint import painting as paint
 
 from fixtures.oil import legacy_study
 from test_relief_replay import cli

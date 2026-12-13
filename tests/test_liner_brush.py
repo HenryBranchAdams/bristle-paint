@@ -1,12 +1,8 @@
 """A long pointed oil brush narrows with pressure and draws only its own charge."""
-from pathlib import Path
 import struct
-import sys
 import unittest
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "engine"))
-from engine import Engine, TRANSFER_KINDS
+from bristle_paint.engine import Engine, TRANSFER_KINDS
 
 
 EVENT = struct.Struct("<dddiiiiii")

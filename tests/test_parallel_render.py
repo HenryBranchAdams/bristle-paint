@@ -6,7 +6,7 @@ from unittest.mock import patch
 
 from test_brush_heads import Engine, coupon, dab
 from test_oil_relief_lighting import LAMP, SHADOW
-from painting import PRE_OPTICAL_MODULE_ENGINE, PRE_RENDER_ROWS_ENGINE, validate_saved_setup
+from bristle_paint.painting import PRE_OPTICAL_MODULE_ENGINE, PRE_RENDER_ROWS_ENGINE, validate_saved_setup
 
 
 class ParallelRender(unittest.TestCase):

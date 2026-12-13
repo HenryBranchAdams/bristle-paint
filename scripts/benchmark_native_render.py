@@ -13,8 +13,8 @@ import sys
 from time import perf_counter
 from unittest.mock import patch
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "engine"))
-from engine import Engine
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from bristle_paint.engine import Engine
 
 
 def main():

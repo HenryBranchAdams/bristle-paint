@@ -15,15 +15,15 @@ from urllib.parse import urlsplit
 
 VIEWER = Path(__file__).resolve().parents[1]
 ROOT = VIEWER.parents[1]
-sys.path[:0] = [str(ROOT / "engine"), str(ROOT / "tests")]
+sys.path.insert(0, str(ROOT / "tests"))
 
 from fixtures.wire_sample import study
 
-from journal_discovery import DiscoveryError
-from live_appearance import SOFT_LIGHT
-from native_surface import Snapshot, Update, apply, decode, encode, extract, make_update
-from painting import Session, new_session, oil_starter
-from publication import LiveSurface, cursor, validate_live_view
+from bristle_paint.journal_discovery import DiscoveryError
+from bristle_paint.live_appearance import SOFT_LIGHT
+from bristle_paint.native_surface import Snapshot, Update, apply, decode, encode, extract, make_update
+from bristle_paint.painting import Session, new_session, oil_starter
+from bristle_paint.publication import LiveSurface, cursor, validate_live_view
 
 CROP = (12, 40, 110, 40)
 
@@ -208,7 +208,7 @@ class SparsePublication(LiveTestCase):
 
     def test_ground_and_engine_replacement_invalidate_the_capture(self):
         import ctypes as ct
-        from engine import color
+        from bristle_paint.engine import color
 
         initial = self.committed_frame(0, prepared=True)
         engine = self.session.engine
@@ -278,7 +278,7 @@ class LiveTest(LiveTestCase):
                     raise AssertionError("recovery encode was not released")
             return encode(frame, **options)
 
-        with patch("publication.encode", side_effect=track) as encoder:
+        with patch("bristle_paint.publication.encode", side_effect=track) as encoder:
             # Update the paint, not just the brush's load.
             for index in range(2):
                 self.perform(index)

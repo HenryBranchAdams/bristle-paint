@@ -1,15 +1,13 @@
 import base64
 import json
-import sys
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
 from fixtures.oil import studio_study
-from test_relief_replay import ROOT, cli
+from test_relief_replay import cli
 
-sys.path.insert(0, str(ROOT / "engine"))
-from engine import default_surface_light
+from bristle_paint.engine import default_surface_light
 
 
 def exchange(journal, *requests, options=()):

@@ -1,13 +1,10 @@
 """A barrel-operated oil flat seats its narrow working edge and spends its finite charge."""
 import io
-from pathlib import Path
 import struct
-import sys
 import unittest
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "engine"))
-from engine import Engine, HAIR_FIELDS, TRANSFER_KINDS
-from restart import capture_paint_state, restore_paint_state
+from bristle_paint.engine import Engine, HAIR_FIELDS, TRANSFER_KINDS
+from bristle_paint.restart import capture_paint_state, restore_paint_state
 
 
 EVENT = struct.Struct("<dddiiiiii")

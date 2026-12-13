@@ -1,11 +1,7 @@
 """Check signed bristle contact and pose compaction on path-following heads."""
-from pathlib import Path
-import sys
 import unittest
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "engine"))
-from engine import Engine, HAIR_FIELDS
+from bristle_paint.engine import Engine, HAIR_FIELDS
 
 
 HEADS = ("round-v1", "round-v2", "filbert-v1", "rake-v1")

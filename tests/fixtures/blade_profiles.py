@@ -2,7 +2,7 @@
 from base64 import b64encode
 from hashlib import sha256
 from math import fsum
-from engine import Engine
+from bristle_paint.engine import Engine
 
 
 PROFILES = ("knife", "card", "compliant_edge")

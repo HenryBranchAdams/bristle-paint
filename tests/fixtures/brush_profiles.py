@@ -3,7 +3,7 @@ from base64 import b64encode
 import ctypes as ct
 from math import cos, pi
 import struct
-from engine import BRUSH_PROFILES, TRANSFER_FLOATS, TRANSFER_INTS, Engine
+from bristle_paint.engine import BRUSH_PROFILES, TRANSFER_FLOATS, TRANSFER_INTS, Engine
 
 
 WIDTH = 40

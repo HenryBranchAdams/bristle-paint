@@ -10,7 +10,7 @@ import unittest
 import numpy as np
 
 from test_engine_upgrades import make_studio_doc
-from diagnostics import (
+from bristle_paint.diagnostics import (
     benchmark_painting,
     audit_painting,
     check_region_coverage,
@@ -18,9 +18,9 @@ from diagnostics import (
     check_sketch_legibility,
     paint_depth_um,
 )
-from engine import Engine
-from oil_mixture import ks_to_rgb, mix_hex_subtractive, mix_oil_subtractive, rgb_to_ks
-from oil_optics import GGXPanelRelighter, shade_oil_ggx, studio_lens_frame
+from bristle_paint.engine import Engine
+from bristle_paint.oil_mixture import ks_to_rgb, mix_hex_subtractive, mix_oil_subtractive, rgb_to_ks
+from bristle_paint.oil_optics import GGXPanelRelighter, shade_oil_ggx, studio_lens_frame
 
 
 def _write_clip(clip, frames, fps):
@@ -315,7 +315,7 @@ class MaterialToolsTest(unittest.TestCase):
         self.assertEqual(coated["warnings"], ["region 'all' color RMSE=95.00 > 30.00"])
 
     def test_a_small_moving_mark_is_distinguishable_from_a_frozen_panel(self):
-        from diagnostics import audit_replay_video
+        from bristle_paint.diagnostics import audit_replay_video
 
         with tempfile.TemporaryDirectory() as folder:
             clip = Path(folder) / "detail.mp4"
@@ -330,7 +330,7 @@ class MaterialToolsTest(unittest.TestCase):
                 self.assertEqual(report["passed"], moving, report)
 
     def test_video_audit_checks_the_whole_clip_at_its_own_frame_rate(self):
-        from diagnostics import audit_replay_video
+        from bristle_paint.diagnostics import audit_replay_video
 
         # A half-second of motion in the middle used to hide four frozen seconds.
         frames = [np.full((40, 80, 3), 20 + i * 3, np.uint8) for i in range(36)]

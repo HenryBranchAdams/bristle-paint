@@ -13,9 +13,9 @@ from zipfile import ZipFile
 
 from test_brush_heads import Engine, coupon, dab
 from test_relief_replay import cli
-from engine import default_surface_light, png
-from painting import PRE_CAST_SHADOW_ENGINE, PRE_DEFAULT_FINISH_ENGINE, Session, new_session, validate_saved_setup
-from replay_ground import registration
+from bristle_paint.engine import default_surface_light, png
+from bristle_paint.painting import PRE_CAST_SHADOW_ENGINE, PRE_DEFAULT_FINISH_ENGINE, Session, new_session, validate_saved_setup
+from bristle_paint.replay_ground import registration
 
 
 LAMP = {"model": "oil-relief-v1", "azimuth_deg": 275.6875, "elevation_deg": 59.75,
@@ -95,7 +95,7 @@ class OilReliefLighting(unittest.TestCase):
                 writer.handle(dict(request, preview=False))
                 writer.handle(dict(op="wait", seconds=.2, id="rest"))
                 # An earlier Python finish could have used the same compiled kernel.
-                with patch("painting.ENGINE_ID", PRE_DEFAULT_FINISH_ENGINE):
+                with patch("bristle_paint.painting.ENGINE_ID", PRE_DEFAULT_FINISH_ENGINE):
                     obsolete, _ = writer.preview_path(2, None, 1, None)
                 obsolete.parent.mkdir(parents=True, exist_ok=True)
                 obsolete.write_bytes(previous_pixels)

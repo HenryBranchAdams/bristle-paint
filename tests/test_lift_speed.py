@@ -1,12 +1,9 @@
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
-import sys
 import unittest
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "engine"))
-from pose_clock import retime_stroke, shape_lift
+from bristle_paint.pose_clock import retime_stroke, shape_lift
 
 from test_relief_replay import cli
 

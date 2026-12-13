@@ -1,13 +1,11 @@
 """Check shared dispatch, retention and restart when contact families overlap."""
 import json
 from pathlib import Path
-import sys
 from tempfile import TemporaryDirectory
 import unittest
 
-from test_relief_replay import ROOT, cli
+from test_relief_replay import cli
 
-sys.path.insert(0, str(ROOT / "engine"))
 from fixtures.blade_profiles import Engine, document
 
 

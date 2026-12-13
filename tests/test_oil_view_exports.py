@@ -7,8 +7,8 @@ from zipfile import ZipFile
 
 from test_brush_heads import Engine, coupon, dab
 from test_relief_replay import ROOT, cli
-from engine import default_surface_light, png
-from film_view import FilmView
+from bristle_paint.engine import default_surface_light, png
+from bristle_paint.film_view import FilmView
 
 PAD = (30, 30, 40, 35)
 FILL = dict(azimuth_deg=0, elevation_deg=60, ambient=1)

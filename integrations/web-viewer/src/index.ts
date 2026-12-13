@@ -15,7 +15,7 @@ import { heightTexture, installTextureRelief, reliefQuad, writeReliefTexture } f
 import { decodeFrame, standardSites, uhdSites, reconstructSurface } from './surface'
 import type { BinaryFrame, Stamp, Surface } from './surface'
 import { TextureUploads } from './texture-uploads'
-import viewerBudgets from './viewer-budgets.json'
+import viewerBudgets from '../../../bristle_paint/materials/viewer-budgets.json'
 
 export { appearanceCatalog, parseViewerAppearance } from './appearance'
 export { ResyncRequired } from './surface'

@@ -56,7 +56,7 @@ class StudioTest(unittest.TestCase):
                 self.assertEqual(reopened.revision, 2)
 
     def test_named_round_partial_charge_and_fork_after_reopening(self):
-        with TemporaryDirectory() as folder, patch("painting.AUTO_CHECKPOINT_SECONDS", 0):
+        with TemporaryDirectory() as folder, patch("bristle_paint.painting.AUTO_CHECKPOINT_SECONDS", 0):
             path = Path(folder) / "panel.sqlite"
             other = path.with_name("alternate.sqlite")
             with self.assertRaises(FileNotFoundError), resume(path):
@@ -120,7 +120,7 @@ class StudioTest(unittest.TestCase):
 
     def test_only_requested_receipts_store_brush_reports(self):
         from contextlib import closing
-        from painting import Session
+        from bristle_paint.painting import Session
 
         with TemporaryDirectory() as folder:
             path = Path(folder) / "panel.sqlite"
@@ -149,7 +149,7 @@ class StudioTest(unittest.TestCase):
             with create(path, 120, 90, brushes={"drop": (12, "round-v2")}) as base:
                 base.stroke((12, 48), (105, 26), color="#d87143")
                 base.render(path.with_name("before.png"))
-                with patch("painting.Session.apply_paint", side_effect=AssertionError("replayed")), base.fork(duplicate) as alt:
+                with patch("bristle_paint.painting.Session.apply_paint", side_effect=AssertionError("replayed")), base.fork(duplicate) as alt:
                     alt.render(path.with_name("start.png"))
                 self.assertEqual(path.with_name("before.png").read_bytes(), path.with_name("start.png").read_bytes())
                 with base.fork(path.with_name("wet.sqlite")) as wet:
@@ -180,12 +180,12 @@ class StudioTest(unittest.TestCase):
     def test_a_fork_can_use_an_earlier_checkpoint_only_through_its_verified_prefix(self):
         with TemporaryDirectory() as folder:
             path = Path(folder) / "original.sqlite"
-            with patch("painting.AUTO_CHECKPOINT_SECONDS", 0), create(path, 96, 60) as base:
+            with patch("bristle_paint.painting.AUTO_CHECKPOINT_SECONDS", 0), create(path, 96, 60) as base:
                 mark = base.stroke((9, 15), (78, 29), color="#983d18")
                 base.render(path.with_name("red.png"))
             with resume(path) as base:
                 base.stroke((9, 46), (84, 35), color="#52648d")
-                with patch("painting.Session.apply_paint", side_effect=AssertionError("replayed prefix")):
+                with patch("bristle_paint.painting.Session.apply_paint", side_effect=AssertionError("replayed prefix")):
                     with base.fork(path.with_name("prefix.sqlite"), at=mark) as copy:
                         copy.render(path.with_name("prefix.png"))
                 self.assertEqual(path.with_name("prefix.png").read_bytes(), path.with_name("red.png").read_bytes())

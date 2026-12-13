@@ -40,7 +40,12 @@ jobs:
           "$smoke/venv/bin/python" -m pip install --no-deps "$smoke"/*.whl
           cd "$smoke"
           "$smoke/venv/bin/python" - <<'PY'
-          from bristle_paint.paint import create
+          import sys
+          from types import ModuleType
+          sys.modules["engine"] = ModuleType("engine")
+          paths = sys.path.copy()
+          from bristle_paint import create
+          assert sys.path == paths
           with create("panel.sqlite", 90, 60, brushes={"tip": (8, "round-v2")}) as p:
               p.stroke((9, 15), (40, 38), (78, 21), color="#164961")
               p.render("live.png")

@@ -1,0 +1,98 @@
+"""Project two calibrated paint constituents on the original ground under the native relief light."""
+import hashlib
+import json
+import math
+from pathlib import Path
+
+from .backings import linear, luminance
+from .engine import color, number
+from .finite_film import Material, PHYSICAL_UNIT, depth_in_micrometres
+
+
+class FilmView:
+    def __init__(self, engine, palette_path, actions, *, diffuse_crop=None):
+        raw = palette_path if isinstance(palette_path, bytes) else Path(palette_path).read_bytes()
+        self.palette_sha256 = hashlib.sha256(raw).hexdigest()
+        palette = json.loads(raw)
+        if not isinstance(palette, dict):
+            raise ValueError("the film palette must be a JSON object")
+        if (palette.get("basis") != "linear-sRGB" or palette.get("coefficient_unit") not in ("per native paint depth unit", PHYSICAL_UNIT)
+                or palette.get("spectrum_to_linear_srgb") != [[1, 0, 0], [0, 1, 0], [0, 0, 1]]):
+            raise ValueError("this render needs three linear RGB bands calibrated per native paint depth unit or per micrometre")
+        pair = palette.get("native_pair")
+        if (not isinstance(pair, list) or len(pair) != 2
+                or any(not isinstance(name, str) for name in pair) or pair[0] == pair[1]):
+            raise ValueError("the palette must name its tagged and untagged paints")
+        scale = 1.
+        if palette["coefficient_unit"] == PHYSICAL_UNIT:
+            scale = depth_in_micrometres(engine.config["canvas"].get("ground_map", {}),
+                                         engine.config.get("charge_calibration", {}))
+        self.paint_unit_um = scale if palette["coefficient_unit"] == PHYSICAL_UNIT else None
+        self.paint = Material(palette, *pair, depth_scale=scale)
+        if len(self.paint.ground) != 3:
+            raise ValueError("the optical calibration needs exactly three bands")
+        colors = [color(palette["paints"][name].get("load_color")) for name in reversed(pair)]
+        for action in actions:
+            if not isinstance(action, dict):
+                raise ValueError("an action must be an object")
+            if action.get("op") == "load":
+                tag = number(action.get("tracer", 0), "tracer", 0, 1)
+                if "donor_color" in action:
+                    matches = ("tracer" in action and color(action.get("color")) == colors[0]
+                               and color(action["donor_color"]) == colors[1])
+                else:
+                    matches = tag in (0, 1) and color(action.get("color")) == colors[int(tag)]
+                if not matches:
+                    raise ValueError("the optical palette and donor tags must match the two loaded colors")
+        self.engine = engine
+        self.crop = diffuse_crop
+        self.surface_light = engine.current_light() if diffuse_crop is None else None
+        self.diffuse = diffuse_crop is not None or self.surface_light is not None or palette["coefficient_unit"] == PHYSICAL_UNIT
+        self.width, self.height, self.bare = engine.pixels(diffuse_crop, albedo=self.diffuse)
+        self.srgb_linear = tuple(linear(code) for code in range(256))
+        engine.record_layers(diffuse_crop)
+
+    def pixels(self):
+        return self._pixels(None)
+
+    def diffuse_reading(self):
+        """Return the diffuse RGB preview and unquantized linear luminance of its film."""
+        if self.crop is None:
+            raise ValueError("select a diffuse measurement region")
+        signal = luminance(self.bare)
+        return self._pixels(signal), signal
+
+    def _pixels(self, signal_plane):
+        engine = self.engine
+        w, h = self.width, self.height
+        step = engine.pixels_per_unit
+        stack = engine.layers(self.crop)
+        offsets, amount, donor = (stack[key] for key in ("layer_offsets", "layer_amount", "layer_donor"))
+        depth = None if self.diffuse else engine.surface("amount")
+        output = bytearray(self.bare)
+        for pixel in range(w * h):
+            start, end = offsets[pixel], offsets[pixel + 1]
+            if start == end:
+                continue
+            pos = 3 * pixel
+            rgb = [self.srgb_linear[v] for v in self.bare[pos:pos + 3]]
+            for i in range(start, end):
+                rgb = self.paint.coat(rgb, min(1., donor[i] / amount[i]), amount[i])
+            if signal_plane is not None:
+                signal_plane[pixel] = .2126*rgb[0] + .7152*rgb[1] + .0722*rgb[2]
+            # The native light samples paint height one material unit away on each side.
+            # Neighbor coordinates clamp at the actual canvas boundary.
+            shade = 0.
+            if depth is not None:
+                y, x = divmod(pixel, w)
+                low = depth[max(0, y - step) * w + max(0, x - step)]
+                high = depth[min(h - 1, y + step) * w + min(w - 1, x + step)]
+                low_t = math.exp(-.62 * low) if .62 * low < 8 else 0.
+                high_t = math.exp(-.62 * high) if .62 * high < 8 else 0.
+                shade = .031 * (low_t - high_t)
+            for band, v in enumerate(rgb):
+                signal = 12.92 * v if v <= .0031308 else 1.055 * v ** (1 / 2.4) - .055
+                output[pos + band] = round(255 * min(1., max(0., signal + shade)))
+        if self.surface_light is not None:
+            output = engine.illuminate(output, self.surface_light)
+        return w, h, output

@@ -1,14 +1,10 @@
 """Check a fan's commanded orientation and finite continuing paint delivery."""
 import math
-from pathlib import Path
-import sys
 import unittest
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "engine"))
-from engine import Engine, config_of
-from painting import oil_starter
-from studio_setup import apply_setup
+from bristle_paint.engine import Engine, config_of
+from bristle_paint.painting import oil_starter
+from bristle_paint.studio_setup import apply_setup
 
 
 PANEL_WIDTH = 170

@@ -1,0 +1,126 @@
+"""Author and reopen Bristle oil paintings. Each gesture is an ordinary journal edit."""
+from __future__ import annotations
+
+from collections.abc import Generator, Sequence
+from contextlib import AbstractContextManager, closing, contextmanager
+from math import dist
+from pathlib import Path
+
+from .engine import BRUSH_HEADS as BRUSH_HEADS, atomic_write, png
+from .painting import AUTO_CHECKPOINT_MIB, MIB, Session, fork, new_session, studio_document
+from .stroke_edit import expand_stroke_path
+
+Point = tuple[float, float]
+Brush = float | tuple[float, str]
+
+
+class Panel:
+    """An open journal. Each stroke, including its optional load, commits as a unit."""
+
+    def __init__(self, session: Session):
+        self._session = session
+
+    @property
+    def revision(self) -> int:
+        """The last saved action. A load and stroke count as two actions."""
+        return self._session.revision
+
+    def stroke(
+        self, *points: Point, brush: str | None = None, color: str | None = None,
+        amount: float | None = None, pressure: float | Sequence[float] = (.08, .68, .55, .03),
+        ms: float | None = None, turn: float = 0., lean: float = 0.,
+    ) -> int:
+        """Follow a smooth curve. Omit color to reuse the paint on the brush.
+
+        Amount and pressure range from 0 to 1. A sequence of pressures follows
+        equal fractions of travel. Set ms for the duration in milliseconds.
+        Turn rotates the brush across its path (−180 to 180 degrees). Lean
+        shifts pressure toward one edge (−1 to 1). Zero keeps it level.
+        """
+        if len(points) < 2:
+            raise ValueError("a moving stroke needs at least two points")
+        if brush is None:
+            brush = self._session.engine.default_brush
+        if isinstance(pressure, Sequence):
+            if len(pressure) < 2:
+                raise ValueError("give one pressure or at least two values")
+            force = [[i / (len(pressure) - 1), value] for i, value in enumerate(pressure)]
+        else:
+            force = pressure
+        if ms is None:
+            length = sum(dist(a, b) for a, b in zip(points, points[1:]))
+            ms = max(25., length * 2)
+        path = dict(smooth=[list(p) for p in points], duration_ms=ms, pressure=force,
+                    ferrule_offset_deg=turn, lean=lean)
+        gesture = expand_stroke_path(dict(op="stroke", brush=brush, path=path))
+        if color is None:
+            if amount is not None:
+                raise ValueError("amount needs a fresh color")
+            return self._session.append(gesture)
+        load: dict[str, object] = dict(op="load", brush=brush, color=color)
+        if amount is not None:
+            load["amount"] = amount
+        return self._session.append(load, gesture)
+
+    def wait(self, seconds: float) -> int:
+        """Advance the paint's drying clock."""
+        return self._session.append(dict(op="wait", seconds=seconds))
+
+    def fork(self, path: str | Path, *, at: int | None = None) -> AbstractContextManager[Panel]:
+        """Save a copy now. Use 'with panel.fork(path) as study' to paint on it."""
+        journal = Path(path).absolute()
+        fork(self._session.path, self.revision if at is None else at, journal)
+        return _open(journal, self._session)
+
+    def render(self, path: str | Path) -> None:
+        """Save the current view as a PNG."""
+        atomic_write(Path(path), png(self._session.engine.pixels()))
+
+
+def resume(path: str | Path) -> AbstractContextManager[Panel]:
+    """Continue a saved journal. Opening a missing file is an error."""
+    return _open(Path(path))
+
+
+@contextmanager
+def _open(journal: Path, source: Session | None = None) -> Generator[Panel, None, None]:
+    if not journal.is_file():
+        raise FileNotFoundError(journal)
+    with closing(Session(journal, auto_checkpoint=True, checkpoint_budget=AUTO_CHECKPOINT_MIB * MIB)) as session:
+        session.sync(source=source)
+        yield Panel(session)
+        session.finish()
+
+
+@contextmanager
+def create(
+    path: str | Path, width: int, height: int, *, paper: str = "#f1e9d9",
+    brushes: dict[str, Brush] | None = None,
+) -> Generator[Panel, None, None]:
+    """Start a new cotton panel. An existing painting is never replaced.
+
+    Each named brush takes a width in pixels, or (width, head) for a shaped
+    tuft, for example {"flat": 32, "point": (6, "round-v2")}. See BRUSH_HEADS.
+    """
+    setup: dict[str, object] = dict(canvas=dict(width=width, height=height, paper=paper))
+    if brushes is not None:
+        widths: dict[str, float] = {}
+        heads: dict[str, str] = {}
+        for name, item in brushes.items():
+            if isinstance(item, tuple):
+                widths[name], heads[name] = item
+            else:
+                widths[name] = item
+        setup["brushes"] = widths
+        if heads:
+            setup["brush_heads"] = heads
+    document = studio_document(setup)
+    # One brush unit per sample keeps fine hairs distinct on a small panel.
+    # Keep the physical pitch of the cotton scan and every saved journal intact.
+    canvas = document["canvas"]
+    canvas["pixels_per_unit"] = 1
+    ground = canvas["ground_map"]
+    ground["mm_per_unit"] = ground["pitch_mm"][0]
+    new_session(Path(path), document)
+    with resume(path) as panel:
+        yield panel

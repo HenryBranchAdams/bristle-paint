@@ -10,8 +10,8 @@ from zipfile import ZipFile
 from test_brush_heads import Engine, coupon, dab
 from test_oil_relief_lighting import LAMP, SHADOW
 from test_relief_replay import cli
-from engine import png
-from texture_replay import write_replay
+from bristle_paint.engine import png
+from bristle_paint.texture_replay import write_replay
 
 
 def remote_stroke(light):

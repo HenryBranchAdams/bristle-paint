@@ -11,7 +11,7 @@ from test_brush_heads import Engine, config_of
 from test_painter_setup import exchange
 from test_relief_replay import cli
 from test_setup_discovery import offline
-from painting import validate_saved_setup
+from bristle_paint.painting import validate_saved_setup
 
 
 TINT = "pressure-release-v1"

@@ -4,16 +4,13 @@ from hashlib import sha256
 import json
 from pathlib import Path
 import struct
-import sys
 from tempfile import TemporaryDirectory
 import unittest
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "engine"))
 
 from fixtures.wire_sample import generate
-from engine import Engine
-from native_surface import (Layout, ResyncRequired, Snapshot, Stamp, SurfaceError,
+from bristle_paint.engine import Engine
+from bristle_paint.native_surface import (Layout, ResyncRequired, Snapshot, Stamp, SurfaceError,
                             UnsupportedSurface, Update, apply, decode, encode, extract,
                             make_update)
 
