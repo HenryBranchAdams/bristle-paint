@@ -62,6 +62,16 @@ class Panel:
             load["amount"] = amount
         return self._session.append(load, gesture)
 
+    def glaze(self, *points: Point, width: float, color: str, opacity: float = .12) -> int:
+        """Tint a strip of the finished painting without disturbing its relief.
+
+        Join the points with straight segments. Width is in pixels, with soft
+        edges. A pass coats each spot once. Further passes deepen the color.
+        This finish stays above any paint you add later.
+        """
+        return self._session.append(dict(op="glaze", points=[list(p) for p in points],
+                                         width=width, thickness_um=14, color=color, opacity=opacity))
+
     def wait(self, seconds: float) -> int:
         """Advance the paint's drying clock."""
         return self._session.append(dict(op="wait", seconds=seconds))

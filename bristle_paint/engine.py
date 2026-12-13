@@ -290,6 +290,32 @@ def color(value):
     return int(value[1:], 16)
 
 
+def glaze_absorption(tint: str, opacity: float) -> tuple[float, float, float]:
+    """Optical depth of one transit through a full coat, in linear light."""
+    rgb = color(tint)
+    number(opacity, "opacity", 0, .9999)
+
+    def channel(shift: int) -> float:
+        v = ((rgb >> shift) & 255) / 255
+        linear = v / 12.92 if v <= .04045 else ((v + .055) / 1.055) ** 2.4
+        return -math.log(max(1 - opacity * (1 - linear), 1e-4))
+
+    return channel(16), channel(8), channel(0)
+
+
+def glaze_path(points, width, canvas):
+    number(width, "glaze width", 1, 4096)
+    if not isinstance(points, (list, tuple)) or not 2 <= len(points) <= 8192:
+        raise ValueError("a glaze needs 2 to 8192 points")
+    for p in points:
+        if not isinstance(p, (list, tuple)) or len(p) != 2:
+            raise ValueError("each glaze point is [x, y]")
+        number(p[0], "x", -4096, canvas["width"] + 4096)
+        number(p[1], "y", -4096, canvas["height"] + 4096)
+    if all(p[0] == points[0][0] and p[1] == points[0][1] for p in points):
+        raise ValueError("a glaze path needs at least two distinct points")
+
+
 def fields(value, allowed, where):
     if not isinstance(value, dict):
         raise ValueError(f"{where} must be an object")
@@ -956,6 +982,19 @@ class Engine:
             raise ValueError("transfer events require a stroke")
         if transfer_crop is not None and transfer_sink is None:
             raise ValueError("a transfer crop requires an event sink")
+        if op == "glaze":
+            fields(action, ("op", "thickness_um", "color", "opacity", "region", "points", "width"), "glaze")
+            tint, opacity = action.get("color", "#ffffff"), action.get("opacity", 0.)
+            if "points" in action or "width" in action:
+                if "region" in action or "points" not in action or "width" not in action:
+                    raise ValueError("give a glaze either a region or points and width")
+                self.glaze_stroke(action["points"], action["width"], action["thickness_um"], tint, opacity, cap_um=0)
+            else:
+                depth = number(action["thickness_um"], "thickness_um", 0, 1000)
+                rect = self.rectangle(action.get("region"))
+                if not self.lib.bp_apply_glaze(self.handle, *rect, depth, *glaze_absorption(tint, opacity)):
+                    raise ValueError("failed to apply glaze layer")
+            return
         if "tool" in action:
             if transfer_sink is not None:
                 raise ValueError("per-bristle traces require a brush stroke")
@@ -968,24 +1007,6 @@ class Engine:
                 self.lib.bp_wait(self.handle, seconds)
             else:
                 self.call_observed(self.lib.bp_observe_wait, (self.handle, seconds), observer, interval_ms)
-            return
-        if op == "glaze":
-            fields(action, ("op", "thickness_um", "color", "opacity", "region"), "glaze")
-            thickness_um = number(action["thickness_um"], "thickness_um", 0, 1000)
-            opacity = number(action.get("opacity", 0.0), "opacity", 0, 0.9999)
-            rgb_int = color(action.get("color", "#ffffff"))
-            def _srgb_lin(c8):
-                v = c8 / 255.0
-                return v / 12.92 if v <= 0.04045 else ((v + 0.055) / 1.055) ** 2.4
-            r_lin = _srgb_lin((rgb_int >> 16) & 255)
-            g_lin = _srgb_lin((rgb_int >> 8) & 255)
-            b_lin = _srgb_lin(rgb_int & 255)
-            abs_r = -math.log(max(1.0 - opacity * (1.0 - r_lin), 1e-4))
-            abs_g = -math.log(max(1.0 - opacity * (1.0 - g_lin), 1e-4))
-            abs_b = -math.log(max(1.0 - opacity * (1.0 - b_lin), 1e-4))
-            x, y, w, h = self.rectangle(action.get("region"))
-            if not self.lib.bp_apply_glaze(self.handle, x, y, w, h, thickness_um, abs_r, abs_g, abs_b):
-                raise ValueError("failed to apply glaze layer")
             return
         name = action.get("brush", self.default_brush)
         if not isinstance(name, str) or name not in self.brushes:
@@ -1062,7 +1083,7 @@ class Engine:
                 if not displace:
                     self.lib.bp_squeeze_depth(self.handle, depth)
         else:
-            raise ValueError("use load, wipe, stroke or wait")
+            raise ValueError("use load, wipe, stroke, glaze or wait")
 
     def stroke_poses(self, points, lift_boundary, *, native_pixels=False, follow_path=False,
                      fixed_barrel=False, preserve_lift=False):
@@ -1347,35 +1368,18 @@ class Engine:
             int(seed) & 0xFFFFFFFF,
         ))
 
-    def glaze_stroke(self, points_xy, width_px: float = 24.0, thickness_um: float = 14.0,
-                     color_hex: str | None = None, opacity: float = 0.0,
-                     cap_um: float = 28.0) -> int:
-        """Apply a feathered translucent oil glaze / stand-oil varnish stroke in native C++."""
-        import numpy as _np
-        pts = _np.ascontiguousarray(_np.asarray(points_xy, dtype=_np.float32).reshape(-1, 2))
-        if len(pts) < 2:
-            return 0
-        abs_r = abs_g = abs_b = 0.0
-        if color_hex and opacity > 0.0:
-            hx = color_hex.lstrip("#")
-            r = max(1e-3, int(hx[0:2], 16) / 255.0)
-            g = max(1e-3, int(hx[2:4], 16) / 255.0)
-            b = max(1e-3, int(hx[4:6], 16) / 255.0)
-            op = float(max(0.0, min(0.95, opacity)))
-            abs_r = float(-_np.log(max(1e-3, 1.0 - op * (1.0 - r))))
-            abs_g = float(-_np.log(max(1e-3, 1.0 - op * (1.0 - g))))
-            abs_b = float(-_np.log(max(1e-3, 1.0 - op * (1.0 - b))))
-        return int(self.lib.bp_glaze_stroke(
-            self.handle,
-            pts.ctypes.data_as(ct.c_void_p),
-            int(len(pts)),
-            float(width_px),
-            float(thickness_um),
-            float(abs_r),
-            float(abs_g),
-            float(abs_b),
-            float(cap_um),
-        ))
+    def glaze_stroke(self, points_xy, width_px: float = 24., thickness_um: float = 14.,
+                     color_hex: str = "#ffffff", opacity: float = 0., cap_um: float = 28.) -> int:
+        """Lay a soft coat along a path. Zero cap allows successive coats to build up."""
+        if hasattr(points_xy, "tolist"):
+            points_xy = points_xy.tolist()
+        glaze_path(points_xy, width_px, self.config["canvas"])
+        number(thickness_um, "thickness_um", 0, 1000)
+        number(cap_um, "cap_um", 0, 1000)
+        absorption = glaze_absorption(color_hex, opacity)
+        coords = (ct.c_float * (2 * len(points_xy)))(*(v for p in points_xy for v in p))
+        return int(self.lib.bp_glaze_stroke(self.handle, coords, len(points_xy), width_px,
+                                            thickness_um, *absorption, cap_um))
 
     def pixels(self, crop=None, *, albedo=False, light=None):
         rect = self.rectangle(crop)

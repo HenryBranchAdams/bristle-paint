@@ -9,12 +9,7 @@ from test_relief_replay import ROOT, cli, follow_hint
 
 
 # Public requests accepted by serve, including its outer session-exit handler.
-LIVE_OPERATIONS = {
-    "capabilities", "context", "checkpoint", "quit", "load", "stroke", "wipe", "wait",
-    "preview-stroke", "keep-preview", "inventory", "observe", "set-appearance", "measure", "weigh",
-    "trace", "carry", "backings", "capture-relief", "taper", "orient", "turn-lift",
-    "shape-lift", "retime", "move-stroke", "set-pressure", "resample",
-}
+LIVE_OPERATIONS = json.loads((ROOT / "tests/fixtures/discovery-inputs.json").read_text())["operations"].keys()
 
 
 def serve(journal, *requests, options=()):

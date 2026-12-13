@@ -318,7 +318,7 @@ def measure(source: Painting | dict, path, through=None, crop=None, trace_ms=Non
                                  stream.getvalue() if trace_ms is not None else None, pair, layers)
 
 
-# Changes to the separate studio relighter do not affect a journal's native image.
+PRE_GLAZE_PATH_ENGINE = "49ceef2bdc069a4fac05aef031750789b9c8f3b2c181bc8fedcb35f28cd77612"
 PRE_GLAZE_COLOR_ENGINE = "737dd915b50b9303a1d3dd1d1c2d249059d532d649c9ade812ab4105c3042bc8"
 PRE_GLAZE_LIGHT_ENGINE = "a8c09a80de929b9d7199e9f61b337d6ddb12dee94af780ae83b85d3458ae60ff"
 PRE_METERED_ROUND_ENGINE = "5a80d09642754e1bc44e591416c37fc858d3c33035004fc1f234313473bc504d"
@@ -339,7 +339,7 @@ PRE_SURFACE_TILES_ENGINE = "26aaf3b3b56bdf1c9c96a7e6ea18b1ade39bebcf74d4ec2b5f52
 
 
 def validate_saved_setup(config, saved_engine):
-    if saved_engine in (ENGINE_ID, PRE_GLAZE_COLOR_ENGINE, PRE_GLAZE_LIGHT_ENGINE):
+    if saved_engine in (ENGINE_ID, PRE_GLAZE_PATH_ENGINE, PRE_GLAZE_COLOR_ENGINE, PRE_GLAZE_LIGHT_ENGINE):
         return
     if "round-v2" in config.get("brush_heads", {}).values():
         raise ValueError("session configuration uses round-v2 unavailable in its saved kernel")
@@ -416,8 +416,7 @@ PREVIEW_DIVIDER = b"\x40\x40\x40" * PREVIEW_DIVIDER_WIDTH
 
 def painting_operations(config):
     # Retain the original ordered, setup-dependent list for existing clients.
-    names = ["context", "load", "stroke", "wipe", "wait", "inventory", "observe", "measure",
-             "preview-stroke", "keep-preview"]
+    names = ["context", *discovery.EDIT_OPS, "inventory", "observe", "measure", "preview-stroke", "keep-preview"]
     if "charge_calibration" in config:
         names.append("weigh")
     if passage_help.supports_relief(config["canvas"]):
@@ -508,8 +507,7 @@ def painting_request(operation, config):
         return dict(example=dict(op="wipe", id="wipe-1", fraction=.5),
                     controls="Remove a fraction from 0 to 1 of the paint held on the implement.")
     if operation == "wait":
-        return dict(example=dict(op="wait", id="wait-1", seconds=10),
-                    controls="Advance the painting's drying clock in seconds.")
+        return dict(controls="Advance the painting's drying clock in seconds.")
     if operation == "inventory":
         return dict(example=dict(op="inventory"), returns="Retained paint. Pass brush or tool to inspect another implement.")
     if operation in STROKE_EDIT_EXAMPLES:
@@ -1475,7 +1473,7 @@ class Session:
             except BaseException:
                 self.db.rollback()
                 raise
-        if op not in ("load", "wipe", "stroke", "wait"):
+        if op not in discovery.EDIT_OPS:
             raise ValueError(f"unknown operation {op!r}. Use 'observe' for the painting or 'capabilities' to discover operations.")
         request_id = message.get("id")
         if not isinstance(request_id, str) or not 1 <= len(request_id) <= 256:

@@ -333,7 +333,9 @@ class DiscoveryContract(unittest.TestCase):
                   dict(op="load", tool="press", color="#ad6343", mode="replace", amount=.6, tracer=.1, sectors=[1, 4]),
                   dict(op="wipe", brush="reed", fraction=.25, range=[0, 1], feather=.1),
                   dict(op="wipe", tool="linen", fraction=.1), stroke, dict(op="stroke", tool="press", points=poses),
-                  dict(op="stroke", path=path), dict(op="wait", seconds=0)]
+                  dict(op="stroke", path=path), dict(op="wait", seconds=0),
+                  dict(op="glaze", thickness_um=9, region=[1, 2, 4, 7], color="#2255ae", opacity=.1),
+                  dict(op="glaze", thickness_um=14, points=[[3, 6], [21, 9]], width=7)]
         envelope = {"id", "if_revision", "if_revision_id", "preview", "view_divisor"}
         study = Draft202012Validator(offline({"configuration": "study"})["input_schema"])
         imported = [body for body in bodies if "path" not in body]
@@ -348,7 +350,7 @@ class DiscoveryContract(unittest.TestCase):
                     self.assertEqual(selected["action"], body)
             with painting(folder / "painting.sqlite", *settings(folder, "renamed", document)) as (head, send):
                 direct = {}
-                for op in ("load", "wipe", "stroke", "wait"):
+                for op in ("load", "wipe", "stroke", "wait", "glaze"):
                     fields = WITNESSES["operations"][op]
                     witnessed = {key for body in bodies if body["op"] == op for key in body}
                     self.assertEqual(witnessed, set(fields["required"] + fields["optional"]) - envelope, op)
@@ -365,7 +367,7 @@ class DiscoveryContract(unittest.TestCase):
                         sequence = [body] if body["op"] == "stroke" else [body, stroke]
                         for form in (dict(actions=sequence), dict(variants=[dict(label="try", actions=sequence)])):
                             trial = dict(op="preview-stroke", **form)
-                            expected = body["op"] != "wait"
+                            expected = body["op"] not in ("wait", "glaze")
                             self.assertEqual(preview.is_valid(trial), expected)
                             self.assertEqual(send(trial)["ok"], expected)
                         for key, value in headers.items():

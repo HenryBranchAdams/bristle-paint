@@ -430,6 +430,7 @@ class StudyDiscovery(unittest.TestCase):
             "wipe": "op brush tool fraction range feather",
             "stroke": "op brush tool points pressure_displacement",
             "wait": "op seconds",
+            "glaze": "op thickness_um color opacity region points width",
         }
         self.assertEqual(set(actions["fields"]), {f"actions.{name}" for name in fields})
         with TemporaryDirectory() as temp:
@@ -440,11 +441,11 @@ class StudyDiscovery(unittest.TestCase):
                 self.assertEqual(set(card["input_schema"]["properties"]), set(inputs.split()))
                 cards[op] = card
             document = offline({"configuration": "study"})["example"]
-            document["actions"] = [cards[op]["example"] for op in ("load", "stroke", "wipe", "wait")]
+            document["actions"] = [cards[op]["example"] for op in ("load", "stroke", "wipe", "wait", "glaze")]
             source.write_text(json.dumps(document))
-            ready, *saved = exchange(journal, *({"op": "context", "action_revision": i} for i in range(1, 5)),
+            ready, *saved = exchange(journal, *({"op": "context", "action_revision": i} for i in range(1, 6)),
                                      options=("--study", source))
-            self.assertEqual(ready["revision"], 4)
+            self.assertEqual(ready["revision"], 5)
             activity = offline(lookup, journal)
             self.assertNotIn("stored", activity["saved_journal"])
             self.assertIn("action_revision", activity["saved_actions"])

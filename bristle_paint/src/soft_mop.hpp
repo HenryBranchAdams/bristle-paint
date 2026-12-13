@@ -1,8 +1,5 @@
 #pragma once
-// Native C++ broad oiled-wash (imprimatura) flat brush & badger-hair soft-mop wet-on-wet blender.
-// Operates directly on Engine::canvas wet paint cells (Cell::exposed) in optical-density space
-// for O(1 ms) native 1080x1920 full-panel underpainting (0.00% bare ground) and seamless
-// feathered atmospheric/skin transitions without hard rectangular strip edges.
+// A wash and a soft mop work in the paint. A glaze filters light above it.
 
 #include <algorithm>
 #include <cmath>
@@ -357,94 +354,48 @@ int bp_soft_mop_stroke(
 }
 
 
-// Deposits a feathered brushstroke-shaped translucent oil glaze / stand-oil varnish layer
-// directly onto Cell::glaze_um and Cell::glaze_abs so wet focal highlights, water glints,
-// and varnished surfaces achieve true matte-ground vs glossy-impasto GGX contrast.
-int bp_glaze_stroke(
-    Engine *e,
-    const float *pts_xy,
-    int n_pts,
-    float width_px,
-    float thickness_um,
-    float abs_r,
-    float abs_g,
-    float abs_b,
-    float cap_um
-) {
-    if (!e || !pts_xy || n_pts < 2 || width_px < 1.f || thickness_um <= 0.f) return 0;
-    const int W = e->w, H = e->h;
-    const float half_w = 0.5f * width_px;
-    const float half_l = std::max(2.0f, 0.22f * width_px);
-    const float max_um = (cap_um > 0.f) ? cap_um : (thickness_um * 2.0f);
-
-    float total_len = 0.f;
-    for (int i = 1; i < n_pts; ++i) {
-        total_len += std::hypot(pts_xy[2 * i] - pts_xy[2 * (i - 1)],
-                                pts_xy[2 * i + 1] - pts_xy[2 * (i - 1) + 1]);
-    }
-    if (total_len < 1e-3f) return 0;
-
-    const float step_px = std::clamp(width_px * 0.12f, 1.8f, 6.0f);
-    float accum_len = 0.f;
-    int touched = 0;
-
-    for (int seg = 0; seg < n_pts - 1; ++seg) {
-        const float x0 = pts_xy[2 * seg], y0 = pts_xy[2 * seg + 1];
-        const float x1 = pts_xy[2 * (seg + 1)], y1 = pts_xy[2 * (seg + 1) + 1];
-        const float dx = x1 - x0, dy = y1 - y0;
-        const float seg_len = std::hypot(dx, dy);
-        if (seg_len < 1e-4f) continue;
-        const float tx = dx / seg_len, ty = dy / seg_len;
-        const float nx = -ty, ny = tx;
-        const int n_steps = std::max(1, int(std::ceil(seg_len / step_px)));
-
-        for (int s = 0; s <= n_steps; ++s) {
-            if (seg > 0 && s == 0) continue;
-            const float f = float(s) / float(n_steps);
-            const float cx = x0 + dx * f;
-            const float cy = y0 + dy * f;
-            const float u_arc = (accum_len + seg_len * f) / total_len;
-            const float taper = std::min(1.f, std::min(u_arc / 0.16f, (1.f - u_arc) / 0.16f));
-            const float p_env = taper * taper * (3.f - 2.f * taper);
-            if (p_env <= 0.02f) continue;
-
-            const float pad_r = half_w + half_l + 1.5f;
-            const int ix0 = std::max(0, int(std::floor(cx - pad_r)));
-            const int ix1 = std::min(W - 1, int(std::ceil(cx + pad_r)));
-            const int iy0 = std::max(0, int(std::floor(cy - pad_r)));
-            const int iy1 = std::min(H - 1, int(std::ceil(cy + pad_r)));
-
-            for (int y = iy0; y <= iy1; ++y) {
-                const float ry = float(y) - cy;
-                for (int x = ix0; x <= ix1; ++x) {
-                    const float rx = float(x) - cx;
-                    const float u_along = (rx * tx + ry * ty) / half_l;
-                    if (std::abs(u_along) >= 1.f) continue;
-                    const float u_across = (rx * nx + ry * ny) / half_w;
-                    if (std::abs(u_across) >= 1.f) continue;
-
-                    const float wa = 1.f - u_along * u_along;
-                    const float wc = 1.f - u_across * u_across;
-                    const float w_eff = (wa * wa) * (wc * wc) * p_env;
-                    if (w_eff < 0.015f) continue;
-
-                    Cell &c = e->canvas[size_t(y) * W + x];
-                    const float room = std::max(0.f, max_um - c.glaze_um);
-                    if (room <= 1e-5f) continue;
-                    const float add_um = std::min(thickness_um * w_eff * 0.45f, room);
-                    if (add_um > 1e-5f) {
-                        const float ratio = add_um / std::max(1e-5f, thickness_um);
-                        c.glaze_um += add_um;
-                        c.glaze_abs[0] += std::max(0.f, abs_r) * ratio;
-                        c.glaze_abs[1] += std::max(0.f, abs_g) * ratio;
-                        c.glaze_abs[2] += std::max(0.f, abs_b) * ratio;
-                        touched++;
-                    }
-                }
+// A single pass lays one film. Measure distance to the path so adding input
+// samples, backtracking or changing resolution never multiplies the dose.
+int bp_glaze_stroke(Engine *e, const float *points, int count, float width, float thickness,
+                    float red, float green, float blue, float cap) {
+    if (!e || !points || count < 2 || width <= 0 || thickness <= 0) return 0;
+    const double radius = width * .5;
+    const double r2 = radius * radius;
+    std::vector<float> coverage(e->canvas.size());
+    for (int i = 1; i < count; ++i) {
+        const double ax = points[2*i-2], ay = points[2*i-1];
+        const double bx = points[2*i], by = points[2*i+1];
+        const double dx = bx-ax, dy = by-ay, length2 = dx*dx + dy*dy;
+        if (!length2) continue;
+        const int x0 = std::max(0, int(std::ceil(std::min(ax, bx)-radius)));
+        const int x1 = std::min(e->w-1, int(std::floor(std::max(ax, bx)+radius)));
+        const int y0 = std::max(0, int(std::ceil(std::min(ay, by)-radius)));
+        const int y1 = std::min(e->h-1, int(std::floor(std::max(ay, by)+radius)));
+        for (int y = y0; y <= y1; ++y) {
+            for (int x = x0; x <= x1; ++x) {
+                const double t = std::clamp(((x-ax)*dx + (y-ay)*dy) / length2, 0., 1.);
+                const double u = x-ax-t*dx, v = y-ay-t*dy;
+                const double weight = 1 - (u*u + v*v) / r2;
+                if (weight <= 0) continue;
+                float &coat = coverage[size_t(y)*e->w+x];
+                coat = std::max(coat, float(weight*weight));
             }
         }
-        accum_len += seg_len;
     }
+    int touched = 0;
+    for (size_t i = 0; i < coverage.size(); ++i) {
+        float fraction = coverage[i];
+        if (!fraction) continue;
+        Cell &cell = e->canvas[i];
+        if (cap > 0) fraction = std::min(fraction, (cap-cell.glaze_um)/thickness);
+        if (fraction <= 0) continue;
+        cell.glaze_um += thickness * fraction;
+        cell.glaze_abs[0] += red * fraction;
+        cell.glaze_abs[1] += green * fraction;
+        cell.glaze_abs[2] += blue * fraction;
+        ++touched;
+    }
+    if (touched) e->surface_tiles.invalidate();
     return touched;
 }
 

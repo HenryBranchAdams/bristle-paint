@@ -1,7 +1,7 @@
 """Change material sampling while preserving the physical canvas and timed poses."""
 from copy import deepcopy
 
-from .engine import STROKE_FIELDS, config_of, fields, number
+from .engine import STROKE_FIELDS, config_of, fields, glaze_path, number
 from .pose_clock import read_path
 
 
@@ -46,6 +46,13 @@ def regrid(document, pixels_per_unit):
             # In-memory studies can reuse the same stroke for overpainting.
             # Replace each entry so a shared gesture is never scaled twice.
             actions[index] = dict(action, points=points)
-        elif action.get("op") == "glaze" and action.get("region") is not None:
-            actions[index] = dict(action, region=[cells(v) for v in action["region"]])
+        elif action.get("op") == "glaze":
+            if "points" in action:
+                glaze_path(action["points"], action.get("width"), config["canvas"])
+                xy = [[x * new / old, y * new / old] for x, y in action["points"]]
+                width = action["width"] * new / old
+                glaze_path(xy, width, canvas)
+                actions[index] = dict(action, width=width, points=xy)
+            elif action.get("region") is not None:
+                actions[index] = dict(action, region=[cells(v) for v in action["region"]])
     return result
