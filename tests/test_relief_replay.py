@@ -67,6 +67,7 @@ class ReliefReplay(unittest.TestCase):
 
         with patch("bristle_paint.relief_replay.shutil.which", side_effect=paths.get), patch("bristle_paint.relief_replay.subprocess.run", side_effect=probe):
             self.assertEqual(renderer_command(True, "fresh-oil-v1"), [paths["bristle-relief"]])
+            self.assertEqual(renderer_command(True, "fresh-oil-v1", meter=True)[0], paths["cargo"])
             self.assertEqual(renderer_command(True, "fresh-oil-v2")[0], paths["cargo"])
             self.assertEqual(renderer_command(True, "profile", painting=True)[0], paths["cargo"])
             self.assertEqual(renderer_command(True, "fresh-oil-v1", painting=True)[0], paths["cargo"])
@@ -89,6 +90,7 @@ class ReliefReplay(unittest.TestCase):
             study = folder / "study.json"
             fixture = legacy_study()
             fixture["actions"] = fixture["actions"][:2]
+            fixture["canvas"]["light"] = dict(azimuth_deg=132, elevation_deg=23, ambient=.6)
             study.write_text(json.dumps(fixture))
             folders = [folder / "v1", folder / "v2"]
             for archive, codec in zip(folders, ("zlib", "zstd-shuffle"), strict=True):
@@ -97,6 +99,7 @@ class ReliefReplay(unittest.TestCase):
             self.assertEqual([row["format"] for row in records],
                              ["bristle-native-tile-replay/1", "bristle-native-tile-replay/2"])
             self.assertEqual(records[0]["frames"], records[1]["frames"])
+            self.assertEqual([row["light_direction"] for row in records], [[132, 23], [132, 23]])
             streams = [(archive / "fields.bin").read_bytes() for archive in folders]
             pairs = zip(records[0]["fields"], records[1]["fields"], strict=True)
             sizes = {}
@@ -228,16 +231,15 @@ class ReliefReplay(unittest.TestCase):
 
             # A flat free surface with primer on the left and a deep paint deposit on
             # the right. Both halves have exactly the same color, height and normal.
-            def fresh_sides(name):
+            def fresh_sides(name, *angles):
                 path = folder / name
-                receipt = json.loads(cli("relief-replay", "still", folder, path, "--cpu",
-                                         "--light", 0, 85).stdout)
+                receipt = json.loads(cli("relief-replay", "still", folder, path, "--cpu", *angles).stdout)
                 pixels = subprocess.check_output(["ffmpeg", "-v", "error", "-i", path, "-pix_fmt",
                                                   "rgb24", "-f", "rawvideo", "-"])
                 centers = [(size // 2 * size + x) * 3 for x in (size // 4, size * 3 // 4)]
                 return receipt, [pixels[i:i + 3] for i in centers]
 
-            fallback, sides = fresh_sides("ambiguous.png")
+            fallback, sides = fresh_sides("ambiguous.png", "--light", 0, 85)
             self.assertEqual(fallback["appearance"]["id"], "studio-v2")
             self.assertEqual(fallback["finish"], "fresh-oil-v2")
             self.assertIsNone(fallback["ground_f32le_sha256"])
@@ -262,13 +264,29 @@ class ReliefReplay(unittest.TestCase):
             manifest["ground_f32le"] = dict(offset=len(packed), size=len(ground_bytes), sha256=sha256(ground).hexdigest())
             (folder / "fields.bin").write_bytes(packed + ground_bytes)
             (folder / "manifest.json").write_text(json.dumps(manifest))
-            registered, sides = fresh_sides("fresh.png")
+            registered, sides = fresh_sides("fresh.png", "--light", 0, 85)
             self.assertEqual(registered["ground_f32le_sha256"], sha256(ground).hexdigest())
             self.assertNotEqual(sides[0], sides[1])
             neutral = json.loads(cli("relief-replay", "still", folder, folder / "fresh-neutral.png",
                                      "--finish", "fresh-oil-v1", *common).stdout)
             self.assertIsNone(neutral["ground_f32le_sha256"])
             self.assertEqual((folder / "fresh-neutral.png").read_bytes(), still.read_bytes())
+
+            # Keep the loaded half close to its pigment under low light and near glare.
+            for elevation in (None, 10, 52, 85):
+                angles = () if elevation is None else ("--light", 225, elevation)
+                view, (_, oil) = fresh_sides(f"card-{elevation}.png", *angles)
+                self.assertLessEqual(max(abs(a - b) for a, b in zip(oil, color[:3], strict=True)), 8)
+                if elevation is None:
+                    self.assertEqual(view["light_directions"][0], [225, 28])
+                self.assertEqual(view["metering"], "studio-meter-v1")
+            self.assertIsNone(neutral["metering"])
+            manifest["light_direction"] = [132, 23]
+            (folder / "manifest.json").write_text(json.dumps(manifest))
+            saved, _ = fresh_sides("saved.png")
+            override, _ = fresh_sides("turned.png", "--light", 2, 17)
+            self.assertEqual(saved["light_directions"][0], [132, 23])
+            self.assertEqual(override["light_directions"][0], [2, 17])
 
             def max_rgb_error(matrix, input_range):
                 decoded = subprocess.check_output([

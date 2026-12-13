@@ -32,6 +32,7 @@ struct ViewOptions {
     camera_azimuth: f32,
     cpu: bool,
     flat: bool,
+    studio_light: Option<[f32; 2]>,
     #[serde(default)]
     output_profile: StillOutput,
 }
@@ -208,12 +209,35 @@ fn light_direction([azimuth, elevation]: [f32; 2]) -> Result<Vec3> {
     Ok(direction([azimuth.rem_euclid(360.), elevation]))
 }
 
+// For nonmetallic paint, only the diffuse term scales with the pigment.
+// Cut glare by three stops and restore the diffuse exposure with the
+// material tint. Neither the saved color nor the relief changes.
+const GLARE_FILTER: f32 = 1. / 8.;
+
+fn meter(camera: &Camera, light: Vec3, room: &Environment) -> (f32, f32) {
+    use std::f32::consts::{PI, TAU};
+    // Back off the key near a direct reflection. A glossy lobe's peak
+    // scales as 1/alpha². Keep some sheen even when looking straight at it.
+    let mirror = (camera.target - camera.position)
+        .normalize()
+        .reflect(Vec3::Y);
+    let alpha = bristle_relief::appearance::fresh_oil().loaded_alpha;
+    let key = TAU * (1. - mirror.dot(light).max(0.).powi(2)).max(alpha.powi(2));
+    // Meter against a level, diffuse white card. FFrames divides key and
+    // fill by pi, and reserves 4% of normal-incidence light for reflection.
+    let available = PI * (1. - room.irradiance(Vec3::Y).x);
+    let gain = 0.96 * light.y;
+    let key = key.min(available / gain);
+    (key, (available - key * gain).max(0.))
+}
+
 struct View {
     size: [u32; 2],
     framing: Framing,
     renderer: Renderer,
     light: [Vec3; 2],
     directions: [[f32; 2]; 2],
+    metering: Option<&'static str>,
     profile: &'static Profile,
     finish: Finish,
     environment: Environment,
@@ -325,7 +349,19 @@ impl View {
             framing.fit_motion(aspect, edge)?;
         }
 
-        let direction = options.light.unwrap_or(profile.fframes.direction);
+        let (metering, lamp, exposure) = if let Some(default) = options.studio_light {
+            if options.profile.is_some() || finish == Finish::Profile {
+                return Err("metering requires the fresh oil studio".into());
+            }
+            (
+                Some("studio-meter-v1"),
+                replay.light_direction().unwrap_or(default),
+                GLARE_FILTER,
+            )
+        } else {
+            (None, profile.fframes.direction, profile.fframes.exposure)
+        };
+        let direction = options.light.unwrap_or(lamp);
         let directions = [direction, motion.light_to.unwrap_or(direction)];
         let light = [
             light_direction(directions[0])?,
@@ -362,7 +398,7 @@ impl View {
         };
         let mut renderer = Renderer::new(size[0], size[1])
             .tone_mapping(tone_mapping)
-            .exposure(profile.fframes.exposure);
+            .exposure(exposure);
         let gpu = !options.cpu && !native_grid && renderer.uses_gpu();
         if !gpu {
             renderer = renderer.cpu();
@@ -375,6 +411,7 @@ impl View {
             footprint,
             light,
             directions,
+            metering,
             profile,
             finish,
             environment,
@@ -389,10 +426,16 @@ impl View {
 
     fn scene(&self, replay: &mut Replay, sample: usize) -> Result<Scene> {
         let mut scene = replay.scene_for_footprint(sample, self.flat, self.footprint)?;
-        if self.profile.unlit || self.profile.clearcoat_roughness.is_some() {
+        if self.metering.is_some()
+            || self.profile.unlit
+            || self.profile.clearcoat_roughness.is_some()
+        {
             let nodes: Vec<_> = scene.nodes().map(|(id, _)| id).collect();
             for id in nodes {
                 if let Some(material) = scene.get_mut(id).and_then(Node::material_mut) {
+                    if self.metering.is_some() {
+                        material.color = material.color * (1. / GLARE_FILTER);
+                    }
                     if self.profile.unlit {
                         material.shading = Shading::Unlit;
                     }
@@ -410,12 +453,18 @@ impl View {
     }
 
     fn pixels(&self, mut scene: Scene, progress: f32) -> Result<Pixels> {
+        let camera = self.framing.camera(progress);
         let settings = &self.profile.fframes;
         if !self.profile.unlit {
             scene.environment = self.environment.clone();
-            scene.add(Node::light(Light::ambient(Rgb::WHITE, settings.fill)));
             let light = self.light[0].lerp(self.light[1], progress).normalize();
-            let key = Light::sun(Rgb::WHITE, settings.key, light);
+            let (key, fill) = if self.metering.is_some() {
+                meter(&camera, light, &self.environment)
+            } else {
+                (settings.key, settings.fill)
+            };
+            scene.add(Node::light(Light::ambient(Rgb::WHITE, fill)));
+            let key = Light::sun(Rgb::WHITE, key, light);
             let key = if settings.shadow > 0. {
                 key.with_shadow(Shadow {
                     map_size: 1024,
@@ -429,9 +478,7 @@ impl View {
             };
             scene.add(Node::light(key));
         }
-        let mut pixels = self
-            .renderer
-            .render_pixels(&scene, &self.framing.camera(progress));
+        let mut pixels = self.renderer.render_pixels(&scene, &camera);
         for pixel in pixels.rgba.as_chunks_mut::<4>().0 {
             let alpha = u16::from(pixel[3]);
             if alpha == 255 {
@@ -800,7 +847,7 @@ fn run(command: Command, scratch: &Path) -> Result<()> {
                     "appearance": projection.profile, "appearance_catalog_sha256": catalog_sha256(),
                     "finish": projection.finish, "ground_f32le_sha256": replay.finish_ground_sha256(),
                     "restored_ground_f32le_sha256": replay.restored_ground_sha256(),
-                    "light_directions": projection.directions,
+                    "light_directions": projection.directions, "metering": projection.metering,
                     "environment_model": projection.profile.environment.as_ref().map(|_| PANEL_MODEL),
                     "registration": replay.registration(view.crop),
                     "output_encoding": {"id": "h264-srgb-bt709-v2", "matrix": "bt709",
@@ -833,7 +880,7 @@ fn run(command: Command, scratch: &Path) -> Result<()> {
                     "appearance": projection.profile, "appearance_catalog_sha256": catalog_sha256(),
                     "finish": projection.finish, "ground_f32le_sha256": replay.finish_ground_sha256(),
                     "restored_ground_f32le_sha256": replay.restored_ground_sha256(),
-                    "light_directions": projection.directions,
+                    "light_directions": projection.directions, "metering": projection.metering,
                     "environment_model": projection.profile.environment.as_ref().map(|_| PANEL_MODEL),
                     "registration": replay.registration(view.crop),
                     "output_profile": view.output_profile.receipt(),
@@ -854,7 +901,7 @@ fn main() -> Result<()> {
     }
     if scratch == "--replay-features" {
         println!(
-            "fresh-oil-restoration-v1\nfresh-oil-ground-v2\nzstd-shuffle-v1\npainting-timing-v2\npainting-timing-v3"
+            "fresh-oil-restoration-v1\nfresh-oil-ground-v2\nzstd-shuffle-v1\npainting-timing-v2\npainting-timing-v3\nstudio-meter-v1"
         );
         return Ok(());
     }
