@@ -58,14 +58,22 @@ After ten seconds of paint work, closing the panel can save a local shortcut
 for reopening it (a checkpoint, up to 512 MiB). You can discard this file.
 The SQLite journal alone holds the painting.
 
-## Use the journal from a shell
+## Replay
 
-- Render any revision with `python3 paint.py render work/first.sqlite work/arc.png --at 2`.
+```sh
+python3 paint.py render work/first.sqlite work/arc.png --at 2
+python3 paint.py render work/first.sqlite work/first.mp4
+```
+
+MP4 uses the same light as the PNG. Each stroke finishes on screen.
+Drying advances the paint without a long pause. The movie needs FFmpeg
+with libx264 and a new filename. Try `--speed 3` to slow down the default
+10× playback. For a moving light or camera, use [3D replay](.agents/skills/bristle-replay/SKILL.md).
+
 - Inspect gestures with `python3 paint.py capabilities work/first.sqlite`. For
   interactive edits, `python3 paint.py serve work/first.sqlite --context`
   accepts one JSON object per line. Reuse an edit ID only for retries.
-- [Render a replay](.agents/skills/bristle-replay/SKILL.md) or export the gestures
-  with `python3 paint.py export work/first.sqlite work/first.json.gz`.
+- Export the gestures with `python3 paint.py export work/first.sqlite work/first.json.gz`.
   For exact replay keep the journal and its engine build.
 
 ## Install

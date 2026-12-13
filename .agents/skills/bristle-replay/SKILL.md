@@ -1,11 +1,13 @@
 ---
 name: bristle-replay
-description: Render and review native paint relief replays from a Bristle Paint journal, then hand the footage to FFrames for finishing.
+description: Replay a Bristle Paint journal with its original light or move the camera and light over its relief.
 ---
 
 # Bristle paint replay
 
-Capture the journal’s native color and relief, then render the capture. Run these commands from the Bristle Paint checkout with your journal path and delivery frame rate:
+For the view the painter saw, use `python3 paint.py render "$journal" work/painting.mp4` with FFmpeg and libx264. Each stroke ends on screen. Drying happens between frames. Compare the decoded last frame to the final PNG.
+
+For 3D shots, capture the native color and height once. Use the checkout and set `fps` to the delivery frame rate.
 
 ```sh
 python3 paint.py relief-replay capture "$journal" work/relief --journal
