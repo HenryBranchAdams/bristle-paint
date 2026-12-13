@@ -25,6 +25,16 @@ class Panel:
         """The last saved action. A load and stroke count as two actions."""
         return self._session.revision
 
+    def _select(self, name: str | None) -> dict[str, str]:
+        engine = self._session.engine
+        if name is None:
+            name = engine.default_brush
+        return {"tool" if name in engine.tools else "brush": name}
+
+    def wipe(self, brush: str) -> int:
+        """Empty a brush or pad. The next pass starts clean."""
+        return self._session.append(dict(op="wipe", **self._select(brush)))
+
     def stroke(
         self, *points: Point, brush: str | None = None, color: str | None = None,
         amount: float | None = None, pressure: float | Sequence[float] = (.08, .68, .55, .03),
@@ -39,8 +49,7 @@ class Panel:
         """
         if len(points) < 2:
             raise ValueError("a moving stroke needs at least two points")
-        if brush is None:
-            brush = self._session.engine.default_brush
+        selected = self._select(brush)
         if isinstance(pressure, Sequence):
             if len(pressure) < 2:
                 raise ValueError("give one pressure or at least two values")
@@ -52,12 +61,12 @@ class Panel:
             ms = max(25., length * 2)
         path = dict(smooth=[list(p) for p in points], duration_ms=ms, pressure=force,
                     ferrule_offset_deg=turn, lean=lean)
-        gesture = expand_stroke_path(dict(op="stroke", brush=brush, path=path))
+        gesture = expand_stroke_path(dict(op="stroke", path=path, **selected))
         if color is None:
             if amount is not None:
                 raise ValueError("amount needs a fresh color")
             return self._session.append(gesture)
-        load: dict[str, object] = dict(op="load", brush=brush, color=color)
+        load: dict[str, object] = dict(op="load", color=color, **selected)
         if amount is not None:
             load["amount"] = amount
         return self._session.append(load, gesture)
@@ -125,19 +134,30 @@ def create(
 
     Each named brush takes a width in pixels, or (width, head) for a shaped
     tuft, for example {"flat": 32, "point": (6, "round-v2")}. See BRUSH_HEADS.
+    Add (diameter, "pad") to lift wet paint. A pad takes no color.
     """
     setup: dict[str, object] = dict(canvas=dict(width=width, height=height, paper=paper))
     if brushes is not None:
         widths: dict[str, float] = {}
         heads: dict[str, str] = {}
+        tools = {}
         for name, item in brushes.items():
-            if isinstance(item, tuple):
-                widths[name], heads[name] = item
-            else:
+            if not isinstance(item, tuple):
                 widths[name] = item
+                continue
+            size, head = item
+            if head == "pad":
+                diameter = number(size, "pad diameter", 1, 256)
+                # Room to lift a film one paint unit deep along a 192-pixel pull.
+                tools[name] = dict(kind="pad", width=diameter, depth=diameter,
+                                   capacity=192 * diameter, pickup_allocation="proportional")
+            else:
+                widths[name], heads[name] = size, head
         setup["brushes"] = widths
         if heads:
             setup["brush_heads"] = heads
+        if tools:
+            setup["tools"] = tools
     document = studio_document(setup)
     # One brush unit per sample keeps fine hairs distinct on a small panel.
     # Keep the physical pitch of the cotton scan and every saved journal intact.
