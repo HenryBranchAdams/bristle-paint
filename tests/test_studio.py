@@ -231,6 +231,18 @@ class StudioTest(unittest.TestCase):
             self.assertEqual(canvas.get("pixels_per_unit", 1), 1)
             self.assertEqual(canvas["ground_map"]["mm_per_unit"], canvas["ground_map"]["pitch_mm"][0])
 
+    def test_a_missing_brush_does_not_repaint_the_panel(self):
+        with TemporaryDirectory() as folder:
+            with create(Path(folder) / "panel.sqlite", 76, 48, brushes={"8": 8, "rag": (5, "pad")}) as p:
+                p.stroke((6, 23), (69, 23), color="#e1a927")
+                wet = p._session.engine
+                with self.assertRaisesRegex(ValueError, "unknown brush '7'"):
+                    p.stroke((12, 27), (67, 27), brush="7", color="#b15d45")
+                with self.assertRaisesRegex(ValueError, "unknown brush 'tag'"):
+                    p.wipe("tag")
+                self.assertIs(p._session.engine, wet)
+                self.assertEqual(p.stroke((10, 23), (62, 23), brush="rag"), 3)
+
     def test_a_rejected_stroke_rolls_back_the_fresh_load(self):
         with TemporaryDirectory() as folder:
             path = Path(folder) / "panel.sqlite"
