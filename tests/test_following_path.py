@@ -26,6 +26,15 @@ def pose_at(poses, time):
 
 
 class FollowingPath(unittest.TestCase):
+    def test_a_twist_adds_to_a_bend_even_when_their_sum_exceeds_a_half_turn(self):
+        def roll(force):
+            return timed_path([(20, 35), (130, 35), (20, 35)], duration_ms=440,
+                              pressure=force, ferrule_offset_deg=[(0, 0), (.5, 137), (1, 170)])
+
+        original = roll([(0, .8), (1, .8)])
+        self.assertEqual(original, roll([(0, .8), (.25, .8), (1, .8)]))
+        self.assertAlmostEqual(pose_at(original, 110)[4], 90 + (180 + 137) / 2)
+
     def test_smooth_path_passes_through_waypoints_and_distributes_the_turn(self):
         anchors = [(12, 38), (32, 14), (53, 12), (82, 35)]
         line = smooth_centerline(anchors)
@@ -111,6 +120,8 @@ class FollowingPath(unittest.TestCase):
             # Following angles cross the atan2 branch cut here. The brush must
             # keep the short rotation when a pressure station splits that turn.
             ([(50, 20), (30, 21), (10, 20)], dict(ferrule_offset_deg=-150)),
+            ([(50, 20), (30, 21), (10, 20)], dict(ferrule_offset_deg=[(0, 170), (1, -170)],
+                                                 lean=[(0, -.5), (.6, .7), (1, -.2)])),
             ([(0, 0), (10, 0), (0, 0), (-10, 0)], {}),
             ([(100, 100), (240, 100), (300, 150), (420, 150)], dict(ferrule_deg=90)),
         ]

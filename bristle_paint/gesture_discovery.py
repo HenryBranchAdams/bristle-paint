@@ -70,12 +70,15 @@ def path_schema(canvas, family):
     vertex = tuple_schema(canvas_axes(canvas, family), "[x, y] position reached by the gesture.")
     handle = tuple_schema([number_field("Horizontal native pixels, increasing to the right.", -8192, 8192),
                            number_field("Vertical native pixels, increasing downward.", -8192, 8192)], "[x, y] control handle.")
-    pressure = number_field("Contact pressure from airborne (0) to full pressure (1).", 0, 1)
-    knot = tuple_schema([number_field("Fraction of total travel.", 0, 1), pressure], "[fraction of travel, pressure]")
-    knots = dict(type="array", minItems=2, maxItems=MAX_POSES, items=knot, allOf=[starts_at_zero()],
-                 contains={"prefixItems": [{"const": 1}]}, maxContains=1,
-                 description="Start at fraction 0, strictly increase the travel fractions and end at 1. "
-                             "Pressure interpolates linearly between knots.")
+
+    def profile(name, description, minimum, maximum, **annotations):
+        value = number_field(description, minimum, maximum)
+        knot = tuple_schema([number_field("Fraction of total travel.", 0, 1), value], f"[fraction of travel, {name}]")
+        knots = dict(type="array", minItems=2, maxItems=MAX_POSES, items=knot, allOf=[starts_at_zero()],
+                     contains={"prefixItems": [{"const": 1}]}, maxContains=1,
+                     description="Start at fraction 0, strictly increase the travel fractions and end at 1.")
+        return dict(oneOf=[value, knots], description=description, **annotations)
+
     timing = tuple_schema([number_field("Fraction of total travel.", 0, 1),
                            number_field("Fraction of total elapsed time.", 0, 1)],
                           "[travel fraction, elapsed fraction]")
@@ -95,11 +98,11 @@ def path_schema(canvas, family):
                     contains=dict(prefixItems=[{"const": 1}, {"const": 1}]), maxContains=1,
                     description="Start at [0, 0] and end at [1, 1] with both fractions strictly increasing. "
                                 "Assign more elapsed time to the part of the path you want to take slowly."),
-        pressure=dict(oneOf=[pressure, knots], description="Supply a constant pressure or a pressure profile along the path."),
+        pressure=profile("pressure", "Pressure from airborne (0) to full (1).", 0, 1),
         ferrule_deg=number_field("Hold this absolute angle in degrees. Omit to turn the broad face with the path.", -36_000, 36_000),
-        ferrule_offset_deg=number_field("Signed degrees added to the path-following angle. A fixed angle permits only zero offset.",
-                                        -180, 180, default=0),
-        lean=number_field("Signed lean held throughout the path. Omit for level contact.", -1, 1, default=0),
+        ferrule_offset_deg=profile("offset", "Degrees added to the path angle. Offsets take the shortest turn. "
+                                   "A fixed angle permits only zero offset.", -180, 180, default=0),
+        lean=profile("lean", "Signed lean. Omit for level contact.", -1, 1, default=0),
     )
     if family == "brayer":
         props["lean"] = BRAYER_LEAN
@@ -108,8 +111,8 @@ def path_schema(canvas, family):
     return dict(type="object", properties=props, additionalProperties=False, required=["duration_ms", "pressure"],
                 oneOf=[{"required": [shape]} for shape in ("smooth", "polyline", "cubic")],
                 **{"if": {"required": ["ferrule_deg"]}, "then": {"properties": {"ferrule_offset_deg": {"const": 0}}}},
-                description="A spatial path expands to timed poses. Its distinct centerline, pressure and timing stations "
-                            "must yield 2–8192 poses with increasing times inside the canvas-relative pose limits.")
+                description="A spatial path expands to 2–8192 timed poses with increasing times inside the canvas-relative "
+                            "pose limits. Pressure, lean and offset can be constants or linearly interpolated profiles.")
 
 
 def stroke_schema(config: dict, selector: dict | None = None, *, direct: bool = False, editor: str | None = None) -> dict:

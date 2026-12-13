@@ -1,9 +1,11 @@
 """Turn an artist-drawn centerline and pressure profile into native brush poses."""
 
 from bisect import bisect_right
+from collections.abc import Sequence
 from math import atan2, degrees, hypot, isfinite, remainder, sqrt, ulp
 
 MAX_PATH_POSES = 8192
+Profile = tuple[Sequence[float], Sequence[float]]
 
 
 def cubic_centerline(controls, *, tolerance_px=0.3):
@@ -75,12 +77,57 @@ def _chord_distance(point, start, end):
     return hypot(point[0] - start[0] - u * dx, point[1] - start[1] - u * dy)
 
 
+def _profile(value, name: str, low: float, high: float) -> Profile:
+    if isinstance(value, (int, float)):
+        if not low <= value <= high:
+            raise ValueError(f"{name} must be between {low} and {high}")
+        return (0, 1), (value, value)
+    knots = list(value)
+    if (len(knots) < 2 or knots[0][0] != 0 or knots[-1][0] != 1
+            or any(not low <= v <= high for _, v in knots)
+            or any(not a < b for (a, _), (b, _) in zip(knots, knots[1:]))):
+        raise ValueError(f"{name} knots must progress from fraction 0 to 1 with values in [{low}, {high}]")
+    stations, values = zip(*knots)
+    return stations, values
+
+
+def _value(profile: Profile, fraction: float, *, angle: bool = False) -> float:
+    stations, values = profile
+    i, q = _segment(stations, fraction)
+    if q == 1:
+        return values[i + 1]
+    change = values[i + 1] - values[i]
+    return values[i] + (remainder(change, 360) if angle else change) * q
+
+
+def _breaks(profile: Profile):
+    """Only changes of slope should subdivide an intentional turn."""
+    positions, values = profile
+    for i in range(1, len(positions) - 1):
+        q = (positions[i] - positions[i - 1]) / (positions[i + 1] - positions[i - 1])
+        estimate = values[i - 1] + (values[i + 1] - values[i - 1]) * q
+        if estimate != values[i]:
+            yield positions[i]
+
+
+def _extra_turns(bearing: Profile, turn: Profile, samples: list[float]):
+    # A bend and a twist can add to more than half a turn. Keep the
+    # native shortest arc from sending the brush the other way.
+    for a, b in zip(samples, samples[1:]):
+        rotation = sum(remainder(_value(p, b, angle=True) - _value(p, a, angle=True), 360)
+                       for p in (bearing, turn))
+        if abs(rotation) >= 180:
+            yield a + (b - a) / 3
+            yield b - (b - a) / 3
+
+
 def timed_path(centerline, *, duration_ms, pressure, ferrule_deg=None, ferrule_offset_deg=0, lean=0,
                timing=None, _legacy_following=False):
     """Return [ms, x, y, pressure, angle, lean] for one moving brush gesture.
 
-    Supply distinct consecutive (x, y) points in material pixels. Pressure
-    knots are (fraction of travel, pressure) pairs from 0 to 1 in order.
+    Supply distinct consecutive (x, y) points in material pixels. Pressure,
+    lean and following offset can each be a constant or (fraction of
+    travel, value) pairs from 0 to 1 in order. Angles take the short turn.
     The brush passes through every supplied vertex. It moves at constant
     speed unless timing maps travel fractions to elapsed fractions.
     By default the broad face follows the path. A signed
@@ -91,29 +138,23 @@ def timed_path(centerline, *, duration_ms, pressure, ferrule_deg=None, ferrule_o
     at a sharp reversal.
     """
     points = [(x, y) for x, y in centerline]
-    knots = [(fraction, value) for fraction, value in pressure]
     if not 0 < duration_ms <= 3_600_000:
         raise ValueError("duration_ms must be positive and at most one hour")
-    if not -1 <= lean <= 1:
-        raise ValueError("lean must be between -1 and 1")
+    tilt = _profile(lean, "lean", -1, 1)
+    turn = _profile(ferrule_offset_deg, "ferrule_offset_deg", -180, 180)
+    force = _profile(pressure, "pressure", 0, 1)
     if ferrule_deg is not None and not -36_000 <= ferrule_deg <= 36_000:
         raise ValueError("ferrule_deg is outside the native angle range")
-    if not -180 <= ferrule_offset_deg <= 180:
-        raise ValueError("ferrule_offset_deg must be between -180 and 180")
     if ferrule_deg is not None and ferrule_offset_deg:
         raise ValueError("select either a fixed angle or a following offset")
     if len(points) < 2 or not all(isfinite(x) and isfinite(y) for x, y in points):
         raise ValueError("centerline needs two or more finite positions")
-    if (len(knots) < 2 or knots[0][0] != 0 or knots[-1][0] != 1
-            or any(not 0 <= value <= 1 for _, value in knots)
-            or any(not a < b for (a, _), (b, _) in zip(knots, knots[1:]))):
-        raise ValueError("pressure knots must progress from fraction 0 to 1 with values in [0, 1]")
+    travel, elapsed = (), ()
     if timing is not None:
         if (len(timing) < 2 or tuple(timing[0]) != (0, 0) or tuple(timing[-1]) != (1, 1)
                 or any(not (a < b and t < u) for (a, t), (b, u) in zip(timing, timing[1:]))):
             raise ValueError("timing knots must increase in travel and elapsed fractions from [0, 0] to [1, 1]")
         travel, elapsed = zip(*timing)
-        times = [(value,) for value in elapsed]
 
     distances = [0.0]
     for (x0, y0), (x1, y1) in zip(points, points[1:]):
@@ -123,11 +164,15 @@ def timed_path(centerline, *, duration_ms, pressure, ferrule_deg=None, ferrule_o
         distances.append(distance)
     length = distances[-1]
     stations = [distance / length for distance in distances]
-    fields = [fraction for fraction, _ in knots]
-    controls = sorted(set(fields).union(travel)) if timing is not None else fields
+    rotating = not isinstance(ferrule_offset_deg, (int, float))
+    if rotating:
+        controls = sorted(set(turn[0]).union(_breaks(force), _breaks(tilt), _breaks((travel, elapsed))))
+    else:
+        # Scalar turns keep every author knot, as in existing journal receipts.
+        controls = sorted(set(force[0]).union(travel, tilt[0]))
 
     def clock_time(fraction):
-        elapsed_fraction = fraction if timing is None else _interpolate(travel, times, fraction)[0]
+        elapsed_fraction = fraction if timing is None else _value((travel, elapsed), fraction)
         return duration_ms * elapsed_fraction
 
     # Summing segment lengths can move a vertex's travel fraction by a few
@@ -146,32 +191,28 @@ def timed_path(centerline, *, duration_ms, pressure, ferrule_deg=None, ferrule_o
                 stations[i] = knot
                 break
     samples = sorted(set(stations).union(controls))
+    bearing = stations, _headings(points, 0 if rotating else ferrule_offset_deg)
+    if rotating:
+        samples = sorted([*samples, *_extra_turns(bearing, turn, samples)])
     if len(samples) > MAX_PATH_POSES:
         raise ValueError("path and control knots exceed the native pose limit")
 
     xy = [_interpolate(stations, points, fraction) for fraction in samples]
-    if ferrule_deg is None:
-        # Old journals store explicit poses. The legacy expansion is used only
-        # to recognize retries of the requests which originally wrote them.
-        headings = _headings(xy if _legacy_following else points, ferrule_offset_deg)
-    values = [(value,) for _, value in knots]
+    # Only retries of old requests can refer to the earlier heading rule.
+    if _legacy_following and not rotating:
+        bearing = samples, _headings(xy, ferrule_offset_deg)
     poses = []
-    for i, (fraction, (x, y)) in enumerate(zip(samples, xy)):
+    for fraction, (x, y) in zip(samples, xy):
         angle = ferrule_deg
         if angle is None:
-            if _legacy_following:
-                angle = headings[i]
-            else:
-                j = min(bisect_right(stations, fraction) - 1, len(stations) - 2)
-                q = (fraction - stations[j]) / (stations[j + 1] - stations[j])
-                # Match native shortest-turn interpolation, including across
-                # atan2's branch cut, without accumulating unbounded angles.
-                angle = headings[j + 1] if q == 1 else headings[j] + remainder(headings[j + 1] - headings[j], 360) * q
-        (force,) = _interpolate(fields, values, fraction)
+            angle = _value(bearing, fraction, angle=True)
+            if rotating:
+                angle += _value(turn, fraction, angle=True)
+        contact = lean if isinstance(lean, (int, float)) else _value(tilt, fraction)
         time = clock_time(fraction)
         if poses and time <= poses[-1][0]:
             raise ValueError("consecutive pose times coincide at this duration")
-        poses.append([time, x, y, force, angle, lean])
+        poses.append([time, x, y, _value(force, fraction), angle, contact])
     return poses
 
 
@@ -188,9 +229,13 @@ def _headings(points, offset):
     return angles
 
 
-def _interpolate(stations, values, fraction):
+def _segment(stations, fraction):
     i = min(bisect_right(stations, fraction) - 1, len(stations) - 2)
-    q = (fraction - stations[i]) / (stations[i + 1] - stations[i])
+    return i, (fraction - stations[i]) / (stations[i + 1] - stations[i])
+
+
+def _interpolate(stations, values, fraction):
+    i, q = _segment(stations, fraction)
     if q == 1:
         return values[i + 1]
     return tuple(a + (b - a) * q for a, b in zip(values[i], values[i + 1]))
