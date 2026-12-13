@@ -8,6 +8,7 @@ from pathlib import Path
 
 from .engine import BRUSH_HEADS as BRUSH_HEADS, atomic_write, number, png
 from .engine import color as parse_color
+from .film_view import turned_light
 from .painting import AUTO_CHECKPOINT_MIB, MIB, Session, fork, new_session, studio_document
 from .stroke_edit import expand_stroke_path
 
@@ -124,13 +125,7 @@ class Panel:
         for this print only. A half turn reveals the other side of each ridge.
         """
         engine = self._session.engine
-        lamp = engine.current_light()
-        if number(light_turn, "light_turn", -360, 360) % 360:
-            if lamp is None:
-                raise ValueError("light_turn requires a painting with surface lighting")
-            lamp = dict(lamp, azimuth_deg=(lamp["azimuth_deg"] + light_turn) % 360)
-            if shadow := lamp.get("cast_shadow"):
-                lamp["cast_shadow"] = dict(shadow, azimuth_deg=(shadow["azimuth_deg"] + light_turn) % 360)
+        lamp = turned_light(engine.current_light(), light_turn)
         atomic_write(Path(path), png(engine.pixels(crop, light=lamp)))
 
 

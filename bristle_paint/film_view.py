@@ -1,4 +1,4 @@
-"""Project two calibrated paint constituents on the original ground under the native relief light."""
+"""View the painted surface under its lamp, optionally with a calibrated two-paint film."""
 import hashlib
 import json
 import math
@@ -7,6 +7,18 @@ from pathlib import Path
 from .backings import linear, luminance
 from .engine import color, number
 from .finite_film import Material, PHYSICAL_UNIT, depth_in_micrometres
+
+
+def turned_light(lamp, degrees: float):
+    """Turn the lamp and its shadow together without changing the painting."""
+    if not number(degrees, "light_turn", -360, 360) % 360:
+        return lamp
+    if lamp is None:
+        raise ValueError("light_turn requires a painting with surface lighting")
+    result = dict(lamp, azimuth_deg=(lamp["azimuth_deg"] + degrees) % 360)
+    if shadow := lamp.get("cast_shadow"):
+        result["cast_shadow"] = dict(shadow, azimuth_deg=(shadow["azimuth_deg"] + degrees) % 360)
+    return result
 
 
 class FilmView:
@@ -55,8 +67,9 @@ class FilmView:
         self.srgb_linear = tuple(linear(code) for code in range(256))
         engine.record_layers(diffuse_crop)
 
-    def pixels(self):
-        return self._pixels(None)
+    def pixels(self, *, light=None, albedo=False):
+        lamp = self.surface_light if light is None else light
+        return self._pixels(None, None if albedo else lamp)
 
     def diffuse_reading(self):
         """Return the diffuse RGB preview and unquantized linear luminance of its film."""
@@ -65,7 +78,7 @@ class FilmView:
         signal = luminance(self.bare)
         return self._pixels(signal), signal
 
-    def _pixels(self, signal_plane):
+    def _pixels(self, signal_plane, light=None):
         engine = self.engine
         w, h = self.width, self.height
         step = engine.pixels_per_unit
@@ -99,6 +112,6 @@ class FilmView:
             for band, v in enumerate(rgb):
                 signal = 12.92 * v if v <= .0031308 else 1.055 * v ** (1 / 2.4) - .055
                 output[pos + band] = round(255 * min(1., max(0., signal + shade)))
-        if self.surface_light is not None:
-            output = engine.illuminate(output, self.surface_light)
+        if light is not None:
+            output = engine.illuminate(output, light)
         return w, h, output
