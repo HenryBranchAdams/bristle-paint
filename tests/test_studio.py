@@ -14,6 +14,41 @@ from paint import create, resume
 
 
 class StudioTest(unittest.TestCase):
+    def test_a_clean_pad_can_reveal_dry_paint_and_keep_it_on_replay(self):
+        with TemporaryDirectory() as folder:
+            path = Path(folder) / "ice.sqlite"
+            detail = path.with_suffix(".png")
+            with create(path, 132, 68, brushes={"flat": 34, "tip": (4, "pad")}) as p:
+                p.stroke((1, 34), (131, 34), color="#dfac5b", pressure=.8)
+                p.wait(1800)
+                p.stroke((1, 34), (131, 34), color="#142743", pressure=.8)
+                p.render(detail)
+                before = detail.read_bytes()
+                with self.assertRaisesRegex(ValueError, "pad"):
+                    p.stroke((10, 34), (120, 34), brush="tip", color="#ffffff")
+                self.assertEqual(p.stroke((10, 34), (120, 34), brush="tip", pressure=.95), 6)
+                p.render(detail)
+                lifted = detail.read_bytes()
+                self.assertNotEqual(lifted, before)
+                with Image.open(detail) as paint:
+                    # The exposed center is warmer than the dark paint on either side.
+                    red = paint.getchannel("R")
+                    self.assertGreater(red.getpixel((54, 34)), max(red.getpixel((54, y)) for y in (28, 40)))
+                self.assertEqual(p.wipe("tip"), 7)
+                p.wait(1800)
+                p.render(detail)
+                dry = detail.read_bytes()
+                p.stroke((10, 28), (120, 28), brush="tip", pressure=1.)
+                p.render(detail)
+                self.assertEqual(detail.read_bytes(), dry)
+            with resume(path) as p:
+                with p.fork(path.with_name("six.sqlite"), at=6) as copy:
+                    copy.render(detail)
+                    self.assertEqual(detail.read_bytes(), lifted)
+                    self.assertGreater(copy._session.engine.wet_tool_inventory("tip")["load"], 0)
+                self.assertEqual(p._session.engine.wet_tool_inventory("tip")["load"], 0)
+                self.assertEqual(p.wipe("flat"), 10)
+
     def test_an_empty_mop_uses_wet_paint_and_replays_the_same_stroke(self):
         from bristle_paint.painting import PRE_MOP_ENGINE, open_painting, validate_saved_setup
 
