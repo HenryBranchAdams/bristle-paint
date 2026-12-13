@@ -13,7 +13,7 @@ check: check-artifacts check-engine check-browser
 check-artifacts:
 	$(PYTHON) scripts/check_artifacts.py
 
-PYTHON_SOURCES := paint.py bristle_paint scripts tests $(VIEWER)/live
+PYTHON_SOURCES := paint.py bristle_paint examples scripts tests $(VIEWER)/live
 check-static:
 	ruff check $(PYTHON_SOURCES)
 	ty check $(PYTHON_SOURCES)
