@@ -10,7 +10,8 @@ void sponge_contact(WetTool &tool, const WetToolStep &step) {
 
     struct Pore { double u, v, inverse_width, inverse_depth, recess; };
     constexpr size_t interior_pores = 23;
-    std::array<Pore, interior_pores + 7> pores;
+    constexpr size_t pore_count = interior_pores + 7;
+    std::array<Pore, pore_count> pores;
     uint32_t state = tool.pattern_seed;
     auto sample = [&]() {
         uint32_t bits = (state += 0x9e3779b9u);
@@ -34,6 +35,26 @@ void sponge_contact(WetTool &tool, const WetToolStep &step) {
         const double scale = .17 + .13 * sample();
         pores[i] = {radius * std::cos(angle), radius * std::sin(angle),
                     1. / scale, 1. / (scale * (.8 + .4 * sample())), .9 + .25 * sample()};
+    }
+
+    // A pore can only lower the surface inside its own ellipse. Index the
+    // original pores by their bounds, then use the exact profile at contact.
+    struct Candidates {
+        uint8_t count = 0;
+        uint8_t index[pore_count];
+    };
+    constexpr int cells = 8;
+    Candidates candidates[cells][cells];
+    auto bin = [](double x) { return std::clamp(int((x + 1.) * (.5 * cells)), 0, cells-1); };
+    for (size_t i = 0; i < pores.size(); ++i) {
+        const auto &pore = pores[i];
+        int x0 = bin(pore.u - 1. / pore.inverse_width), x1 = bin(pore.u + 1. / pore.inverse_width);
+        int y0 = bin(pore.v - 1. / pore.inverse_depth), y1 = bin(pore.v + 1. / pore.inverse_depth);
+        for (int y = y0; y <= y1; ++y)
+            for (int x = x0; x <= x1; ++x) {
+                auto &cell = candidates[y][x];
+                cell.index[cell.count++] = uint8_t(i);
+            }
     }
 
     const double theta = pose.angle * pi / 180.;
@@ -82,7 +103,9 @@ void sponge_contact(WetTool &tool, const WetToolStep &step) {
                     if (edge <= 0.)
                         continue;
                     double recess = 0.;
-                    for (const auto &pore : pores) {
+                    const auto &cell = candidates[bin(v)][bin(u)];
+                    for (int i = 0; i < cell.count; ++i) {
+                        const auto &pore = pores[cell.index[i]];
                         const double a = (u - pore.u) * pore.inverse_width;
                         const double b = (v - pore.v) * pore.inverse_depth;
                         recess = std::max(recess, pore.recess * (1. - a*a - b*b));
@@ -108,7 +131,7 @@ void sponge_contact(WetTool &tool, const WetToolStep &step) {
     }
     const double release_scale = offered > starting_load ? starting_load / offered : 1.;
     for (const auto &site : sites)
-        tool_release(tool, site.x, site.y, site.release * release_scale, step.time);
+        if (site.release > 0.) tool_release(tool, site.x, site.y, site.release * release_scale, step.time);
     for (const auto &site : sites)
-        tool_collect(tool, site.x, site.y, site.collect, step.time);
+        if (site.collect > 0.) tool_collect(tool, site.x, site.y, site.collect, step.time);
 }
