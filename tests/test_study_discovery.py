@@ -9,6 +9,7 @@ from tempfile import TemporaryDirectory
 from typing import Any
 import unittest
 
+from bristle_paint import BRUSH_HEADS
 from fixtures.oil import studio_study
 from test_painter_setup import exchange
 from test_relief_replay import ROOT, cli, follow_hint
@@ -331,7 +332,7 @@ class StudyDiscovery(unittest.TestCase):
             "canvas.ground_map.tip_transfer": "local_relief scumble_relief fill_relief",
             "canvas.ground_map.surface_response": "local_relief",
             "canvas.light.model": "oil-relief-v1",
-            "brush_heads.<name>": "round-v1 filbert-v1 rake-v1 fan-v1 liner-v1 oil-flat-v1 oil-flat-v2 oil-flat-v3 round-v2 mop-v1",
+            "brush_heads.<name>": " ".join(BRUSH_HEADS),
             "brush_tint.<name>": "pressure-release-v1",
             "brush_profiles.<name>": "firm-sparse-v1 compliant-dense-v1", "tools.knife.profile": "card compliant_edge",
             "tools.pad.pickup_allocation": "proportional", "brush_feed.light_contact": "local",

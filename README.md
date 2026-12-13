@@ -17,7 +17,7 @@ builds the engine on first use.
 ```python
 from bristle_paint import create
 
-with create("work/first.sqlite", 336, 180, brushes={"tip": (24, "round-v2")}) as p:
+with create("work/first.sqlite", 336, 180, brushes={"tip": (24, "round-v3")}) as p:
     p.stroke((36, 128), (116, 58), (214, 49), (300, 112), color="#164961")
     p.stroke((254, 139), (175, 102), (94, 118), pressure=(.1, .5, .05))
     p.render("work/first.png")
@@ -31,7 +31,8 @@ width and height in pixels. The light turns in degrees for that print only.
 The second mark uses blue left on the brush. Pass
 `amount=.4` with a color for a partial load. Pressure values follow the curve
 at equal intervals. Brush widths are in pixels. A width alone gives a flat,
-so a kit might be `{"flat": 48, "tip": (8, "round-v2")}`. Select with `brush="tip"`.
+so a kit might be `{"flat": 48, "tip": (8, "round-v3")}`. Use `brush="tip"`
+for a fine line that widens under pressure.
 For head names and brush controls, run `from bristle_paint import BRUSH_HEADS, Panel`,
 then `print(BRUSH_HEADS)` and `help(Panel.stroke)`.
 
@@ -46,7 +47,7 @@ Watch a blue brush pick up yellow and carry green across a gap.
 ```python
 from bristle_paint import create
 
-kit = {"flat": (30, "filbert-v1"), "tip": (18, "round-v2")}
+kit = {"flat": (30, "filbert-v1"), "tip": (18, "round-v3")}
 with create("work/wet.sqlite", 180, 44, palette="winton-v1", brushes=kit) as p:
     p.stroke((8, 20), (86, 20), color={"yellow": 1}, pressure=.84)
     p.stroke((89, 20), (8, 20), color={"yellow": 1}, pressure=.84)

@@ -157,7 +157,7 @@ def create(
     """Start a new cotton panel. An existing painting is never replaced.
 
     Each named brush takes a width in pixels, or (width, head) for a shaped
-    tuft, for example {"flat": 32, "point": (6, "round-v2")}. See BRUSH_HEADS.
+    tuft, for example {"flat": 32, "point": (6, "round-v3")}. See BRUSH_HEADS.
     Alongside a brush, add (diameter, "pad") to lift wet paint or
     (width, "sponge") to pick up and print color. A pad takes no color.
 

@@ -1,14 +1,33 @@
 """Pressure can move a round brush's retained belly paint to the canvas."""
 import struct
 import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
 
 from test_brush_heads import Engine, coupon
+from bristle_paint import create
 from bristle_paint.engine import TRANSFER_KINDS
 from bristle_paint.painting import PRE_GLAZE_LIGHT_ENGINE, PRE_METERED_ROUND_ENGINE, oil_starter, validate_saved_setup
 from bristle_paint.studio_setup import apply_setup
 
 
 class RoundPressureDelivery(unittest.TestCase):
+    def test_detail_pull_keeps_a_thin_film_across_the_center(self):
+        with TemporaryDirectory() as folder:
+            for width in (.25, 1, 2, 5, 24):
+                path = Path(folder) / f"{width}.sqlite"
+                with self.subTest(width=width), create(path, 152, 72, brushes={"test": (width, "round-v3")}) as panel:
+                    panel.stroke((22, 36.5), (130, 36.5), color="#ffdda3", amount=.65, pressure=.82)
+                    engine = panel._session.engine
+                    coat = [top - base for top, base in zip(engine.surface("free_surface_um"),
+                                                            engine.surface("ground_um"), strict=True)]
+                    # Check the whole centerline between touchdown and lift.
+                    self.assertGreater(min(coat[36 * 152 + 32:36 * 152 + 120]), 1.)
+                    self.assertLess(max(coat), 80.)
+                    self.assertAlmostEqual(engine.stats()["balance_error"], 0, delta=.001)
+                    with self.assertRaisesRegex(ValueError, "round-v3"):
+                        validate_saved_setup(engine.config, PRE_GLAZE_LIGHT_ENGINE)
+
     def test_loaded_round_carries_one_continuous_film_across_the_cotton(self):
         for width, rise in ((8, 0), (14, 47), (24, -63)):
             doc = oil_starter()
@@ -53,7 +72,7 @@ class RoundPressureDelivery(unittest.TestCase):
                 self.assertAlmostEqual(volume, donor)
             return sum(row[1] for row in delivered), final["on_paper"]
 
-        for head in ("round-v1", "round-v2"):
+        for head in ("round-v1", "round-v2", "round-v3"):
             with self.subTest(head=head):
                 doc["brush_heads"] = {"stamp": head}
                 low, _ = make_mark(.07)
