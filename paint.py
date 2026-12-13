@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from collections.abc import Generator, Sequence
-from contextlib import closing, contextmanager
+from contextlib import AbstractContextManager, closing, contextmanager
 from math import dist
 from pathlib import Path
 import sys
@@ -70,23 +70,28 @@ class Panel:
         """Advance the paint's drying clock."""
         return self._session.append(dict(op="wait", seconds=seconds))
 
-    def fork(self, path: str | Path, *, at: int | None = None) -> None:
-        """Copy through a saved revision. The original stays open."""
-        fork(self._session.path, self.revision if at is None else at, Path(path))
+    def fork(self, path: str | Path, *, at: int | None = None) -> AbstractContextManager[Panel]:
+        """Save a copy now. Use 'with panel.fork(path) as study' to paint on it."""
+        journal = Path(path).absolute()
+        fork(self._session.path, self.revision if at is None else at, journal)
+        return _open(journal, self._session)
 
     def render(self, path: str | Path) -> None:
         """Save the current view as a PNG."""
         atomic_write(Path(path), png(self._session.engine.pixels()))
 
 
-@contextmanager
-def resume(path: str | Path) -> Generator[Panel, None, None]:
+def resume(path: str | Path) -> AbstractContextManager[Panel]:
     """Continue a saved journal. Opening a missing file is an error."""
-    journal = Path(path)
+    return _open(Path(path))
+
+
+@contextmanager
+def _open(journal: Path, source: Session | None = None) -> Generator[Panel, None, None]:
     if not journal.is_file():
         raise FileNotFoundError(journal)
     with closing(Session(journal, auto_checkpoint=True, checkpoint_budget=AUTO_CHECKPOINT_MIB * MIB)) as session:
-        session.sync()
+        session.sync(source=source)
         yield Panel(session)
         session.finish()
 

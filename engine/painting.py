@@ -1015,14 +1015,35 @@ class Session:
         else:
             engine.apply(action)
 
-    def sync(self):
+    def _copy_wet_state(self, source):
+        """Reuse the open paint only if it matches a verified prefix of this copy."""
+        if source._engine is None or not source.revision or source.root_digest != self.root_digest:
+            return
+        if source.revision > head(self.db):
+            return
+        anchor = next((r for r in self.pending_events() if r["rev"] == source.revision), None)
+        if anchor is None or anchor["digest"] != source.digest:
+            return
+        try:
+            with tempfile.TemporaryFile() as state:
+                tracer = capture_paint_state(source.engine, state)
+                state.seek(0)
+                restore_paint_state(self.engine, state, tracer)
+            self.revision, self.digest = source.revision, source.digest
+        except (OSError, ValueError):
+            self.reset()
+
+    def sync(self, *, source=None):
         cold = self._engine is None
-        if cold and self.checkpoint_budget is not None:
+        if cold and source is not None:
+            self._copy_wet_state(source)
+        if self._engine is None and self.checkpoint_budget is not None:
+            cache = source if source is not None and not self.checkpoint_path.exists() else self
             try:
-                if self.progress and self.checkpoint_path.is_file():
+                if self.progress and cache.checkpoint_path.is_file():
                     print("Restoring local paint checkpoint", file=sys.stderr, flush=True)
                 self._engine, self.revision, self.digest = restore_checkpoint(
-                    self.checkpoint_path, budget=self.checkpoint_budget, identity=self.identity,
+                    cache.checkpoint_path, budget=self.checkpoint_budget, identity=cache.identity,
                     root=self.root_digest, events=self.pending_events(from_start=True),
                     create_engine=lambda: session_engine(self.config), binary_identity=checkpoint_binary_identity)
             except FileNotFoundError:

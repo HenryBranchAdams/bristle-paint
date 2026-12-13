@@ -141,3 +141,62 @@ class StudioTest(unittest.TestCase):
                 self.assertEqual(again.handle(choice), dict(kept, repeated=True))
                 receipts = [row[0] for row in again.db.execute("SELECT rev FROM events WHERE stats <> '{}' ORDER BY rev")]
                 self.assertEqual(receipts, [4, 6])
+
+    def test_paint_on_a_copy_without_replaying_the_parent(self):
+        with TemporaryDirectory() as folder:
+            path = Path(folder) / "original.sqlite"
+            duplicate = path.with_name("alternate.sqlite")
+            with create(path, 120, 90, brushes={"drop": (12, "round-v2")}) as base:
+                base.stroke((12, 48), (105, 26), color="#d87143")
+                base.render(path.with_name("before.png"))
+                with patch("painting.Session.apply_paint", side_effect=AssertionError("replayed")), base.fork(duplicate) as alt:
+                    alt.render(path.with_name("start.png"))
+                self.assertEqual(path.with_name("before.png").read_bytes(), path.with_name("start.png").read_bytes())
+                with base.fork(path.with_name("wet.sqlite")) as wet:
+                    wet.stroke((93, 50), (43, 53))
+                    wet.render(path.with_name("wet.png"))
+                base.render(path.with_name("still.png"))
+                self.assertEqual(base.revision, 2)
+                self.assertEqual(path.with_name("before.png").read_bytes(), path.with_name("still.png").read_bytes())
+                self.assertNotEqual(path.with_name("before.png").read_bytes(), path.with_name("wet.png").read_bytes())
+            with resume(path.with_name("wet.sqlite")) as cold:
+                cold.render(path.with_name("cold.png"))
+                self.assertEqual(path.with_name("wet.png").read_bytes(), path.with_name("cold.png").read_bytes())
+
+    def test_older_copy_uses_matching_history_even_when_advanced_before_opening(self):
+        with TemporaryDirectory() as folder:
+            path = Path(folder) / "original.sqlite"
+            with create(path, 140, 86) as p:
+                mark = p.stroke((15, 38), (91, 25), color="#415597")
+                p.render(path.with_name("mark.png"))
+                study = p.fork(path.with_name("detail.sqlite"))
+                p.stroke((40, 63), (80, 74), color="#a75534")
+                with study as detail, p.fork(path.with_name("older.sqlite"), at=mark) as older:
+                    for copy in (detail, older):
+                        self.assertEqual(copy.revision, mark)
+                        copy.render(path.with_name("copy.png"))
+                        self.assertEqual(path.with_name("copy.png").read_bytes(), path.with_name("mark.png").read_bytes())
+
+    def test_a_fork_can_use_an_earlier_checkpoint_only_through_its_verified_prefix(self):
+        with TemporaryDirectory() as folder:
+            path = Path(folder) / "original.sqlite"
+            with patch("painting.AUTO_CHECKPOINT_SECONDS", 0), create(path, 96, 60) as base:
+                mark = base.stroke((9, 15), (78, 29), color="#983d18")
+                base.render(path.with_name("red.png"))
+            with resume(path) as base:
+                base.stroke((9, 46), (84, 35), color="#52648d")
+                with patch("painting.Session.apply_paint", side_effect=AssertionError("replayed prefix")):
+                    with base.fork(path.with_name("prefix.sqlite"), at=mark) as copy:
+                        copy.render(path.with_name("prefix.png"))
+                self.assertEqual(path.with_name("prefix.png").read_bytes(), path.with_name("red.png").read_bytes())
+                # An earlier checkpoint cannot stand in for the pristine canvas.
+                with base.fork(path.with_name("blank.sqlite"), at=0) as blank:
+                    self.assertEqual(blank.revision, 0)
+                    blank.render(path.with_name("blank.png"))
+                self.assertNotEqual(path.with_name("red.png").read_bytes(), path.with_name("blank.png").read_bytes())
+                copy = base.fork(path.with_name("changed.sqlite"))
+                with sqlite3.connect(path.with_name("changed.sqlite")) as db:
+                    db.execute("UPDATE events SET action='{}' WHERE rev=1")
+                db.close()
+                with self.assertRaisesRegex(ValueError, "revision check"), copy:
+                    self.fail("a matching last row cannot authorize a changed history")

@@ -33,15 +33,14 @@ something at the current revision, paint on a copy.
 from paint import resume
 
 with resume("work/first.sqlite") as p:
-    p.fork("work/second.sqlite")
-
-with resume("work/second.sqlite") as p:
-    p.wait(65)
-    p.stroke((58, 146), (145, 133), (224, 149), color="#cc6429", ms=320)
-    p.render("work/second.png")
+    with p.fork("work/second.sqlite") as study:
+        study.wait(65)
+        study.stroke((58, 146), (145, 133), (224, 149), color="#cc6429", ms=320)
+        study.render("work/second.png")
 ```
 
-Keep `mark = p.revision` to return to a particular moment with
+The copy can start with the paint already in memory. Calling `p.fork(path)`
+alone saves it for later. Keep `mark = p.revision` to return to a particular moment with
 `p.fork(path, at=mark)`. Revisions count actions. A fresh load and a stroke count as
 two. A stroke with paint left on the brush counts as one.
 
