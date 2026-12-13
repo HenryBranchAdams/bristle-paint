@@ -4,7 +4,7 @@ import unittest
 
 from test_brush_heads import Engine, coupon
 from engine import TRANSFER_KINDS
-from painting import PRE_METERED_ROUND_ENGINE, oil_starter, validate_saved_setup
+from painting import PRE_GLAZE_LIGHT_ENGINE, PRE_METERED_ROUND_ENGINE, oil_starter, validate_saved_setup
 from studio_setup import apply_setup
 
 
@@ -25,6 +25,7 @@ class RoundPressureDelivery(unittest.TestCase):
                 self.assertLess(max(paint) * doc["canvas"]["ground_map"]["paint_unit_um"], 500)
                 self.assertAlmostEqual(engine.stats()["balance_error"], 0, delta=.001)
 
+        validate_saved_setup(doc, PRE_GLAZE_LIGHT_ENGINE)
         with self.assertRaisesRegex(ValueError, "round-v2"):
             validate_saved_setup(doc, PRE_METERED_ROUND_ENGINE)
 

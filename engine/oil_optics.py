@@ -54,7 +54,7 @@ def shade_oil_ggx(albedo_u8: np.ndarray,
 
 
 class GGXPanelRelighter:
-    """Keep one validated set of native arrays while the light moves."""
+    """Relight the surface. Supplied roughness measures the finished top layer."""
 
     def __init__(self, albedo_u8: np.ndarray, depth_um: np.ndarray, pitch_um: float,
                  relief_gain: float = 1.08,

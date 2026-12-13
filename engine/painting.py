@@ -307,6 +307,8 @@ def measure(source: Painting | dict, path, through=None, crop=None, trace_ms=Non
                                  stream.getvalue() if trace_ms is not None else None, pair, layers)
 
 
+# Changes to the separate studio relighter do not affect a journal's native image.
+PRE_GLAZE_LIGHT_ENGINE = "a8c09a80de929b9d7199e9f61b337d6ddb12dee94af780ae83b85d3458ae60ff"
 PRE_METERED_ROUND_ENGINE = "5a80d09642754e1bc44e591416c37fc858d3c33035004fc1f234313473bc504d"
 
 # These builds differ only in file handling, row partitioning, source layout
@@ -325,7 +327,7 @@ PRE_SURFACE_TILES_ENGINE = "26aaf3b3b56bdf1c9c96a7e6ea18b1ade39bebcf74d4ec2b5f52
 
 
 def validate_saved_setup(config, saved_engine):
-    if saved_engine == ENGINE_ID:
+    if saved_engine in (ENGINE_ID, PRE_GLAZE_LIGHT_ENGINE):
         return
     if "round-v2" in config.get("brush_heads", {}).values():
         raise ValueError("session configuration uses round-v2 unavailable in its saved kernel")

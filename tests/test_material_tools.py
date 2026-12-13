@@ -205,6 +205,42 @@ class MaterialToolsTest(unittest.TestCase):
         self.assertFalse(np.array_equal(out2, rel.render(310.0, 32.0)))
         self.assertGreater(np.ptp(out1), 0)
 
+    def test_clear_glaze_has_local_support_and_zero_is_invisible(self):
+        y, x = np.mgrid[:82, :142]
+        relief = (120 + 110 * np.sin(x / 4.2) * np.sin(y / 5.7)).astype(np.float32)
+        rgb = np.full((*relief.shape, 3), 96, dtype=np.uint8)
+
+        def view(layer=None):
+            return GGXPanelRelighter(rgb, relief, 50, glaze_um=layer).render(240, 77)
+
+        bare = view()
+        glaze = np.zeros_like(relief)
+        np.testing.assert_array_equal(view(glaze), bare)
+        glaze[:, 105:] = 27
+        coated = view(glaze)
+        np.testing.assert_array_equal(coated[:, :60], bare[:, :60])
+        self.assertFalse(np.array_equal(coated[:, 120:], bare[:, 120:]))
+
+    def test_one_coat_changes_roughness_once(self):
+        with Engine(make_studio_doc(96, 96)) as eng:
+            eng.apply(dict(op="glaze", thickness_um=18, region=[48, 0, 48, 96]))
+            rgb = _rgb(eng)
+            rough = np.asarray(eng.surface("roughness")).reshape(96, 96)
+            glaze = np.asarray(eng.surface("glaze_um")).reshape(96, 96)
+            report = benchmark_painting(rgb, paint_depth_um(eng), rgb, roughness=rough, glaze_um=glaze)
+            self.assertEqual(report["roughness"]["p10"], round(float(rough[0, 70]), 3))
+            self.assertEqual(report["glaze_um"]["p90"], 18.)
+
+        # On a level, opaque bed, the renderer estimates .18 before glazing.
+        # Giving it the measured value after glazing must produce the same view.
+        depth = np.full_like(glaze, 120)
+        layer = np.full_like(glaze, 36)
+        measured = .05 + (.18 - .05) * np.exp(-layer / 18)
+        neutral = np.full_like(rgb, 96)
+        expected = GGXPanelRelighter(neutral, depth, 50, glaze_um=layer)
+        actual = GGXPanelRelighter(neutral, depth, 50, roughness=measured, glaze_um=layer)
+        np.testing.assert_array_equal(actual.render(240, 77), expected.render(240, 77))
+
     def test_studio_lens_optimized_and_no_black_borders(self):
         src = np.full((256, 144, 3), [140, 110, 85], dtype=np.uint8)
         out = studio_lens_frame(

@@ -1,10 +1,6 @@
 #pragma once
-// Native OpenMP-accelerated Callewaert et al. (2020) two-layer GGX + Fresnel +
-// Snell-refracted Beer-Lambert glaze studio oil shader.
-// RSI Step 1 Upgrade:
-// - Precomputed sRGB<->linear LUTs (zero std::pow per pixel, ~2x faster shading)
-// - Directional 4-step impasto horizon self-shadowing along key light (kx, ky)
-//   for crisp raking-light physical oil ridge shadows without affecting smooth skin.
+// Studio relighting of the pigment and the upper oil surface. The glaze
+// can smooth relief, change gloss and absorb light along its refracted path.
 
 #include <algorithm>
 #include <cmath>
@@ -207,28 +203,30 @@ void bp_shade_oil_ggx(
                     nx_s.data(), ny_s.data(), nz_s.data());
 
     std::vector<float> nx_t(n), ny_t(n), nz_t(n);
+    const float bare_gain = relief_gain * 0.85f;
+    if (glaze_um && std::none_of(glaze_um, glaze_um + n, [](float g) { return g > 0; }))
+        glaze_um = nullptr;
     if (glaze_um) {
-        std::vector<float> h_top_raw(n), h_mild(n), h_strong(n), top_gain(n);
+        std::vector<float> h_top_raw(n), h_strong(n), top_gain(n);
         #pragma omp parallel for schedule(static) if(n >= 32768)
         for (int i = 0; i < n; ++i) {
             float g = std::max(0.0f, glaze_um[i]);
             h_top_raw[i] = h_sub[i] + g;
-            float gl = 1.0f - std::exp(-g / 18.0f);
-            top_gain[i] = relief_gain * (1.0f - 0.55f * gl);
         }
-        gaussian_blur_f32(h_top_raw.data(), h_mild.data(), w, h, std::max(top_sigma, sub_sigma + 0.8f));
+        gaussian_blur_f32(h_top_raw.data(), h_top.data(), w, h, std::max(top_sigma, sub_sigma + 0.8f));
         gaussian_blur_f32(h_top_raw.data(), h_strong.data(), w, h, std::max(top_sigma * 2.5f, 4.0f));
         #pragma omp parallel for schedule(static) if(n >= 32768)
         for (int i = 0; i < n; ++i) {
             float g = std::max(0.0f, glaze_um[i]);
             float gl = 1.0f - std::exp(-g / 18.0f);
-            h_top[i] = h_mild[i] * (1.0f - gl) + h_strong[i] * gl;
+            h_top[i] = h_top[i] * (1.0f - gl) + h_strong[i] * gl;
+            top_gain[i] = bare_gain * (1.0f - gl) + relief_gain * 0.45f * gl;
         }
         compute_normals(h_top.data(), w, h, pitch_um, relief_gain, top_gain.data(),
                         nx_t.data(), ny_t.data(), nz_t.data());
     } else {
         gaussian_blur_f32(h_sub.data(), h_top.data(), w, h, std::max(top_sigma, sub_sigma + 0.8f));
-        compute_normals(h_top.data(), w, h, pitch_um, relief_gain * 0.85f, nullptr,
+        compute_normals(h_top.data(), w, h, pitch_um, bare_gain, nullptr,
                         nx_t.data(), ny_t.data(), nz_t.data());
     }
 
@@ -320,15 +318,15 @@ void bp_shade_oil_ggx(
 
             float alpha_top;
             if (roughness) {
+                // bp_surface already includes the glaze in measured roughness.
                 alpha_top = std::clamp(roughness[i], kAlphaGlaze, kAlphaBare);
             } else {
                 float cov = std::clamp(depth_um[i] / 65.0f, 0.0f, 1.0f);
                 alpha_top = kAlphaBare * (1.0f - cov) + 0.18f * cov;
-            }
-            if (glaze_um) {
-                float g = std::max(0.0f, glaze_um[i]);
-                float gb = 1.0f - std::exp(-g / 18.0f);
-                alpha_top = std::clamp(alpha_top * (1.0f - gb) + kAlphaGlaze * gb, kAlphaGlaze, kAlphaBare);
+                if (glaze_um) {
+                    const float g = std::max(0.0f, glaze_um[i]);
+                    alpha_top = kAlphaGlaze + (alpha_top - kAlphaGlaze) * std::exp(-g / 18.0f);
+                }
             }
 
             float pm = paint_mask[i];
