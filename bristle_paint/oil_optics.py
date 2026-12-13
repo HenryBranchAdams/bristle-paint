@@ -54,7 +54,11 @@ def shade_oil_ggx(albedo_u8: np.ndarray,
 
 
 class GGXPanelRelighter:
-    """Relight the surface. Supplied roughness measures the finished top layer."""
+    """Use the coated, unlit RGB from engine.pixels(albedo=True).
+
+    Roughness describes the finished surface. Absorption adds only the extra
+    distance travelled through the coating when the light or viewer moves.
+    """
 
     def __init__(self, albedo_u8: np.ndarray, depth_um: np.ndarray, pitch_um: float,
                  relief_gain: float = 1.08,

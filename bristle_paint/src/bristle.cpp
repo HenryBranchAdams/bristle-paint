@@ -4168,6 +4168,7 @@ int bp_apply_glaze(Engine *e, int x, int y, int w, int h,
         return 0;
     if (x < 0 || y < 0 || w < 1 || h < 1 || x + w > e->w || y + h > e->h)
         return 0;
+    if (thickness_um == 0.f) return 1;
     e->surface_tiles.invalidate();
     for (int row = y; row < y + h; ++row) {
         for (int col = x; col < x + w; ++col) {

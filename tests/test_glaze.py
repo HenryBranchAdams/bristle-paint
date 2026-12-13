@@ -1,0 +1,100 @@
+"""A filter tints light on the way to the paint and on the way back."""
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+
+import numpy as np
+
+from bristle_paint.engine import Engine
+from bristle_paint.film_view import FilmView
+from bristle_paint.oil_optics import extract_optical_fields, shade_oil_ggx
+from bristle_paint.material_grid import regrid
+from bristle_paint.painting import render, studio_document
+from bristle_paint.relief_replay import capture
+from bristle_paint.journal import Painting
+
+
+def ground():
+    return studio_document({"canvas": {"width": 74, "height": 68, "paper": "#ffffff"}})
+
+
+def rgb(engine):
+    return np.frombuffer(engine.pixels(albedo=True)[2], np.uint8).reshape(engine.height, engine.width, 3)
+
+
+class GlazeTest(unittest.TestCase):
+    def test_a_two_pigment_proof_includes_the_color_above_the_paint(self):
+        from test_oil_view_exports import PALETTE, blue_dab
+
+        doc = blue_dab()
+        doc["actions"].append(dict(op="glaze", thickness_um=15, color="#000000", opacity=.5))
+        with Engine(doc) as e:
+            view = FilmView(e, PALETTE, doc["actions"], diffuse_crop=e.rectangle())
+            for action in doc["actions"][:-1]:
+                e.apply(action)
+            _, before = view.diffuse_reading()
+            e.apply(doc["actions"][-1])
+            _, after = view.diffuse_reading()
+            np.testing.assert_allclose(after, np.asarray(before) / 4, rtol=1e-6)
+
+    def test_successive_filters_combine_in_linear_light_and_preserve_the_paint(self):
+        glaze = dict(op="glaze", region=[20, 9, 40, 38], thickness_um=18, color="#ff0000", opacity=.5)
+        with Engine(ground()) as e:
+            white = rgb(e)
+            base = e.surface("free_surface_um")
+            e.apply(dict(glaze, thickness_um=0))
+            self.assertEqual(max(e.surface("glaze_abs_g")), 0.)
+            np.testing.assert_array_equal(rgb(e), white)
+            e.apply(glaze)
+            first = rgb(e)
+            self.assertEqual(first[20, 30].tolist(), [255, 137, 137])
+            self.assertEqual(int((first != white).any(axis=2).sum()), 1520)
+            self.assertEqual(e.pixels((29, 20, 1, 1))[2], bytes([255, 137, 137]))
+            e.apply(glaze)
+            self.assertEqual(rgb(e)[20, 30].tolist(), [255, 71, 71])
+            self.assertEqual(e.surface("free_surface_um"), base)
+
+    def test_the_coated_color_does_not_pass_through_the_same_filter_twice_more(self):
+        with Engine(ground()) as e:
+            # Keep the substrate and its tint in both views. Only the longer,
+            # oblique part of the path should darken the second one.
+            e.apply(dict(op="glaze", thickness_um=18, color="#ff0000", opacity=.5))
+            coated = rgb(e)
+            fields = extract_optical_fields(e)
+            absorbed = shade_oil_ggx(coated, np.zeros(coated.shape[:2]), 0, 50, **fields)
+            straight = shade_oil_ggx(coated, np.zeros(coated.shape[:2]), 0, 50,
+                                     roughness=fields["roughness"], glaze_um=fields["glaze_um"])
+            self.assertTrue(np.array_equal(absorbed[:, :, 0], straight[:, :, 0]))
+            delta = straight[24, 32, 1].item() - absorbed[24, 32, 1].item()
+            self.assertGreater(delta, 0)
+            self.assertLess(delta, 20)
+
+    def test_glaze_after_the_last_stroke_is_present_in_the_native_capture(self):
+        doc = ground()
+        doc["actions"] = [dict(op="glaze", region=[12, 6, 48, 52], thickness_um=11, color="#964820", opacity=.5)]
+        painting = Painting.from_study(doc, None)
+        with TemporaryDirectory() as folder:
+            out = Path(folder) / "relief"
+            capture(doc, painting.passage(0), out, None, 50)
+            frames = json.loads((out / "manifest.json").read_text())["frames"]
+            self.assertEqual([f["revision"] for f in frames], [0, 1])
+            self.assertNotEqual(frames[0]["albedo_sha256"], frames[1]["albedo_sha256"])
+            self.assertEqual(frames[0]["surface_sha256"], frames[1]["surface_sha256"])
+            motion = out / "motion"
+            render(doc, out / "end.png", motion=motion)
+            final = json.loads((motion / "timeline.json").read_text())[-1]
+            self.assertEqual(final["revision"], 1)
+            self.assertEqual((motion / final["file"]).read_bytes(), (out / "end.png").read_bytes())
+
+    def test_the_same_physical_region_is_coated_on_a_finer_grid(self):
+        doc = ground()
+        pitch = doc["canvas"]["pixels_per_unit"]
+        glaze = dict(op="glaze", region=[11, 5, 13, 22], thickness_um=4)
+        doc["actions"] = [glaze, glaze]
+        fine = regrid(doc, pitch * 2)
+        self.assertEqual([a["region"] for a in fine["actions"]], [[22, 10, 26, 44]] * 2)
+        self.assertEqual(regrid(fine, pitch), doc)
+        fine["actions"][0]["region"][0] = 23
+        with self.assertRaisesRegex(ValueError, "whole cells"):
+            regrid(fine, pitch)

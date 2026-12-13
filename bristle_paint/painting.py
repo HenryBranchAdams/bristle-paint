@@ -213,8 +213,11 @@ def render(document, destination, frames=None, through=None, motion=None, fps=No
         if motion:
             number(fps, "capture fps", 1, 240)
             motion.mkdir(parents=True, exist_ok=True)
-            atomic_write(motion/"00000.png",png(pixels()))
-            timeline.append({"file":"00000.png","revision":0,"time_ms":0.0})
+            def record(revision, time_ms):
+                name = f"{len(timeline):05d}.png"
+                atomic_write(motion / name, png(pixels()))
+                timeline.append(dict(file=name, revision=revision, time_ms=round(time_ms, 3)))
+            record(0, 0.)
         if frames:
             frames.mkdir(parents=True, exist_ok=True)
             atomic_write(frames/"00000.png", png(pixels()))
@@ -222,9 +225,7 @@ def render(document, destination, frames=None, through=None, motion=None, fps=No
         for i, action in enumerate(steps, 1):
             if motion and (action.get("op")=="stroke" or action.get("op")=="wait" and "leveling" in engine.config):
                 def capture(ms, i=i, clock_ms=clock_ms):
-                    name=f"{len(timeline):05d}.png"
-                    atomic_write(motion/name,png(pixels()))
-                    timeline.append({"file":name,"revision":i,"time_ms":round(clock_ms+ms,3)})
+                    record(i, clock_ms+ms)
                 engine.apply(action,observer=capture,interval_ms=1000.0/fps)
             else:
                 engine.apply(action)
@@ -235,6 +236,8 @@ def render(document, destination, frames=None, through=None, motion=None, fps=No
                     atomic_write(frames/f"{i:05d}.png", png(pixels()))
             elif action["op"]=="wait":
                 clock_ms += action["seconds"]*1000
+            elif motion and action["op"] == "glaze":
+                record(i, clock_ms)
         data = png(pixels())
         atomic_write(destination, data)
         if motion:
@@ -316,6 +319,7 @@ def measure(source: Painting | dict, path, through=None, crop=None, trace_ms=Non
 
 
 # Changes to the separate studio relighter do not affect a journal's native image.
+PRE_GLAZE_COLOR_ENGINE = "737dd915b50b9303a1d3dd1d1c2d249059d532d649c9ade812ab4105c3042bc8"
 PRE_GLAZE_LIGHT_ENGINE = "a8c09a80de929b9d7199e9f61b337d6ddb12dee94af780ae83b85d3458ae60ff"
 PRE_METERED_ROUND_ENGINE = "5a80d09642754e1bc44e591416c37fc858d3c33035004fc1f234313473bc504d"
 
@@ -335,7 +339,7 @@ PRE_SURFACE_TILES_ENGINE = "26aaf3b3b56bdf1c9c96a7e6ea18b1ade39bebcf74d4ec2b5f52
 
 
 def validate_saved_setup(config, saved_engine):
-    if saved_engine in (ENGINE_ID, PRE_GLAZE_LIGHT_ENGINE):
+    if saved_engine in (ENGINE_ID, PRE_GLAZE_COLOR_ENGINE, PRE_GLAZE_LIGHT_ENGINE):
         return
     if "round-v2" in config.get("brush_heads", {}).values():
         raise ValueError("session configuration uses round-v2 unavailable in its saved kernel")
