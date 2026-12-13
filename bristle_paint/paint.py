@@ -29,7 +29,11 @@ class Panel:
         engine = self._session.engine
         if name is None:
             name = engine.default_brush
-        return {"tool" if name in engine.tools else "brush": name}
+        if name in engine.tools:
+            return {"tool": name}
+        if name in engine.brushes:
+            return {"brush": name}
+        raise ValueError(f"unknown brush {name!r}")
 
     def wipe(self, brush: str) -> int:
         """Empty a brush or pad. The next pass starts clean."""
