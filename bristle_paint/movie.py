@@ -7,11 +7,12 @@ import shutil
 import subprocess
 from tempfile import TemporaryDirectory
 
-from .engine import number, png
+from .engine import number, png, reduce_view
+from .film_view import turned_light
 from .texture_replay import action_duration, visible
 
 
-def write_movie(destination: Path, engine, steps, pixels, fps, speed):
+def write_movie(destination: Path, engine, steps, native_pixels, fps, speed, *, view_divisor=1, light_turn=0.):
     fps = number(60 if fps is None else fps, "fps", 1, 240, True)
     speed = 10 if speed is None else speed
     if not isfinite(speed) or speed <= 0:
@@ -21,6 +22,9 @@ def write_movie(destination: Path, engine, steps, pixels, fps, speed):
     encoder = shutil.which("ffmpeg")
     if not encoder:
         raise RuntimeError("install FFmpeg with libx264 to render an MP4")
+
+    def pixels():
+        return reduce_view(native_pixels(), view_divisor)
 
     width, height, blank = pixels()
     # 4:2:0 needs even dimensions. Extend the edge instead of scaling the painting.
@@ -74,6 +78,15 @@ def write_movie(destination: Path, engine, steps, pixels, fps, speed):
                         if current != last:
                             send(current)
                             last = current
+            if light_turn:
+                # A quarter turn per second. Only the light moves over the last paint surface.
+                w, h, pigment = native_pixels(albedo=True)
+                initial = engine.current_light()
+                ticks = max(1, round(abs(light_turn) * fps / 90))
+                for i in range(1, ticks + 1):
+                    lamp = turned_light(initial, light_turn * (i / ticks))
+                    last = reduce_view((w, h, engine.illuminate(pigment, lamp)), view_divisor)[2]
+                    send(last)
             for _ in range(round(.75 * fps)):
                 send(last)
         if process.returncode:

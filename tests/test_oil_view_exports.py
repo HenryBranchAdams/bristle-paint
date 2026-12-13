@@ -89,6 +89,12 @@ class OilViewExports(unittest.TestCase):
                 actual = out.read_bytes()
                 self.assertNotEqual(actual, png((w, h, diffuse)))
                 self.assertEqual(actual, png((w, h, engine.illuminate(diffuse, default_surface_light()))))
+                cli("render", source, out, "--film-palette", PALETTE, "--light-turn", 92)
+                lamp = default_surface_light()
+                lamp["azimuth_deg"] += 92
+                lamp["cast_shadow"]["azimuth_deg"] += 92
+                self.assertEqual(out.read_bytes(), png((w, h, engine.illuminate(diffuse, lamp))))
+                self.assertNotEqual(out.read_bytes(), actual)
 
     def test_native_and_film_backing_assays_ignore_the_view_lamp(self):
         with TemporaryDirectory() as temp:

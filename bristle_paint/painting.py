@@ -34,7 +34,7 @@ from . import gesture_discovery
 from . import preview_discovery
 from . import passage_help
 from . import backings
-from .film_view import FilmView
+from .film_view import FilmView, turned_light
 from .movie import write_movie
 from .texture_replay import write_replay
 from . import relief_replay
@@ -209,7 +209,7 @@ def _render_state(document, through, *, still, progress):
 
 
 def render(document, destination, frames=None, through=None, motion=None, fps=None, film_palette=None, view_divisor=1,
-           *, progress=False, speed=None):
+           *, progress=False, speed=None, light_turn=0.):
     movie = Path(destination).suffix.lower() == ".mp4"
     still = not (frames or motion or movie) and film_palette is None
     with _render_state(document, through, still=still, progress=progress) as (engine, actions, start):
@@ -217,16 +217,22 @@ def render(document, destination, frames=None, through=None, motion=None, fps=No
         view = FilmView(engine, film_palette, actions) if film_palette is not None else None
         number(view_divisor, "view divisor", 1, 4096, True)
         native_pixels = view.pixels if view is not None else engine.pixels
-        def pixels():
-            return reduce_view(native_pixels(), view_divisor)
+        lamp = turned_light(engine.current_light(), light_turn)
         steps = replay_steps(actions[start:], "painting", stop if progress else None, start)
         if movie:
             if frames or motion:
                 raise ValueError("use a PNG destination for --frames or --motion")
-            result = write_movie(Path(destination), engine, steps, pixels, fps, speed)
+            if light_turn and lamp is None:
+                raise ValueError("light_turn requires a painting with surface lighting")
+            result = write_movie(Path(destination), engine, steps, native_pixels, fps, speed,
+                                 view_divisor=view_divisor, light_turn=light_turn)
             return dict(result, revision=stop, **engine.stats())
         if speed is not None:
             raise ValueError("--speed needs an MP4 destination")
+
+        def pixels():
+            return reduce_view(native_pixels(light=lamp), view_divisor)
+
         fps = 24 if fps is None else fps
         timeline = []
         clock_ms = 0.0
@@ -1975,6 +1981,8 @@ def dispatch():
     r.add_argument("--motion",type=Path,help="record the actual mark within each stroke")
     r.add_argument("--fps", type=int, help="frames per second (60 for MP4, 24 for --motion)")
     r.add_argument("--speed", type=float, help="MP4 brush speed multiplier (default 10)")
+    r.add_argument("--light-turn", type=float, default=0, metavar="DEGREES",
+                   help="rotate the lamp for a print or sweep it over the finished painting in an MP4 (-360 to 360)")
     r.add_argument("--view-divisor", type=int, default=1, help="resolve each block of material pixels to one output pixel")
     r.add_argument("--film-palette", type=Path, help="render each deposited layer using a fitted two-paint linear RGB calibration")
     texture = sub.add_parser("texture-replay", help="export native color, evolving surface height and directional replay")
@@ -2171,7 +2179,8 @@ def dispatch():
         if a.study.resolve()==a.output.resolve() or (a.film_palette and a.film_palette.resolve()==a.output.resolve()):
             raise ValueError("use a separate destination for the rendered image or video")
         print(encode(render(a.study, a.output, a.frames, a.at, a.motion, a.fps, a.film_palette, a.view_divisor,
-                            speed=a.speed, progress=sys.stderr.isatty() or a.output.suffix.lower() == ".mp4")))
+                            speed=a.speed, light_turn=a.light_turn,
+                            progress=sys.stderr.isatty() or a.output.suffix.lower() == ".mp4")))
     elif a.op == "texture-replay":
         lamp = dict(zip(("azimuth_deg", "elevation_deg", "ambient"), a.light)) if a.light is not None else None
         print(encode(replay_texture(a.source, a.bundle, a.journal, a.after, a.at, a.crop, a.every_ms, lamp)))

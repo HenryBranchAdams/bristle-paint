@@ -5,7 +5,7 @@ description: Replay a Bristle Paint journal with its original light or move the 
 
 # Bristle paint replay
 
-For the view the painter saw, use `python3 paint.py render "$journal" work/painting.mp4` with FFmpeg and libx264. Each stroke ends on screen. Drying happens between frames. Compare the decoded last frame to the final PNG.
+For the view the painter saw, use `python3 paint.py render "$journal" work/painting.mp4` with FFmpeg and libx264. Each stroke ends on screen. Drying happens between frames. Add `--light-turn 180` for a half turn of the lamp over the finished surface. Compare the decoded last frame to a PNG with the same turn.
 
 For 3D shots, capture the native color and height once. Use the checkout and set `fps` to the delivery frame rate.
 

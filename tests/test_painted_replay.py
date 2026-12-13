@@ -19,6 +19,52 @@ ROOT = Path(__file__).resolve().parents[1]
 
 class PaintedReplay(unittest.TestCase):
     @unittest.skipUnless(shutil.which("ffmpeg"), "FFmpeg with libx264 required for MP4")
+    def test_lamp_crosses_the_finished_panel_and_lands_on_the_same_print(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            source = root / "paint.sqlite"
+            with create(source, 118, 86, brushes={"r": (22, "round-v2")}) as p:
+                p.stroke((5, 60), (49, 16), (112, 41), pressure=.8, color="#a96630", ms=25)
+                p.glaze((16, 12), (76, 45), width=27, color="#65224c")
+                for turn in (0, -90, -180):
+                    p.render(root / f"{turn}.png", light_turn=turn)
+            plain = render(source, root / "plain.mp4", fps=12)
+            movie = root / "reveal.mp4"
+            result = subprocess.run([sys.executable, ROOT / "paint.py", "render", source, movie,
+                                     "--light-turn", "-180", "--fps", "12"], text=True, capture_output=True)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            reveal = json.loads(result.stdout)
+            self.assertEqual(reveal["frames"], plain["frames"] + 24)
+            self.assertEqual(reveal["strokes"], 1)
+            self.assertEqual(reveal["image_sha256"], hashlib.sha256((root / "-180.png").read_bytes()).hexdigest())
+            self.assertNotEqual(reveal["image_sha256"], plain["image_sha256"])
+            raw = subprocess.check_output(["ffmpeg", "-v", "error", "-i", movie, "-pix_fmt", "rgb24",
+                                           "-f", "rawvideo", "-"])
+            frames = np.frombuffer(raw, np.uint8).reshape(-1, 86, 118, 3).astype(float)
+            self.assertEqual(len(frames), reveal["frames"])
+            self.assertEqual(len({f.tobytes() for f in frames[3:27]}), 24)
+            for i, angle in ((2, 0), (14, -90), (-1, -180)):
+                with Image.open(root / f"{angle}.png") as expected:
+                    self.assertLess(np.abs(frames[i] - np.asarray(expected)).mean(), 5.)
+
+    def test_turned_light_respects_print_scale_and_invalid_turns_publish_nothing(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            source = root / "paint.sqlite"
+            with create(source, 77, 47, brushes={"tip": 12}) as p:
+                p.stroke((2, 21), (69, 8), color="#276c8a")
+                p.render(root / "turned.png", light_turn=78)
+            for angle in (361, float("nan"), True):
+                with self.assertRaisesRegex(ValueError, "light_turn"):
+                    render(source, root / "bad.mp4", light_turn=angle)
+                self.assertFalse((root / "bad.mp4").exists())
+            render(source, root / "print.png", light_turn=-282)
+            self.assertEqual((root / "print.png").read_bytes(), (root / "turned.png").read_bytes())
+            render(source, root / "smaller.png", light_turn=78, view_divisor=2)
+            with Image.open(root / "smaller.png") as small:
+                self.assertEqual(small.size, (39, 24))
+
+    @unittest.skipUnless(shutil.which("ffmpeg"), "FFmpeg with libx264 required for MP4")
     def test_decode_partial_motion_fast_release_and_end_against_the_actual_panel(self):
         with TemporaryDirectory() as directory:
             root = Path(directory)

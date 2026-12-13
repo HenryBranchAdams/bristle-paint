@@ -101,10 +101,13 @@ python3 paint.py render work/first.sqlite work/arc.png --at 2
 python3 paint.py render work/first.sqlite work/first.mp4
 ```
 
-MP4 uses the same light as the PNG. Each stroke finishes on screen.
-Drying advances the paint without a long pause. The movie needs FFmpeg
-with libx264 and a new filename. Try `--speed 3` to slow down the default
-10× playback. For a moving light or camera, use [3D replay](.agents/skills/bristle-replay/SKILL.md).
+Add `--light-turn 180` to see the ridges from the other side. A PNG shows
+the new light. An MP4 sweeps the lamp over the finished painting at 90°
+per second and ends on that print. For a moving camera, use [3D replay](.agents/skills/bristle-replay/SKILL.md).
+
+Each stroke finishes on screen. Drying advances the paint without a long
+pause. MP4 needs FFmpeg with libx264 and a new filename. Try `--speed 3`
+to slow down the default 10× playback.
 
 - Inspect gestures with `python3 paint.py capabilities work/first.sqlite`. For
   interactive edits, `python3 paint.py serve work/first.sqlite --context`
