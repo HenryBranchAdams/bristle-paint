@@ -3,10 +3,16 @@
 Paint in oil one gesture at a time. The journal keeps the brush loads, paths
 and drying time. Open it again to keep painting or replay any earlier state.
 
+[![Two swifts banking in an apricot sky](examples/swifts.png)](examples/swifts.py)
+
+Paint [*Swifts*](examples/swifts.py) from the checkout with
+`python3 -m examples.swifts`. Two brushes and 47 strokes make
+`work/swifts.png` and its editable journal, `work/swifts.sqlite`.
+
 ## Make a mark
 
-Run this with Python 3.10+ in the checkout or after installation. A C++17 compiler builds the
-engine on first use.
+Use Python 3.10+ in the checkout or after installation. A C++17 compiler
+builds the engine on first use.
 
 ```python
 from bristle_paint import create

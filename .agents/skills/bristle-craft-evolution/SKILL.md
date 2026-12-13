@@ -9,6 +9,10 @@ The objective is to make museum-quality digital oil paintings. The artistic
 direction and the means of getting there are open. Any part of the engine,
 tools, evaluation or working process can change.
 
+Generated images can help explore an idea or study a difficult pose.
+Try another angle, then put the reference away. Compose the painting
+in Bristle. Never trace the image or fit strokes to its pixels.
+
 Judge progress from the work itself. A choice can succeed in a single
 painting. A broader claim needs evidence that it carries over to different
 work that did not guide the original decisions. Keep enough evidence to
