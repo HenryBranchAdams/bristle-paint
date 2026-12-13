@@ -4,6 +4,7 @@ import struct
 import unittest
 
 from test_brush_heads import Engine
+from bristle_paint.painting import studio_document
 from bristle_paint.restart import capture_paint_state, restore_paint_state
 
 
@@ -13,6 +14,30 @@ SECTION = struct.Struct("=IQ")
 
 
 class CheckpointSections(unittest.TestCase):
+    def test_rewind_discards_coats_added_outside_the_saved_paint(self):
+        document = studio_document({"canvas": {"width": 64, "height": 64}, "brushes": {"flat": 8}})
+        with Engine(document) as engine:
+            def stripe(y):
+                engine.apply({"op": "load", "brush": "flat", "color": "#2876c5"})
+                engine.apply({"op": "stroke", "brush": "flat",
+                              "points": [[0, 8, y, .8, 0], [200, 56, y, .8, 0]]})
+
+            stripe(50)
+            saved = BytesIO()
+            tracer = capture_paint_state(engine, saved)
+            image = engine.pixels()
+            stripe(12)
+            later = BytesIO()
+            capture_paint_state(engine, later)
+            self.assertGreater(later.tell(), saved.tell())  # more cells holding partially set paint
+            saved.seek(0)
+            restore_paint_state(engine, saved, tracer)
+            self.assertEqual(engine.pixels(), image)
+            stripe(12)
+            replayed = BytesIO()
+            capture_paint_state(engine, replayed)
+            self.assertEqual(replayed.getvalue(), later.getvalue())
+
     def test_surface_observation_is_transient_and_restore_invalidates_its_token(self):
         document = {"format": "bristle-paint/2", "canvas": {"width": 64, "height": 32}}
         with Engine(document) as engine:

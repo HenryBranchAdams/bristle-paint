@@ -112,4 +112,5 @@ struct CuringCell {
     double bound=0,donor=0;
 };
 
-using CuringMap = std::unordered_map<size_t,CuringCell>;
+// Same index as the canvas. Only cells with curing paint own a layer stack.
+using CuringPlane = std::vector<std::unique_ptr<CuringCell>>;

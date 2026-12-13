@@ -621,6 +621,7 @@ struct Engine {
     std::array<double,3> peeling_supply{}; // Exterior coat, tip and belly, in ledger volume units.
     double lift_film = 0, interhair_print = 0, edge_bead = 0, pickup_film = 0;
     std::vector<Cell> canvas;
+    CuringPlane curing;
     struct FilmBacking {
         CoatOptics::RGB paper, alternate;
         double bound_film = 0;
@@ -668,7 +669,7 @@ struct Engine {
     double supplied_tracer = 0, wiped_tracer = 0, deposited_tracer = 0, picked_tracer = 0;
     Engine(int width, int height, uint32_t s, uint32_t ground, float drying, bool woven, int scale)
         : w(width), h(height), pixels_per_unit(scale), pitch(1.f / scale), cell_area(pitch * pitch),
-          seed(s), open_seconds(drying), canvas(size_t(w) * h) {
+          seed(s), open_seconds(drying), canvas(size_t(w) * h), curing(canvas.size()) {
         Color paper = rgb(ground);
         for (int row = 0; row < h; ++row)
             for (int col = 0; col < w; ++col) {
@@ -1247,7 +1248,15 @@ struct Engine {
     CoatingResponse coating() const { return {optical_depth_scale, uniform_extinction}; }
     bool ordered_aging = true;
     bool ordered_buried_optics = false;
-    CuringMap curing;
+    CuringCell &curing_cell(size_t i) {
+        auto &cell=curing[i];
+        if (!cell) {
+            cell=std::make_unique<CuringCell>();
+            cell->bound=canvas[i].bound;
+            cell->donor=canvas[i].bound_tracer;
+        }
+        return *cell;
+    }
     void seal(Cell &c, size_t i, const CoatOptics &coat) {
         bind_optics(c,[&](Color under) { return coat.render(coating(),under); });
         for (const auto &slice : coat.recorded_slices())
@@ -1259,12 +1268,7 @@ struct Engine {
             paint.workable_until=at+12.f*open_seconds;
         if (t<=at) return;
         size_t i=size_t(&c-canvas.data());
-        auto entry=curing.try_emplace(i);
-        auto &cell=entry.first->second;
-        if (entry.second) {
-            cell.bound=c.bound;
-            cell.donor=c.bound_tracer;
-        }
+        auto &cell=curing_cell(i);
         auto &coat=cell.strata[slot];
         double initial=double(paint.amount)+remainder;
         if (deposition_clock)
@@ -1320,14 +1324,13 @@ struct Engine {
             age_coat(c,0,c.buried,c.buried_roundoff,c.buried_film,c.buried_at,t);
             age_coat(c,1,c.exposed,c.exposed_roundoff,c.exposed_film,c.exposed_at,t);
             age_coat(c,2,c.pass,c.pass_roundoff,c.pass_film,c.pass_at,t);
-            if (c.buried.amount==0 && c.exposed.amount==0 && c.pass.amount==0 && !curing.empty()) {
+            if (c.buried.amount==0 && c.exposed.amount==0 && c.pass.amount==0) {
                 size_t i=size_t(&c-canvas.data());
-                auto found=curing.find(i);
-                if (found!=curing.end()) {
-                    if (found->second.buried)
-                        for (const auto &layer : *found->second.buried) seal(c,i,layer.fixed);
-                    for (auto &coat : found->second.strata) seal(c,i,coat);
-                    curing.erase(found);
+                if (auto &cell=curing[i]) {
+                    if (cell->buried)
+                        for (const auto &layer : *cell->buried) seal(c,i,layer.fixed);
+                    for (auto &coat : cell->strata) seal(c,i,coat);
+                    cell.reset();
                 }
             }
             return;
@@ -1350,10 +1353,10 @@ struct Engine {
         if (!ordered_buried_optics || before<=0) return;
         const double after=RidgeFlow::undercoat(c);
         if (after==before) return;
-        auto found=curing.find(size_t(&c-canvas.data()));
-        if (found==curing.end() || !found->second.buried) return;
+        const auto &cell=curing[size_t(&c-canvas.data())];
+        if (!cell || !cell->buried) return;
         const double fraction=after/before;
-        for (auto &layer : *found->second.buried) {
+        for (auto &layer : *cell->buried) {
             layer.wet*=fraction;
             layer.film*=fraction;
         }
@@ -1885,12 +1888,7 @@ struct Engine {
         wet.store(c.buried,c.buried_roundoff,c.buried_film,c.buried_at,t,open_seconds);
     }
     void preserve_buried_order(Cell &c,size_t i) {
-        auto result=curing.try_emplace(i);
-        CuringCell &cell=result.first->second;
-        if (result.second) {
-            cell.bound=c.bound;
-            cell.donor=c.bound_tracer;
-        }
+        auto &cell=curing_cell(i);
         auto &bands=cell.strata;
         if (c.exposed.amount>0 || bands[1].present()) {
             if (!cell.buried && (c.buried.amount>0 || bands[0].present())) {
@@ -1934,12 +1932,12 @@ struct Engine {
         else before_surface_write(c);
         if (new_contact) {
             size_t i=size_t(&c-canvas.data());
-            auto fixed=curing.find(i);
-            if (c.pass.amount > 0 || (fixed!=curing.end() && fixed->second.strata[2].amount>0)) {
+            const auto &fixed=curing[i];
+            if (c.pass.amount > 0 || (fixed && fixed->strata[2].amount>0)) {
                 if (layered && ordered_buried_optics) {
                     preserve_buried_order(c,i);
-                } else if (fixed!=curing.end()) {
-                    auto &bands=fixed->second.strata;
+                } else if (fixed) {
+                    auto &bands=fixed->strata;
                     seal(c,i,bands[0]);
                     bands[0]=std::move(bands[1]);
                     bands[1]=std::move(bands[2]);
@@ -3970,9 +3968,8 @@ void bp_ordered_buried_optics(Engine *e) { e->ordered_buried_optics=true; }
 void bp_rework_depth(Engine *e, float depth) {
     e->full_rework_depth = depth;
     e->ridge.demote_fixed_pass = [e](size_t i) {
-        auto found=e->curing.find(i);
-        if (found!=e->curing.end()) {
-            auto &bands=found->second.strata;
+        if (const auto &cell=e->curing[i]) {
+            auto &bands=cell->strata;
             bands[1].over(e->coating(),std::move(bands[2]));
             bands[2]={};
         }
@@ -4462,11 +4459,8 @@ static int begin_origin(Engine *e, int x, int y, int w, int h, int tool, int sto
             for (auto *p : {&c.pass,&c.exposed,&c.buried})
                 p->color.tracer=selected ? (pigment_only ? p->color.tracer : 1.f) : 0.f;
             c.bound_tracer=selected ? (pigment_only ? c.bound_tracer : c.bound) : 0.f;
-            auto it=e->curing.find(i);
-            if (it!=e->curing.end()) {
-                auto &fixed=it->second;
-                fixed.donor=selected ? (pigment_only ? fixed.donor : fixed.bound) : 0.;
-            }
+            if (const auto &fixed=e->curing[i])
+                fixed->donor=selected ? (pigment_only ? fixed->donor : fixed->bound) : 0.;
         }
     }
     e->tracking_origin=true;
