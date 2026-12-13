@@ -73,6 +73,42 @@ class AutomaticCheckpoint(unittest.TestCase):
             else:
                 self.assertEqual(progress.getvalue(), "")
 
+    def test_still_can_skip_verified_paint_but_history_starts_on_bare_ground(self):
+        self.serve([dict(LOAD, id="red"), dict(STROKE, id="first", preview=False), QUIT],
+                   options=("--study", self.study), fast_threshold=True)
+        self.serve([dict(STROKE, id="second", preview=False), QUIT])
+        before = self.journal.read_bytes(), self.cache.read_bytes()
+        cold = self.directory / "uncached.sqlite"
+        shutil.copyfile(self.journal, cold)
+
+        def render(source, *options):
+            output = self.directory / "panel.png"
+            script = """
+from bristle_paint import painting
+apply = painting.Engine.apply
+def count(self, action, *args, **kwargs):
+    print(action['op'])
+    return apply(self, action, *args, **kwargs)
+painting.Engine.apply = count
+painting.main()
+"""
+            result = subprocess.run([sys.executable, "-c", script, "render", source, output, *options],
+                                    cwd=ROOT, capture_output=True, text=True, check=True)
+            *calls, receipt = result.stdout.splitlines()
+            return calls, (json.loads(receipt), output.read_bytes())
+
+        for revision, expected in ((1, ["load"]), (2, []), (3, ["stroke"])):
+            with self.subTest(revision=revision):
+                options = ("--at", str(revision), "--view-divisor", "2")
+                calls, image = render(self.journal, *options)
+                self.assertEqual(image, render(cold, *options)[1])
+                self.assertEqual(calls, expected)
+        frames = self.directory / "frames"
+        self.assertEqual(render(self.journal, "--frames", frames)[0], ["load", "stroke", "stroke"])
+        self.assertEqual((self.journal.read_bytes(), self.cache.read_bytes()), before)
+        self.cache.write_bytes(before[1][:-1])
+        self.assertEqual(render(self.journal), render(cold))
+
     def test_restore_tracer_reporting_and_continue_from_checkpoint(self):
         for tracer in (0, 1):
             with self.subTest(tracer=tracer):

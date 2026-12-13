@@ -135,7 +135,7 @@ def verify_payload(stream, metadata):
     stream.seek(HEADER_BYTES)
 
 
-def restore_checkpoint(path, *, budget, identity, root, events, create_engine, binary_identity):
+def restore_checkpoint(path, *, budget, identity, root, digests, create_engine, binary_identity):
     # This cache holds native memory records. Only local engine-created sidecars
     # are opened. The journal is checked in its entirety before installing state.
     fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
@@ -143,9 +143,9 @@ def restore_checkpoint(path, *, budget, identity, root, events, create_engine, b
         metadata = read_metadata(stream, budget=budget, identity=identity, root=root)
         revision = metadata["revision"]
         anchor = None
-        for row in events:
-            if row["rev"] == revision:
-                anchor = row["digest"]
+        for rev, digest in enumerate(digests, 1):
+            if rev == revision:
+                anchor = digest
         if anchor is None or anchor != metadata.get("revision_id"):
             raise ValueError("checkpoint does not match a verified journal revision")
         binary = binary_identity()
