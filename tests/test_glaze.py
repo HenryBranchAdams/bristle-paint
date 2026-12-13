@@ -6,11 +6,12 @@ import unittest
 
 import numpy as np
 
+from bristle_paint import create, resume
 from bristle_paint.engine import Engine
 from bristle_paint.film_view import FilmView
 from bristle_paint.oil_optics import extract_optical_fields, shade_oil_ggx
 from bristle_paint.material_grid import regrid
-from bristle_paint.painting import render, studio_document
+from bristle_paint.painting import open_painting, render, studio_document
 from bristle_paint.relief_replay import capture
 from bristle_paint.journal import Painting
 
@@ -24,6 +25,56 @@ def rgb(engine):
 
 
 class GlazeTest(unittest.TestCase):
+    def test_one_pass_has_one_strength_even_over_a_crossing_or_extra_points(self):
+        with Engine(ground()) as e:
+            e.apply(dict(op="glaze", region=[0, 0, 2, 2], thickness_um=14, color="#84341a", opacity=.4))
+            reference = rgb(e)[0, 0].tolist()
+            count = e.glaze_stroke([(10, 34), (42, 34), (62, 34), (37, 34), (37, 54)],
+                                   width_px=20, color_hex="#84341a", opacity=.4)
+            layer = np.asarray(e.surface("glaze_um")).reshape(e.height, e.width)
+            self.assertEqual(layer[34, 37], 14)
+            self.assertEqual(layer[34, 52], 14)
+            self.assertTrue(0 < layer[29, 37] < 14)
+            self.assertEqual(layer[24, 37], 0)
+            self.assertEqual(count, np.count_nonzero(layer) - 4)
+            self.assertEqual(rgb(e)[34, 37].tolist(), reference)
+
+    def test_a_path_can_be_reopened_repainted_and_sampled_at_another_pitch(self):
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            with create(root/"coat.sqlite", 74, 68, paper="#ffffff") as panel:
+                self.assertEqual(panel.glaze((6, 30), (62, 30), width=14, color="#ff0000", opacity=.5), 1)
+                panel.render(root/"now.png")
+                with panel.fork(root/"cool.sqlite") as child:
+                    child.glaze((29, 6), (29, 55), width=8, color="#004080")
+                    child.render(root/"cool.png")
+            with resume(root/"coat.sqlite") as panel:
+                panel.render(root/"later.png")
+            self.assertEqual((root/"now.png").read_bytes(), (root/"later.png").read_bytes())
+            self.assertNotEqual((root/"now.png").read_bytes(), (root/"cool.png").read_bytes())
+            doc = open_painting(root/"coat.sqlite").document
+            doc["actions"] *= 2
+            fine = regrid(doc, 2)
+            self.assertEqual(regrid(fine, 1)["actions"], doc["actions"])
+            with Engine(doc) as e, Engine(fine) as f:
+                for a, b in zip(doc["actions"], fine["actions"]):
+                    e.apply(a)
+                    f.apply(b)
+                self.assertEqual(rgb(e)[30, 29].tolist(), [255, 71, 71])
+                np.testing.assert_array_equal(rgb(e), rgb(f)[::2, ::2])
+
+    def test_reject_malformed_paths_before_touching_the_canvas(self):
+        stroke = dict(op="glaze", points=[[1, 1], [32, 28]], width=12, thickness_um=14, opacity=.5, color="#823501")
+        with Engine(ground()) as e:
+            for change in (dict(width=0), dict(width=float("nan")), dict(points=[]), dict(points=[[1, 1]]),
+                           dict(points=[[1, 5], [2, 1, 5]]), dict(points=[[1, 5], [3, float("inf")]]),
+                           dict(region=[0, 0, 1, 1]), dict(color="oops"), dict(opacity=1.1)):
+                with self.subTest(change=change), self.assertRaises(ValueError):
+                    e.apply(dict(stroke, **change))
+            with self.assertRaises(ValueError):
+                e.apply(dict(op="glaze", width=3, thickness_um=9))
+            self.assertFalse(any(e.surface("glaze_um")))
+
     def test_a_two_pigment_proof_includes_the_color_above_the_paint(self):
         from test_oil_view_exports import PALETTE, blue_dab
 

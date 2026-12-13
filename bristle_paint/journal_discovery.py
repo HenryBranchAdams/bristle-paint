@@ -3,6 +3,7 @@ from pathlib import Path
 import shlex
 import sys
 
+EDIT_OPS = ("load", "stroke", "wipe", "wait", "glaze")
 
 # Name, intended use, and conditions a painter should check before executing it.
 OPERATIONS = {
@@ -12,6 +13,7 @@ OPERATIONS = {
     "stroke": ("Lay, move, lift or print paint along a gesture.", "Use a fresh edit ID."),
     "wipe": ("Discard paint held on an implement.", "Use a fresh edit ID."),
     "wait": ("Advance the drying clock and record the elapsed time.", "Use a fresh edit ID."),
+    "glaze": ("Tint the finish over the paint without moving it.", "Use a fresh edit ID."),
     "preview-stroke": ("Try a gesture or compare alternatives on the current paint.", "End each trial with one stroke."),
     "keep-preview": ("Commit the actions in a chosen trial.", "Use the keep request returned for that trial."),
     "inventory": ("Read retained paint on an implement.", ""),
@@ -107,13 +109,15 @@ def session_rejection(request, exc):
     """Identify session controls rejected before, or outside, the painting action."""
     op, error = request["op"], str(exc)
     field = None
-    if op in ("load", "wipe", "stroke", "wait"):
+    if op in EDIT_OPS:
         if isinstance(exc, StaleHead):
             return dict(reason="stale_revision", field=exc.field, recover={"op": "context"})
         if error == "request id already used for a different action":
             return dict(reason="id_conflict", field="id")
         if error == "give each edit a request id":
             field = "id"
+        elif error.startswith("crop ") and op == "glaze" and "region" in request and not isinstance(request.get("preview"), list):
+            field = "region"
         elif error.startswith(("edit preview ", "crop ")):
             field = "preview"
         elif error.startswith("view divisor must "):
@@ -276,6 +280,34 @@ def edit_fields(canvas, *, preview_default):
     )
 
 
+def glaze_schema(canvas=None):
+    """The live journal and an imported study use the same coating."""
+    bounds = canvas or {"width": 4096, "height": 4096}
+    xy = dict(type="array", minItems=2, maxItems=2, items=False,
+              prefixItems=[dict(type="number", minimum=-4096, maximum=bounds[k]+4096,
+                                description=axis+" in native pixels.") for axis, k in (("x", "width"), ("y", "height"))])
+    fields = dict(
+        thickness_um=dict(type="number", minimum=0, maximum=1000,
+                          description="Film thickness in micrometers. Zero has no effect."),
+        color=dict(type="string", pattern="^#[0-9a-fA-F]{6}$", default="#ffffff", description="Filter color in sRGB."),
+        opacity=dict(type="number", minimum=0, maximum=.9999, default=0,
+                     description="Fraction filtered in one passage through the film. Zero is clear."),
+        region=dict(crop_schema(bounds), type=["array", "null"]),
+        points=dict(type="array", minItems=2, maxItems=8192, items=xy,
+                    description="A path of [x, y] points with at least two distinct positions."),
+        width=dict(type="number", minimum=1, maximum=4096, description="Full width of the soft strip in pixels."))
+    required = ["thickness_um"]
+    example = dict(op="glaze", points=[[2, 4], [18, 10]], width=8, thickness_um=14, color="#84341a", opacity=.12)
+    if canvas:
+        fields.update(edit_fields(canvas, preview_default=False))
+        required.append("id")
+        example["id"] = "glaze-1"
+    return request_schema("glaze", fields, required, examples=[example],
+                          description="Glaze the whole panel, one region or a soft path. Later paint stays under the finish.",
+                          dependentRequired={"points": ["width"], "width": ["points"]},
+                          **{"not": {"required": ["region", "points"]}})
+
+
 def session_detail(operation, config):
     if operation == "capabilities":
         properties = dict(operation=dict(enum=[None, *OPERATIONS],
@@ -320,13 +352,20 @@ def session_detail(operation, config):
                     effects="Changes the live browser appearance for this session. The journal and native paint are unchanged. "
                             "Each custom look starts from the Soft Light settings and applies the supplied overrides.",
                     result_fields=dict(appearance="Normalized appearance shown by the browser."))
-    if operation == "wait":
-        fields = dict(edit_fields(config["canvas"], preview_default=False),
-                      seconds=dict(type="number", minimum=0, maximum=86400,
-                                   description="Elapsed simulated seconds. Wet paint sets according to the saved study."))
-        return dict(input_schema=request_schema(operation, fields, ("id", "seconds")),
-                    effects="Records one action and advances the drying clock. Zero seconds also records an action. "
-                            "The same ID and action reuse the saved revision. A requested image is written after commit.",
+    if operation in ("wait", "glaze"):
+        if operation == "glaze":
+            schema = glaze_schema(config["canvas"])
+            example = schema["examples"][0]
+            effect = "Records one final coat without changing pigment, relief or the clock."
+        else:
+            fields = dict(edit_fields(config["canvas"], preview_default=False),
+                          seconds=dict(type="number", minimum=0, maximum=86400,
+                                       description="Elapsed simulated seconds. Wet paint sets according to the saved study."))
+            schema = request_schema(operation, fields, ("id", "seconds"))
+            example = dict(op=operation, id="wait-1", seconds=10)
+            effect = "Records one action and advances the drying clock. Zero seconds also records an action."
+        return dict(example=example, input_schema=schema,
+                    effects=effect + " The same ID and action reuse the saved revision. A requested image is written after commit.",
                     result_fields=dict(HEAD_FIELDS, repeated="True when the ID already saved this action.",
                                        brushes="Retained brush charges.", on_paper="Paint on the canvas in native volume units.",
                                        image="Local PNG path when a preview succeeds.",

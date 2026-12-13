@@ -1,6 +1,6 @@
 {
   "baseline": "20fd797bb935fe464423f73027a1dbf780824460",
-  "source": "Public inputs and observed replies independently inventoried from the baseline handlers before the discovery implementation. The four new selectors on capabilities come from the accepted discovery contract.",
+  "source": "Public inputs and observed replies independently inventoried from the baseline handlers before the discovery implementation. Later extensions include the four selectors on capabilities and the glaze operation.",
   "operations": {
     "capabilities": {"required": ["op"], "optional": ["operation", "brush", "tool", "configuration", "field"]},
     "context": {"required": ["op"], "optional": ["action_revision"]},
@@ -8,6 +8,7 @@
     "wipe": {"required": ["op", "id"], "optional": ["brush", "tool", "fraction", "range", "feather", "if_revision", "if_revision_id", "preview", "view_divisor"]},
     "stroke": {"required": ["op", "id"], "optional": ["brush", "tool", "points", "path", "pressure_displacement", "if_revision", "if_revision_id", "preview", "view_divisor"]},
     "wait": {"required": ["op", "id", "seconds"], "optional": ["if_revision", "if_revision_id", "preview", "view_divisor"]},
+    "glaze": {"required": ["op", "id", "thickness_um"], "optional": ["color", "opacity", "region", "points", "width", "if_revision", "if_revision_id", "preview", "view_divisor"]},
     "preview-stroke": {"required": ["op"], "optional": ["actions", "variants", "overlay", "crop", "light", "guard_crop", "if_revision", "if_revision_id"]},
     "keep-preview": {"required": ["op", "token"], "optional": []},
     "observe": {"required": ["op"], "optional": ["crop", "view_divisor", "light", "paint_summary"]},

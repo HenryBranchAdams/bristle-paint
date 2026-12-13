@@ -58,6 +58,20 @@ After ten seconds of paint work, closing the panel can save a local shortcut
 for reopening it (a checkpoint, up to 512 MiB). You can discard this file.
 The SQLite journal alone holds the painting.
 
+## Glaze a shadow
+
+To deepen a shadow without moving the ridges underneath it, finish the
+painting with a soft strip of transparent color.
+
+```python
+with resume("work/second.sqlite") as p:
+    p.glaze((30, 130), (114, 81), (220, 47), width=60, color="#563353", opacity=.18)
+    p.render("work/shadow.png")
+```
+
+One pass coats each spot once. A second pass deepens the color. This
+finish stays above later paint, so use it at the end.
+
 ## Replay
 
 ```sh

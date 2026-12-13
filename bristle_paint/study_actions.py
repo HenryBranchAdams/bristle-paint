@@ -4,6 +4,7 @@ from itertools import combinations
 from .charge_discovery import ferrule_range
 from .configuration_help import object_schema, quantity
 from .gesture_discovery import position_from_start
+from .journal_discovery import EDIT_OPS, glaze_schema
 from .study_materials import choice, pair
 
 
@@ -29,6 +30,8 @@ def pose_schema(*, first=False):
 
 
 def action_schema(op):
+    if op == "glaze":
+        return glaze_schema()
     descriptions = {
         "load": "Supply paint to a brush, knife, sponge or brayer. A wiping pad acquires paint from the canvas.",
         "wipe": "Discard a fraction of the retained paint on the selected implement.",
@@ -116,7 +119,7 @@ def action_schema(op):
 
 
 def actions_schema():
-    items = {"oneOf": [action_schema(op) for op in ("load", "wipe", "stroke", "wait")],
+    items = {"oneOf": [action_schema(op) for op in EDIT_OPS],
              "x-discriminator": "op"}
     return dict(type="array", items=items, default=[], description=
                 "Bare actions executed in order on import. Each becomes one revision. Use timed points for a stroke. "
