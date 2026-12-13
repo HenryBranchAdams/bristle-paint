@@ -54,6 +54,35 @@ class StudioTest(unittest.TestCase):
                 self.assertEqual(detail.read_bytes(), previous)
                 self.assertEqual(p.revision, mark)
 
+    def test_turning_the_light_moves_its_shadows_and_leaves_the_journal_alone(self):
+        from bristle_paint.engine import png
+
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            still = root / "print.png"
+            with create(root / "panel.sqlite", 100, 64, brushes={"ridge": 18}) as p:
+                mark = p.stroke((17, 56), (52, 9), (73, 48), color="#865337", pressure=.72)
+                p.render(still)
+                before = still.read_bytes()
+                engine = p._session.engine
+                lamp = engine.current_light()
+                # A half turn preserves the five-degree offset of the shadow source.
+                turned = dict(lamp, azimuth_deg=45, cast_shadow=dict(lamp["cast_shadow"], azimuth_deg=50))
+                expected = png(engine.pixels(light=turned))
+                self.assertNotEqual(expected, before)
+                self.assertNotEqual(expected, png(engine.pixels(light=dict(lamp, azimuth_deg=45))))
+                p.render(still, light_turn=180)
+                self.assertEqual(still.read_bytes(), expected)
+                crop = (26, 6, 33, 44)
+                p.render(still, crop=crop, light_turn=-180)
+                self.assertEqual(still.read_bytes(), png(engine.pixels(crop, light=turned)))
+                for bad in (361, -361, float("nan"), True):
+                    with self.assertRaisesRegex(ValueError, "light_turn"):
+                        p.render(still, light_turn=bad)
+                p.render(still)
+                self.assertEqual(still.read_bytes(), before)
+                self.assertEqual(p.revision, mark)
+
     def test_from_blank_canvas_through_a_saved_revision(self):
         with TemporaryDirectory() as folder:
             root = Path(folder)

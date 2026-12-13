@@ -6,7 +6,7 @@ from contextlib import AbstractContextManager, closing, contextmanager
 from math import dist
 from pathlib import Path
 
-from .engine import BRUSH_HEADS as BRUSH_HEADS, atomic_write, png
+from .engine import BRUSH_HEADS as BRUSH_HEADS, atomic_write, number, png
 from .painting import AUTO_CHECKPOINT_MIB, MIB, Session, fork, new_session, studio_document
 from .stroke_edit import expand_stroke_path
 
@@ -82,9 +82,23 @@ class Panel:
         fork(self._session.path, self.revision if at is None else at, journal)
         return _open(journal, self._session)
 
-    def render(self, path: str | Path, *, crop: tuple[int, int, int, int] | None = None) -> None:
-        """Save a PNG. A crop is (left, top, width, height) in canvas pixels."""
-        atomic_write(Path(path), png(self._session.engine.pixels(crop)))
+    def render(
+        self, path: str | Path, *, crop: tuple[int, int, int, int] | None = None, light_turn: float = 0.,
+    ) -> None:
+        """Save a PNG. A crop is (left, top, width, height) in canvas pixels.
+
+        Turn the light from its painted direction by −360 to 360 degrees
+        for this print only. A half turn reveals the other side of each ridge.
+        """
+        engine = self._session.engine
+        lamp = engine.current_light()
+        if number(light_turn, "light_turn", -360, 360) % 360:
+            if lamp is None:
+                raise ValueError("light_turn requires a painting with surface lighting")
+            lamp = dict(lamp, azimuth_deg=(lamp["azimuth_deg"] + light_turn) % 360)
+            if shadow := lamp.get("cast_shadow"):
+                lamp["cast_shadow"] = dict(shadow, azimuth_deg=(shadow["azimuth_deg"] + light_turn) % 360)
+        atomic_write(Path(path), png(engine.pixels(crop, light=lamp)))
 
 
 def resume(path: str | Path) -> AbstractContextManager[Panel]:
