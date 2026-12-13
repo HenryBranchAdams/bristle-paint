@@ -72,9 +72,9 @@ class Panel:
         fork(self._session.path, self.revision if at is None else at, journal)
         return _open(journal, self._session)
 
-    def render(self, path: str | Path) -> None:
-        """Save the current view as a PNG."""
-        atomic_write(Path(path), png(self._session.engine.pixels()))
+    def render(self, path: str | Path, *, crop: tuple[int, int, int, int] | None = None) -> None:
+        """Save a PNG. A crop is (left, top, width, height) in canvas pixels."""
+        atomic_write(Path(path), png(self._session.engine.pixels(crop)))
 
 
 def resume(path: str | Path) -> AbstractContextManager[Panel]:

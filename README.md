@@ -23,7 +23,11 @@ with create("work/first.sqlite", 336, 180, brushes={"tip": (24, "round-v2")}) as
     p.render("work/first.png")
 ```
 
-Open `work/first.png`. The second mark uses blue left on the brush. Pass
+Open `work/first.png`. To inspect a detail, use
+`p.render("work/detail.png", crop=(144, 54, 80, 60))` inside the block.
+The four numbers are left, top, width and height in pixels.
+
+The second mark uses blue left on the brush. Pass
 `amount=.4` with a color for a partial load. Pressure values follow the curve
 at equal intervals. Brush widths are in pixels. A width alone gives a flat,
 so a kit might be `{"flat": 48, "tip": (8, "round-v2")}`. Select with `brush="tip"`.
