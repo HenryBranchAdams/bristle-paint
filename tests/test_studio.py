@@ -107,3 +107,37 @@ class StudioTest(unittest.TestCase):
                 self.assertEqual(restored.revision, 3)
                 restored.render(path.with_name("restored.png"))
             self.assertEqual(path.with_name("live.png").read_bytes(), path.with_name("restored.png").read_bytes())
+
+    def test_repeating_a_stroke_in_a_stale_panel_is_not_a_retry(self):
+        with TemporaryDirectory() as folder:
+            path = Path(folder) / "panel.sqlite"
+            with create(path, 110, 84) as p, resume(path) as other:
+                p.stroke((15, 38), (91, 25), color="#415597")
+                p.wait(8)
+                with self.assertRaisesRegex(ValueError, "revision"):
+                    other.stroke((15, 38), (91, 25), color="#415597")
+                self.assertEqual(other.revision, 0)
+
+    def test_only_requested_receipts_store_brush_reports(self):
+        from contextlib import closing
+        from painting import Session
+
+        with TemporaryDirectory() as folder:
+            path = Path(folder) / "panel.sqlite"
+            with create(path, 110, 84) as p:
+                p.stroke((15, 38), (91, 25), color="#415597")
+                p.wait(8)
+            with closing(Session(path)) as live:
+                charge = dict(op="load", color="#cda554", id="ochre")
+                first = live.handle(charge)
+                actions = [dict(op="load", color="#c04c28"),
+                           dict(op="stroke", points=[[0, 13, 58, .2, 0], [100, 99, 46, .5, 0]])]
+                choice = live.handle(dict(op="preview-stroke", actions=actions))["keep"]
+                kept = live.handle(choice)
+                self.assertIn("brushes", first)
+                self.assertIn("brushes", kept)
+            with closing(Session(path)) as again:
+                self.assertEqual(again.handle(charge), dict(first, repeated=True))
+                self.assertEqual(again.handle(choice), dict(kept, repeated=True))
+                receipts = [row[0] for row in again.db.execute("SELECT rev FROM events WHERE stats <> '{}' ORDER BY rev")]
+                self.assertEqual(receipts, [4, 6])

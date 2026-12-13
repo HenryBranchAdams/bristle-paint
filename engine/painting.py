@@ -1317,7 +1317,8 @@ class Session:
                                                "token", discovery.lookup(operation="preview-stroke"))
             choice = json.loads(receipt)
             try:
-                result, _ = self._commit_actions(choice["actions"], None, choice["revision"], choice["revision_id"])
+                result, _ = self._commit_actions(choice["actions"], None, choice["revision"],
+                                                 choice["revision_id"], keep_preview=True)
             except discovery.StaleHead as exc:
                 raise discovery.DiscoveryError(str(exc), "stale_preview", "token", dict(op="context"),
                     retry_preview=dict(op="preview-stroke", actions=choice["actions"]),
@@ -1476,14 +1477,14 @@ class Session:
             if self._engine is None:  # A rejected action rolled back the live paint.
                 self.sync()
             raise
-        if result["repeated"]:
-            self.sync()
         return result["revision"]
 
-    def _commit_actions(self, actions, request_id, guard, parent_guard, *, legacy_path=None):
-        """Store a direct edit or a preview's ordinary actions in one transaction."""
+    def _commit_actions(self, actions, request_id, guard, parent_guard, *, legacy_path=None, keep_preview=False):
+        """Only named edits and accepted previews have a receipt to return on retry."""
+        if not actions:
+            raise ValueError("each edit needs at least one action")
         bodies = [encode(action) for action in actions]
-        if request_id is None:
+        if keep_preview:
             expected = parent_guard
             for body in bodies:
                 expected = revision_id(expected, body)
@@ -1492,10 +1493,11 @@ class Session:
             changed = False
             stats = None
             try:
-                if request_id is None:
-                    prior = self.db.execute("SELECT * FROM events WHERE rev=? AND digest=?",
+                prior = None
+                if keep_preview:
+                    prior = self.db.execute("SELECT * FROM events WHERE rev=? AND digest=? AND stats<>'{}'",
                                             (guard + len(actions), expected)).fetchone()
-                else:
+                elif request_id is not None:
                     prior = self.db.execute("SELECT * FROM events WHERE request=?", (request_id,)).fetchone()
                 if prior is not None:
                     self.verify_pending_history()
@@ -1508,16 +1510,16 @@ class Session:
                     self.check_edit_head(guard, parent_guard)
                     self.sync()
                     changed = True
-                    for action, body in zip(actions, bodies):
+                    stats = {}
+                    for index, (action, body) in enumerate(zip(actions, bodies), 1):
                         self.apply_paint(action)
-                        stats = self.engine.stats()
+                        if index == len(actions) and (keep_preview or request_id is not None):
+                            stats = self.engine.stats()
                         self.revision += 1
                         self.digest = revision_id(self.digest, body)
                         edit_id = request_id if request_id is not None else uuid.uuid4().hex
                         self.db.execute("INSERT INTO events VALUES (?,?,?,?,?)",
                                         (self.revision, edit_id, body, encode(stats), self.digest))
-                    if stats is None:
-                        raise ValueError("each edit needs at least one action")
                     result = dict(revision=self.revision, revision_id=self.digest, repeated=False, **stats)
                 self.db.commit()
             except BaseException:
@@ -1665,12 +1667,13 @@ def revise_strokes(source_path, destination, edits, crop, expected_head=None, *,
                     painting.apply(json.loads(body))
                 except (ValueError, KeyError, TypeError) as error:
                     raise ValueError(f"{side} replay failed at revision {revision}. {error}") from error
-                if revision in tracked or (db is not None and revision >= at):
+                receipt = row["stats"] != "{}"
+                if revision in tracked or (db is not None and revision >= at and receipt):
                     stats = painting.stats()
                 if db is not None and revision >= at:
                     digest = revision_id(digest, body)
                     db.execute("INSERT INTO events VALUES (?,?,?,?,?)",
-                               (revision,row["request"],body,encode(stats),digest))
+                               (revision,row["request"],body,encode(stats) if receipt else "{}",digest))
                 if revision in tracked:
                     actor, tool, _ = tracked[revision]
                     strokes[revision] = revision_stroke_stats(stats, revision_inventory(painting, actor, tool))
