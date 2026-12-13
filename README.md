@@ -73,6 +73,7 @@ and a stroke count as two. A stroke using leftover paint counts as one.
 After ten seconds of painting, closing a panel can save a local shortcut
 (a checkpoint, up to 512 MiB). Reopening the panel and rendering a still
 can both use it after checking the journal. You can discard the checkpoint.
+Editing a copy of a slow painting can give it its own shortcut.
 The SQLite journal alone holds the painting.
 
 ## Glaze a shadow

@@ -14,6 +14,37 @@ from paint import create, resume
 
 
 class StudioTest(unittest.TestCase):
+    def test_a_quick_edit_to_a_slow_copy_can_reopen_without_the_original(self):
+        with TemporaryDirectory() as folder:
+            source = Path(folder) / "original.sqlite"
+            edited = source.with_name("edited.sqlite")
+            earlier = source.with_name("earlier.sqlite")
+            preview = source.with_name("preview.sqlite")
+            with patch("bristle_paint.painting.AUTO_CHECKPOINT_SECONDS", 0), create(source, 92, 64) as base:
+                mark = base.stroke((8, 42), (72, 19), color="#325b75")
+            with resume(source) as base:
+                base.stroke((80, 22), (41, 44), color="#aa7357")
+                middle = base.revision
+                base.stroke((20, 5), (22, 55))
+                # Opening a view between the parent's checkpoint and its head
+                # must not count the tail of the existing journal as a new edit.
+                with base.fork(preview, at=middle) as view:
+                    view.render(preview.with_suffix(".png"))
+                for target, at in ((edited, None), (earlier, mark)):
+                    with base.fork(target, at=at) as branch:
+                        branch.stroke((80, 22), (41, 44))
+                        branch.render(target.with_suffix(".png"))
+            self.assertFalse(preview.with_suffix(".sqlite.checkpoint").exists())
+            source.rename(source.with_suffix(".away"))
+            source.with_suffix(".sqlite.checkpoint").rename(source.with_suffix(".other"))
+            for target in (edited, earlier):
+                with patch("bristle_paint.painting.Session.apply_paint", side_effect=AssertionError("replayed")):
+                    with resume(target) as branch:
+                        branch.render(target.with_suffix(".again.png"))
+                self.assertEqual(target.with_suffix(".png").read_bytes(),
+                                 target.with_suffix(".again.png").read_bytes())
+            self.assertNotEqual(edited.with_suffix(".png").read_bytes(), earlier.with_suffix(".png").read_bytes())
+
     def test_a_clean_pad_can_reveal_dry_paint_and_keep_it_on_replay(self):
         with TemporaryDirectory() as folder:
             path = Path(folder) / "ice.sqlite"
