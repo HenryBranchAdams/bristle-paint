@@ -65,7 +65,7 @@ void sponge_contact(WetTool &tool, const WetToolStep &step) {
         for (int x = left; x < right; ++x) {
             const double height = free_surface_um(canvas[size_t(y)*w+x]);
             const double relief = std::clamp(height / 210., -.32, .42);
-            double weight = 0.;
+            double weight = 0., release = 0.;
             for (int row = 0; row < samples; ++row) {
                 for (int col = 0; col < samples; ++col) {
                     const double dx = (x + (col + .5) / samples) * pitch - pose.x;
@@ -88,7 +88,11 @@ void sponge_contact(WetTool &tool, const WetToolStep &step) {
                         recess = std::max(recess, pore.recess * (1. - a*a - b*b));
                     }
                     const double bearing = .23 + .48 * pressure + relief - recess;
-                    weight += std::clamp(bearing * 2., 0., 1.) * std::min(1., edge * 4.);
+                    // Test contact here. Averaging first would dilute a firm
+                    // touch at a pixel corner into four touches too weak to print.
+                    const double contact = std::clamp(bearing * 2., 0., 1.) * std::min(1., edge * 4.);
+                    weight += contact;
+                    release += contact * print * std::clamp((contact - .26) / .5, 0., 1.);
                 }
             }
             weight /= samples * samples;
@@ -96,7 +100,7 @@ void sponge_contact(WetTool &tool, const WetToolStep &step) {
                 continue;
             // Partition this step into releasing lands and intake at weaker
             // contacts. They cannot immediately collect this step's print.
-            const double release = weight * print * std::clamp((weight - .26) / .5, 0., 1.);
+            release /= samples * samples;
             const double collect = release > 0. ? 0. : weight * intake;
             sites.push_back({x, y, release, collect});
             offered += release;

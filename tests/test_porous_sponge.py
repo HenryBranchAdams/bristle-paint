@@ -17,6 +17,19 @@ from fixtures.porous_sponge import SPONGE, dab, gesture, ledger, load, pad_contr
 
 
 class PorousSponge(unittest.TestCase):
+    def test_a_small_loaded_press_survives_crossing_a_pixel_corner(self):
+        doc = dict(format="bristle-paint/2", canvas=dict(width=16, height=16),
+                   tools={SPONGE: dict(kind="sponge", width=1, depth=1, capacity=100)})
+        deposits = []
+        for x in (8, 8.25, 8.5, 8.75):
+            for y in (8, 8.25, 8.5, 8.75):
+                with Engine(doc) as engine:
+                    engine.apply(load("#143859", .9, .85))
+                    engine.apply(dab(x, y, .85, 30))
+                    deposits.append(engine.canvas_amount())
+                    self.assertLess(abs(ledger(engine)["tagged"]["error"]), .0001)
+        self.assertGreater(min(deposits), .5 * max(deposits))
+
     def test_pressure_relief_workability_and_carry(self):
         doc, marks = panel()
         states = {}
