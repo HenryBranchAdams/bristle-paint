@@ -32,9 +32,12 @@ class FilmView:
         if len(self.paint.ground) != 3:
             raise ValueError("the optical calibration needs exactly three bands")
         colors = [color(palette["paints"][name].get("load_color")) for name in reversed(pair)]
+        self.glazed = False
         for action in actions:
             if not isinstance(action, dict):
                 raise ValueError("an action must be an object")
+            if action.get("op") == "glaze":
+                self.glazed = True
             if action.get("op") == "load":
                 tag = number(action.get("tracer", 0), "tracer", 0, 1)
                 if "donor_color" in action:
@@ -69,15 +72,18 @@ class FilmView:
         stack = engine.layers(self.crop)
         offsets, amount, donor = (stack[key] for key in ("layer_offsets", "layer_amount", "layer_donor"))
         depth = None if self.diffuse else engine.surface("amount")
+        tint = [engine.surface("glaze_abs_" + c, self.crop) for c in "rgb"] if self.glazed else None
         output = bytearray(self.bare)
         for pixel in range(w * h):
             start, end = offsets[pixel], offsets[pixel + 1]
-            if start == end:
+            if start == end and (not tint or not any(channel[pixel] for channel in tint)):
                 continue
             pos = 3 * pixel
             rgb = [self.srgb_linear[v] for v in self.bare[pos:pos + 3]]
             for i in range(start, end):
                 rgb = self.paint.coat(rgb, min(1., donor[i] / amount[i]), amount[i])
+            if tint:
+                rgb = [v * math.exp(-2 * channel[pixel]) for v, channel in zip(rgb, tint)]
             if signal_plane is not None:
                 signal_plane[pixel] = .2126*rgb[0] + .7152*rgb[1] + .0722*rgb[2]
             # The native light samples paint height one material unit away on each side.

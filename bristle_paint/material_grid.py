@@ -13,11 +13,15 @@ def regrid(document, pixels_per_unit):
     if old == new:
         return result
     canvas = result["canvas"]
-    for key in ("width", "height"):
-        size, remainder = divmod(canvas[key] * new, old)
+
+    def cells(value):
+        size, remainder = divmod(number(value, "grid coordinate", 0, 4096, True) * new, old)
         if remainder:
             raise ValueError("the physical canvas must contain whole cells at the requested material pitch")
-        canvas[key] = size
+        return size
+
+    for key in ("width", "height"):
+        canvas[key] = cells(canvas[key])
     canvas["pixels_per_unit"] = new
     if "brushes" in result:
         result["brushes"] = {name: width * new / old for name, width in result["brushes"].items()}
@@ -42,4 +46,6 @@ def regrid(document, pixels_per_unit):
             # In-memory studies can reuse the same stroke for overpainting.
             # Replace each entry so a shared gesture is never scaled twice.
             actions[index] = dict(action, points=points)
+        elif action.get("op") == "glaze" and action.get("region") is not None:
+            actions[index] = dict(action, region=[cells(v) for v in action["region"]])
     return result

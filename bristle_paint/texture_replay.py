@@ -26,6 +26,11 @@ def action_duration(action):
     return 0
 
 
+def visible(action, span):
+    """A glaze can change color without taking any time on the brush clock."""
+    return action.get("op") in ("stroke", "glaze") or span > 0
+
+
 def height_halo(rect, width, height):
     x, y, w, h = rect
     left, top = max(0, x - 1), max(0, y - 1)
@@ -48,7 +53,7 @@ def observe_actions(brush, timed, after, interval, capture):
         interior = span > 0 and (operation == "stroke" or "leveling" in brush.config)
         brush.apply(action, observer=observe if interior else None, interval_ms=interval)
         elapsed += span
-        if operation == "stroke" or span > 0:
+        if visible(action, span):
             capture(revision, elapsed, span, operation + "-end")
 
 
@@ -62,7 +67,7 @@ def write_replay(document, output, crop, interval, light, after, history):
     if "ground_map" not in canvas:
         raise ValueError("texture replay needs a mapped support with physical height and pitch")
     timed = [(action, action_duration(action)) for action in actions[after:]]
-    if sum(action.get("op") == "stroke" or span > 0 for action, span in timed) >= MAX_FRAMES:
+    if sum(visible(action, span) for action, span in timed) >= MAX_FRAMES:
         raise ValueError(f"choose a passage with fewer than {MAX_FRAMES} timed or stroke actions")
 
     with Engine(document) as brush:

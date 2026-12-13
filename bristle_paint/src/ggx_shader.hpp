@@ -351,10 +351,13 @@ void bp_shade_oil_ggx(
                 float ag = std::max(0.0f, glaze_abs_rgb[3 * i + 1]);
                 float ab = std::max(0.0f, glaze_abs_rgb[3 * i + 2]);
                 if (ar + ag + ab > 1e-6f) {
-                    float inv_cv = 1.0f / snell_cos(ndotv_t);
-                    float pf_k = std::min(1.0f / snell_cos(ndotl_key_t) + inv_cv, 8.0f);
-                    float pf_f = std::min(1.0f / snell_cos(ndotl_fill_t) + inv_cv, 8.0f);
-                    float pf_a = std::min(1.0f / snell_cos(0.7071f) + inv_cv, 8.0f);
+                    // Color already includes the downward and return paths at
+                    // normal incidence. Only account for extra travel at an angle.
+                    auto extra = [](float cosine) { return 1.f / snell_cos(cosine) - 1.f; };
+                    float eye = extra(ndotv_t);
+                    float pf_k = extra(ndotl_key_t) + eye;
+                    float pf_f = extra(ndotl_fill_t) + eye;
+                    float pf_a = extra(0.7071f) + eye;
                     tk_r = std::exp(-ar * pf_k); tk_g = std::exp(-ag * pf_k); tk_b = std::exp(-ab * pf_k);
                     tf_r = std::exp(-ar * pf_f); tf_g = std::exp(-ag * pf_f); tf_b = std::exp(-ab * pf_f);
                     ta_r = std::exp(-ar * pf_a); ta_g = std::exp(-ag * pf_a); ta_b = std::exp(-ab * pf_a);

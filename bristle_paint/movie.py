@@ -8,7 +8,7 @@ import subprocess
 from tempfile import TemporaryDirectory
 
 from .engine import number, png
-from .texture_replay import action_duration
+from .texture_replay import action_duration, visible
 
 
 def write_movie(destination: Path, engine, steps, pixels, fps, speed):
@@ -68,7 +68,7 @@ def write_movie(destination: Path, engine, steps, pixels, fps, speed):
                     send(last)
                 else:
                     engine.apply(action)
-                    if action["op"] not in ("load", "wipe"):
+                    if visible(action, span):
                         # Drying still happens in full. Show only a changed surface.
                         current = pixels()[2]
                         if current != last:

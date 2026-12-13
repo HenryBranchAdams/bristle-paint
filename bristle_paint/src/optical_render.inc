@@ -85,8 +85,15 @@ void Engine::image(uint8_t *out, int x, int y, int width, int height, bool depth
                                         relief(col - pixels_per_unit, row - pixels_per_unit));
                 color = {unit(color.r + light), unit(color.g + light), unit(color.b + light)};
             }
-            for (float v : {color.r, color.g, color.b})
-                *pixel++ = uint8_t(std::lround(255.f * unit(v)));
+            // A glaze is a color filter above the paint. The unlit RGB field
+            // includes the normal path in and out. Keep pigment and relief intact.
+            const float bands[] = {color.r, color.g, color.b};
+            for (int k = 0; k < 3; ++k) {
+                uint8_t value = uint8_t(std::lround(255.f * unit(bands[k])));
+                if (c.glaze_abs[k] > 0)
+                    value = srgb.encode(srgb.decoded[value] * std::exp(-2. * c.glaze_abs[k]));
+                *pixel++ = value;
+            }
         }
     });
 }
