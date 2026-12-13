@@ -10,7 +10,8 @@ from test_relief_replay import cli
 
 
 from fixtures.canvas_wiping_pad import PAD, WINDOWS, panel, wipe_path
-from bristle_paint.painting import Session, new_session, session_engine
+from bristle_paint.engine import Engine
+from bristle_paint.painting import Session, new_session
 
 
 class CanvasWipingPad(unittest.TestCase):
@@ -21,7 +22,7 @@ class CanvasWipingPad(unittest.TestCase):
         observations: dict[str, dict] = {}
         names = {revision: name for name, revision in marks.items()}
 
-        with session_engine(doc) as engine:
+        with Engine(doc) as engine:
             for revision, action in enumerate(doc["actions"], 1):
                 engine.apply(action)
                 stats = engine.stats()
@@ -86,7 +87,7 @@ class CanvasWipingPad(unittest.TestCase):
         doc, marks = panel()
         collected = []
         for age in (0, 12, 36, 150):
-            with session_engine(doc) as engine:
+            with Engine(doc) as engine:
                 for action in doc["actions"][:marks["before"]]:
                     engine.apply(action)
                 engine.apply(dict(op="wait", seconds=age))
@@ -97,7 +98,7 @@ class CanvasWipingPad(unittest.TestCase):
         self.assertGreater(collected[2], 0)
         self.assertEqual(collected[3], 0)
 
-        with session_engine(doc) as engine:
+        with Engine(doc) as engine:
             for action in doc["actions"][:marks["lower"]]:
                 engine.apply(action)
             before = engine.surface("amount")
@@ -112,7 +113,7 @@ class CanvasWipingPad(unittest.TestCase):
             "brushes": {"flat": 24},
             "tools": {PAD: {"kind": "pad", "width": 1, "depth": 1, "capacity": 1}},
         }
-        with session_engine(doc) as engine:
+        with Engine(doc) as engine:
             engine.apply(dict(op="load", color="#913b29", amount=.9))
             engine.apply(dict(op="stroke", points=[[0, 30, 40, .85, 90], [160, 90, 40, .85, 90]]))
             before = engine.canvas_amount()
@@ -134,7 +135,7 @@ class CanvasWipingPad(unittest.TestCase):
                   [280, 305, 43, .72, 90], end]
 
         def run(poses):
-            with session_engine(doc) as engine:
+            with Engine(doc) as engine:
                 for action in doc["actions"][:marks["before"]]:
                     engine.apply(action)
                 before = engine.canvas_amount()
@@ -158,7 +159,7 @@ class CanvasWipingPad(unittest.TestCase):
             study, journal = folder / "panel.json", folder / "panel.sqlite"
             study.write_text(json.dumps(doc))
             new_session(journal, doc)
-            with session_engine(doc) as direct, closing(Session(journal, read_only=True)) as saved:
+            with Engine(doc) as direct, closing(Session(journal, read_only=True)) as saved:
                 for action in doc["actions"]:
                     direct.apply(action)
                 saved.sync()

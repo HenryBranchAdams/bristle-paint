@@ -115,16 +115,49 @@ HAIR_FIELDS = ("root_across", "root_front", "x_px", "y_px", "contact", "radius_p
                "tip", "tip_donor", "belly", "belly_donor", "skin", "skin_donor", "pocket", "pocket_donor")
 
 
+def native_path():
+    path = ROOT / "bin" / native_name()
+    if path.is_file():
+        return path
+    return Path(tempfile.gettempdir()) / f"bristle-paint-{os.getuid()}" / native_name()
+
+
+def native_observation_key(path):
+    try:
+        with path.open("rb") as stream:
+            st = os.fstat(stream.fileno())
+            binary = hashlib.sha256(stream.read()).hexdigest()
+    except OSError:
+        return None
+    identity = (ENGINE_ID, str(path), os.uname(), st.st_dev, st.st_ino, st.st_mtime_ns, binary)
+    return hashlib.sha256(encode(identity).encode()).hexdigest()
+
+
+def local_observation_key():
+    if _BINDING is None:
+        # Reading a saved preview need not compile or load a library.
+        return native_observation_key(native_path())
+    lib, key = _BINDING
+    return key if key is not None and native_observation_key(Path(lib._name)) == key else None
+
+
+def checkpoint_binary_identity():
+    binding()
+    return local_observation_key()
+
+
 def binding():
     global _BINDING
     if _BINDING is not None:
-        return _BINDING
-    path = ROOT / "bin" / native_name()
-    if not path.is_file():
-        path = Path(tempfile.gettempdir()) / f"bristle-paint-{os.getuid()}" / native_name()
-        if not path.is_file():
-            compile_native(path)
+        return _BINDING[0]
+    path = native_path()
+    compile_native(path)
+    # A loaded handle may outlive the file. Only trust a stable identity
+    # across the load, regardless of which API first needed the engine.
+    binary_id = native_observation_key(path)
     lib = ct.CDLL(str(path))
+    if binary_id != native_observation_key(Path(lib._name)):
+        binary_id = None
     ptr, number, integer, u32 = ct.c_void_p, ct.c_float, ct.c_int, ct.c_uint32
     declarations = {
         "bp_create": (ptr, [integer, integer, u32, u32, number, integer, integer]),
@@ -250,7 +283,7 @@ def binding():
         lib.bp_load_brayer.argtypes = [ptr, integer, u32, ct.c_double, number, integer, integer, integer]
         lib.bp_brayer_phase.restype = ct.c_double
         lib.bp_brayer_phase.argtypes = [ptr, integer]
-    _BINDING = lib
+    _BINDING = lib, binary_id
     return lib
 
 

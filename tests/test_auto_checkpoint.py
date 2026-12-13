@@ -43,6 +43,23 @@ class AutomaticCheckpoint(unittest.TestCase):
                                 input="".join(json.dumps(req)+"\n" for req in requests))
         return [json.loads(row) for row in result.stdout.splitlines()]
 
+    def test_direct_engine_before_studio_still_verifies_the_loaded_library(self):
+        from bristle_paint import engine
+
+        doc = json.loads(self.study.read_text())
+        with patch.object(engine, "_BINDING", None):
+            with engine.Engine(doc) as direct:
+                library = direct.lib
+            paint.new_session(self.journal, dict(doc, actions=[LOAD, STROKE]))
+            with closing(paint.Session(self.journal, checkpoint_budget=4*paint.MIB)) as session:
+                self.assertEqual(session.checkpoint()["revision"], 2)
+                with patch.object(library, "_name", str(self.directory / "missing")):
+                    with self.assertRaisesRegex(ValueError, "verify the local kernel"):
+                        session.checkpoint()
+            with closing(paint.Session(self.journal, checkpoint_budget=4*paint.MIB)) as reopened:
+                reopened.sync()
+                self.assertEqual(reopened.checkpoint_status, {"status": "restored", "revision": 2})
+
     def test_clean_close_after_paint_reuses_state_without_resaving(self):
         initial = [dict(LOAD, id="load"), dict(STROKE, id="stroke", preview=False), INVENTORY, QUIT]
         _, _, _, inventory, closed = self.serve(initial, options=("--study", self.study), fast_threshold=True)
@@ -143,7 +160,7 @@ painting.main()
         follow = dict(STROKE, points=[[0, 15, 6, .5, 0], [105, 19, 25, .6, 0]])
         for tracer in (0, 1):
             with (self.subTest(tracer=tracer), TemporaryFile() as stream,
-                  paint.session_engine(setup) as source, paint.session_engine(setup) as target):
+                  paint.Engine(setup) as source, paint.Engine(setup) as target):
                 source.apply(dict(LOAD, tracer=tracer))
                 source.apply(STROKE)
                 target.apply(dict(LOAD, tracer=1-tracer))

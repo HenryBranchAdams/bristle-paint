@@ -11,8 +11,8 @@ from test_relief_replay import cli
 
 ROOT = Path(__file__).resolve().parents[1]
 
-from bristle_paint.engine import config_of
-from bristle_paint.painting import Session, new_session, session_engine
+from bristle_paint.engine import Engine, config_of
+from bristle_paint.painting import Session, new_session
 from fixtures.porous_sponge import SPONGE, dab, gesture, ledger, load, pad_control, panel, wipe
 
 
@@ -22,7 +22,7 @@ class PorousSponge(unittest.TestCase):
         states = {}
         labels = {revision: label for label, revision in marks.items()}
         set_crop = (58, 85, 52, 32)
-        with session_engine(doc) as engine:
+        with Engine(doc) as engine:
             for revision, action in enumerate(doc["actions"], 1):
                 engine.apply(action)
                 state = ledger(engine)
@@ -66,7 +66,7 @@ class PorousSponge(unittest.TestCase):
                 config_of(dict(doc, tools={SPONGE: dict(spec, pattern_seed=seed)}))
 
         def print_field(seed, x, y, angle):
-            with session_engine(dict(doc, tools={SPONGE: dict(spec, pattern_seed=seed)})) as engine:
+            with Engine(dict(doc, tools={SPONGE: dict(spec, pattern_seed=seed)})) as engine:
                 engine.apply(load("#345633"))
                 engine.apply(dab(x, y, .72, angle))
                 return engine.surface("free_surface_um", (x-24, y-24, 48, 48))
@@ -81,7 +81,7 @@ class PorousSponge(unittest.TestCase):
     def test_matched_pad_print(self):
         doc, marks = pad_control()
         states = {}
-        with session_engine(doc) as engine:
+        with Engine(doc) as engine:
             for revision, action in enumerate(doc["actions"], 1):
                 engine.apply(action)
                 states[revision] = ledger(engine)
@@ -97,7 +97,7 @@ class PorousSponge(unittest.TestCase):
 
     def test_revisited_layers_and_paint_supply(self):
         doc, _ = panel()
-        with session_engine(doc) as engine:
+        with Engine(doc) as engine:
             for i in range(4):
                 engine.apply(load("#ac5140" if i % 2 else "#345633", .42, i % 2))
                 engine.apply(dict(load("#4a6067", .86), mode="topup"))
@@ -114,7 +114,7 @@ class PorousSponge(unittest.TestCase):
         refined = [start, [60, 82.25, 53.0001, .62, -10], [120, 94.5, 52.9999, .62, -2],
                    [180, 106.75, 53.0001, .62, 6], finish]
         def drag(poses):
-            with session_engine(doc) as engine:
+            with Engine(doc) as engine:
                 engine.apply(load("#345633"))
                 engine.apply(gesture(*poses))
                 trail = engine.surface("amount", (70, 40, 61, 26))
@@ -132,7 +132,7 @@ class PorousSponge(unittest.TestCase):
         doc, marks = panel()
         contact = (40, 130, 90, 70)
         far = (220, 130, 132, 70)
-        with session_engine(doc) as engine:
+        with Engine(doc) as engine:
             for action in doc["actions"][:marks["before"]]:
                 engine.apply(action)
             initial_contact = engine.pixels(contact, albedo=True)
@@ -156,7 +156,7 @@ class PorousSponge(unittest.TestCase):
                 self.assertEqual(saved.config["brushes"], {"flat": 48})
                 self.assertEqual(saved.revision, 5)
                 self.assertEqual(saved.digest, "b0c963afbb53d011283ef2951e50d1aaeadd13c160f5ee9afa7d6db4f8a02e5e")
-                with session_engine(saved.config) as current:
+                with Engine(saved.config) as current:
                     for row in saved.db.execute("SELECT action FROM events ORDER BY rev"):
                         current.apply(json.loads(row["action"]))
                     self.assertEqual(saved.engine.stats(), current.stats())
@@ -172,7 +172,7 @@ class PorousSponge(unittest.TestCase):
             study, journal = base / "study.json", base / "panel.sqlite"
             study.write_text(json.dumps(doc))
             new_session(journal, doc)
-            with session_engine(doc) as direct, closing(Session(journal, checkpoint_budget=256*1024**2)) as session:
+            with Engine(doc) as direct, closing(Session(journal, checkpoint_budget=256*1024**2)) as session:
                 for action in doc["actions"]:
                     direct.apply(action)
                 session.sync()

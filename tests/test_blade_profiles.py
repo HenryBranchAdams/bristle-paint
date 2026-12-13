@@ -8,7 +8,7 @@ import unittest
 from test_relief_replay import cli, ROOT
 
 from fixtures.blade_profiles import Engine, SLOPE, heights, measure_profiles, panel, stroke
-from bristle_paint.painting import BLADE_PROFILE_ENGINE, session_binding, session_engine
+from bristle_paint.painting import BLADE_PROFILE_ENGINE
 
 
 class BladeProfiles(unittest.TestCase):
@@ -34,8 +34,6 @@ class BladeProfiles(unittest.TestCase):
             self.assertEqual(receipt["tools"]["blade"]["load"], 0)
 
     def test_matched_panel(self):
-        # Verify the library before running matched contact measurements.
-        session_binding()
         measurements = measure_profiles()
         rows = measurements["profiles"]
         for profile, controls in measurements["controls"].items():
@@ -71,7 +69,7 @@ class BladeProfiles(unittest.TestCase):
                 samples = []
                 for delay in (dict(op="wait", seconds=52),
                               stroke("blade", [[0, 130, 20, 0, 90], [52000, 130, 20, 0, 90]])):
-                    with session_engine(doc) as engine:
+                    with Engine(doc) as engine:
                         for label, action in zip(labels, doc["actions"], strict=True):
                             if label == "set-probe":
                                 continue  # Leave both surfaces untouched until the loaded pull.
