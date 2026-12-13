@@ -41,3 +41,8 @@ check-fframes:
 setup-fframes-video:
 	git submodule update --init --depth 1 -- integrations/fframes-upstream
 	cargo install --locked --version '=1.4.2' cargo-fframes
+
+.PHONY: check-wet-edge
+check-wet-edge:
+	$(PYTHON) evaluation/authoring/wet_edge.py --check --output work/wet-edge/straight
+	$(PYTHON) evaluation/authoring/wet_edge.py --check --curved --output work/wet-edge/curved
