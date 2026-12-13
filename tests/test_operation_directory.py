@@ -140,6 +140,7 @@ class OperationDirectory(unittest.TestCase):
                 (dict(wait, id="second", view_divisor=0), "invalid_value", "view_divisor"),
                 (dict(op="wait", id="second"), "missing_field", "seconds"),
                 (dict(op="wait", id="second", seconds=-1), "invalid_value", "seconds"),
+                (dict(wait, id="second", set_glaze=True), "invalid_value", "set_glaze"),
                 (dict(op="context", action_revision=200), "invalid_value", "action_revision"),
                 (dict(op="inventory", brush="flat", bins=129), "invalid_value", "bins"),
                 (dict(op="inventory", tip_profile="yes"), "invalid_value", "tip_profile"),
@@ -200,7 +201,8 @@ class OperationDirectory(unittest.TestCase):
             self.assertEqual(context["input_schema"]["properties"].keys(), {"op", "action_revision"})
             schema = wait["input_schema"]
             self.assertEqual(set(schema["required"]), {"op", "id", "seconds"})
-            self.assertEqual(schema["properties"].keys(), {"op", "id", "if_revision", "if_revision_id", "seconds", "preview", "view_divisor"})
+            self.assertEqual(schema["properties"].keys(), {"op", "id", "if_revision", "if_revision_id", "seconds",
+                                                         "set_glaze", "preview", "view_divisor"})
             self.assertEqual((schema["properties"]["seconds"]["minimum"], schema["properties"]["seconds"]["maximum"]), (0, 86400))
             for card in (checkpoint, quit_session):
                 self.assertEqual(card["input_schema"]["properties"].keys(), {"op"})

@@ -430,7 +430,7 @@ class StudyDiscovery(unittest.TestCase):
                     "tip_fraction coat_fraction sectors",
             "wipe": "op brush tool fraction range feather",
             "stroke": "op brush tool points pressure_displacement",
-            "wait": "op seconds",
+            "wait": "op seconds set_glaze",
             "glaze": "op thickness_um color opacity region points width",
         }
         self.assertEqual(set(actions["fields"]), {f"actions.{name}" for name in fields})

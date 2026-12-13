@@ -6,7 +6,7 @@ from contextlib import AbstractContextManager, closing, contextmanager
 from math import dist
 from pathlib import Path
 
-from .engine import BRUSH_HEADS as BRUSH_HEADS, atomic_write, number, png
+from .engine import BRUSH_HEADS as BRUSH_HEADS, atomic_write, dry_time, number, png
 from .film_view import turned_light
 from .painting import AUTO_CHECKPOINT_MIB, MIB, Session, fork, new_session, studio_document
 from .stroke_edit import expand_stroke_path
@@ -106,7 +106,7 @@ class Panel:
 
         Join the points with straight segments. Width is in pixels, with soft
         edges. A pass coats each spot once. Further passes deepen the color.
-        This finish stays above any paint you add later.
+        The glaze stays on top until you call dry().
         """
         return self._session.append(dict(op="glaze", points=[list(p) for p in points],
                                          width=width, thickness_um=14, color=color, opacity=opacity))
@@ -114,6 +114,15 @@ class Panel:
     def wait(self, seconds: float) -> int:
         """Advance the paint's drying clock."""
         return self._session.append(dict(op="wait", seconds=seconds))
+
+    def dry(self) -> int:
+        """Set the whole panel before painting over it.
+
+        A glaze loses its gloss and leaves its color in the dry paint below.
+        Brushes retain their paint. Use wait(seconds) for partial drying.
+        """
+        seconds = dry_time(self._session.engine.config)
+        return self._session.append(dict(op="wait", seconds=seconds, set_glaze=True))
 
     def fork(self, path: str | Path, *, at: int | None = None) -> AbstractContextManager[Panel]:
         """Save a copy now. Use 'with panel.fork(path) as study' to paint on it."""

@@ -126,6 +126,8 @@ def session_rejection(request, exc):
             field = "if_revision"
         elif op == "wait" and (error.startswith("seconds must ") or isinstance(exc, KeyError) and exc.args == ("seconds",)):
             field = "seconds"
+        elif op == "wait" and error.startswith("set_glaze "):
+            field = "set_glaze"
     elif op == "inventory":
         if error == "choose either a brush or a tool":
             return dict(reason="conflicting_selectors", field="tool")
@@ -281,6 +283,15 @@ def edit_fields(canvas, *, preview_default):
     )
 
 
+def wait_fields():
+    return dict(
+        seconds={"type": "number", "minimum": 0, "maximum": 86400, "x-unit": "seconds",
+                 "description": "Elapsed time for drying and leveling."},
+        set_glaze=dict(type="boolean", default=False,
+                       description="Fix the glaze color under later paint and remove its gloss. "
+                                   "Requires at least 13 times open_seconds and no oil_film_response."))
+
+
 def glaze_schema(canvas=None):
     """The live journal and an imported study use the same coating."""
     bounds = canvas or {"width": 4096, "height": 4096}
@@ -304,7 +315,7 @@ def glaze_schema(canvas=None):
         required.append("id")
         example["id"] = "glaze-1"
     return request_schema("glaze", fields, required, examples=[example],
-                          description="Glaze the whole panel, one region or a soft path. Later paint stays under the finish.",
+                          description="Glaze the whole panel, one region or a soft path. The finish stays on top until a wait with set_glaze.",
                           dependentRequired={"points": ["width"], "width": ["points"]},
                           **{"not": {"required": ["region", "points"]}})
 
@@ -357,11 +368,9 @@ def session_detail(operation, config):
         if operation == "glaze":
             schema = glaze_schema(config["canvas"])
             example = schema["examples"][0]
-            effect = "Records one final coat without changing pigment, relief or the clock."
+            effect = "Records one transparent coat without changing pigment, relief or the clock."
         else:
-            fields = dict(edit_fields(config["canvas"], preview_default=False),
-                          seconds=dict(type="number", minimum=0, maximum=86400,
-                                       description="Elapsed simulated seconds. Wet paint sets according to the saved study."))
+            fields = dict(edit_fields(config["canvas"], preview_default=False), **wait_fields())
             schema = request_schema(operation, fields, ("id", "seconds"))
             example = dict(op=operation, id="wait-1", seconds=10)
             effect = "Records one action and advances the drying clock. Zero seconds also records an action."

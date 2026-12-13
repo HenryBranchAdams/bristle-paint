@@ -52,6 +52,8 @@ class FilmView:
                 raise ValueError("an action must be an object")
             if action.get("op") == "glaze":
                 self.glazed = True
+            if self.glazed and action.get("set_glaze"):
+                raise ValueError("the two-color film view cannot separate a dried glaze. Omit film_palette.")
             if action.get("op") == "load":
                 tag = number(action.get("tracer", 0), "tracer", 0, 1)
                 if "donor_color" in action:

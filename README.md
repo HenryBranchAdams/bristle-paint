@@ -102,19 +102,22 @@ can both use it after checking the journal. You can discard the checkpoint.
 Editing a copy of a slow painting can give it its own shortcut.
 The SQLite journal alone holds the painting.
 
-## Glaze a shadow
+## Paint over a glaze
 
-To deepen a shadow without moving the ridges underneath it, finish the
-painting with a soft strip of transparent color.
+Deepen a shadow with transparent color, let it dry, then bring back the light.
 
 ```python
 with resume("work/second.sqlite") as p:
     p.glaze((30, 130), (114, 81), (220, 47), width=60, color="#563353", opacity=.18)
     p.render("work/shadow.png")
+    p.dry()
+    p.stroke((80, 94), (123, 69), (162, 56), color="#fff7d4", pressure=(.05, .48, .01))
+    p.render("work/highlight.png")
 ```
 
-One pass coats each spot once. A second pass deepens the color. This
-finish stays above later paint, so use it at the end.
+One pass coats each spot once. A second pass deepens the color. The glaze
+stays on top until `dry()` sets the whole panel. Its color stays in the
+dry paint and its gloss disappears. Use `wait(seconds)` for partial drying.
 
 ## Replay
 

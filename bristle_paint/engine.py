@@ -227,9 +227,8 @@ def binding():
         "bp_wipe_wet_tool": (None, [ptr, integer, ct.c_double]),
         "bp_wet_tool_stroke": (None, [ptr, integer, ct.POINTER(Pose), integer, Observer, ct.c_double]),
         "bp_wet_tool_stats": (None, [ptr, integer, ct.POINTER(ct.c_double)]),
-        "bp_wait": (None, [ptr, ct.c_double]),
+        "bp_wait": (None, [ptr, ct.c_double, integer, Observer, ct.c_double]),
         "bp_apply_glaze": (integer, [ptr, integer, integer, integer, integer, number, number, number, number]),
-        "bp_observe_wait": (None, [ptr, ct.c_double, Observer, ct.c_double]),
         "bp_stroke": (None, [ptr, integer, ct.POINTER(Pose), integer]),
         "bp_observe_stroke": (None, [ptr, integer, ct.POINTER(Pose), integer, Observer, ct.c_double]),
         "bp_trace_stroke": (integer, [ptr, integer, ct.POINTER(Pose), integer, TransferSink,
@@ -311,6 +310,12 @@ def color(value):
     if not isinstance(value, str) or not re.fullmatch(r"#[0-9a-fA-F]{6}", value):
         raise ValueError("color must be #rrggbb")
     return int(value[1:], 16)
+
+
+def dry_time(config) -> float:
+    # Contact stays workable for twelve open periods. Leave one more
+    # so rounding at the cutoff cannot leave a wet coat behind.
+    return 13. * config["open_seconds"]
 
 
 def glaze_absorption(tint: str, opacity: float) -> tuple[float, float, float]:
@@ -1047,12 +1052,20 @@ class Engine:
             self.apply_wet_tool(action, observer, interval_ms)
             return
         if op == "wait":
-            fields(action, ("op", "seconds"), "wait")
+            fields(action, ("op", "seconds", "set_glaze"), "wait")
             seconds = number(action["seconds"], "seconds", 0, 86400)
+            setting = action.get("set_glaze", False)
+            if type(setting) is not bool:
+                raise ValueError("set_glaze must be true or false")
+            if setting and seconds < dry_time(self.config):
+                raise ValueError("set_glaze needs at least 13 times open_seconds")
+            if setting and "oil_film_response" in self.config:
+                raise ValueError("set_glaze cannot use the alternate oil_film_response backing")
+            args = self.handle, seconds, setting
             if observer is None:
-                self.lib.bp_wait(self.handle, seconds)
+                self.lib.bp_wait(*args, Observer(), 0)
             else:
-                self.call_observed(self.lib.bp_observe_wait, (self.handle, seconds), observer, interval_ms)
+                self.call_observed(self.lib.bp_wait, args, observer, interval_ms)
             return
         name = action.get("brush", self.default_brush)
         if not isinstance(name, str) or name not in self.brushes:
