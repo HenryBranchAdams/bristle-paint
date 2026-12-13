@@ -94,13 +94,17 @@ class StudioTest(unittest.TestCase):
                 panel.render(root / "wet.png")
             wet = (root / "wet.png").read_bytes()
             self.assertNotEqual(wet, (root / "edge.png").read_bytes())
-            with resume(journal) as reopened:
+            # A later build must recognize journals written by this one. This
+            # also catches an accidental change to the engine's source digest.
+            with patch("bristle_paint.painting.ENGINE_ID", "future"), resume(journal) as reopened:
                 reopened.render(root / "reopened.png")
             self.assertEqual((root / "reopened.png").read_bytes(), wet)
             document = open_painting(journal).document
             validate_saved_setup(document, PRE_CURING_PLANE_ENGINE)
             with self.assertRaisesRegex(ValueError, "mop-v1"):
                 validate_saved_setup(document, PRE_MOP_ENGINE)
+            with self.assertRaisesRegex(ValueError, "another kernel build 'unknown'"):
+                validate_saved_setup(document, "unknown")
 
     def test_details_match_the_lit_panel_across_paint_and_canvas_edges(self):
         with TemporaryDirectory() as folder:
