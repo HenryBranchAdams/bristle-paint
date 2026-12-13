@@ -224,7 +224,9 @@ bool restart_payload(Engine &e, RestartStream &out, uint64_t *sections) {
     }
     if (!out.section(3)) return false;
     if (sections) sections[2] = out.position;
-    uint64_t count = e.curing.size();
+    uint64_t count = 0;
+    if (out.writing)
+        count = std::count_if(e.curing.begin(), e.curing.end(), [](const auto &cell) { return bool(cell); });
     out.fields(count);
     if (!out.ok || count > e.canvas.size())
         return false;
@@ -255,18 +257,14 @@ bool restart_payload(Engine &e, RestartStream &out, uint64_t *sections) {
         return out.ok;
     };
     if (out.writing) {
-        std::vector<uint64_t> order;
-        order.reserve(count);
-        for (const auto &entry : e.curing)
-            order.push_back(entry.first);
-        if (!out.counting) std::sort(order.begin(), order.end());
-        for (uint64_t i : order) {
+        for (uint64_t i = 0; i < e.curing.size(); ++i) {
+            if (!e.curing[i]) continue;
             out.fields(i);
-            if (!transfer_coat(e.curing.at(i)))
+            if (!transfer_coat(*e.curing[i]))
                 return false;
         }
     } else {
-        e.curing.clear();
+        for (auto &cell : e.curing) cell.reset();
         uint64_t previous = 0;
         for (uint64_t row = 0; row < count; ++row) {
             uint64_t index = 0;
@@ -274,8 +272,8 @@ bool restart_payload(Engine &e, RestartStream &out, uint64_t *sections) {
             if (!out.ok || index >= e.canvas.size() || (row && index <= previous))
                 return false;
             previous = index;
-            auto entry = e.curing.try_emplace(index);
-            if (!transfer_coat(entry.first->second))
+            e.curing[index] = std::make_unique<CuringCell>();
+            if (!transfer_coat(*e.curing[index]))
                 return false;
         }
     }
@@ -292,7 +290,7 @@ extern "C" int bp_checkpoint(Engine *engine, RestartIO io, int writing, uint64_t
         RestartStream stream{io, bool(writing)};
         std::array<uint64_t, 3> sizes;
         if (writing) {
-            // Count without copying large planes or sorting curing cells.
+            // Count without copying large planes.
             stream.counting = true;
             uint64_t offsets[5]{};
             if (!restart_payload(*engine, stream, offsets)) return 0;

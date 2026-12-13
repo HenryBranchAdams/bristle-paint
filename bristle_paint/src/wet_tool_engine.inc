@@ -3,10 +3,10 @@
     }
 
     int tool_workable_strata(size_t index) const {
-        auto fixed = curing.find(index);
-        if (fixed == curing.end()) return 3;
-        if (fixed->second.strata[2].amount > 0) return 1;
-        if (fixed->second.strata[1].amount > 0) return 2;
+        const auto &fixed = curing[index];
+        if (!fixed) return 3;
+        if (fixed->strata[2].amount > 0) return 1;
+        if (fixed->strata[1].amount > 0) return 2;
         return 3;
     }
 

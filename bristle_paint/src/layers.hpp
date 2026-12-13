@@ -38,7 +38,7 @@ struct LayerHistory {
         }
     }
 
-    int64_t read(const std::vector<Cell> &canvas, const CuringMap &curing, int stride, int x0, int y0, int w, int h,
+    int64_t read(const std::vector<Cell> &canvas, const CuringPlane &curing, int stride, int x0, int y0, int w, int h,
                  uint64_t *offsets, double *amount, double *donor, uint8_t *kind, uint64_t capacity) const {
         if (!contains(x0,y0,w,h) || failed) return -1;
         uint64_t entries=0, pixel=0;
@@ -50,16 +50,16 @@ struct LayerHistory {
                 double lower=RidgeFlow::lower(cell), upper=RidgeFlow::upper(cell);
                 double buried=RidgeFlow::undercoat(cell);
                 uint64_t end=entries+bound_count+(lower>0)+(upper>0);
-                auto fixed=curing.find(size_t(row)*stride+col);
-                const auto *buried_coats=fixed==curing.end() ? nullptr : fixed->second.buried.get();
+                const auto &fixed=curing[size_t(row)*stride+col];
+                const auto *buried_coats=fixed ? fixed->buried.get() : nullptr;
                 if (buried_coats) {
                     for (const auto &coat : *buried_coats)
                         end+=coat.fixed.recorded_slices().size()+(coat.wet>0);
                 } else {
                     end+=(buried>0);
                 }
-                if (fixed!=curing.end())
-                    for (const auto &coat : fixed->second.strata) end+=coat.recorded_slices().size();
+                if (fixed)
+                    for (const auto &coat : fixed->strata) end+=coat.recorded_slices().size();
                 if (offsets) {
                     if (end>capacity) return -1;
                     offsets[pixel]=entries;
@@ -87,16 +87,16 @@ struct LayerHistory {
                             }
                         }
                     } else {
-                        if (fixed!=curing.end()) fixed_coat(fixed->second.strata[0]);
+                        if (fixed) fixed_coat(fixed->strata[0]);
                         if (buried>0) {
                             amount[at]=buried; donor[at]=buried*cell.buried.color.tracer; kind[at++]=3;
                         }
                     }
-                    if (fixed!=curing.end()) fixed_coat(fixed->second.strata[1]);
+                    if (fixed) fixed_coat(fixed->strata[1]);
                     if (lower>0) {
                         amount[at]=lower; donor[at]=lower*cell.exposed.color.tracer; kind[at++]=1;
                     }
-                    if (fixed!=curing.end()) fixed_coat(fixed->second.strata[2]);
+                    if (fixed) fixed_coat(fixed->strata[2]);
                     if (upper>0) {
                         amount[at]=upper; donor[at]=upper*cell.pass.color.tracer; kind[at]=2;
                     }

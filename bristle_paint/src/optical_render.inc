@@ -6,19 +6,16 @@ Color Engine::surface_color(const Cell &c,size_t i) const {
     return surface_color(c,i,c.base);
 }
 Color Engine::surface_color(const Cell &c,size_t i,Color base) const {
-    if (!curing.empty()) {
-        auto found=curing.find(i);
-        if (found!=curing.end()) {
-            const auto &coats=found->second.strata;
-            Color under=base;
-            if (found->second.buried) {
-                for (const auto &layer : *found->second.buried) under=layer.render(coating(),under);
-            } else {
-                under=coats[0].render(coating(),under,c.buried,c.buried_film);
-            }
-            under=coats[1].render(coating(),under,c.exposed,c.exposed_film);
-            return coats[2].render(coating(),under,c.pass,c.pass_film);
+    if (const auto &cell=curing[i]) {
+        const auto &coats=cell->strata;
+        Color under=base;
+        if (cell->buried) {
+            for (const auto &layer : *cell->buried) under=layer.render(coating(),under);
+        } else {
+            under=coats[0].render(coating(),under,c.buried,c.buried_film);
         }
+        under=coats[1].render(coating(),under,c.exposed,c.exposed_film);
+        return coats[2].render(coating(),under,c.pass,c.pass_film);
     }
     Color under=optics.coat(base,c.buried.color,c.buried.amount,c.buried_film,coating());
     under=optics.coat(under,c.exposed.color,c.exposed.amount,c.exposed_film,coating());

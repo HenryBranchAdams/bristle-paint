@@ -318,7 +318,8 @@ static void ordered_buried_coat(int steps) {
         ++e.stroke_number;
         e.expose(c,803,0,8);
     }
-    const auto &layers=e.curing.at(4).buried;
+    assert(e.curing.at(4));
+    const auto &layers=e.curing[4]->buried;
     assert(layers && layers->size()==CuringCell::max_buried_coats);
     close_to(RidgeFlow::height(c)+collected.amount,3.24+.13*(CuringCell::max_buried_coats+3));
     close_to(bp_canvas_donor(&e)+collected.tag,2.01+.13*((CuringCell::max_buried_coats+3)/2));
