@@ -50,9 +50,12 @@ To soften the edge where two wet colors meet, put `"soft": (24, "mop-v1")`
 in your kit. Draw along the join with `brush="soft"` and no color. Pressure
 controls the mixing. A loaded mop paints like a round.
 
-To draw through a wet layer, add `"tip": (3, "pad")` alongside a brush.
-Stroke with `brush="tip"` and no color. The pad lifts wet paint and leaves
-dry paint in place. Call `p.wipe("tip")` to empty it between cuts.
+For broken highlights, add `"dab": (28, "sponge")` alongside a brush.
+Try `p.stroke((64, 72), (129, 60), brush="dab", color="#ffefc6")`.
+After `p.wipe("dab")`, pass the sponge over wet paint to pick up a trace
+of color for the next stroke.
+For a clean cut through wet paint, use `"tip": (3, "pad")` with no color.
+Call `p.wipe("tip")` to empty it between cuts.
 
 ## Come back to a painting
 

@@ -38,7 +38,7 @@ class Panel:
         raise ValueError(f"unknown brush {name!r}")
 
     def wipe(self, brush: str) -> int:
-        """Empty a brush or pad. The next pass starts clean."""
+        """Empty a brush, pad or sponge. The next pass starts clean."""
         return self._session.append(dict(op="wipe", **self._select(brush)))
 
     def stroke(
@@ -153,7 +153,8 @@ def create(
 
     Each named brush takes a width in pixels, or (width, head) for a shaped
     tuft, for example {"flat": 32, "point": (6, "round-v2")}. See BRUSH_HEADS.
-    Add (diameter, "pad") to lift wet paint. A pad takes no color.
+    Alongside a brush, add (diameter, "pad") to lift wet paint or
+    (width, "sponge") to pick up and print color. A pad takes no color.
     """
     setup: dict[str, object] = dict(canvas=dict(width=width, height=height, paper=paper))
     if brushes is not None:
@@ -165,13 +166,19 @@ def create(
                 widths[name] = item
                 continue
             size, head = item
-            if head == "pad":
-                diameter = number(size, "pad diameter", 1, 256)
-                # Room to lift a film one paint unit deep along a 192-pixel pull.
-                tools[name] = dict(kind="pad", width=diameter, depth=diameter,
-                                   capacity=192 * diameter, pickup_allocation="proportional")
-            else:
+            if head not in ("pad", "sponge"):
                 widths[name], heads[name] = size, head
+                continue
+            span = number(size, f"{head} size", 1, 256)
+            # Room for a film one paint unit deep along a 192-pixel pull.
+            tool = dict(kind=head, width=span, depth=span, capacity=192 * span)
+            if head == "pad":
+                tool["pickup_allocation"] = "proportional"
+            else:
+                tool["depth"] = max(1., .36 * span)
+            tools[name] = tool
+        if tools and not widths:
+            raise ValueError("include a brush alongside a pad or sponge")
         setup["brushes"] = widths
         if heads:
             setup["brush_heads"] = heads
