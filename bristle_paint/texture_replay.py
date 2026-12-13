@@ -5,7 +5,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from zipfile import ZipFile
 
-from .engine import ENGINE_ID, NATIVE_ID, Engine, light_config, number, png
+from .engine import ENGINE_ID, NATIVE_ID, Engine, light_config, number, png, wait_seconds
 from .measurement import entry, f32le, write_plane
 from .replay_ground import restored_ground
 
@@ -22,7 +22,7 @@ def action_duration(action):
         except (IndexError, TypeError):
             raise ValueError("a stroke needs timed poses") from None
     if action.get("op") == "wait":
-        return 1000 * number(action["seconds"], "seconds", 0, 86400)
+        return 1000 * wait_seconds(action["seconds"])
     return 0
 
 
