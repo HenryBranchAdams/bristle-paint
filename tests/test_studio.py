@@ -8,10 +8,32 @@ from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
+from PIL import Image
+
 from paint import create, resume
 
 
 class StudioTest(unittest.TestCase):
+    def test_details_match_the_lit_panel_across_paint_and_canvas_edges(self):
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            with create(root / "panel.sqlite", 121, 73, brushes={"flat": 31}) as p:
+                mark = p.stroke((-5, 4), (55, 63), (122, 43), color="#7c3621")
+                p.render(root / "whole.png")
+                detail = root / "detail.png"
+                with Image.open(root / "whole.png") as whole:
+                    for x, y, w, h in [(0, 0, 1, 1), (31, 39, 23, 19), (90, 13, 31, 60)]:
+                        p.render(detail, crop=(x, y, w, h))
+                        with Image.open(detail) as region:
+                            self.assertEqual(region.size, (w, h))
+                            self.assertEqual(region.tobytes(), whole.crop((x, y, x+w, y+h)).tobytes())
+                previous = detail.read_bytes()
+                for crop in [(-1, 0, 4, 4), (0, 0, 0, 1), (120, 0, 2, 1)]:
+                    with self.assertRaisesRegex(ValueError, "crop"):
+                        p.render(detail, crop=crop)
+                self.assertEqual(detail.read_bytes(), previous)
+                self.assertEqual(p.revision, mark)
+
     def test_from_blank_canvas_through_a_saved_revision(self):
         with TemporaryDirectory() as folder:
             root = Path(folder)
