@@ -318,6 +318,30 @@ def dry_time(config) -> float:
     return 13. * config["open_seconds"]
 
 
+def wait_seconds(seconds):
+    return number(seconds, "seconds", 0, 86400)
+
+
+def check_wait(config, seconds, setting):
+    wait_seconds(seconds)
+    if type(setting) is not bool:
+        raise ValueError("set_glaze must be true or false")
+    if setting and seconds < dry_time(config):
+        raise ValueError("set_glaze needs at least 13 times open_seconds")
+    if setting and "oil_film_response" in config:
+        raise ValueError("set_glaze cannot use the alternate oil_film_response backing")
+
+
+def check_position(x, y, width, height):
+    number(x, "x", -4096, width + 4096)
+    number(y, "y", -4096, height + 4096)
+
+
+def check_tool_load(spec):
+    if spec["kind"] == "pad":
+        raise ValueError("a wiping pad acquires its load from the canvas")
+
+
 def glaze_absorption(tint: str, opacity: float) -> tuple[float, float, float]:
     """Optical depth of one transit through a full coat, in linear light."""
     rgb = color(tint)
@@ -338,8 +362,7 @@ def glaze_path(points, width, canvas):
     for p in points:
         if not isinstance(p, (list, tuple)) or len(p) != 2:
             raise ValueError("each glaze point is [x, y]")
-        number(p[0], "x", -4096, canvas["width"] + 4096)
-        number(p[1], "y", -4096, canvas["height"] + 4096)
+        check_position(p[0], p[1], canvas["width"], canvas["height"])
     if all(p[0] == points[0][0] and p[1] == points[0][1] for p in points):
         raise ValueError("a glaze path needs at least two distinct points")
 
@@ -1053,14 +1076,8 @@ class Engine:
             return
         if op == "wait":
             fields(action, ("op", "seconds", "set_glaze"), "wait")
-            seconds = number(action["seconds"], "seconds", 0, 86400)
-            setting = action.get("set_glaze", False)
-            if type(setting) is not bool:
-                raise ValueError("set_glaze must be true or false")
-            if setting and seconds < dry_time(self.config):
-                raise ValueError("set_glaze needs at least 13 times open_seconds")
-            if setting and "oil_film_response" in self.config:
-                raise ValueError("set_glaze cannot use the alternate oil_film_response backing")
+            seconds, setting = action["seconds"], action.get("set_glaze", False)
+            check_wait(self.config, seconds, setting)
             args = self.handle, seconds, setting
             if observer is None:
                 self.lib.bp_wait(*args, Observer(), 0)
@@ -1158,8 +1175,8 @@ class Engine:
             if (i == 0 and ms != 0) or ms <= previous:
                 raise ValueError("pose times start at zero and increase strictly")
             previous = ms
-            x = number(row[1], "x", -4096, self.width+4096)
-            y = number(row[2], "y", -4096, self.height+4096)
+            x, y = row[1], row[2]
+            check_position(x, y, self.width, self.height)
             pressure = number(row[3], "pressure", 0, 1)
             angle = number(row[4], "angle", -36000, 36000)
             lean = number(row[5], "lean", -1, 1) if len(row) == 6 else 0
@@ -1209,8 +1226,7 @@ class Engine:
         if op == "load":
             allowed = ("op", "tool", "color", "amount", "tracer", "mode")
             fields(action, (*allowed, "sectors") if brayer else allowed, "tool load")
-            if spec["kind"] == "pad":
-                raise ValueError("a wiping pad acquires its load from the canvas")
+            check_tool_load(spec)
             mode = action.get("mode", "replace")
             if mode not in ("replace", "topup"):
                 raise ValueError("load mode must be replace or topup")

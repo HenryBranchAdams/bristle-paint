@@ -6,7 +6,8 @@ from contextlib import AbstractContextManager, closing, contextmanager
 from math import dist
 from pathlib import Path
 
-from .engine import BRUSH_HEADS as BRUSH_HEADS, atomic_write, dry_time, number, png
+from .engine import (BRUSH_HEADS as BRUSH_HEADS, atomic_write, check_position, check_tool_load, check_wait,
+                     dry_time, glaze_absorption, glaze_path, number, png, wait_seconds)
 from .film_view import turned_light
 from .painting import AUTO_CHECKPOINT_MIB, MIB, Session, fork, new_session, studio_document
 from .stroke_edit import expand_stroke_path
@@ -74,17 +75,24 @@ class Panel:
         path = dict(smooth=[list(p) for p in points], duration_ms=ms, pressure=force,
                     ferrule_offset_deg=turn, lean=lean)
         gesture = expand_stroke_path(dict(op="stroke", path=path, **selected))
+        # Validate the curve before its load changes any live paint. Rolling
+        # back a gesture that has begun can require replaying the whole panel.
+        engine = self._session.engine
+        for row in gesture["points"]:
+            check_position(row[1], row[2], engine.width, engine.height)
         if color is None:
             if amount is not None:
                 raise ValueError("amount needs a fresh color")
             return self._session.append(gesture)
+        if "tool" in selected:
+            check_tool_load(engine.config["tools"][selected["tool"]])
         load: dict[str, object] = dict(op="load", **selected)
         if amount is not None:
             load["amount"] = number(amount, "amount", 0, 1)
 
         def checked(paint: Paint) -> str | dict[str, float]:
             value = dict(paint) if isinstance(paint, Mapping) else paint
-            self._session.engine.load_color(value)
+            engine.load_color(value)
             return value
 
         if isinstance(color, tuple):
@@ -108,12 +116,15 @@ class Panel:
         edges. A pass coats each spot once. Further passes deepen the color.
         The glaze stays on top until you call dry().
         """
-        return self._session.append(dict(op="glaze", points=[list(p) for p in points],
+        path = [list(p) for p in points]
+        glaze_path(path, width, self._session.engine.config["canvas"])
+        glaze_absorption(color, opacity)
+        return self._session.append(dict(op="glaze", points=path,
                                          width=width, thickness_um=14, color=color, opacity=opacity))
 
     def wait(self, seconds: float) -> int:
         """Advance the paint's drying clock."""
-        return self._session.append(dict(op="wait", seconds=seconds))
+        return self._session.append(dict(op="wait", seconds=wait_seconds(seconds)))
 
     def dry(self) -> int:
         """Set the whole panel before painting over it.
@@ -122,6 +133,7 @@ class Panel:
         Brushes retain their paint. Use wait(seconds) for partial drying.
         """
         seconds = dry_time(self._session.engine.config)
+        check_wait(self._session.engine.config, seconds, True)
         return self._session.append(dict(op="wait", seconds=seconds, set_glaze=True))
 
     def fork(self, path: str | Path, *, at: int | None = None) -> AbstractContextManager[Panel]:
