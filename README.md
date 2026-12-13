@@ -35,6 +35,10 @@ so a kit might be `{"flat": 48, "tip": (8, "round-v2")}`. Select with `brush="ti
 For head names and brush controls, run `from bristle_paint import BRUSH_HEADS, Panel`,
 then `print(BRUSH_HEADS)` and `help(Panel.stroke)`.
 
+Try `color=("#ffb83d", "#ae2036")` for a sunlit edge and a shadow in one pull.
+On a flat moving right, the gold runs along the top. The two colors meet
+in the middle. The journal saves a wipe, two loads and one stroke together.
+
 For a green mixed from equal weights of blue and yellow, use
 `from bristle_paint import mix` and set `color=mix(blue=1, yellow=1)`.
 Try adding `white=1`. The palette uses [five measured Winton oils](https://www.aic-publishing.org/ojs/index.php/JAIC/article/view/277)
@@ -67,8 +71,8 @@ with resume("work/first.sqlite") as p:
 
 The copy can start with the paint already in memory. Calling `p.fork(path)`
 alone saves it for later. Keep `mark = p.revision` to return to a particular
-moment with `p.fork(path, at=mark)`. Revisions count actions. A fresh load
-and a stroke count as two. A stroke using leftover paint counts as one.
+moment with `p.fork(path, at=mark)`. Revisions count actions. A single-color
+load and a stroke count as two. A stroke using leftover paint counts as one.
 
 After ten seconds of painting, closing a panel can save a local shortcut
 (a checkpoint, up to 512 MiB). Reopening the panel and rendering a still
