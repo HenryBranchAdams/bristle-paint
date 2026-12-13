@@ -291,6 +291,10 @@ class ReliefReplay(unittest.TestCase):
             native = json.loads(cli("relief-replay", "render", folder, folder / "native.mp4", "--at", 12,
                                     "--timing", "native", "--fps", 20, "--speed", 1, "--hold", 0, *common).stdout)
             self.assertEqual((native["frames"], native["coalesced_contacts"], native["stroke_endings"]), (4, 0, 1))
+            fast = json.loads(cli("relief-replay", "render", folder, folder / "fast.mp4", "--at", 12,
+                                  "--fps", 20, "--speed", 10, "--hold", 0, *common).stdout)
+            self.assertEqual((fast["frames"], fast["coalesced_contacts"], fast["coalesced_motion"]), (2, 1, 1))
+            self.assertEqual((fast["stroke_endings"], native["coalesced_motion"]), (1, 0))
             for start, end in [(9, 10), (17, 17), (11, 10)]:
                 failed = cli("relief-replay", "render", folder, folder / "bad.mp4",
                              "--after", start, "--at", end, *common, check=False)
