@@ -190,16 +190,19 @@ bool restart_payload(Engine &e, RestartStream &out, uint64_t *sections) {
     // ABI metadata remains mandatory; this is not a portable saved study.
     constexpr uint32_t legacy_magic = 0x42525354, framed_magic = 0x42525355;
     constexpr uint32_t format_version = 1;
-    enum : uint32_t { brayer = 1u, film = 2u, settling_flat = 4u, ordered_buried = 8u, spectrum = 16u, columns = 32u };
+    enum : uint32_t { brayer = 1u, film = 2u, settling_flat = 4u, ordered_buried = 8u,
+                      spectrum = 16u, columns = 32u, surface = 64u };
     const uint32_t features = (has_brayer ? brayer : 0u) |
         (e.film_backings.empty() ? 0u : film) | (has_settling_flat ? settling_flat : 0u) |
-        (e.ordered_buried_optics ? ordered_buried : 0u) | (e.palette ? spectrum : 0u);
+        (e.ordered_buried_optics ? ordered_buried : 0u) | (e.palette ? spectrum : 0u) |
+        (e.surface_pickup ? surface : 0u);
     uint32_t magic = out.framed ? framed_magic : legacy_magic;
     uint32_t version = out.framed ? format_version : legacy_version;
     out.fields(magic, version);
     if (!out.ok || (magic != framed_magic && magic != legacy_magic)) return false;
     out.framed = magic == framed_magic;
-    if (version != (out.framed ? format_version : legacy_version) || (!out.writing && !out.framed && e.palette)) return false;
+    if (version != (out.framed ? format_version : legacy_version) ||
+        (!out.writing && !out.framed && (e.palette || e.surface_pickup))) return false;
     if (out.framed) {
         uint32_t flags = features | (out.packed ? columns : 0u);
         out.fields(flags);

@@ -744,9 +744,13 @@ def config_of(document):
                 raise ValueError("wet_rework.drying_clock requires deposition and bristle-paint/2")
             config["wet_rework"]["drying_clock"] = "deposition"
         if "pickup_layers" in option:
-            if option["pickup_layers"] != "workable":
-                raise ValueError("wet_rework.pickup_layers must be workable")
-            config["wet_rework"]["pickup_layers"] = "workable"
+            pickup = option["pickup_layers"]
+            if pickup not in ("workable", "surface"):
+                raise ValueError("wet_rework.pickup_layers must be workable or surface")
+            if pickup == "surface" and (option.get("buried_optics") != "ordered" or
+                                        option.get("squeeze_routing") in ("layered-slide", "layered-flow")):
+                raise ValueError("surface pickup requires ordered buried_optics without layered-slide or layered-flow")
+            config["wet_rework"]["pickup_layers"] = pickup
         if "squeeze_routing" in option:
             if option["squeeze_routing"] not in ("pressure",*GAP_ROUTING) or "squeeze_depth" not in option:
                 raise ValueError("squeeze_routing must select a supported pressure or gap model and requires a squeeze_depth")
@@ -896,7 +900,7 @@ class Engine:
             if "drying_clock" in c["wet_rework"]:
                 self.lib.bp_deposition_clock(self.handle)
             if "pickup_layers" in c["wet_rework"]:
-                self.lib.bp_pickup_undercoat(self.handle, 1)
+                self.lib.bp_pickup_undercoat(self.handle, 2 if c["wet_rework"]["pickup_layers"] == "surface" else 1)
             if c["wet_rework"].get("squeeze_routing") in GAP_ROUTING:
                 mm=c["canvas"]["ground_map"]["mm_per_unit"]
                 self.lib.bp_sliding_contact(self.handle,GAP_ROUTING[c["wet_rework"]["squeeze_routing"]])

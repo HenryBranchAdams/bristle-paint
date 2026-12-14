@@ -202,8 +202,9 @@ def wet_rework_schema():
                                   "micrometres", 1, 1e5),
         "pressure_relief": choice("Account for set underpaint relief when pressure routes thin paint. Requires "
                                   "pressure routing. Omit for the ordinary pressure surface.", ("set_underpaint",)),
-        "pickup_layers": choice("Allow pickup from a workable lower layer once uncovered. Omit for pickup "
-                                "from the ordinary exposed stores.", ("workable",)),
+        "pickup_layers": choice("Surface draws from the coats within reach in order. Requires ordered buried_optics "
+                                "without layered-slide or layered-flow. Workable pools the buried colors. "
+                                "Omit for pickup from the ordinary exposed stores.", ("workable", "surface")),
         "drying_clock": choice("Keep deposition time for drying as paint moves. Requires bristle-paint/2. "
                                "Omit for the study format's ordinary drying clock.", ("deposition",)),
         "contact_boundary": choice("Split contact when the brush lifts to zero pressure. Omit for ordinary "
@@ -217,7 +218,10 @@ def wet_rework_schema():
         props, ("full_contact_depth",), dependentRequired={"squeeze_routing": ["squeeze_depth"],
                                                           "swept_pressure_scope": ["swept_pressure_um"]},
         allOf=[{"if": {"anyOf": [{"required": [field]} for field in pressure_fields]},
-                "then": {"required": ["squeeze_routing"], "properties": {"squeeze_routing": {"const": "pressure"}}}}],
+                "then": {"required": ["squeeze_routing"], "properties": {"squeeze_routing": {"const": "pressure"}}}},
+               {"if": {"required": ["pickup_layers"], "properties": {"pickup_layers": {"const": "surface"}}},
+                "then": {"required": ["buried_optics"], "properties": {
+                    "squeeze_routing": {"not": {"enum": ["layered-slide", "layered-flow"]}}}}}],
         examples=[dict(full_contact_depth=.8, squeeze_depth=.4, squeeze_routing="pressure")])
 
 

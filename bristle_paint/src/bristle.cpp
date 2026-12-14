@@ -642,6 +642,7 @@ struct Engine {
     bool integrate_pickup = false;
     float full_rework_depth = 0;
     bool pickup_undercoat = false;
+    bool surface_pickup = false;
     bool split_at_lift = false;
     float squeeze_depth = -1;
     bool pressure_rim = false;
@@ -882,14 +883,25 @@ struct Engine {
                         got_film += f_take;
                         need -= q;
                     };
-                    take_from(c.pass, c.pass_roundoff, c.pass_film, c.pass_at);
-                    take_from(c.exposed, c.exposed_roundoff, c.exposed_film, c.exposed_at);
-                    take_from(c.buried, c.buried_roundoff, c.buried_film, c.buried_at);
+                    if (surface_pickup) {
+                        settle_workable(c,t);
+                        lift_wet(c.pass,c.pass_roundoff,c.pass_film,need,parcel);
+                        lift_wet(c.exposed,c.exposed_roundoff,c.exposed_film,need,parcel);
+                        lift_buried(c,need,parcel);
+                    } else {
+                        take_from(c.pass, c.pass_roundoff, c.pass_film, c.pass_at);
+                        take_from(c.exposed, c.exposed_roundoff, c.exposed_film, c.exposed_at);
+                        take_from(c.buried, c.buried_roundoff, c.buried_film, c.buried_at);
+                    }
                     const double got = parcel.amount;
                     if (got <= 1e-8) continue;
                     Tint moved_col = parcel.color();
                     for (int k = 0; k < n_nb; ++k) {
                         double share = nbs[k].weight / w_sum;
+                        if (surface_pickup) {
+                            receive_displacement(nbs[k].dx,nbs[k].dy,parcel,share,true,t,0,0);
+                            continue;
+                        }
                         float dq = float(got * share);
                         if (dq <= 0.f) continue;
                         Cell &dst = canvas[size_t(nbs[k].dy) * w + nbs[k].dx];
@@ -1429,7 +1441,55 @@ struct Engine {
             layer.film*=fraction;
         }
     }
+    CuringCell *wet_stack(Cell &c) {
+        if (!surface_pickup) return nullptr;
+        auto *stack=curing[size_t(&c-canvas.data())].get();
+        return stack && stack->buried ? stack : nullptr;
+    }
+    // A hair entrains a fraction of the column it contacts. A zero draw
+    // samples its color without withdrawing paint.
+    Tint brush_pickup(Cell &c,float deep,float depth,float volume) {
+        const float drawn=volume/cell_area;
+        if (full_rework_depth==0) {
+            if (volume>0) {
+                c.rubbed*=1.f-drawn/(depth+c.bound+c.pass.amount);
+                c.exposed_film*=1.f-volume/(depth*cell_area);
+                c.exposed.remove(drawn);
+            }
+            return c.exposed.color;
+        }
+        if (drawn>0) c.rubbed*=1.f-float(drawn/RidgeFlow::height(c));
+        auto withdraw=[](Paint &p,double &remainder,float &film,float q) {
+            if (q<=0 || p.amount<=0) return;
+            const float fraction=std::max(0.f,1.f-q/p.amount);
+            film*=fraction;
+            remainder*=fraction;
+            p.remove(q);
+        };
+        Tint color=c.exposed.color;
+        const float lower=drawn*(deep/depth);
+        if (deep>0) {
+            Tint under=c.buried.color;
+            if (auto *stack=wet_stack(c)) {
+                under=stack->contact(c,deep,std::min(1.f,drawn/depth)).color();
+            } else if (lower>0) {
+                const double before=RidgeFlow::undercoat(c);
+                withdraw(c.buried,c.buried_roundoff,c.buried_film,lower);
+                scale_buried_optics(c,before);
+            }
+            color=mix(color,under,deep/depth);
+        }
+        withdraw(c.exposed,c.exposed_roundoff,c.exposed_film,drawn-lower);
+        return color;
+    }
     void lift_buried(Cell &c,double &budget,RidgeFlow::Mixture &parcel) {
+        if (budget<=0 || c.buried.amount<=0) return;
+        if (auto *stack=wet_stack(c)) {
+            auto lifted=stack->contact(c,budget,1.);
+            parcel.add_fraction(lifted,1.);
+            budget=std::max(0.,budget-lifted.amount);
+            return;
+        }
         const double before=RidgeFlow::undercoat(c);
         lift_wet(c.buried,c.buried_roundoff,c.buried_film,budget,parcel);
         scale_buried_optics(c,before);
@@ -1971,10 +2031,7 @@ struct Engine {
                 auto live=std::find_if(buried.begin(),buried.end(),[](const BuriedCoat &layer){return layer.wet>0;});
                 for (auto it=buried.begin();it!=live;++it) seal(c,i,it->fixed);
                 buried.erase(buried.begin(),live);
-                if (buried.size()==CuringCell::max_buried_coats) {
-                    buried[0].add_on_top(coating(),std::move(buried[1]));
-                    buried.erase(buried.begin()+1);
-                }
+                cell.make_room(coating(),surface_pickup);
                 buried.push_back({std::move(bands[1]),c.exposed.color,RidgeFlow::lower(c),c.exposed_film});
                 bands[0].last_wet=bands[1].last_wet;
                 bands[0].last_at=bands[1].last_at;
@@ -2321,7 +2378,7 @@ struct Engine {
                 // A swept hair can accumulate an external coat even with a fully loaded belly.
                 float room = std::max(0.f, pickup_capacity - skin_left + qs - picked);
                 auto [top,deep]=reachable(c,contact);
-                float depth = top+deep;
+                float depth=top+deep;
                 float available = depth * cell_area;
                 // A pressed, uncharged flat entrains the wet bed across its face.
                 // Oil can escape sideways at the free edges of the contact patch.
@@ -2346,42 +2403,17 @@ struct Engine {
                         entrained = std::max(entrained, exchange);
                     }
                 }
-                // A palette sample does not withdraw oil from the canvas.
-                if (tint_contact) {
-                    const float sampled = std::min(available, entrained * tint_pickup_gate);
-                    if (sampled > 0)
-                        sampled_canvas_tint.add(sampled, deep > 0
-                            ? mix(c.exposed.color, c.buried.color, deep / depth) : c.exposed.color);
+                // Tint and pickup sample the same contact column.
+                const float sampled=tint_contact ? std::min(available,entrained*tint_pickup_gate) : 0.f;
+                const float take=brush.samples_canvas_tint ? 0.f : std::min({room,available,entrained});
+                if (sampled>0) {
+                    sampled_canvas_tint.add(sampled,brush_pickup(c,deep,depth,0));
                 }
-                const float take = brush.samples_canvas_tint ? 0.f : std::min({room, available, entrained});
-                if (take > 0) {
-                    Tint picked_color=deep>0 ? mix(c.exposed.color,c.buried.color,deep/depth) : c.exposed.color;
+                if (take>0) {
+                    Tint picked_color=brush_pickup(c,deep,depth,take);
                     if (trace)
                         trace->record(TransferKind::pickup, ix, iy, a.ordinal, a.ordinal, a.contact_kind(),
                                       take, double(take) * picked_color.tracer);
-                    if (full_rework_depth>0) {
-                        float drawn=take/cell_area;
-                        float from_deep=drawn*(deep/depth), from_top=drawn-from_deep;
-                        c.rubbed*=1.f-float(drawn/RidgeFlow::height(c));
-                        if (from_deep>0) {
-                            const double before=RidgeFlow::undercoat(c);
-                            float fraction=std::max(0.f,1.f-from_deep/c.buried.amount);
-                            c.buried_film*=fraction;
-                            c.buried_roundoff*=fraction;
-                            c.buried.remove(from_deep);
-                            scale_buried_optics(c,before);
-                        }
-                        if (from_top>0 && c.exposed.amount>0) {
-                            float fraction=std::max(0.f,1.f-from_top/c.exposed.amount);
-                            c.exposed_film*=fraction;
-                            c.exposed_roundoff*=fraction;
-                            c.exposed.remove(from_top);
-                        }
-                    } else {
-                        c.rubbed *= 1.f - (take / cell_area) / (depth + c.bound + c.pass.amount);
-                        c.exposed_film *= 1.f - take / available;
-                        c.exposed.remove(take / cell_area);
-                    }
                     uptake.add(take, picked_color);
                     picked_tracer += double(take) * picked_color.tracer;
                     if (c.exposed.amount == 0)
@@ -4054,7 +4086,10 @@ void bp_rework_depth(Engine *e, float depth) {
     e->ridge.settle_before_mix = [e](Cell &c,float t){ e->settle_workable(c,t); };
 }
 void bp_split_at_lift(Engine *e, int enabled) { e->split_at_lift = enabled != 0; }
-void bp_pickup_undercoat(Engine *e, int enabled) { e->pickup_undercoat = enabled != 0; }
+void bp_pickup_undercoat(Engine *e, int mode) {
+    e->pickup_undercoat = mode != 0;
+    e->surface_pickup = mode == 2;
+}
 void bp_gap_stats(Engine *e,double *out) {
     for (size_t i=0;i<e->gap_status.size();++i) out[i]=e->gap_status[i];
 }

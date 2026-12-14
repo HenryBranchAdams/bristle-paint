@@ -339,7 +339,7 @@ class StudyDiscovery(unittest.TestCase):
             "brush_feed.by_brush.<name>.light_contact": "local", "bundle_contact.drive": "previous_contact",
             "wet_rework.squeeze_routing": "pressure gap sliding-gap layered-slide layered-flow",
             "wet_rework.swept_pressure_scope": "thin_film", "wet_rework.pressure_solver": "fast turbo",
-            "wet_rework.pressure_relief": "set_underpaint", "wet_rework.pickup_layers": "workable",
+            "wet_rework.pressure_relief": "set_underpaint", "wet_rework.pickup_layers": "workable surface",
             "wet_rework.drying_clock": "deposition", "wet_rework.contact_boundary": "lift_off",
             "wet_rework.buried_optics": "ordered", "leveling.curvature": "small_slope graph",
             "leveling.step_control": "global_peak face_mobility",
