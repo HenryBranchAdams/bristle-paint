@@ -58,12 +58,7 @@ void knife_contact(WetTool &tool, const WetToolStep &step) {
     const double advance = step.distance / std::max(push_distance, double(pitch));
     const double push_rate = spread * (oil_clock ? advance : -std::expm1(-advance));
 
-    struct Contact {
-        int x, y;
-        double release, scrape, push, cut;
-    };
-    std::vector<Contact> contacts;
-    double requested_release = 0.;
+    std::vector<ToolContact> contacts;
     // Unmapped legacy canvases have no micrometre calibration. Use the
     // starter oil thickness scale for contact on those canvases.
     const double thickness = paint_unit_um > 0. ? paint_unit_um : 40.;
@@ -168,33 +163,23 @@ void knife_contact(WetTool &tool, const WetToolStep &step) {
                 lift = grip * scrape_rate * weight;
             }
             const double release = feed * gap * volume_per_um;
-            const double scrape = lift * excess * volume_per_um;
+            const double scrape = oil_clock && excess > 0.
+                ? lift * tool_available(x,y,step.time,excess * volume_per_um)
+                : lift * excess * volume_per_um;
             const double push = slide * std::min(excess, coating) * volume_per_um;
             if (release > 0. || scrape > 0. || push > 0.)
-                contacts.push_back({x, y, release, scrape, push, oil_clock ? excess : 0.});
-            requested_release += release;
+                contacts.push_back({x, y, release, scrape, excess * volume_per_um, push});
         }
     }
 
-    // Share a dwindling load across the footprint rather than favoring the
-    // cells visited first. Scrape before pushing so the new front survives.
-    const double release_scale = requested_release > tool.retained.amount
-        ? tool.retained.amount / requested_release : 1.;
-    for (const Contact &site : contacts) {
-        if (site.release > 0.)
-            tool_release(tool, site.x, site.y, site.release * release_scale, step.time);
-    }
-    for (const Contact &site : contacts) {
-        if (site.scrape > 0.)
-            tool_collect(tool, site.x, site.y, site.scrape, step.time, unlimited, site.cut * volume_per_um);
-    }
+    tool_exchange(tool, contacts, step.time);
     if (tx == 0 && ty == 0)
         return;
     // Process the front first so no parcel can be pushed twice in a step.
     if (oil_clock)
         contacts.erase(std::remove_if(contacts.begin(), contacts.end(),
-            [](const Contact &site) { return site.push <= 0.; }), contacts.end());
-    std::sort(contacts.begin(), contacts.end(), [&](const Contact &a, const Contact &b) {
+            [](const auto &site) { return site.push <= 0.; }), contacts.end());
+    std::sort(contacts.begin(), contacts.end(), [&](const auto &a, const auto &b) {
         return a.x * tx + a.y * ty > b.x * tx + b.y * ty;
     });
     // Split the square across its off-axis corners. The triangle containing
@@ -211,7 +196,7 @@ void knife_contact(WetTool &tool, const WetToolStep &step) {
         {x0, y1, far ? 1. - fx : fy},
         {far ? x1 : x0, far ? y1 : y0, std::abs(1. - (fx + fy))}
     };
-    for (const Contact &site : contacts) {
+    for (const auto &site : contacts) {
         if (site.push <= 0.) continue;
         // Leave the part that would cross a canvas edge on the donor.
         double total = 0.;
@@ -219,7 +204,7 @@ void knife_contact(WetTool &tool, const WetToolStep &step) {
             if (tool_site(site.x + q.x, site.y + q.y)) total += q.share;
         if (total <= 0.) continue;
         auto parcel = tool_take(site.x, site.y, site.push * total, step.time, unlimited,
-                                std::min(site.cut, coating) * volume_per_um);
+                                oil_clock ? std::min(site.reach, coating * volume_per_um) : 0.);
         if (parcel.amount <= 0.) continue;
         for (const auto &q : outlets) {
             const int x = site.x + q.x, y = site.y + q.y;
