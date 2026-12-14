@@ -350,6 +350,16 @@ static void ordered_buried_coat(int steps) {
 // A cut through 60 um of cream over 80 um of blue must give the same
 // material whether the cream arrived in one layer or many.
 static void wet_section() {
+    // Setting can leave a positive depth smaller than the float store.
+    // A subsequent lift must clear its film and depth correction together.
+    {
+        Engine e(1,1,7,0xffffff,60,false,1);
+        auto &c=e.canvas[0];
+        c.buried_film=std::numeric_limits<float>::denorm_min();
+        c.buried_roundoff=.4*c.buried_film;
+        e.tool_take(0,0,1.,0);
+        assert(c.buried_roundoff==0. && c.buried_film==0.f);
+    }
     for (int coats : {1,2,3,5,8,32}) {
         Engine e(1,1,7,0xffffff,60,false,1);
         bp_rework_depth(&e,.75f);
