@@ -928,7 +928,10 @@ static void oil_drying(int steps) {
     for (int n=0;n<steps;++n) bp_wait(&e,day/steps);
     bp_surface(&e,wet,1,0,0,8,1);
     bp_surface(&e,donor,12,0,0,8,1);
-    for (int x=0;x<8;++x) close_to(projected[x],wet[x],1.e-5);
+    for (int x=0;x<8;++x) {
+        close_to(projected[x],wet[x],1.e-5);
+        assert(e.has_mobile(e.canvas[x],2*day)==(wet[x]>0));
+    }
     for (int x : {0,3,6,7}) assert(wet[x]==0 && e.tool_available(x,0,2*day)==0);
     assert(wet[1]>0 && wet[1]<25 && wet[5]>wet[2]);
     close_to(wet[2],.648);
@@ -1013,6 +1016,7 @@ static void thin_skin(int coats) {
             c.pass.add(depth,j ? Tint({0,0,0,1}) : Tint({1,0,0,0},1));
             e.date_deposit(c,depth,0);
         }
+        assert(e.has_mobile(c,2*day)==(e.mobile_depth(c,2*day)>0));
         bp_wait(&e,2*day);
         // A vanishing trace leaves the red workable. One micrometre
         // screens half the column, including across the buried-coat limit.

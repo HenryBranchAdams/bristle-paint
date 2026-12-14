@@ -1462,13 +1462,13 @@ struct Engine {
         });
         return lifted;
     }
-    double oil_available(const Cell &c,float t,bool donor=false) const {
+    template<bool any=false> double oil_available(const Cell &c,float t,bool donor=false) const {
         auto clock=oil_at(c,t);
         double sum=0;
         oil_layers(c,[&](Tint color,double amount,float at,double fixed) {
             if (amount>0 || fixed>0)
                 sum+=amount*clock.advance(color,at,(amount+fixed)*paint_unit_um)*(donor ? color.tracer : 1.);
-            return clock.after>0;
+            return clock.after>0 && (!any || float(sum)==0);
         });
         return sum;
     }
@@ -2017,6 +2017,11 @@ struct Engine {
         }
         project_contact_gap(t,distance,width);
     }
+    // A pressure path only needs to know if there is mobile paint here.
+    // Stop at the first wet coat unless a minimum depth is configured.
+    bool has_mobile(const Cell &c,float t) const {
+        return oil_clock ? float(oil_available<true>(c,t))>0 : mobile_depth(c,t)>0;
+    }
     void squeeze_by_pressure(double length,float t,float distance,float width) {
         int margin=int(std::ceil(5*length));
         int x0=std::max(0,current_patch.left-margin), y0=std::max(0,current_patch.top-margin);
@@ -2034,12 +2039,12 @@ struct Engine {
             if (depth==0) {
                 // Outside contact, dry ground and films below the conducting
                 // threshold collect paint without relaying pressure.
-                double wet=mobile_depth(cell,t);
-                field.dry_edge[k]=wet<=0 || (min_conducting_film_um>0 && wet*paint_unit_um<=min_conducting_film_um);
+                field.dry_edge[k]=min_conducting_film_um>0 ?
+                    double(mobile_depth(cell,t))*paint_unit_um<=min_conducting_film_um : !has_mobile(cell,t);
                 continue;
             }
             double closing=depth-previous_patch.at(x,y);
-            if (closing>0 && mobile_depth(cell,t)>0) {
+            if (closing>0 && has_mobile(cell,t)) {
                 field.source[k]=closing;
                 loaded=true;
             }
