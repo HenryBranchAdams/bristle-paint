@@ -39,7 +39,7 @@ struct CoatOptics {
     void add(CoatingResponse response,double q,double thin,Tint color,bool record) {
         if (q<=0) return;
         if (amount && color.parts!=last) {
-            if (response.oil_clock || response.finite()) color=mix(last,color,float(q/(q+amount)));
+            if (response.oil_clock || response.finite()) color.parts=mix(last,color,float(q/(q+amount))).parts;
             else fold_last(response);
         }
         last=color.parts;
@@ -131,16 +131,23 @@ struct CuringCell {
         coats.erase(lower+1);
     }
 
+    // Undo rounding when subtracting the very coats summed to get a
+    // lift. Even a one-bit remainder would keep the layer stack alive.
+    static double draw(double available,double reach,double drawn) {
+        constexpr double error=(max_buried_coats+2)*std::numeric_limits<double>::epsilon();
+        return available-reach <= error*(available+drawn) ? available : reach;
+    }
+
     // Sample the part of the stack within reach, top down. A hair collects
     // some fraction of that column, a cut takes all of it, a tint takes none.
-    RidgeFlow::Mixture contact(Cell &c,double reach,double fraction) {
+    RidgeFlow::Mixture contact(Cell &c,double reach,double fraction,double above=0.) {
         RidgeFlow::Mixture touched, left;
         touched.workable_until=c.buried.workable_until;
         for (auto it=buried->rbegin();it!=buried->rend();++it) {
             auto &coat=*it;
             if (coat.wet<=0) continue;
             if (reach>0) {
-                const double q=std::min(reach,coat.wet);
+                const double q=draw(coat.wet,reach,above+touched.amount);
                 const double thin=coat.film*(q/coat.wet);
                 touched.add_color(coat.color,q);
                 touched.film+=thin;

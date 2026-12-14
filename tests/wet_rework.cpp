@@ -887,6 +887,35 @@ static void oil_panel(Engine &e,float reach) {
     bp_oil_clock(&e);
 }
 
+// A complete lift can leave set pigment, but no mobile film. Compare
+// the recorded section against the tagged paint still on the panel.
+static void lift_setting_stack() {
+    constexpr float day=86400;
+    for (int n : {3,9,15}) {
+        Engine e(1,1,7,0xffffff,day,false,1);
+        oil_panel(e,10);
+        assert(bp_record_layers(&e,0,0,1,1));
+        Cell &c=e.canvas[0];
+        for (int j=0;j<n;++j) {
+            ++e.stroke_number;
+            e.expose(c,e.time,0,1);
+            c.pass.add(.5f,j%2 ? Tint({0,0,0,1},1) : Tint({1,0,0,0}));
+            e.date_deposit(c,.5f,e.time);
+            if (n==15) bp_wait(&e,3600);
+        }
+        bp_wait(&e,200);
+        auto lift=e.tool_take(0,0,10,e.time);
+        assert(e.tool_available(0,0,e.time)==0);
+        assert(!e.curing[0]);
+        close_to(bp_canvas_amount(&e)+lift.amount,n*.5);
+        close_to(bp_canvas_donor(&e)+lift.tag,(n/2)*.5);
+        uint64_t offset[2]; double amount[128],donor[128]; uint8_t kind[128];
+        int count=bp_read_layers(&e,0,0,1,1,offset,amount,donor,kind,128);
+        assert(count>0);
+        close_to(std::accumulate(donor,donor+count,0.),bp_canvas_donor(&e));
+    }
+}
+
 // Same-age films. A slow top stays workable. An earth skin screens the slower red.
 static void oil_drying(int steps) {
     constexpr float day=86400;
@@ -1414,6 +1443,7 @@ int main() {
     displaced_age();
     finite_oil();
     surface_sheen();
+    lift_setting_stack();
     for (int steps : {1,24,600}) oil_drying(steps);
     for (int passes : {1,8}) for (int waits : {1,24}) setting_surface(passes,waits);
     for (int passes : {1,11}) thin_skin(passes);
