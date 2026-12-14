@@ -181,7 +181,8 @@ class SparsePublication(LiveTestCase):
             (stroke(10, 12, 110, 12), False),
             (stroke(410, 223, 501, 240), False),
             (dict(op="wait", seconds=6), True),
-            (self.study["actions"][2], True),  # untracked wet tool
+            (dict(op="stroke", tool="knife", points=[[0, 29, 14, .98, 90, .95],
+                                                       [390, 82, 14, .98, 90, .95]]), False),
             (dict(op="stroke", points=[[0, 4, 16, .9, 90], [250, 501, 26, .9, 90],
                                        [500, 4, 111, .9, 90], [750, 501, 182, .9, 90]]), True),
         ]

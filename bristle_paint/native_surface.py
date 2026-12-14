@@ -5,6 +5,7 @@ from math import isfinite
 import re
 import struct
 
+from .engine import height_range
 from .texture_replay import f32le, height_halo
 from .replay_ground import restored_ground
 
@@ -167,6 +168,28 @@ def _rows(region, width, channels):
         yield slice(start, start + channels * w)
 
 
+def changed_region(engine, capture, generation):
+    """Cover the marked tiles with one read per plane, relative to the capture."""
+    token, indices, _ = engine.consume_surface_tiles(capture, TILE, generation)
+    width, height = capture[2:]
+    if indices is None:
+        return token, (0, 0, width, height)
+    if not indices:
+        return token, (0, 0, 0, 0)
+    cols = (width + TILE - 1) // TILE
+    left = min(i % cols for i in indices) * TILE
+    right = min(width, (1 + max(i % cols for i in indices)) * TILE)
+    top = indices[0] // cols * TILE
+    bottom = min(height, (1 + indices[-1] // cols) * TILE)
+    return token, (left, top, right - left, bottom - top)
+
+
+def paste(dest, width, region, channels, data):
+    stride = region[2] * channels
+    for row, span in enumerate(_rows(region, width, channels)):
+        dest[span] = data[row * stride:(row + 1) * stride]
+
+
 def read_tile_update(engine, base, stamp, indices):
     """Read proven candidates and omit tiles whose subscribed bytes did not change."""
     layout = base.layout
@@ -258,9 +281,7 @@ def apply(current, frame, *, replace_epoch=False):
     for index, rgb, depth in frame.tiles:
         region = _region(frame.layout, index)
         for n, dest, source in zip((3, 4), fields, (rgb, depth)):
-            stride = region[2] * n
-            for row, span in enumerate(_rows(region, width, n)):
-                dest[span] = source[row * stride:(row + 1) * stride]
+            paste(dest, width, region, n, source)
     return Snapshot(frame.layout, frame.stamp, bytes(fields[0]), bytes(fields[1]), current.ground, current.restored_ground)
 
 
@@ -302,9 +323,7 @@ def wire_header(frame):
 
 
 def _height(data):
-    # Inspect IEEE 754 exponent bits, without altering float32 payloads.
-    _require(not any(bits & 0x7f800000 == 0x7f800000 for (bits,) in struct.iter_unpack("<I", data)),
-             "nonfinite height")
+    _require(height_range(data) is not None, "nonfinite height")
 
 
 def encode(frame, *, uhd=False):

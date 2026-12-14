@@ -56,6 +56,53 @@ def fields(stream, manifest, frame):
 
 
 class ReliefReplay(unittest.TestCase):
+    def test_sparse_capture_matches_full_reads_at_every_sample(self):
+        from bristle_paint.engine import Engine
+        from bristle_paint.journal import Painting
+        from bristle_paint.native_surface import paste
+        from bristle_paint.relief_replay import capture
+        from fixtures.wire_sample import study
+
+        doc = study()
+        doc["canvas"].update(width=320, height=300)
+        doc["canvas"]["ground_map"]["pitch_mm"] = [2, 2]
+        doc["actions"].extend([
+            dict(op="wait", seconds=.25),
+            dict(op="glaze", region=[170, 84, 1, 12], thickness_um=8, opacity=.3, color="#903343"),
+            dict(op="stroke", points=[[0, 94, 85, .72, 90], [80, 136, 85, .8, 90]]),
+            dict(op="stroke", points=[[0, 4, 4, 0, 0], [45, 8, 5, 0, 0]]),
+        ])
+        # This offset view straddles both tile seams and clips a moving brush.
+        crop = (10, 12, 238, 191)
+        for case in ("brush", "slump", "leveling"):
+            if case == "slump":
+                doc["wet_rework"]["peak_slump_um"] = 5
+            if case == "leveling":
+                doc["wet_rework"].pop("peak_slump_um")
+                doc["leveling"] = dict(capillary_rate=.003, yield_threshold=0)
+            with self.subTest(case=case), TemporaryDirectory() as folder:
+                actual, expected = Path(folder) / "actual", Path(folder) / "expected"
+                history = Painting.from_study(doc).passage(1)
+                with patch.object(Engine, "consume_surface_tiles", return_value=(0, None, True)):
+                    capture(doc, history, expected, crop, 42)
+                with patch("bristle_paint.relief_replay.paste", wraps=paste) as copies:
+                    capture(doc, history, actual, crop, 42)
+                if case == "brush":
+                    self.assertGreater(copies.call_count, 0)
+                for name in ("manifest.json", "fields.bin"):
+                    self.assertEqual(sha256((actual / name).read_bytes()).digest(),
+                                     sha256((expected / name).read_bytes()).digest())
+
+    def test_height_range_keeps_binary_extrema_and_rejects_interior_nan(self):
+        from bristle_paint.engine import Engine, height_range
+
+        with Engine(dict(format="bristle-paint/2", canvas=dict(width=24, height=24))):
+            for value in (0., float("nan"), float("inf"), -float("inf")):
+                frame = struct.pack("<5f", 1.5, -3., value, -0., 1.)
+                expected = (-3., 1.5) if value == 0 else None
+                self.assertEqual(height_range(frame), expected)
+                self.assertEqual(height_range(memoryview(frame)), expected)
+
     def test_older_installed_renderer_cannot_claim_the_new_default(self):
         # The installed v1 binary reports the same wire protocol and its original feature.
         from bristle_paint.relief_replay import renderer_command
