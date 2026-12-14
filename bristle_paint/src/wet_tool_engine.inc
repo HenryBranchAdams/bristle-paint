@@ -4,7 +4,7 @@
 
     int tool_workable_strata(size_t index) const {
         const auto &fixed = curing[index];
-        if (!fixed) return 3;
+        if (oil_clock || !fixed) return 3;
         if (fixed->strata[2].amount > 0) return 1;
         if (fixed->strata[1].amount > 0) return 2;
         return 3;

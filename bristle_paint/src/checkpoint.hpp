@@ -164,6 +164,10 @@ bool valid_window(const Engine &e) {
            r.y0 >= 0 && r.y0 <= r.y1 && r.y1 < e.h;
 }
 
+bool valid_exposure(const Tint &color) {
+    return color.exposure>=0 && color.exposure<=1;
+}
+
 bool valid_hair_flags(const Hair &hair) {
     static_assert(sizeof(bool) == 1 && std::is_standard_layout<Hair>::value);
     static_assert(std::is_standard_layout<WetFoot>::value);
@@ -174,7 +178,9 @@ bool valid_hair_flags(const Hair &hair) {
                          offsetof(Hair, foot) + offsetof(WetFoot, breaking)})
         if (bytes[field] > 1)
             return false;
-    return true;
+    return valid_exposure(hair.belly.color) && valid_exposure(hair.tip.color) &&
+           valid_exposure(hair.skin.color) && valid_exposure(hair.pocket.color) &&
+           valid_exposure(hair.lateral_in.color);
 }
 
 bool restart_payload(Engine &e, RestartStream &out, uint64_t *sections) {
@@ -191,18 +197,18 @@ bool restart_payload(Engine &e, RestartStream &out, uint64_t *sections) {
     constexpr uint32_t legacy_magic = 0x42525354, framed_magic = 0x42525355;
     constexpr uint32_t format_version = 1;
     enum : uint32_t { brayer = 1u, film = 2u, settling_flat = 4u, ordered_buried = 8u,
-                      spectrum = 16u, columns = 32u, surface = 64u };
+                      spectrum = 16u, columns = 32u, surface = 64u, oil = 128u };
     const uint32_t features = (has_brayer ? brayer : 0u) |
         (e.film_backings.empty() ? 0u : film) | (has_settling_flat ? settling_flat : 0u) |
         (e.ordered_buried_optics ? ordered_buried : 0u) | (e.palette ? spectrum : 0u) |
-        (e.surface_pickup ? surface : 0u);
+        (e.surface_pickup ? surface : 0u) | (e.oil_clock ? oil : 0u);
     uint32_t magic = out.framed ? framed_magic : legacy_magic;
     uint32_t version = out.framed ? format_version : legacy_version;
     out.fields(magic, version);
     if (!out.ok || (magic != framed_magic && magic != legacy_magic)) return false;
     out.framed = magic == framed_magic;
     if (version != (out.framed ? format_version : legacy_version) ||
-        (!out.writing && !out.framed && (e.palette || e.surface_pickup))) return false;
+        (!out.writing && !out.framed && (e.palette || e.surface_pickup || e.oil_clock))) return false;
     if (out.framed) {
         uint32_t flags = features | (out.packed ? columns : 0u);
         out.fields(flags);
@@ -236,6 +242,10 @@ bool restart_payload(Engine &e, RestartStream &out, uint64_t *sections) {
         !std::isfinite(e.last_sample_time) || !std::isfinite(e.current_pose_ms))
         return false;
     if (!out.plane(e.canvas)) return false;
+    if (!out.writing && e.oil_clock)
+        for (const Cell &c : e.canvas)
+            if (!valid_exposure(c.pass.color) || !valid_exposure(c.exposed.color) ||
+                !valid_exposure(c.buried.color)) return false;
     if (!e.film_backings.empty()) {
         if (!out.plane(e.film_backings)) return false;
         if (!out.writing && !std::all_of(e.film_backings.begin(),e.film_backings.end(),
@@ -257,6 +267,10 @@ bool restart_payload(Engine &e, RestartStream &out, uint64_t *sections) {
     }
     const auto transfer_mixture = [&](RidgeFlow::Mixture &r, double capacity) {
         out.fields(r.amount, r.wet, r.film, r.parts, r.tag, r.workable_until);
+        if (e.oil_clock) {
+            out.fields(r.exposure);
+            if (!(r.exposure>=0 && r.exposure<=r.amount+1.e-10)) return false;
+        }
         return out.ok && std::isfinite(r.amount) && r.amount >= 0 && r.amount <= capacity + 1.e-10 &&
             std::isfinite(r.wet) && std::isfinite(r.film) && std::isfinite(r.tag) &&
             std::all_of(r.parts.begin(), r.parts.end(), [](double v) { return std::isfinite(v); }) &&
@@ -327,6 +341,13 @@ bool restart_payload(Engine &e, RestartStream &out, uint64_t *sections) {
                                   fixed_fields(cell.strata[1]), fixed_fields(cell.strata[2]));
         })) return false;
         if (!e.ordered_buried_optics) continue;
+        if (e.oil_clock) {
+            if (!out.rows(n, [&](size_t i) { return std::tie(e.curing[indices[i]]->ground); })) return false;
+            for (size_t i=0; i<n; ++i) {
+                const auto &cell = *e.curing[indices[i]];
+                if (!(cell.ground>=0 && cell.ground<=cell.bound)) return false;
+            }
+        }
         if (!out.rows(n, [&](size_t i) { return std::tie(sizes[i]); })) return false;
         for (size_t i = 0; i < n; ++i) {
             if (sizes[i] > CuringCell::max_buried_coats) return false;
@@ -344,7 +365,7 @@ bool restart_payload(Engine &e, RestartStream &out, uint64_t *sections) {
             })) return false;
             for (size_t i = 0; i < used; ++i) {
                 const auto &coat = *level[i];
-                if (coat.fixed.history || !std::isfinite(coat.wet) || coat.wet < 0 ||
+                if (!valid_exposure(coat.color) || coat.fixed.history || !std::isfinite(coat.wet) || coat.wet < 0 ||
                     !std::isfinite(coat.film) || coat.film < 0) return false;
             }
         }

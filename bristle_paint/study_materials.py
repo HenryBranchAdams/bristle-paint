@@ -205,8 +205,9 @@ def wet_rework_schema():
         "pickup_layers": choice("Surface draws from the coats within reach in order. Requires ordered buried_optics "
                                 "without layered-slide or layered-flow. Workable pools the buried colors. "
                                 "Omit for pickup from the ordinary exposed stores.", ("workable", "surface")),
-        "drying_clock": choice("Keep deposition time for drying as paint moves. Requires bristle-paint/2. "
-                               "Omit for the study format's ordinary drying clock.", ("deposition",)),
+        "drying_clock": choice("Oil tracks pigment, film depth and exposure in real seconds. Requires surface pickup, "
+                               "a ground_map and open_seconds omitted or 86400. Deposition uses a fixed cutoff. "
+                               "Both require bristle-paint/2.", ("deposition", "oil")),
         "contact_boundary": choice("Split contact when the brush lifts to zero pressure. Omit for ordinary "
                                    "pose reduction at lift.", ("lift_off",)),
         "buried_optics": choice("Preserve the order of buried paint colors during reworking. Requires "
@@ -219,6 +220,8 @@ def wet_rework_schema():
                                                           "swept_pressure_scope": ["swept_pressure_um"]},
         allOf=[{"if": {"anyOf": [{"required": [field]} for field in pressure_fields]},
                 "then": {"required": ["squeeze_routing"], "properties": {"squeeze_routing": {"const": "pressure"}}}},
+               {"if": {"required": ["drying_clock"], "properties": {"drying_clock": {"const": "oil"}}},
+                "then": {"required": ["pickup_layers"], "properties": {"pickup_layers": {"const": "surface"}}}},
                {"if": {"required": ["pickup_layers"], "properties": {"pickup_layers": {"const": "surface"}}},
                 "then": {"required": ["buried_optics"], "properties": {
                     "squeeze_routing": {"not": {"enum": ["layered-slide", "layered-flow"]}}}}}],

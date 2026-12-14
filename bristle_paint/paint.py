@@ -129,7 +129,7 @@ class Panel:
 
     def wait(self, seconds: float) -> int:
         """Advance the paint's drying clock."""
-        return self._session.append(dict(op="wait", seconds=wait_seconds(seconds)))
+        return self._session.append(dict(op="wait", seconds=wait_seconds(seconds, self._session.engine.config)))
 
     def dry(self) -> int:
         """Set the whole panel before painting over it.

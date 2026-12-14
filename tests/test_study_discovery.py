@@ -340,7 +340,7 @@ class StudyDiscovery(unittest.TestCase):
             "wet_rework.squeeze_routing": "pressure gap sliding-gap layered-slide layered-flow",
             "wet_rework.swept_pressure_scope": "thin_film", "wet_rework.pressure_solver": "fast turbo",
             "wet_rework.pressure_relief": "set_underpaint", "wet_rework.pickup_layers": "workable surface",
-            "wet_rework.drying_clock": "deposition", "wet_rework.contact_boundary": "lift_off",
+            "wet_rework.drying_clock": "deposition oil", "wet_rework.contact_boundary": "lift_off",
             "wet_rework.buried_optics": "ordered", "leveling.curvature": "small_slope graph",
             "leveling.step_control": "global_peak face_mobility",
         }

@@ -267,8 +267,9 @@ PRE_TOOL_PROFILE_ENGINE = "f97fa41deef850459615d1ddc81b4a05c9edde37d1d62b2243bc9
 OIL_HEAD_ENGINE = "eccea26129979e3cc881d3b767b6670d299483ad65d2a3c6a31b836782f2a32b"
 COAT_EXTINCTION_ENGINE = "28e24c0514c7b84721c2e193e9bc240f9c57836ce03640a61ee80c90f40d5062"
 
-_EARLY, _COAT, _BRAYER, _HEADS, _TINT, _FILM, _SHADOW, _FINISH, _ROUND, _MOP, _PALETTE, _DETAIL, _SURFACE = range(13)
+_EARLY, _COAT, _BRAYER, _HEADS, _TINT, _FILM, _SHADOW, _FINISH, _ROUND, _MOP, _PALETTE, _DETAIL, _SURFACE, _OIL = range(14)
 _SAVED_SETUP = {
+    "fc85cbf7c65b9ec9fec2fd13c23e515a0e2c1a68b203a8337022df19ef934f63": _OIL,
     "7aa13e0db8daf859a2da350fab0e5085c5bf081cbd4741a5b1f6b263990ffb4b": _SURFACE,
     "2ed1a4311f3c875059ec46c0dce6ae610369cf9537a93f7843bef8b8f51910ca": _DETAIL,
     "b5bf27b64d7c9d7a005c2573463507769682f58ebbe5f2cdb65d079042cbbfbc": _DETAIL,
@@ -379,6 +380,7 @@ def validate_saved_setup(config: dict, saved_engine: str) -> None:
     light = canvas.get("light", {})
     tools = config.get("tools", {}).values()
     require(_SURFACE, "surface pickup", config.get("wet_rework", {}).get("pickup_layers") == "surface")
+    require(_OIL, "oil drying", config.get("wet_rework", {}).get("drying_clock") == "oil")
     require(_DETAIL, "round-v3", "round-v3" in heads)
     require(_PALETTE, "palette", "palette" in config)
     require(_MOP, "mop-v1", "mop-v1" in heads)

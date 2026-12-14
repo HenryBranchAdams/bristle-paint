@@ -247,6 +247,7 @@ void bp_surface(const Engine *e, float *out, int plane, int x, int y, int w, int
                 *pixel++ = float(RidgeFlow::undercoat(c));
             else if (plane==11)
                 *pixel++ = float(RidgeFlow::undercoat(c)*c.buried.color.tracer);
+            else if (plane==12 && e->oil_clock) *pixel++=float(e->oil_available(c,t,true));
             else if (plane==12)
                 *pixel++ = float(RidgeFlow::available(c.buried,RidgeFlow::undercoat(c),c.buried_at,t,e->open_seconds)*c.buried.color.tracer+
                                RidgeFlow::available(c.exposed,RidgeFlow::lower(c),c.exposed_at,t,e->open_seconds)*c.exposed.color.tracer+

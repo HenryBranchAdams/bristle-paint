@@ -283,10 +283,12 @@ def edit_fields(canvas, *, preview_default):
     )
 
 
-def wait_fields():
+def wait_fields(config=None):
+    from .engine import wait_limit
+
     return dict(
-        seconds={"type": "number", "minimum": 0, "maximum": 86400, "x-unit": "seconds",
-                 "description": "Elapsed time for drying and leveling."},
+        seconds={"type": "number", "minimum": 0, "maximum": wait_limit(config), "x-unit": "seconds",
+                 "description": "Elapsed time for drying and leveling. Up to 31 days with the oil clock, one day otherwise."},
         set_glaze=dict(type="boolean", default=False,
                        description="Fix the glaze color under later paint and remove its gloss. "
                                    "Requires at least 13 times open_seconds and no oil_film_response."))
@@ -370,7 +372,7 @@ def session_detail(operation, config):
             example = schema["examples"][0]
             effect = "Records one transparent coat without changing pigment, relief or the clock."
         else:
-            fields = dict(edit_fields(config["canvas"], preview_default=False), **wait_fields())
+            fields = dict(edit_fields(config["canvas"], preview_default=False), **wait_fields(config))
             schema = request_schema(operation, fields, ("id", "seconds"))
             example = dict(op=operation, id="wait-1", seconds=10)
             effect = "Records one action and advances the drying clock. Zero seconds also records an action."
