@@ -887,6 +887,36 @@ static void oil_panel(Engine &e,float reach) {
     bp_oil_clock(&e);
 }
 
+// Two fluid colors fit in the cell. They still shield and age each other
+// when the first wait carries the faster undercoat past its dry day.
+static void fresh_coats() {
+    constexpr float day=86400;
+    for (int coats : {1,2,3}) {
+        Engine e(1,1,7,0xffffff,day,false,1);
+        oil_panel(e,100);
+        Cell &c=e.canvas[0];
+        for (int j=0;j<coats;++j) {
+            ++e.stroke_number;
+            e.expose(c,e.time,0,1);
+            const float amount=j==0 ? 25.f : .75f;
+            c.pass.add(amount,j==0 ? Tint({0,0,0,1},1) : Tint{});
+            e.date_deposit(c,amount,e.time);
+            bp_wait(&e,1.);
+            e.settle_workable(c,e.time);
+            assert(bool(e.curing[0])==(j>=2));
+        }
+        // Reading mobility before touching the surface must use the
+        // same depth clock as the first touch itself.
+        const float now=e.time+4*day;
+        const double observed=e.oil_available(c,now);
+        e.settle_workable(c,now);
+        assert(e.curing[0] || coats==1);
+        close_to(observed,e.oil_available(c,now));
+        close_to(RidgeFlow::height(c),25.+.75*(coats-1));
+        close_to(bp_canvas_donor(&e),25.);
+    }
+}
+
 // A complete lift can leave set pigment, but no mobile film. Compare
 // the recorded section against the tagged paint still on the panel.
 static void lift_setting_stack() {
@@ -1646,6 +1676,7 @@ int main() {
     finite_oil();
     surface_sheen();
     lift_setting_stack();
+    fresh_coats();
     displaced_color();
     setting_during_contact();
     for (int steps : {1,24,600}) oil_drying(steps);
