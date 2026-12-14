@@ -108,8 +108,9 @@ struct CoatingResponse {
     float depth_scale;
     bool uniform_extinction;
     const OilSpectrum *palette;
-    CoatingResponse(float scale = 1, bool uniform = false, const OilSpectrum *oils = nullptr)
-        : depth_scale(scale), uniform_extinction(uniform), palette(oils) {}
+    bool oil_clock;
+    CoatingResponse(float scale = 1, bool uniform = false, const OilSpectrum *oils = nullptr, bool oil = false)
+        : depth_scale(scale), uniform_extinction(uniform), palette(oils), oil_clock(oil) {}
     bool finite() const { return palette && !palette->backing.empty(); }
 };
 struct Tables {
@@ -1337,7 +1338,7 @@ struct Engine {
     OilSpectrum::Film *backing(size_t i) {
         return coating().finite() ? &palette->backing[i] : nullptr;
     }
-    CoatingResponse coating() const { return {optical_depth_scale, uniform_extinction, palette.get()}; }
+    CoatingResponse coating() const { return {optical_depth_scale, uniform_extinction, palette.get(), oil_clock}; }
     Tint tint(const float *c) const {
         Tint result = palette ? Tint{{c[0],c[1],c[2],c[3]}} : pigment({c[0],c[1],c[2]});
         for (auto &part : result.parts) part *= 1.f-c[4];
@@ -1425,7 +1426,7 @@ struct Engine {
     double open_glaze(const Cell &c,float t) const {
         if (!oil_clock || !film_backings.empty()) return 1.;
         Tint wash; // A glaze has no tube recipe. Use the ordinary oil rate.
-        return OilClock(t,open_seconds,c.glaze_um,false).advance(wash,c.glaze_at);
+        return OilClock(t,open_seconds,c.glaze_um,false).advance(wash,c.glaze_at,c.glaze_um);
     }
     // Read from the surface down without advancing the painting's clocks.
     template<class Visit> void oil_layers(const Cell &c,Visit visit) const {
@@ -1444,18 +1445,13 @@ struct Engine {
     // Use up the whole reach before letting it sample a deeper color.
     double contact_depth(const Cell &c,double reach) const {
         if (!oil_clock) return reach;
-        double lifted=0,open=1.;
+        double lifted=0,limit=1.;
         oil_layers(c,[&](Tint color,double wet,float,double fixed) {
             if (wet<=0 && fixed<=0) return true;
-            open=std::min(open,OilClock::workable(color.exposure));
-            if (open<=0) return false;
-            // wet/open is the depth still carrying mobile paint. Previous
-            // passes can strip oil from the surface and leave its set part
-            // behind. Cross that residue before reaching more wet paint.
-            if (fixed>0) {
-                reach-=std::max(0.,wet+fixed-wet/open);
-                if (reach<=0) return false;
-            }
+            const double open=OilClock::screen(limit,color.exposure,(wet+fixed)*paint_unit_um);
+            if (fixed>0) reach-=OilClock::residue(wet+fixed,wet,open);
+            if (reach<=0 || limit<=0) return false;
+            if (open<=0) return true;
             if (wet>=reach*open) {
                 lifted+=reach*open;
                 return false;
@@ -1469,10 +1465,10 @@ struct Engine {
     double oil_available(const Cell &c,float t,bool donor=false) const {
         auto clock=oil_at(c,t);
         double sum=0;
-        oil_layers(c,[&](Tint color,double amount,float at,double) {
-            if (amount>0)
-                sum+=amount*clock.advance(color,at)*(donor ? color.tracer : 1.);
-            return !clock.closed;
+        oil_layers(c,[&](Tint color,double amount,float at,double fixed) {
+            if (amount>0 || fixed>0)
+                sum+=amount*clock.advance(color,at,(amount+fixed)*paint_unit_um)*(donor ? color.tracer : 1.);
+            return clock.after>0;
         });
         return sum;
     }
@@ -1484,9 +1480,11 @@ struct Engine {
         auto clock=oil_at(c,t);
         const bool record=layers.contains(int(i%w),int(i/w),1,1);
         auto age=[&](Tint &color,double &amount,double &film,float at,CoatOptics &fixed) {
-            if (amount<=0) return;
-            const double fraction=clock.advance(color,at);
-            if (fraction==1.) return;
+            // A stripped coat with no mobile paint left still sets over
+            // the layers below. Keep its place in the drying clock.
+            if (amount<=0 && fixed.amount<=0) return;
+            const double fraction=clock.advance(color,at,(amount+fixed.amount)*paint_unit_um);
+            if (amount<=0 || fraction==1.) return;
             const double set=amount*(1.-fraction),thin=film*(1.-fraction);
             fixed.add(coating(),set,thin,color,record);
             record_bound_film(c,thin);
@@ -1498,7 +1496,7 @@ struct Engine {
         auto slots=wet_slots(c);
         for (int j=2;j>=0;--j) {
             auto &slot=slots[j];
-            if (slot.paint.amount<=0) continue;
+            if (slot.paint.amount<=0 && cell.strata[j].amount<=0) continue;
             if (j==0 && cell.buried) {
                 auto &stack=*cell.buried;
                 RidgeFlow::Mixture left;

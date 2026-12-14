@@ -39,7 +39,7 @@ struct CoatOptics {
     void add(CoatingResponse response,double q,double thin,Tint color,bool record) {
         if (q<=0) return;
         if (amount && color.parts!=last) {
-            if (response.finite()) color=mix(last,color,float(q/(q+amount)));
+            if (response.oil_clock || response.finite()) color=mix(last,color,float(q/(q+amount)));
             else fold_last(response);
         }
         last=color.parts;
@@ -52,7 +52,7 @@ struct CoatOptics {
         }
     }
     void over(CoatingResponse response,CoatOptics &&top) {
-        if (response.finite()) {
+        if (response.oil_clock || response.finite()) {
             // At the buried-coat limit the corresponding wet colors merge too.
             top.add(response,amount,film,last,false);
         } else {
@@ -88,15 +88,17 @@ struct BuriedCoat {
     Tint color{};
     double wet=0, film=0;
 
-    // Increase in volume-weighted squared recipe error if these neighbors
-    // share a single mobile color. A diagnostic tag never affects the choice.
+    // A stripped coat still screens wet paint, so its age and remaining
+    // thickness count when choosing the least costly neighbors to merge.
     double mixing_loss(const BuriedCoat &other) const {
-        double distance=0;
+        const double age=color.exposure-other.color.exposure;
+        double distance=age*age;
         for (size_t i=0;i<color.parts.size();++i) {
             double delta=double(color.parts[i])-other.color.parts[i];
             distance+=delta*delta;
         }
-        return wet+other.wet>0 ? distance*wet*other.wet/(wet+other.wet) : 0;
+        const double a=wet+fixed.amount, b=other.wet+other.fixed.amount;
+        return a+b>0 ? distance*a*b/(a+b) : 0;
     }
 
     void add_on_top(CoatingResponse response,BuriedCoat &&top) {
@@ -171,8 +173,7 @@ struct OilClock {
     float now;
     double rate;
     bool palette;
-    bool closed=false;
-    double before=0,after=0;
+    double before=1,after=1,open=1;
 
     OilClock(float t,double seconds_per_day,double depth_um,bool winton)
         : now(t),rate(1./(seconds_per_day*(1.+std::max(0.,depth_um-100.)/1500.))),palette(winton) {}
@@ -185,20 +186,32 @@ struct OilClock {
         return 1./5.+p[3]*(1./2.-1./5.)+(p[0]+p[1])*(1./7.-1./5.);
     }
     static double workable(double x) {
+        if (float(x)>=1.f) return 0.;
         return (1.-x)*(1.-x)*(1.+2.*x);
+    }
+    // Return this coat's mobility and update the limit for the coat below.
+    // A trace thinner than a pigment grain only screens part of the cell.
+    // Add the covered fractions so splitting a film leaves the same limit.
+    static double screen(double &limit,double exposure,double um) {
+        constexpr double grain_um=2.;
+        const double open=workable(exposure);
+        if (open>=limit) return limit;
+        limit=std::max(open,limit-(1.-open)*(um/grain_um));
+        return open;
+    }
+    // The wet portion still occupies wet/open of the column. A previous
+    // lift can leave some set pigment on top of that undisturbed part.
+    static double residue(double total,double wet,double open) {
+        return open>0 ? std::max(0.,total-wet/open) : total;
     }
     // The amount in a wet store has already lost its earlier fixed share.
     // Use a ratio so two waits and their sum leave the same amount.
-    double advance(Tint &color,float at) {
-        if (closed) return 0.;
+    double advance(Tint &color,float at,double um) {
+        if (after<=0) return 0.;
         const double x=color.exposure;
         if (at<now) color.exposure=std::min(1.,x+(now-at)*rate*daily_rate(color.parts));
-        if (float(color.exposure)>=1.f) {
-            closed=true;
-            return 0.;
-        }
-        before=std::max(before,x);
-        after=std::max(after,color.exposure);
-        return std::min(1.,workable(after)/workable(before));
+        const double prev=screen(before,x,um);
+        open=screen(after,color.exposure,um);
+        return open>0 ? std::min(1.,open/prev) : 0.;
     }
 };
