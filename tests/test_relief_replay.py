@@ -56,6 +56,76 @@ def fields(stream, manifest, frame):
 
 
 class ReliefReplay(unittest.TestCase):
+    def test_oil_capture_records_age_even_when_geometry_is_unchanged(self):
+        from math import sqrt
+        from bristle_paint.engine import Engine
+        from bristle_paint.journal import Painting
+        from bristle_paint.painting import studio_document
+        from bristle_paint.relief_replay import capture
+        from bristle_paint.texture_replay import action_duration, observe_actions
+
+        doc = studio_document(dict(canvas=dict(width=346, height=104), brushes=dict(fine=21),
+                                   wet_rework=dict(pickup_layers="surface", drying_clock="oil")))
+        doc["actions"] = [
+            dict(op="glaze", region=[11, 17, 162, 46], thickness_um=20, opacity=.1, color="#5d3044"),
+            dict(op="wait", seconds=60),
+            dict(op="load", brush="fine", color="#fff0c7", amount=.94),
+            dict(op="stroke", brush="fine", points=[[0, 234, 32, .56, 67], [237, 327, 61, .86, 73]]),
+            dict(op="wait", seconds=300),
+            dict(op="wait", seconds=7 * 86400),
+        ]
+        history = Painting.from_study(doc).passage(0)
+        expected = []
+        with Engine(doc) as brush:
+            def sample(*_args, changed_only=False):
+                plane = bytes(int(255 * sqrt(alpha) + .5) for alpha in brush.surface("roughness"))
+                if not changed_only or plane != expected[-1]:
+                    expected.append(plane)
+
+            observe_actions(brush, [(a, action_duration(a)) for a in doc["actions"]], 0, 65, sample)
+        with TemporaryDirectory() as temp:
+            folder = Path(temp)
+            try:
+                import zstandard
+            except ImportError:
+                codecs = ["zlib"]
+            else:
+                codecs = ["zlib", "zstd-shuffle"]
+            for codec in codecs:
+                target = folder / codec
+                capture(doc, history, target, None, 65, codec=codec)
+                manifest = json.loads((target / "manifest.json").read_bytes())
+                self.assertEqual(manifest["format"], "bristle-native-tile-replay/3")
+                self.assertEqual(manifest["codec"], codec)
+                frames = manifest["frames"]
+                self.assertEqual(frames[1]["tiles"], frames[2]["tiles"])
+                self.assertNotEqual(frames[1]["roughness_tiles"], frames[2]["roughness_tiles"])
+                packed = (target / "fields.bin").read_bytes()
+                for frame, plane in zip(frames, expected, strict=True):
+                    self.assertEqual(frame["roughness_sha256"], sha256(plane).hexdigest())
+                    for reg, index in zip(manifest["regions"], frame["roughness_tiles"], strict=True):
+                        field = manifest["fields"][index]
+                        data = packed[field["offset"]:field["offset"] + field["size"]]
+                        decoded = zlib.decompress(data) if codec == "zlib" else zstandard.ZstdDecompressor().decompress(data)
+                        x, y, w, h = reg["samples"]
+                        self.assertEqual(decoded, b"".join(plane[row*346+x:row*346+x+w] for row in range(y, y+h)))
+                if not shutil.which("bristle-relief"):
+                    continue
+                for index in (1, 2):
+                    result = cli("relief-replay", "still", target, target / f"{index}.png",
+                                 "--cpu", "--sample", index, "--light", 20, 82)
+                    self.assertTrue(json.loads(result.stdout)["recorded_roughness"])
+                    if codec != "zlib":
+                        self.assertEqual((target / f"{index}.png").read_bytes(),
+                                         (folder / "zlib" / f"{index}.png").read_bytes())
+                self.assertNotEqual((target / "1.png").read_bytes(), (target / "2.png").read_bytes())
+                manifest["fields"][frames[2]["roughness_tiles"][0]]["sha256"] = "0" * 64
+                (target / "manifest.json").write_text(json.dumps(manifest))
+                rejected = cli("relief-replay", "still", target, target / "bad.png",
+                               "--cpu", "--sample", 2, check=False)
+                self.assertNotEqual(rejected.returncode, 0)
+                self.assertIn("size or hash check", rejected.stderr)
+
     def test_sparse_capture_matches_full_reads_at_every_sample(self):
         from bristle_paint.engine import Engine
         from bristle_paint.journal import Painting
@@ -136,7 +206,8 @@ class ReliefReplay(unittest.TestCase):
         with patch("bristle_paint.relief_replay.shutil.which", side_effect=paths.get), patch("bristle_paint.relief_replay.subprocess.run", side_effect=probe):
             self.assertEqual(renderer_command(True, "fresh-oil-v1"), ([paths["bristle-relief"]], None))
             for finish, options in (("fresh-oil-v1", {"meter": True}), ("fresh-oil-v2", {}),
-                                    ("profile", {"painting": True}), ("fresh-oil-v1", {"painting": True})):
+                                    ("profile", {"painting": True}), ("fresh-oil-v1", {"painting": True}),
+                                    ("profile", {"roughness": True})):
                 command, cwd = renderer_command(True, finish, **options)
                 self.assertEqual((command[0], cwd), (paths["cargo"], ADAPTER))
             paths["fframes-cargo"] = "/bin/wrapper"

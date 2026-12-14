@@ -41,6 +41,8 @@ pub struct Sample {
     pub phase: String,
     pub native_ms: f64,
     tiles: Vec<usize>,
+    #[serde(default)]
+    roughness_tiles: Vec<usize>,
 }
 
 #[derive(Deserialize, PartialEq)]
@@ -59,6 +61,7 @@ struct Field {
 #[derive(Deserialize)]
 struct Manifest {
     format: String,
+    codec: Option<String>,
     revision: Option<usize>,
     light_direction: Option<[f32; 2]>,
     canvas_wh: [usize; 2],
@@ -172,6 +175,7 @@ impl TileCache {
 
 struct Archive {
     manifest: Manifest,
+    zstd: bool,
     fields: File,
     tiles: Mutex<TileCache>,
 }
@@ -184,10 +188,14 @@ impl Archive {
         let length = fields.metadata()?.len();
         let [w, h] = manifest.canvas_wh;
         let view = manifest.view_xywh.unwrap_or([0, 0, w, h]);
-        if !matches!(
-            manifest.format.as_str(),
-            "bristle-native-tile-replay/1" | "bristle-native-tile-replay/2"
-        ) || !(2..=4096).contains(&w)
+        let (zstd, roughness) = match (manifest.format.as_str(), manifest.codec.as_deref()) {
+            ("bristle-native-tile-replay/1", None) => (false, false),
+            ("bristle-native-tile-replay/2", None) => (true, false),
+            ("bristle-native-tile-replay/3", Some("zlib")) => (false, true),
+            ("bristle-native-tile-replay/3", Some("zstd-shuffle")) => (true, true),
+            _ => return Err("invalid native tile archive format or codec".into()),
+        };
+        if !(2..=4096).contains(&w)
             || !(2..=4096).contains(&h)
             || !contains([w, h], view)
             || manifest.capture_xywh.is_some_and(|[x, y, cw, ch]| {
@@ -206,7 +214,8 @@ impl Archive {
                     || entry.size > 2_000_000
                     || entry.offset.saturating_add(entry.size as u64) > length
             })
-            || (manifest.restored_ground_f32le.is_some() && manifest.ground_f32le.is_none())
+            || ((roughness || manifest.restored_ground_f32le.is_some())
+                && manifest.ground_f32le.is_none())
             || manifest
                 .ground_f32le
                 .iter()
@@ -229,7 +238,11 @@ impl Archive {
                 !f.native_ms.is_finite()
                     || f.native_ms < 0.
                     || f.tiles.len() != manifest.regions.len()
-                    || f.tiles.iter().any(|&i| i >= manifest.fields.len())
+                    || f.roughness_tiles.len() != if roughness { manifest.regions.len() } else { 0 }
+                    || f.tiles
+                        .iter()
+                        .chain(&f.roughness_tiles)
+                        .any(|&i| i >= manifest.fields.len())
             })
             || frames
                 .windows(2)
@@ -237,23 +250,26 @@ impl Archive {
         {
             return Err("invalid native replay sample order or tile references".into());
         }
-        if manifest.format == "bristle-native-tile-replay/2" {
+        if zstd || roughness {
             let mut field_shapes = vec![None; manifest.fields.len()];
             for frame in frames {
-                for (&field, region) in frame.tiles.iter().zip(&manifest.regions) {
-                    let [_, _, sw, sh] = region.samples;
-                    let shape = [sw, sh];
-                    if field_shapes[field]
-                        .replace(shape)
-                        .is_some_and(|old| old != shape)
-                    {
-                        return Err("inconsistent v2 native tile geometry".into());
+                for (ids, channels) in [(&frame.tiles, 7), (&frame.roughness_tiles, 1)] {
+                    for (&field, region) in ids.iter().zip(&manifest.regions) {
+                        let [_, _, sw, sh] = region.samples;
+                        let shape = [sw, sh, channels];
+                        if field_shapes[field]
+                            .replace(shape)
+                            .is_some_and(|old| old != shape)
+                        {
+                            return Err("inconsistent native tile shape or channels".into());
+                        }
                     }
                 }
             }
         }
         Ok(Self {
             manifest,
+            zstd,
             fields,
             tiles: Mutex::default(),
         })
@@ -263,7 +279,7 @@ impl Archive {
         let mut compressed = vec![0; entry.size];
         read_at(&self.fields, &mut compressed, entry.offset)?;
         let mut data = Vec::with_capacity(len);
-        if self.manifest.format == "bristle-native-tile-replay/2" {
+        if self.zstd {
             if zstd::zstd_safe::find_frame_compressed_size(&compressed)
                 .map_err(|_| "invalid Zstandard frame")?
                 != compressed.len()
@@ -273,7 +289,7 @@ impl Archive {
             let mut decoder = zstd::stream::read::Decoder::new(compressed.as_slice())?;
             decoder.window_log_max(26)?;
             decoder.take(len as u64 + 1).read_to_end(&mut data)?;
-            if data.len() == len {
+            if data.len() == len && rgb_bytes != len {
                 let (rgb, shuffled) = data.split_at(rgb_bytes);
                 let samples = shuffled.len() / 4;
                 let mut canonical = Vec::with_capacity(len);
@@ -296,7 +312,10 @@ impl Archive {
 
     fn read_tile(&self, slot: usize, field: usize) -> Result<DecodedTile> {
         let [_, _, sw, sh] = self.manifest.regions[slot].samples;
-        let len = sw * sh * 7;
+        self.cached(field, sw * sh * 7, sw * sh * 3)
+    }
+
+    fn cached(&self, field: usize, len: usize, prefix: usize) -> Result<DecodedTile> {
         if let Some(bytes) = self
             .tiles
             .lock()
@@ -307,7 +326,7 @@ impl Archive {
         }
         // Do not hold a lock during reading, decompressing, or hashing.
         let bytes = self
-            .read_field(&self.manifest.fields[field], len, sw * sh * 3)?
+            .read_field(&self.manifest.fields[field], len, prefix)?
             .into();
         self.tiles
             .lock()
@@ -339,17 +358,22 @@ impl Archive {
         {
             return Err(format!("height outside the recorded range in tile {field}").into());
         }
-        let roughness = oil.map(|prepared| {
+        let roughness = oil.and_then(|prepared| {
             let finish = appearance::fresh_oil();
             let [left, top, _, _] = region.samples;
             let stride = self.manifest.canvas_wh[0];
-            let mut rgb = Vec::with_capacity(pixels * 3);
+            let mut rgb = prepared
+                .roughness_tiles
+                .is_empty()
+                .then(|| Vec::with_capacity(pixels * 3));
             for (row, surface) in heights.chunks_exact_mut(sw).enumerate() {
                 let start = (top + row) * stride + left;
                 for (column, height) in surface.iter_mut().enumerate() {
                     let site = start + column;
-                    let depth = *height - prepared.original[site];
-                    rgb.extend_from_slice(&[0, finish.roughness_byte(depth), 0]);
+                    if let Some(rgb) = &mut rgb {
+                        let depth = *height - prepared.original[site];
+                        rgb.extend_from_slice(&[0, finish.roughness_byte(depth), 0]);
+                    }
                     *height = prepared.display_height(*height, site);
                 }
             }
@@ -444,6 +468,7 @@ struct PreparedOil {
     restored: Option<Vec<f32>>,
     finish: Finish,
     map: RegisteredMap,
+    roughness_tiles: Vec<usize>,
     delta_range: [f32; 2],
 }
 
@@ -550,6 +575,11 @@ impl Replay {
                 original,
                 restored,
                 finish,
+                roughness_tiles: if finish == Finish::FreshOilV2 {
+                    vec![usize::MAX; manifest.frames[0].roughness_tiles.len()]
+                } else {
+                    Vec::new()
+                },
                 delta_range: [0.; 2],
                 map: RegisteredMap::new([w, h], &manifest.regions, false),
             };
@@ -617,6 +647,12 @@ impl Replay {
     /// Direction of the painter's lamp in degrees, when the capture records it.
     pub fn light_direction(&self) -> Option<[f32; 2]> {
         self.archive.manifest.light_direction
+    }
+
+    pub fn uses_recorded_roughness(&self) -> bool {
+        self.oil
+            .as_ref()
+            .is_some_and(|oil| !oil.roughness_tiles.is_empty())
     }
 
     pub fn pitch_m(&self) -> f32 {
@@ -716,12 +752,12 @@ impl Replay {
         footprint: f32,
     ) -> Result<Scene> {
         let archive = &self.archive;
-        let ids = &archive
+        let frame = archive
             .manifest
             .frames
             .get(sample)
-            .ok_or("sample is outside the capture")?
-            .tiles;
+            .ok_or("sample is outside the capture")?;
+        let ids = &frame.tiles;
         if self.flat != flat {
             self.meshes.fill(None);
             self.flat = flat;
@@ -741,6 +777,25 @@ impl Replay {
             self.albedo.update(region, &tile.color);
             if let (Some(oil), Some(roughness)) = (&mut self.oil, tile.roughness) {
                 oil.map.update(region, &roughness);
+            }
+        }
+        // A waiting film can dull with no changes to the mesh or pigment.
+        if let Some(oil) = &mut self.oil {
+            for (slot, (loaded, &id)) in oil
+                .roughness_tiles
+                .iter_mut()
+                .zip(&frame.roughness_tiles)
+                .enumerate()
+            {
+                if *loaded == id {
+                    continue;
+                }
+                let region = &archive.manifest.regions[slot];
+                let [_, _, w, h] = region.samples;
+                let data = archive.cached(id, w * h, w * h)?;
+                let rgb: Vec<u8> = data.iter().flat_map(|&r| [0, r, 0]).collect();
+                oil.map.update(region, &rgb);
+                *loaded = id;
             }
         }
         let colors = self.albedo.textures(footprint);
@@ -886,6 +941,7 @@ mod tests {
     fn subdued_ground_preserves_each_recorded_paint_depth() {
         let mut oil = PreparedOil {
             original: vec![-100., -10., 10., 300.],
+            roughness_tiles: Vec::new(),
             restored: None,
             finish: Finish::FreshOilV2,
             map: RegisteredMap::new([2, 2], &registered_regions([2, 2]), false),
