@@ -74,9 +74,8 @@ struct FixedCoat : CoatOptics {
     }
 };
 
-// The transport kernel retains one aggregate buried supply. Ordered optics
-// retain the layers inside it. Removing or setting part of that supply changes
-// each layer in the same proportion as the aggregate supply.
+// Older studies move this paint as a single pool. Surface pickup uses
+// the same stack for pigment transport and for the light passing through it.
 struct BuriedCoat {
     CoatOptics fixed;
     Tint color{};
@@ -84,6 +83,17 @@ struct BuriedCoat {
 
     Color render(CoatingResponse response,Color under) const {
         return fixed.render(response,under,{float(wet),color},float(film));
+    }
+
+    // Increase in volume-weighted squared recipe error if these neighbors
+    // share a single mobile color. A diagnostic tag never affects the choice.
+    double mixing_loss(const BuriedCoat &other) const {
+        double distance=0;
+        for (size_t i=0;i<color.parts.size();++i) {
+            double delta=double(color.parts[i])-other.color.parts[i];
+            distance+=delta*delta;
+        }
+        return wet+other.wet>0 ? distance*wet*other.wet/(wet+other.wet) : 0;
     }
 
     void add_on_top(CoatingResponse response,BuriedCoat &&top) {
@@ -100,6 +110,53 @@ struct CuringCell {
     static constexpr unsigned max_buried_coats=8;
     std::unique_ptr<std::vector<BuriedCoat>> buried;
     double bound=0,donor=0;
+
+    void make_room(CoatingResponse response,bool surface) {
+        auto &coats=*buried;
+        if (coats.size()<max_buried_coats) return;
+        auto lower=coats.begin();
+        if (surface) {
+            double loss=lower->mixing_loss(lower[1]);
+            for (auto c=lower+1;c+1!=coats.end() && loss>0;++c) {
+                double next=c->mixing_loss(c[1]);
+                if (next<loss) { lower=c; loss=next; }
+            }
+        }
+        lower->add_on_top(response,std::move(lower[1]));
+        coats.erase(lower+1);
+    }
+
+    // Sample the part of the stack within reach, top down. A hair collects
+    // some fraction of that column, a cut takes all of it, a tint takes none.
+    RidgeFlow::Mixture contact(Cell &c,double reach,double fraction) {
+        RidgeFlow::Mixture touched, left;
+        touched.workable_until=c.buried.workable_until;
+        for (auto it=buried->rbegin();it!=buried->rend();++it) {
+            auto &coat=*it;
+            if (coat.wet<=0) continue;
+            if (reach>0) {
+                const double q=std::min(reach,coat.wet);
+                const double thin=coat.film*(q/coat.wet);
+                touched.add_color(coat.color,q);
+                touched.film+=thin;
+                coat.wet-=q*fraction;
+                coat.film-=thin*fraction;
+                reach-=q;
+            }
+            if (fraction>0) {
+                left.add_color(coat.color,coat.wet);
+                left.film+=coat.film;
+            }
+        }
+        touched.wet=touched.amount;
+        if (fraction>0) {
+            c.buried.amount=float(left.amount);
+            c.buried_roundoff=left.amount-c.buried.amount;
+            c.buried_film=float(left.film);
+            if (left.amount>0) c.buried.color=left.color();
+        }
+        return touched;
+    }
 };
 
 // Same index as the canvas. Only cells with curing paint own a layer stack.

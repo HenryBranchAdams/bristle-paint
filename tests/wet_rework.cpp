@@ -347,6 +347,55 @@ static void ordered_buried_coat(int steps) {
     close_to(bp_canvas_donor(&e)+collected.tag,2.01+.13*((CuringCell::max_buried_coats+3)/2));
 }
 
+// A cut through 60 um of cream over 80 um of blue must give the same
+// material whether the cream arrived in one layer or many.
+static void wet_section() {
+    for (int coats : {1,2,3,5,8,32}) {
+        Engine e(1,1,7,0xffffff,60,false,1);
+        bp_rework_depth(&e,.75f);
+        bp_ordered_buried_optics(&e);
+        bp_pickup_undercoat(&e,2);
+        assert(bp_record_layers(&e,0,0,1,1));
+        auto &c=e.canvas[0];
+        auto lay=[&](float q,Tint ink) {
+            ++e.stroke_number;
+            e.expose(c,0,0,8);
+            c.pass.add(q,ink);
+            c.pass_film=.2f*q;
+        };
+        Tint blue=pigment(rgb(0x103576)), pale=pigment(rgb(0xe7ded3));
+        blue.tracer=1;
+        lay(2,blue);
+        for (int i=0;i<coats;++i) lay(1.5f/coats,pale);
+        ++e.stroke_number;
+        e.expose(c,0,0,8);
+        auto skim=e.tool_take(0,0,1.,0);
+        close_to(skim.amount,1.);
+        close_to(skim.tag,0.);
+        close_to(skim.film,.2);
+        close_to(skim.color().parts[0],pale.parts[0]);
+        // 20 um of cream remain. A 30 um contact reaches 10 um of blue.
+        auto [top,deep]=e.reachable(c,1);
+        close_to(e.brush_pickup(c,deep,top+deep,0).tracer,1./3);
+        close_to(bp_canvas_amount(&e),2.5);
+        close_to(e.brush_pickup(c,deep,top+deep,.15f).tracer,1./3);
+        RidgeFlow::Mixture older,fresh;
+        ++e.stroke_number;
+        e.take_displacement(0,0,.60,0,older,fresh);
+        close_to(older.amount,.60);
+        close_to(older.tag,.20);
+        close_to(older.film,.12);
+        close_to(bp_canvas_amount(&e),1.75);
+        close_to(bp_canvas_donor(&e),1.75);
+        auto under=optics.coat(c.base,blue.parts,1.75,.35f);
+        auto actual=e.surface_color(c,0);
+        close_to(actual.r,under.r); close_to(actual.g,under.g); close_to(actual.b,under.b);
+        bp_wait(&e,780);
+        close_to(e.mobile_depth(c,780),0);
+        close_to(c.bound_tracer,1.75);
+    }
+}
+
 // A fully confined 3-cell charge has enough space immediately beside it.
 // The outside canvas must receive nothing. An immobile undercoat stays fixed.
 static void confined_charge() {
@@ -1011,6 +1060,7 @@ int main() {
     confined_charge();
     gap_tip_controls();
     rework_aged_stack();
+    wet_section();
     ordered_buried_coat(1);
     ordered_buried_coat(60);
     for (bool reversed : {false,true})
