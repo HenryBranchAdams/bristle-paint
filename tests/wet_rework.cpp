@@ -1438,14 +1438,16 @@ static void suspended_coat_control() {
 // A deliberately thin receiving film can collect blue at the first open
 // site. Increasing its mobile depth reopens transport beyond that site.
 static void receiving_film() {
-    auto press=[](float film,double threshold_um) {
+    auto press=[](float film,double threshold_um,bool oil=false) {
         Engine e(20,1,13,0xffffff,60,false,1);
         e.paint_unit_um=40;
         bp_rework_depth(&e,1);
+        if (oil) oil_panel(e,1);
         bp_pressure_rim(&e,1);
         bp_min_conducting_film(&e,threshold_um);
         ++e.stroke_number;
         for (auto &c:e.canvas) c.exposed.add(film,{{1,0,0},0});
+        if (oil) e.canvas[4].exposed={};
         e.canvas[4].exposed.add(1,{{0,0,1},1});
         double mass=bp_canvas_amount(&e),blue=bp_canvas_donor(&e);
         e.squeeze({{4.5,.5,1.25,.5}},0,0,8);
@@ -1464,6 +1466,15 @@ static void receiving_film() {
     assert(press(.001f,.1)==0);
     close_to(press(.1f,.1),press(.1f,0));
     assert(press(.1f,.1)>0);
+
+    // On an oil panel a vanishing trace should carry as little pressure
+    // as bare paper. A deeper receiving film moves more of the same blue.
+    const double trace=press(.000025f,0,true);  // 0.001 µm
+    const double half=press(.025f,0,true);      // 1 µm
+    const double full=press(.05f,0,true);       // 2 µm
+    close_to(trace,press(0,0,true),1e-8);
+    assert(0<half && half<full);
+    assert(press(.025f,1.5,true)==0);
 }
 
 static void pressure_over_set_paint() {
