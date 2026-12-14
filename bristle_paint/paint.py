@@ -58,6 +58,7 @@ class Panel:
         ms: float | None = None, turn: Control = 0., lean: Control = 0.,
     ) -> int:
         """Follow a smooth curve. Omit color to reuse the paint on the brush.
+        Without a brush name, use "flat" if present, else the first sorted brush name.
 
         Use a #rrggbb color, or parts by weight such as {"yellow": 3,
         "blue": 1} on a Winton panel. A pair loads opposite sides of a

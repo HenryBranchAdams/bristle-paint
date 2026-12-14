@@ -402,6 +402,7 @@ def add_cli(sub):
 
 
 def renderer_command(cpu, finish, *, zstd_archive=False, painting=False, meter=False):
+    """Return the command and its working directory. Only Cargo needs the pinned checkout."""
     required = {"studio-meter-v1"} if meter else set()
     if finish != "profile":
         required.add("fresh-oil-ground-v2" if finish == "fresh-oil-v2" else "fresh-oil-restoration-v1")
@@ -414,16 +415,16 @@ def renderer_command(cpu, finish, *, zstd_archive=False, painting=False, meter=F
         probe = subprocess.run([installed, "--protocol-version"], input="", capture_output=True, text=True)
         if probe.returncode == 0 and probe.stdout.strip() == "bristle-relief-cli/2":
             if not required:
-                return [installed]
+                return [installed], None
             features = subprocess.run([installed, "--replay-features"], input="", capture_output=True, text=True)
             if features.returncode == 0 and required.issubset(features.stdout.splitlines()):
-                return [installed]
+                return [installed], None
     cargo = shutil.which("fframes-cargo") or shutil.which("cargo")
-    if cargo:
+    if cargo and (ADAPTER / "Cargo.toml").is_file():
         features = ["--no-default-features"] if cpu else []
-        return [cargo, "run", "--locked", "--release", "--bin", "bristle-relief", *features, "--"]
-    reason = "Rebuild the installed bristle-relief" if installed else "Install bristle-relief or the FFrames build tools"
-    raise RuntimeError(f"{reason}. With Cargo, run cargo install --path integrations/fframes --locked")
+        return [cargo, "run", "--locked", "--release", "--bin", "bristle-relief", *features, "--"], ADAPTER
+    reason = "Rebuild the installed bristle-relief" if installed else "Install bristle-relief on PATH"
+    raise RuntimeError(f"{reason}. From a Bristle checkout, run cargo install --path integrations/fframes --locked")
 
 
 def render(args):
@@ -447,10 +448,10 @@ def render(args):
         # to a small prefix, with fallback to its own format rejection.
         with (archive / "manifest.json").open("rb") as manifest:
             prefix = manifest.read(256)
-        driver = renderer_command(args.cpu, options["finish"], meter=meter,
-                                  zstd_archive=b'bristle-native-tile-replay/2' in prefix,
-                                  painting=options.get("timing") == "painting")
+        driver, cwd = renderer_command(
+            args.cpu, options["finish"], meter=meter, zstd_archive=b'bristle-native-tile-replay/2' in prefix,
+            painting=options.get("timing") == "painting")
         options["source"] = str(archive)
-        run = subprocess.run([*driver, temp], cwd=ADAPTER, input=json.dumps(options), text=True)
+        run = subprocess.run([*driver, temp], cwd=cwd, input=json.dumps(options), text=True)
         if run.returncode:
             raise RuntimeError(f"FFrames exited with status {run.returncode}")
