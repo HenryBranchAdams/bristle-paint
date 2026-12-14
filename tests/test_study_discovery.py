@@ -428,7 +428,7 @@ class StudyDiscovery(unittest.TestCase):
         lookup = {"op": "capabilities", "configuration": "study", "field": "actions"}
         actions = offline(lookup)
         fields = {
-            "load": "op brush tool color donor_color amount mass_mg volume_mm3 range mode feather tracer "
+            "load": "op brush tool color donor_color medium amount mass_mg volume_mm3 range mode feather tracer "
                     "tip_fraction coat_fraction sectors",
             "wipe": "op brush tool fraction range feather",
             "stroke": "op brush tool points pressure_displacement",
