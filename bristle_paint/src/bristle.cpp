@@ -4,10 +4,12 @@
 #include <cmath>
 #include <cstdint>
 #include <cstdlib>
+#include <cstring>
 #include <functional>
 #include <limits>
 #include <memory>
 #include <new>
+#include <numeric>
 #include <system_error>
 #include <vector>
 #include <thread>
@@ -1825,16 +1827,17 @@ struct Engine {
             int k=j*nx+i,x=i+x0,y=j+y0;
             field.release[k]=current_patch.open_fraction(x,y)/(length*length);
             outlet|=field.release[k]>0;
-            double wet=mobile_depth(canvas[size_t(y)*w+x],t);
-            // Outside the tuft a dry cell can accept a new bead, but pressure
-            // cannot conduct through a region containing no mobile paint.
-            field.dry_edge[k]=wet<=0 && current_patch.at(x,y)==0;
-            // A thin film outside the compressed footprint can receive a
-            // parcel but cannot relay it until enough mobile paint accumulates.
-            if (min_conducting_film_um>0 && wet*paint_unit_um<=min_conducting_film_um &&
-                current_patch.at(x,y)==0) field.dry_edge[k]=true;
-            double closing=double(current_patch.at(x,y))-previous_patch.at(x,y);
-            if (closing>0 && wet>0) {
+            const Cell &cell=canvas[size_t(y)*w+x];
+            double depth=current_patch.at(x,y);
+            if (depth==0) {
+                // Outside contact, dry ground and films below the conducting
+                // threshold collect paint without relaying pressure.
+                double wet=mobile_depth(cell,t);
+                field.dry_edge[k]=wet<=0 || (min_conducting_film_um>0 && wet*paint_unit_um<=min_conducting_film_um);
+                continue;
+            }
+            double closing=depth-previous_patch.at(x,y);
+            if (closing>0 && mobile_depth(cell,t)>0) {
                 field.source[k]=closing;
                 loaded=true;
             }
@@ -1877,8 +1880,8 @@ struct Engine {
                     share=passed;
                 }
             }
-            batches[j].older.add_fraction(batches[i].older,share);
-            batches[j].fresh.add_fraction(batches[i].fresh,share);
+            if (batches[i].older.amount>0) batches[j].older.add_fraction(batches[i].older,share);
+            if (batches[i].fresh.amount>0) batches[j].fresh.add_fraction(batches[i].fresh,share);
         },[&](int i,double share) {
             if (pressure_set_underpaint) pressure_receiving_fraction[i]+=share;
             else pressure_receiving_fraction[i]=share;

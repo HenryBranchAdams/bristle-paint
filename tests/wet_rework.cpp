@@ -2,6 +2,7 @@
 #include <cassert>
 #include <cmath>
 #include <iostream>
+#include <numeric>
 
 static void close_to(double actual,double expected,double tolerance=1e-6) {
     assert(std::abs(actual-expected)<=tolerance);
@@ -144,6 +145,27 @@ static double empty_brush_pickup(bool lower, bool workable) {
     double initial = bp_canvas_donor(&engine);
     bp_stroke(&engine, flat, path, 2);
     return initial - bp_canvas_donor(&engine);
+}
+
+static void pressure_order() {
+    // Exact ties, small negative residuals and nearly flat gradients all affect
+    // the order in which a receiver mixes its upstream parcels.
+    for (int count : {511, 512, 4097}) {
+        RimPressure field(count,1);
+        std::vector<int> expected(count);
+        for (int flat : {0,1}) {
+            std::iota(expected.begin(),expected.end(),0);
+            for (int i=0;i<count;++i) {
+                double p=flat ? 1.+std::ldexp(double(i),-45) : double(hash32(i)%151)-37;
+                field.pressure[i]=i%7 ? p : (i%2 ? -0. : 0.);
+            }
+            std::stable_sort(expected.begin(),expected.end(),[&](int i,int j) {
+                return field.pressure[i]>field.pressure[j];
+            });
+            field.route([](int,int,double){},[](int,double){});
+            assert(field.order==expected);
+        }
+    }
 }
 
 static void disconnected_pressure() {
@@ -995,6 +1017,7 @@ int main() {
         for (bool deep : {false,true})
             for (int updates : {1,60})
                 for (float t : {300.f,780.f}) aging_order(reversed,deep,updates,t);
+    pressure_order();
     disconnected_pressure();
     double reference = empty_brush_pickup(false, true);
     assert(reference > 0);
