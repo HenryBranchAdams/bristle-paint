@@ -340,6 +340,7 @@ impl Archive {
         field: usize,
         flat: bool,
         oil: Option<&PreparedOil>,
+        groove_shadows: bool,
     ) -> Result<PaintTile> {
         let region = &self.manifest.regions[slot];
         let [_, _, sw, sh] = region.samples;
@@ -390,6 +391,8 @@ impl Archive {
             geometry: Arc::new(mesh),
             color: data[..pixels * 3].to_vec(),
             roughness,
+            visibility: groove_shadows
+                .then(|| groove_visibility(&heights, sw, self.manifest.pitch_um)),
         })
     }
 }
@@ -398,6 +401,42 @@ struct PaintTile {
     geometry: Arc<Geometry>,
     color: Vec<u8>,
     roughness: Option<Vec<u8>>,
+    visibility: Option<Vec<u8>>,
+}
+
+/// Approximate the fraction of diffuse light reaching a site from above
+/// the tangent plane. Each tile already includes two sites of real neighbors.
+/// Leave the outer two sites of the capture unshaded where the horizon is unknown.
+fn groove_visibility(z: &[f32], stride: usize, pitch: f32) -> Vec<u8> {
+    let mut rgb = vec![255; 3 * z.len()];
+    let pitch2 = pitch * pitch;
+    for y in 2..(z.len() / stride).saturating_sub(2) {
+        for x in 2..stride.saturating_sub(2) {
+            let i = y * stride + x;
+            let dx = (z[i + 1] - z[i - 1]) * 0.5;
+            let dy = (z[i + stride] - z[i - stride]) * 0.5;
+            let up2 = pitch2 / (pitch2 + dx * dx + dy * dy);
+            let mut blocked = 0.;
+            for (step, tangent, distance2) in [
+                (1, dx, pitch2),
+                (stride, dy, pitch2),
+                (stride + 1, dy + dx, 2. * pitch2),
+                (stride - 1, dy - dx, 2. * pitch2),
+            ] {
+                // Higher of the near and far slopes on either side.
+                // Squared sine of the horizon angle weights a diffuse hemisphere.
+                let sector = |rise: f32, plane: f32| {
+                    (rise - plane).max(0.).powi(2) / (distance2 + rise * rise)
+                };
+                let a = (z[i + step] - z[i]).max((z[i + 2 * step] - z[i]) * 0.5);
+                let b = (z[i - step] - z[i]).max((z[i - 2 * step] - z[i]) * 0.5);
+                blocked += sector(a, tangent) + sector(b, -tangent);
+            }
+            // FFrames samples the red channel of a linear occlusion map.
+            rgb[3 * i] = (255. * (1. - up2 * blocked / 8.)).round() as u8;
+        }
+    }
+    rgb
 }
 
 fn restored_height(surface: f32, original: f32, replacement: f64) -> f32 {
@@ -458,6 +497,7 @@ pub struct Replay {
     archive: Archive,
     meshes: Vec<Option<(usize, Arc<Geometry>)>>,
     albedo: RegisteredMap,
+    visibility: Option<RegisteredMap>,
     oil: Option<PreparedOil>,
     finish: Finish,
     flat: bool,
@@ -531,6 +571,7 @@ impl Replay {
             archive,
             meshes,
             albedo,
+            visibility: None,
             oil: None,
             finish: Finish::Profile,
             flat: false,
@@ -541,6 +582,19 @@ impl Replay {
 
     pub fn samples(&self) -> &[Sample] {
         &self.archive.manifest.frames
+    }
+
+    /// Shade narrow grooves using the rendered paint heights. Flat views stay flat.
+    pub fn set_groove_shadows(&mut self, enabled: bool) {
+        if enabled == self.visibility.is_some() {
+            return;
+        }
+        let manifest = &self.archive.manifest;
+        self.visibility =
+            enabled.then(|| RegisteredMap::new(manifest.canvas_wh, &manifest.regions, false));
+        if enabled {
+            self.meshes.fill(None);
+        }
     }
 
     /// Custom compositions open with fresh oil. Select Profile to reproduce older materials.
@@ -763,18 +817,24 @@ impl Replay {
             self.flat = flat;
         }
         let oil = self.oil.as_ref();
+        let groove_shadows = !flat && self.visibility.is_some();
         let changed: Vec<_> = self
             .meshes
             .par_iter()
             .zip(ids.par_iter())
             .enumerate()
             .filter(|(_, (mesh, id))| mesh.as_ref().is_none_or(|(cached, _)| *cached != **id))
-            .map(|(slot, (_, &id))| Ok((slot, id, archive.tile(slot, id, flat, oil)?)))
+            .map(|(slot, (_, &id))| {
+                Ok((slot, id, archive.tile(slot, id, flat, oil, groove_shadows)?))
+            })
             .collect::<Result<_>>()?;
         for (slot, id, tile) in changed {
             self.meshes[slot] = Some((id, tile.geometry));
             let region = &archive.manifest.regions[slot];
             self.albedo.update(region, &tile.color);
+            if let (Some(map), Some(rgb)) = (&mut self.visibility, tile.visibility) {
+                map.update(region, &rgb);
+            }
             if let (Some(oil), Some(roughness)) = (&mut self.oil, tile.roughness) {
                 oil.map.update(region, &roughness);
             }
@@ -799,13 +859,21 @@ impl Replay {
             }
         }
         let colors = self.albedo.textures(footprint);
+        let visibility = self
+            .visibility
+            .as_mut()
+            .filter(|_| !flat)
+            .map(|map| map.textures(footprint));
         let finishes = self.oil.as_mut().map(|oil| oil.map.textures(footprint));
         let mut scene = Scene::new().background(Background::Transparent);
         for (slot, (mesh, color)) in self.meshes.iter().zip(colors).enumerate() {
             let geometry = Arc::clone(&mesh.as_ref().expect("loaded replay mesh").1);
             let mut node = paint_mesh(geometry, color);
+            let material = node.material_mut().expect("paint mesh");
+            if let Some(maps) = &visibility {
+                material.ao_map = Some(Arc::clone(&maps[slot]));
+            }
             if self.finish != Finish::Profile {
-                let material = node.material_mut().expect("paint mesh");
                 material.clearcoat = 0.;
                 material.roughness = appearance::fresh_oil().unregistered_roughness;
                 if let Some(maps) = &finishes {
@@ -833,6 +901,32 @@ fn paint_mesh(geometry: Arc<Geometry>, texture: Arc<Texture>) -> Node {
 mod tests {
     use super::albedo::{Patch, Raster};
     use super::*;
+
+    #[test]
+    fn grooves_use_real_neighbors_across_a_tile_boundary() {
+        let (width, height) = (180, 9);
+        let mut z: Vec<_> = (0..width * height)
+            .map(|i| (i % width) as f32 * 7. + (i / width) as f32 * 5.)
+            .collect();
+        assert!(groove_visibility(&z, width, 50.).iter().all(|v| *v == 255));
+        // Each wall is two cells from the join. Both tiles must see both walls.
+        for row in z.chunks_exact_mut(width) {
+            row[158] += 90.;
+            row[162] += 90.;
+        }
+        let whole = groove_visibility(&z, width, 50.);
+        let middle = whole[3 * (4 * width + 160)];
+        assert!(middle < 220);
+        for region in registered_regions([width, height]) {
+            let [x, _, stride, _] = region.samples;
+            let tile: Vec<_> = z
+                .chunks_exact(width)
+                .flat_map(|row| row[x..x + stride].iter().copied())
+                .collect();
+            let shaded = groove_visibility(&tile, stride, 50.);
+            assert_eq!(shaded[3 * (4 * stride + 160 - x)], middle);
+        }
+    }
 
     #[test]
     fn decoded_cache_is_byte_bounded_and_evicts_least_recently_used() {
