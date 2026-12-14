@@ -253,7 +253,9 @@ def setup_schema(starter):
     return object_schema(
         "Choose the starting canvas, ground color and named implements for the intended painting with --setup. "
         "The example illustrates the fields and units. All settings are fixed at journal creation. "
-        "Omit the object or use {} for the stock blank kit. Supply whole-number fields as JSON integers.",
+        "Omit the object or use {} for the stock blank kit. New panels use the oil clock and surface pickup. "
+        "Selecting winton-v1 also enables finite-oil-v1. Leveling and oil_film_response keep the earlier defaults. "
+        "Supply whole-number fields as JSON integers.",
         {"canvas": panel,
          "palette": palette_schema(),
          "brushes": named_map("Set the widths of 1 to 64 named brushes. Names use 1 to 64 ASCII letters, "

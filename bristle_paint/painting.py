@@ -635,14 +635,13 @@ def capabilities(config=None, history_engine=None, *, operation=None, brush=None
         if configuration != "setup":
             raise ConfigurationError("Choose configuration setup for a blank kit or study for a portable painting", "configuration",
                                      configuration_request("setup"), "unknown_configuration")
-        return setup_description(oil_starter(), field)
+        return setup_description(studio_document(None), field)
     if field is not None:
         raise ConfigurationError("Choose a configuration to describe a field", "field",
                                  configuration_request("setup"), "missing_configuration")
     setup = config
     if setup is None:
-        setup = oil_starter()
-        setup["canvas"]["light"] = runtime.default_surface_light()
+        setup = studio_document(None)
     if brush is not None and tool is not None:
         raise discovery.DiscoveryError("choose either a brush or a tool", "conflicting_selectors", "tool")
     selector = {}
@@ -1795,6 +1794,7 @@ def apply_prepared_peak_control(ground):
 
 
 def oil_starter(*, leveling=False, scumble=False):
+    """Original cotton kit, shared with leveling and older saved sessions."""
     document = read(MATERIALS / "studio-oil.json")
     document["canvas"]["ground_map"]["height_um_f32le"] = studio_scan()
     # A thinning coat should reveal its backing without a false color fringe.
@@ -1809,11 +1809,25 @@ def oil_starter(*, leveling=False, scumble=False):
     return document
 
 
-def studio_document(setup, *, leveling=False, scumble=False):
+def studio_document(setup, *, leveling=False, scumble=False, legacy=False):
     document = oil_starter(leveling=leveling, scumble=scumble)
     if setup is not None:
         apply_setup(document, setup)
-    document["canvas"]["light"] = runtime.default_surface_light(oil=document["wet_rework"].get("drying_clock") == "oil")
+    wet = document["wet_rework"]
+    if not (legacy or leveling or "oil_film_response" in document):
+        kit = setup or {}
+        overrides = kit.get("wet_rework", {})
+        document["wet_exchange"] = "sliding_film"
+        if "pickup_layers" not in overrides and wet.get("squeeze_routing") not in ("layered-slide", "layered-flow"):
+            wet["pickup_layers"] = "surface"
+        if wet["pickup_layers"] == "surface" and "drying_clock" not in overrides:
+            wet["drying_clock"] = "oil"
+        if document.get("palette") == "winton-v1" and "coat_extinction" not in kit:
+            document["coat_extinction"] = "finite-oil-v1"
+    oil = wet.get("drying_clock") == "oil"
+    if oil:
+        document["open_seconds"] = runtime.DAY
+    document["canvas"]["light"] = runtime.default_surface_light(oil=oil)
     return document
 
 
@@ -1833,7 +1847,8 @@ def serve(path, initial, oil=False, oil_fast=False, context=False, checkpoint_mi
     document = read(initial) if initial is not None else None
     if initial is not None and not isinstance(document, dict):
         raise ConfigurationError("The study must be a JSON object", "study", configuration_request("study"))
-    if oil or oil_fast or studio_setup is not None or (initial is None and create):
+    studio = oil or oil_fast or studio_setup is not None or (initial is None and create)
+    if create and studio:
         document = studio_document(studio_setup, leveling=oil, scumble=scumble_relief)
     if create:
         try:
@@ -1849,6 +1864,9 @@ def serve(path, initial, oil=False, oil_fast=False, context=False, checkpoint_mi
     session = Session(path, checkpoint_budget=budget, auto_checkpoint=automatic, progress=progress)
     bridge = None
     try:
+        if studio and not create:
+            document = studio_document(studio_setup, leveling=oil, scumble=scumble_relief,
+                                       legacy=session.config.get("wet_exchange") != "sliding_film")
         if document is not None:
             try:
                 requested=config_of(document)
@@ -2216,7 +2234,7 @@ def dispatch():
                   ground_peak_control=a.ground_peak_control, scumble_relief=a.scumble_relief, studio_setup=setup)
         except (KeyError, TypeError, ValueError) as error:
             if setup is not None:
-                rejection = setup_rejection(setup, oil_starter(leveling=a.oil), error)
+                rejection = setup_rejection(setup, studio_document(None, leveling=a.oil), error)
                 if rejection is not None:
                     raise rejection from error
             raise

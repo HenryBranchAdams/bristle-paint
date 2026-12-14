@@ -66,7 +66,7 @@ class WetPalette(unittest.TestCase):
                     restore_paint_state(plain, BytesIO(state.getvalue()), tagged)
 
     def test_finite_oil_requires_pigments_and_ordered_layers(self):
-        doc = studio_document(dict(coat_extinction="finite-oil-v1"))
+        doc = studio_document(dict(coat_extinction="finite-oil-v1", wet_rework={"drying_clock": "deposition"}))
         with self.assertRaisesRegex(ValueError, "winton"):
             Engine(doc)
         doc["palette"] = "winton-v1"

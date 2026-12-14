@@ -7,7 +7,7 @@ import unittest
 from fixtures.oil import studio_study
 from test_relief_replay import cli
 
-from bristle_paint.engine import default_surface_light
+from bristle_paint.engine import DAY, default_surface_light
 
 
 def exchange(journal, *requests, options=()):
@@ -17,6 +17,32 @@ def exchange(journal, *requests, options=()):
 
 
 class PainterSetup(unittest.TestCase):
+    def test_new_winton_panel_and_previously_saved_kit_use_their_own_oils(self):
+        from bristle_paint.painting import oil_starter
+        from bristle_paint.studio_setup import apply_setup
+        kit = {"palette": "winton-v1", "canvas": {"width": 64, "height": 48}}
+        with TemporaryDirectory() as folder:
+            source, old, new = (Path(folder) / name for name in ("old.json", "old.sqlite", "new.sqlite"))
+            previous = oil_starter()
+            apply_setup(previous, kit)
+            previous["canvas"]["light"] = default_surface_light()
+            source.write_text(json.dumps(previous))
+            initial, = exchange(old, options=("--study", source))
+            saved, = exchange(old, options=("--setup", json.dumps(kit)))
+            self.assertEqual(saved["revision_id"], initial["revision_id"])
+            self.assertEqual(saved["settings"]["open_seconds"], 60)
+            created, = exchange(new, options=("--setup", json.dumps(kit)))
+            self.assertEqual(created["settings"]["open_seconds"], DAY)
+            cli("export", new, Path(folder) / "new.json")
+            doc = json.loads((Path(folder) / "new.json").read_bytes())
+            self.assertEqual(doc["wet_exchange"], "sliding_film")
+            self.assertEqual(doc["wet_rework"]["pickup_layers"], "surface")
+            self.assertEqual(doc["wet_rework"]["drying_clock"], "oil")
+            self.assertEqual(doc["coat_extinction"], "finite-oil-v1")
+            conflict = dict(kit, coat_extinction="uniform-rgb-v1")
+            rejected = cli("serve", new, "--setup", json.dumps(conflict), commands="", check=False)
+            self.assertNotEqual(rejected.returncode, 0)
+
     def test_blank_studios_save_the_default_lamp_and_keep_their_chosen_brushes(self):
         custom = {"canvas": {"width": 20, "height": 16}, "brushes": {"flat": 8, "point": 4},
                   "brush_heads": {"flat": "oil-flat-v3", "point": "round-v1"},
@@ -30,7 +56,7 @@ class PainterSetup(unittest.TestCase):
                     created, = exchange(journal, options=options)
                     cli("export", journal, study)
                     saved = json.loads(study.read_bytes())
-                    self.assertEqual(saved["canvas"]["light"], default_surface_light())
+                    self.assertEqual(saved["canvas"]["light"], default_surface_light(oil=name in ("plain", "fast")))
                     kit = custom if name == "custom" else {"brushes": {"flat": 60}}
                     for key in ("brushes", "brush_heads", "oil_film_response"):
                         self.assertEqual(saved.get(key), kit.get(key))

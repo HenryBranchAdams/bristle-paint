@@ -128,7 +128,7 @@ class Panel:
                                          width=width, thickness_um=14, color=color, opacity=opacity))
 
     def wait(self, seconds: float) -> int:
-        """Advance the paint's drying clock."""
+        """Advance the painting clock. On a new panel 86400 seconds is one day."""
         return self._session.append(dict(op="wait", seconds=wait_seconds(seconds, self._session.engine.config)))
 
     def dry(self) -> int:
@@ -189,7 +189,8 @@ def create(
     A "sponge" picks up and prints color. A "pad" only lifts wet paint.
 
     Set palette="winton-v1" to carry red, yellow, blue, umber and white
-    through wet mixtures. Paper and glazes always take #rrggbb colors.
+    through wet mixtures and translucent layers. Paper and glazes take
+    #rrggbb colors. Use wait(86400) for a day or dry() for a set surface.
     """
     setup: dict[str, object] = dict(canvas=dict(width=width, height=height, paper=paper))
     if palette is not None:
