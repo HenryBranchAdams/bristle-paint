@@ -205,8 +205,8 @@ class ReliefReplay(unittest.TestCase):
 
         with patch("bristle_paint.relief_replay.shutil.which", side_effect=paths.get), patch("bristle_paint.relief_replay.subprocess.run", side_effect=probe):
             self.assertEqual(renderer_command(True, "fresh-oil-v1"), ([paths["bristle-relief"]], None))
-            for feature in ("studio-meter-v1", "studio-softbox-v1", "painting-timing-v3",
-                            "oil-roughness-v1", "zstd-shuffle-v1"):
+            for feature in ("studio-meter-v1", "studio-softbox-v1", "camera-travel-v1", "painting-timing-v3",
+                            "oil-roughness-v1", "zstd-shuffle-v1", "frame-cues-v1"):
                 command, cwd = renderer_command(True, "fresh-oil-v1", features={feature})
                 self.assertEqual((command[0], cwd), (paths["cargo"], ADAPTER))
             paths["fframes-cargo"] = "/bin/wrapper"
@@ -455,14 +455,43 @@ class ReliefReplay(unittest.TestCase):
                                     "--timing", "native", "--fps", 20, "--speed", 1, "--hold", 0, *common).stdout)
             self.assertEqual((native["frames"], native["coalesced_contacts"], native["stroke_endings"]), (4, 0, 1))
             fast = json.loads(cli("relief-replay", "render", folder, folder / "fast.mp4", "--at", 12,
-                                  "--fps", 20, "--speed", 10, "--hold", 0, *common).stdout)
+                                  "--fps", 20, "--speed", 10, "--hold", 0, "--cues", *common).stdout)
             self.assertEqual((fast["frames"], fast["coalesced_contacts"], fast["coalesced_motion"]), (2, 1, 1))
+            self.assertEqual(fast["cues"], [
+                dict(sample=0, revision=10, phase="start", frame=0, frames=1),
+                dict(sample=3, revision=12, phase="stroke-end", frame=1, frames=1),
+            ])
             self.assertEqual((fast["stroke_endings"], native["coalesced_motion"]), (1, 0))
             for start, end in [(9, 10), (17, 17), (11, 10)]:
                 failed = cli("relief-replay", "render", folder, folder / "bad.mp4",
                              "--after", start, "--at", end, *common, check=False)
                 self.assertNotEqual(failed.returncode, 0)
                 self.assertFalse((folder / "bad.mp4").exists())
+
+            # A held sample has no paint changes. Follow a left-to-right ramp
+            # to prove the camera traverses the whole shot, including the hold.
+            ramp = b"".join(bytes([16 + 7*x]) * 3 for x in range(size)) * size + bytes(4 * size * size)
+            packed = zlib.compress(ramp)
+            (folder / "fields.bin").write_bytes(packed)
+            (folder / "manifest.json").write_text(json.dumps(dict(manifest, fields=[
+                dict(offset=0, size=len(packed), sha256=sha256(ramp).hexdigest())])))
+            move = folder / "move.mp4"
+            shot = json.loads(cli("relief-replay", "render", folder, move, "--from-sample", 5, "--fps", 24,
+                                  "--crop", 0, 0, 8, 8, "--crop-to", 16, 16, 16, 16,
+                                  "--long-edge", 32, "--hold", 1, "--cues", *common).stdout)
+            self.assertEqual(shot["cues"], [dict(sample=5, revision=15, phase="stroke-end", frame=0, frames=24)])
+            self.assertEqual(shot["end_registration"]["crop_in_view_xywh"], [16, 16, 16, 16])
+            decoded = subprocess.check_output(["ffmpeg", "-v", "error", "-i", move, "-pix_fmt", "gray",
+                                               "-f", "rawvideo", "-"])
+            centers = decoded[16*32+16::32*32]
+            self.assertEqual(len(centers), 24)
+            self.assertAlmostEqual(centers[0], 41, delta=4)
+            self.assertAlmostEqual(centers[-1], 182, delta=4)
+            self.assertTrue(all(-2 <= b - a <= 17 for a, b in zip(centers, centers[1:])))
+            failed = cli("relief-replay", "render", folder, folder / "bad.mp4",
+                         "--crop-to", 17, 16, 16, 16, *common, check=False)
+            self.assertIn("must fit within", failed.stderr)
+            self.assertFalse((folder / "bad.mp4").exists())
 
     def test_crossing_registered_through_every_native_sample(self):
         with TemporaryDirectory() as temp:

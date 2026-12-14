@@ -6,7 +6,7 @@ use fframes::{
     fframes_logger::make_logger,
     three_d::{
         Aabb, Camera, Environment, Light, Node, Pixels, Renderer, Rgb, Scene, Shading, Shadow,
-        SoftBox, ToneMapping, Vec3, vec3, vec4,
+        SoftBox, ToneMapping, Vec3, vec3,
     },
 };
 use serde::{Deserialize, Serialize};
@@ -104,6 +104,8 @@ enum Command {
         at: Option<usize>,
         #[serde(default)]
         timing: Timing,
+        #[serde(default)]
+        cues: bool,
         fps: usize,
         speed: f64,
         hold: f64,
@@ -118,6 +120,7 @@ enum Command {
 
 #[derive(Default, Deserialize)]
 struct Motion {
+    crop_to: Option<Rect>,
     tilt_to: Option<f32>,
     light_to: Option<[f32; 2]>,
     move_last: Option<f64>,
@@ -142,38 +145,74 @@ impl Motion {
 }
 
 struct Framing {
-    target: Vec3,
-    height: f32,
-    distance: f32,
+    targets: [Vec3; 2],
+    heights: [f32; 2],
+    distances: [f32; 2],
     far: f32,
     tilts: [f32; 2],
     direction: Vec3,
 }
 
 impl Framing {
+    fn travels(&self) -> bool {
+        self.targets[0] != self.targets[1] || self.heights[0] != self.heights[1]
+    }
+
     fn camera(&self, progress: f32) -> Camera {
+        // Pan along the segment. Zoom by a constant ratio per unit of
+        // progress, so the close-up and the wide shot get equal time.
+        let zoom = |[a, b]: [f32; 2]| a * (b / a).powf(progress);
+        let target = self.targets[0] + (self.targets[1] - self.targets[0]) * progress;
+        let distance = zoom(self.distances);
         let mut camera = if self.tilts == [0., 0.] {
-            Camera::orthographic(self.height).position(self.target + Vec3::Y * self.distance)
+            Camera::orthographic(zoom(self.heights)).position(target + Vec3::Y * distance)
         } else {
             let tilt = self.tilts[0] + (self.tilts[1] - self.tilts[0]) * progress;
             let arm = Vec3::Y * tilt.cos() + self.direction * tilt.sin();
             Camera::perspective(catalog().camera.perspective_fov_degrees)
-                .position(self.target + arm * self.distance)
+                .position(target + arm * distance)
         }
-        .look_at(self.target);
+        .look_at(target);
         camera.up = vec3(0., 0., -1.);
-        camera.near = self.distance * 0.005;
+        camera.near = distance * 0.005;
         camera.far = self.far;
         camera
     }
 
     fn fit_motion(&mut self, aspect: f32, bounds: Aabb) -> Result<()> {
-        // Fit the whole tilt before rendering, so the camera distance never changes mid-shot.
+        // A tilted detail at the edge may need a tighter crop. Fit each end
+        // independently so it can still pull back to the whole painting.
+        if self.travels() {
+            for i in 0..2 {
+                let fits = |f: &Framing| covers(&f.camera(i as f32), aspect, bounds);
+                if fits(self) {
+                    continue;
+                }
+                let (mut safe, mut limit) = (0., self.distances[i]);
+                for _ in 0..14 {
+                    self.distances[i] = (limit + safe) * 0.5;
+                    if fits(self) {
+                        safe = self.distances[i]
+                    } else {
+                        limit = self.distances[i]
+                    }
+                }
+                if safe == 0. {
+                    return Err("the camera is too close to the paint for this tilt".into());
+                }
+                // Leave a sliver for intermediate angles and f32 projection error.
+                self.distances[i] = safe * 0.9998;
+            }
+        }
+        // Fit the path before rendering so there is no jump mid-shot.
+        let steps = if self.travels() { 128 } else { 64 };
         for _ in 0..32 {
-            if (0..=64).all(|step| covers(&self.camera(step as f32 / 64.), aspect, bounds)) {
+            if (0..=steps)
+                .all(|step| covers(&self.camera(step as f32 / steps as f32), aspect, bounds))
+            {
                 return Ok(());
             }
-            self.distance *= 0.97;
+            self.distances = self.distances.map(|d| d * 0.97);
         }
         Err(
             "the tilt does not fit inside the capture; try a wider capture or a shallower tilt"
@@ -183,18 +222,21 @@ impl Framing {
 }
 
 fn covers(camera: &Camera, aspect: f32, bounds: Aabb) -> bool {
-    let inverse = camera.view_projection(aspect).inverse();
+    // Only tilted shots use perspective. Direct corner rays avoid inverting
+    // a projection whose near plane can sit micrometres above a detail.
+    let slope = (0.5 * camera.fov.to_radians()).tan();
+    let right = camera.right() * (slope * aspect);
+    let up = camera.up_vector() * slope;
+    let origin = camera.position;
+    let forward = camera.forward();
     [-1., 1.].into_iter().all(|x| {
         [-1., 1.].into_iter().all(|y| {
-            let near = inverse * vec4(x, y, 0., 1.);
-            let far = inverse * vec4(x, y, 1., 1.);
-            let origin = (near / near.w).truncate();
-            let ray = (far / far.w).truncate() - origin;
+            let ray = forward + right * x + up * y;
             ray.y < 0.
                 && [bounds.min.y, bounds.max.y].into_iter().all(|height| {
                     let t = (height - origin.y) / ray.y;
                     let p = origin + ray * t;
-                    (0. ..=1.).contains(&t)
+                    (camera.near..=camera.far).contains(&t)
                         && p.x >= bounds.min.x
                         && p.x <= bounds.max.x
                         && p.z >= bounds.min.z
@@ -296,12 +338,13 @@ impl View {
     ) -> Result<Self> {
         let [x, y, w, h] = replay.view();
         let crop = options.crop.unwrap_or([0, 0, w, h]);
-        if !contains([w, h], crop) {
+        let crops = [crop, motion.crop_to.unwrap_or(crop)];
+        if let Some(crop) = crops.into_iter().find(|&r| !contains([w, h], r)) {
             return Err(
                 format!("crop {crop:?} must fit within the {w} × {h} px capture view").into(),
             );
         }
-        let [cx, cy, cw, ch] = crop;
+        let [_, _, cw, ch] = crop;
         let native = cw.max(ch) as u32;
         let longer = options.long_edge.unwrap_or(native);
         if !(2..=8192).contains(&longer) {
@@ -312,7 +355,10 @@ impl View {
             ((n as f64 * f64::from(longer) / f64::from(native * step)).round() as u32).max(1) * step
         };
         let size = [scaled(cw), scaled(ch)];
-        let mut footprint = (cw as f32 / size[0] as f32).max(ch as f32 / size[1] as f32);
+        let mut footprint = crops
+            .into_iter()
+            .map(|[_, _, w, h]| (w as f32 / size[0] as f32).max(h as f32 / size[1] as f32))
+            .fold(0., f32::max);
         let pitch = replay.pitch_m();
         let [raster_w, raster_h] = replay.canvas_wh();
         let center = |n, span: usize, full| (n as f32 + (span as f32 - full as f32) * 0.5) * pitch;
@@ -342,7 +388,7 @@ impl View {
         bounds.min.y = bounds.min.y.min(0.);
         bounds.max.y = bounds.max.y.max(0.);
         let aspect = size[0] as f32 / size[1] as f32;
-        let height = (ch as f32).min(cw as f32 / aspect) * pitch;
+        let heights = crops.map(|[_, _, w, h]| (h as f32).min(w as f32 / aspect) * pitch);
         let [a, b] = [options.tilt, motion.tilt_to.unwrap_or(options.tilt)];
         if ![a, b]
             .into_iter()
@@ -354,27 +400,31 @@ impl View {
             );
         }
         let angle = options.camera_azimuth.rem_euclid(360.).to_radians();
-        let target = vec3(
-            center(x + cx, cw, raster_w),
-            (bounds.max.y + bounds.min.y) * 0.5,
-            center(y + cy, ch, raster_h),
-        );
+        let targets = crops.map(|[cx, cy, cw, ch]| {
+            vec3(
+                center(x + cx, cw, raster_w),
+                (bounds.max.y + bounds.min.y) * 0.5,
+                center(y + cy, ch, raster_h),
+            )
+        });
         let margin = (raster_w.max(raster_h) as f32 * pitch).max(1e-5);
         let depth = bounds.max.y - bounds.min.y;
-        let distance = if a == 0. && b == 0. {
-            margin + depth
-        } else {
-            height
-                / (2.
-                    * (catalog().camera.perspective_fov_degrees * 0.5)
-                        .to_radians()
-                        .tan())
-        };
+        let distances = heights.map(|height| {
+            if a == 0. && b == 0. {
+                margin + depth
+            } else {
+                height
+                    / (2.
+                        * (catalog().camera.perspective_fov_degrees * 0.5)
+                            .to_radians()
+                            .tan())
+            }
+        });
         let mut framing = Framing {
-            target,
-            height,
-            distance,
-            far: distance + 2. * margin + depth,
+            targets,
+            heights,
+            distances,
+            far: distances[0].max(distances[1]) + 2. * margin + depth,
             tilts: [a.to_radians(), b.to_radians()],
             direction: vec3(angle.cos(), 0., angle.sin()),
         };
@@ -497,7 +547,8 @@ impl View {
     }
 
     fn moving(&self) -> bool {
-        self.framing.tilts[0] != self.framing.tilts[1] || self.light[0] != self.light[1]
+        let frame = &self.framing;
+        frame.travels() || frame.tilts[0] != frame.tilts[1] || self.light[0] != self.light[1]
     }
 
     fn pixels(&self, mut scene: Scene, progress: f32) -> Result<Pixels> {
@@ -673,6 +724,27 @@ struct Timeline {
     fps: usize,
 }
 
+impl Timeline {
+    /// Report actual display frames, including the final hold. A skipped
+    /// contact has no cue. Both video frames and archive samples start at zero.
+    fn cues(&self, replay: &Replay) -> Vec<serde_json::Value> {
+        let mut frame = 0;
+        let mut cues = Vec::new();
+        for (sample, &frames) in self.samples.clone().zip(&self.exposures) {
+            if frames == 0 {
+                continue;
+            }
+            let state = &replay.samples()[sample];
+            cues.push(
+                json!({"sample":sample, "revision":state.revision, "phase":state.phase,
+                             "frame":frame,"frames":frames}),
+            );
+            frame += frames;
+        }
+        cues
+    }
+}
+
 fn film(
     replay: &mut Replay,
     view: &View,
@@ -810,6 +882,7 @@ fn run(command: Command, scratch: &Path) -> Result<()> {
             after,
             at,
             timing,
+            cues,
             fps,
             speed,
             hold,
@@ -899,6 +972,8 @@ fn run(command: Command, scratch: &Path) -> Result<()> {
                     "light_directions": projection.directions, "metering": projection.metering,
                     "environment_model": projection.profile.environment.as_ref().map(|_| PANEL_MODEL),
                     "registration": replay.registration(view.crop),
+                    "end_registration": motion.crop_to.map(|r|replay.registration(Some(r))),
+                    "cues": cues.then(|| timeline.cues(&replay)),
                     "output_encoding": {"id": "h264-srgb-bt709-v2", "matrix": "bt709",
                                         "primaries": "bt709", "transfer": "iec61966-2-1",
                                         "pixel_format": "yuv420p", "range": "limited"},
@@ -951,7 +1026,7 @@ fn main() -> Result<()> {
     }
     if scratch == "--replay-features" {
         println!(
-            "fresh-oil-restoration-v1\nfresh-oil-ground-v2\nzstd-shuffle-v1\npainting-timing-v2\npainting-timing-v3\nstudio-meter-v1\nstudio-softbox-v1\noil-roughness-v1"
+            "fresh-oil-restoration-v1\nfresh-oil-ground-v2\nzstd-shuffle-v1\npainting-timing-v2\npainting-timing-v3\nstudio-meter-v1\nstudio-softbox-v1\noil-roughness-v1\ncamera-travel-v1\nframe-cues-v1"
         );
         return Ok(());
     }
@@ -970,6 +1045,34 @@ fn main() -> Result<()> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_tilted_corner_can_pull_back_to_the_whole_panel() {
+        let bounds = Aabb {
+            min: vec3(-0.036, -0.0004, -0.064),
+            max: vec3(0.036, 0.0004, 0.064),
+        };
+        let heights = [0.048, 0.128];
+        let distances = heights.map(|h| {
+            h / (2.
+                * (0.5 * catalog().camera.perspective_fov_degrees)
+                    .to_radians()
+                    .tan())
+        });
+        let mut frame = Framing {
+            targets: [vec3(-0.0225, 0., -0.04), Vec3::ZERO],
+            heights,
+            distances,
+            far: 0.54,
+            tilts: [42f32.to_radians(), 0.],
+            direction: Vec3::Z,
+        };
+        let aspect = 9. / 16.;
+        frame.fit_motion(aspect, bounds).unwrap();
+        assert!(frame.distances[0] < distances[0]);
+        assert!(frame.distances[1] >= 0.99 * distances[1]);
+        assert!((0..=317).all(|step| covers(&frame.camera(step as f32 / 317.), aspect, bounds)));
+    }
 
     fn sample(revision: usize, phase: &str, ms: u64) -> Sample {
         serde_json::from_value(json!({

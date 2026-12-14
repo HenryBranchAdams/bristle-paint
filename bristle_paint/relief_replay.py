@@ -397,6 +397,8 @@ def add_cli(sub):
             render.add_argument("--fps", type=int, default=60)
             render.add_argument("--speed", type=float, default=5, help="native time multiplier (default: 5×)")
             render.add_argument("--hold", type=float, default=1, help="seconds to hold the last state (default: 1)")
+            render.add_argument("--cues", action="store_true",
+                                help="include the first video frame and duration of every displayed sample in the JSON")
             render.add_argument("--timing", choices=("painting", "native"), default="painting",
                                 help="painting fits motion to the frame rate, keeps every stroke ending "
                                      "and limits unsampled waits to one frame. "
@@ -407,6 +409,8 @@ def add_cli(sub):
             end = render.add_mutually_exclusive_group()
             end.add_argument("--to-sample", type=int, help="last zero-based sample, inclusive")
             end.add_argument("--at", type=int, help="finish on the paint state at this journal revision")
+            render.add_argument("--crop-to", type=int, nargs=4, metavar=("X", "Y", "W", "H"),
+                                help="pan and zoom to this detail, keeping the starting aspect ratio")
             render.add_argument("--tilt-to", type=float, help="ease the camera tilt to this angle")
             render.add_argument("--light-to", type=float, nargs=2, metavar=("AZIMUTH", "ELEVATION"),
                                 help="ease the key light to this direction")
@@ -462,6 +466,10 @@ def render(args):
         raise ValueError("--softbox needs the studio light. Omit --profile and --finish profile")
     if options.get("timing") == "painting":
         features.add("painting-timing-v3")
+    if options.get("crop_to") is not None:
+        features.add("camera-travel-v1")
+    if options.get("cues"):
+        features.add("frame-cues-v1")
     args.output.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=args.output.parent.resolve(), prefix=".bristle-relief-") as temp:
         archive = prepare_source(source, Path(temp))
