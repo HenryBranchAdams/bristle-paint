@@ -76,9 +76,9 @@ the spectra of hex colors are estimates.
 New panels use real seconds. Time moves when you paint or call `p.wait(seconds)`.
 After `p.wait(172800)`, a thin umber stroke resists pickup while white can
 still move. As the surface stiffens it resists the brush and shields softer
-paint below. A shallow pass through half-set umber takes less color from
-the same depth. Call `p.dry()` to set the panel in one step. Saved paintings
-keep their own clocks.
+paint below. Lift the movable umber and the residue keeps setting overnight.
+A nearly clean wipe leaves more of the lower color accessible. Call `p.dry()`
+to set the panel in one step. Saved paintings keep their own clocks.
 
 The studio pairs the oil clock with `oil-relief-v2`. Try the same mark
 immediately, after five minutes and after five days. A fresh layer on
@@ -92,6 +92,8 @@ guide the thin-film estimates. Umber takes two days, blue and white five.
 The model uses seven days for the slower red and yellow, five for hex colors.
 Mixtures blend rates by volume. Deeper films take longer, following the
 trend in [oil film experiments](https://publikationen.bibliothek.kit.edu/1000162025/151394380#page=132).
+For traces, the engine estimates partial coverage below two micrometres,
+roughly [one pigment grain](https://publikationen.bibliothek.kit.edu/1000162025/151394380#page=44).
 These are estimates of brush access. They do not predict full chemical cure.
 
 Try a wiped flat through a wet stripe, then repeat

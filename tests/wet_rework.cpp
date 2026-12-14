@@ -974,6 +974,9 @@ static void setting_surface(int coats,int waits) {
     }
     close_to(bp_canvas_amount(&e)+.75,mass);
     close_to(bp_canvas_donor(&e)+.25,2.);
+    // A surface observation should agree with the next 4 µm lift.
+    // Here the previous pass has left 15 µm of set pigment at the top.
+    close_to(OilSurface(e,e.canvas[0],day,85).wet,0);
 
     // The 60 µm umber layer still has 30 µm of set paint. Repeated
     // 30 µm lifts can remove oil, but cannot reach the red beneath it.
@@ -986,6 +989,41 @@ static void setting_surface(int coats,int waits) {
     }
     close_to(bp_canvas_amount(&e)+lifted+.375,mass);
     close_to(bp_canvas_donor(&e)+.25,2.);
+
+    // At x=1 the lift took all 5 µm of mobile umber, leaving 5 µm of
+    // setting pigment over the slow red. That skin still dries overnight.
+    close_to(e.oil_available(e.canvas[1],day,true),.25);
+    close_to(e.oil_available(e.canvas[1],2*day,true),0);
+    for (int j=0;j<waits;++j) bp_wait(&e,day/waits);
+    close_to(e.tool_take(1,0,2,2*day).amount,0);
+    close_to(bp_canvas_amount(&e)+lifted+.375,mass);
+    close_to(bp_canvas_donor(&e)+.25,2.);
+}
+
+static void thin_skin(int coats) {
+    constexpr float day=86400;
+    for (double um : {0.,1.e-8,1.,2.}) {
+        Engine e(1,1,7,0xffffff,day,false,1);
+        oil_panel(e,2);
+        Cell &c=e.canvas[0];
+        for (int j=0;j<=coats;++j) {
+            ++e.stroke_number;
+            e.expose(c,0,0,1);
+            float depth=j ? float(um/40/coats) : 1.f;
+            c.pass.add(depth,j ? Tint({0,0,0,1}) : Tint({1,0,0,0},1));
+            e.date_deposit(c,depth,0);
+        }
+        bp_wait(&e,2*day);
+        // A vanishing trace leaves the red workable. One micrometre
+        // screens half the column, including across the buried-coat limit.
+        const double wet=e.tool_available(0,0,e.time);
+        if (um<1.) close_to(wet,OilClock::workable(2./7.));
+        else close_to(wet,1.-um/2.);
+        const double surface=OilSurface(e,c,e.time,40+um).wet;
+        auto cut=e.tool_take(0,0,.1,e.time);
+        close_to(cut.tag,.1*surface);
+        close_to(bp_canvas_donor(&e)+cut.tag,1.);
+    }
 }
 
 static void displaced_age() {
@@ -1270,6 +1308,7 @@ int main() {
     surface_sheen();
     for (int steps : {1,24,600}) oil_drying(steps);
     for (int passes : {1,8}) for (int waits : {1,24}) setting_surface(passes,waits);
+    for (int passes : {1,11}) thin_skin(passes);
     for (int steps : {1,60}) for (bool buried : {false,true}) traveling_age(buried,steps);
     for (int scale : {1,2,4}) surface_light_control(scale);
     for (int scale : {1,2,4}) firm_bed_control(scale);

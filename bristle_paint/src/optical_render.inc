@@ -28,11 +28,15 @@ struct OilSurface {
         if (left<=0 || !(c.pass.amount>0 || c.exposed.amount>0 || c.buried.amount>0)) return;
         auto clock=e.oil_at(c,now);
         e.oil_layers(c,[&](Tint color,double amount,float at,double fixed) {
-            if (amount<=0) return fixed<=0;
-            if (clock.advance(color,at)<=0) return false;
+            if (amount<=0 && fixed<=0) return true;
+            const double um=(amount+fixed)*e.paint_unit_um;
+            const double fraction=clock.advance(color,at,um);
+            const double residue=OilClock::residue(um,amount*fraction*e.paint_unit_um,clock.open);
+            left-=residue;
+            if (left<=0) return false;
             const double seconds=color.exposure*e.open_seconds/clock.daily_rate(color.parts);
-            add((amount+fixed)*e.paint_unit_um,OilClock::workable(color.exposure),seconds);
-            return left>0;
+            add(um-residue,clock.open,seconds);
+            return left>0 && clock.after>0;
         });
     }
     double roughness(double thickness_um) const {
