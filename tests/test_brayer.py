@@ -12,6 +12,7 @@ from test_relief_replay import cli
 
 from fixtures.blade_profiles import document
 from bristle_paint.engine import Engine, config_of
+from bristle_paint.material_grid import regrid
 from bristle_paint.restart import capture_paint_state, restore_paint_state
 
 
@@ -56,6 +57,36 @@ class Brayer(unittest.TestCase):
         held = fsum((*donor["on_brushes"].values(), *donor["on_tools"].values()))
         self.assertAlmostEqual(donor["supplied"], donor["wiped"] + held +
                                engine.lib.bp_canvas_donor(engine.handle), delta=2e-6)
+
+    def test_regrid_preserves_axle_travel_and_charge_per_turn(self):
+        doc = setup()
+        doc["tools"]["second"] = doc["tools"][ROLLER]
+        doc["actions"] = [mark(), roll(24, 154, 83)]
+        fine = regrid(doc, 4)
+        self.assertEqual(regrid(fine, 2), doc)
+        self.assertEqual(fine["tools"][ROLLER], fine["tools"]["second"])
+        deposits = []
+        for scale, study in enumerate((doc, fine), 1):
+            with self.subTest(scale=scale), Engine(study) as engine:
+                for action in study["actions"]:
+                    engine.apply(action)
+                self.assert_ledger(engine)
+                self.assertAlmostEqual(engine.wet_tool_inventory(ROLLER)["phase_px"], 2 * scale)
+                deposits.append(engine.stats()["last_stroke"]["deposited"])
+                printed = [x for x in range(260 * scale)
+                           if engine.surface("tracer", (x, 83 * scale, 1, 1))[0] > 0]
+                self.assertEqual(printed, [*range(32 * scale, 40 * scale), *range(96 * scale, 104 * scale)])
+        self.assertAlmostEqual(*deposits, delta=1e-6)
+
+    def test_regrid_rejects_partial_roller_cells(self):
+        doc = setup()
+        doc["actions"] = [mark(), roll(24, 154, 83)]
+        with self.assertRaisesRegex(ValueError, "brayer"):
+            regrid(doc, 1)
+        doc["actions"][1] = roll(24, 154, 82)
+        doc["actions"][0]["sectors"] = [9, 16]
+        with self.assertRaisesRegex(ValueError, "whole"):
+            regrid(doc, 1)
 
     def test_sector_return_charge_lift_and_depletion(self):
         with Engine(setup()) as engine:

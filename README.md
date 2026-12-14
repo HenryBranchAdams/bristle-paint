@@ -204,6 +204,18 @@ Each stroke finishes on screen. Drying advances the paint without a long
 pause. MP4 needs FFmpeg with libx264 and a new filename. Try `--speed 3`
 to slow down the default 10× playback.
 
+For close-ups, replay the strokes on a finer grid. This doubles the pixel
+dimensions of the example above while keeping the same physical brush size.
+
+```sh
+python3 paint.py regrid work/first.sqlite work/fine.json.gz --pixels-per-unit 2
+python3 paint.py render work/fine.json.gz work/fine.png
+```
+
+Paint can settle differently on the finer grid. Try a few strokes first.
+Python `create` starts at 1 pixel per unit. A blank `paint.py serve` panel starts at 4.
+The limit is 4,096 pixels per side and 8,388,608 pixels total.
+
 - Inspect gestures with `python3 paint.py capabilities work/first.sqlite`. For
   interactive edits, `python3 paint.py serve work/first.sqlite --context`
   accepts one JSON object per line. Reuse an edit ID only for retries.
