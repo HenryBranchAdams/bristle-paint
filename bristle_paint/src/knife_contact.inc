@@ -35,9 +35,14 @@ void knife_contact(WetTool &tool, const WetToolStep &step) {
     const double plane = clearance + (.45 - .20 * edge) * coating;
     const double bearing = (step.touchdown ? .33 : 0.) + step.elapsed_ms / 48. +
                            step.distance / std::max(2. * half_depth, 2. * pitch);
-    const double release_rate = -std::expm1(-.55 * bearing);
-    const double scrape_rate = -std::expm1(-(1. + 1.65 * edge) * bearing);
     const double load = std::clamp(tool.retained.amount / tool.capacity, 0., 1.);
+    const double load_factor = std::sqrt(load);
+    const double grip = pressure * (compliant ? .14 + .40 * edge : .18 + .82 * edge);
+    const double spread = pressure * (compliant ? 1.25 : .28 + .20 * edge);
+    const double release_dose = .55 * bearing * (oil_clock ? load_factor : 1.);
+    const double scrape_dose = (1. + 1.65 * edge) * bearing * (oil_clock ? grip : 1.);
+    const double release_rate = -std::expm1(-release_dose);
+    const double scrape_rate = -std::expm1(-scrape_dose);
 
     const double dx = pose.x - step.previous.x, dy = pose.y - step.previous.y;
     const double travel = std::hypot(dx, dy);
@@ -50,11 +55,12 @@ void knife_contact(WetTool &tool, const WetToolStep &step) {
     const double tx = oil_clock ? mx * reach : std::round(mx * reach);
     const double ty = oil_clock ? my * reach : std::round(my * reach);
     const double push_distance = std::hypot(tx, ty) * pitch;
-    const double push_rate = -std::expm1(-step.distance / std::max(push_distance, double(pitch)));
+    const double advance = step.distance / std::max(push_distance, double(pitch));
+    const double push_rate = spread * (oil_clock ? advance : -std::expm1(-advance));
 
     struct Contact {
         int x, y;
-        double release, scrape, push;
+        double release, scrape, push, cut;
     };
     std::vector<Contact> contacts;
     double requested_release = 0.;
@@ -62,7 +68,6 @@ void knife_contact(WetTool &tool, const WetToolStep &step) {
     // starter oil thickness scale for contact on those canvases.
     const double thickness = paint_unit_um > 0. ? paint_unit_um : 40.;
     const double volume_per_um = cell_area / thickness;
-    const double load_factor = std::sqrt(load);
     // The support excludes mobile paint, so the blade cannot ride the bank
     // it is pushing. The rigid card translates with the supported center.
     // Each part of the yielding edge can deflect from that datum.
@@ -95,17 +100,48 @@ void knife_contact(WetTool &tool, const WetToolStep &step) {
     };
     const double sweep_a = sweep_x * ux + sweep_y * uy;
     const double sweep_b = sweep_x * vx + sweep_y * vy;
-    // Approximate the bearing area over the advance instead of sampling
-    // just its endpoint, especially when a narrow edge crosses a cell.
-    const auto swept_coverage = [&](double a, double b) {
-        return .5 * (coverage(a + .2113 * sweep_a, b + .2113 * sweep_b) +
-                     coverage(a + .7887 * sweep_a, b + .7887 * sweep_b));
+    const double shift_a = pitch * (tx * ux + ty * uy);
+    const double shift_b = pitch * (tx * vx + ty * vy);
+    // Between the tapered ends the footprint is a trapezoid. Integrate from its
+    // center to t so a smooth pull remains level between the two end ridges.
+    const double core = std::min(.78 * half_width, half_width - .5 * pitch);
+    const double flat = half_depth - .5 * pitch;
+    const auto area = [&](double t) {
+        const double x = std::abs(t);
+        const double ramp = std::clamp((x - flat) / pitch, 0., 1.);
+        return std::copysign(std::min(x, flat) + pitch * ramp * (1. - .5 * ramp), t);
+    };
+    struct Sweep { double weight, front; };
+    const auto sweep = [&](double a, double b) -> Sweep {
+        const double span = std::abs(sweep_b);
+        if (oil_clock && span > 1e-5 * pitch && std::abs(a) + std::abs(sweep_a) + std::abs(shift_a) <= core) {
+            const double center = (b + .5 * sweep_b) * (shift_b < 0. ? -1. : 1.);
+            const double lo = center - .5 * span, hi = center + .5 * span;
+            const double reach_b = std::abs(shift_b);
+            if (lo >= -flat && hi + reach_b <= flat) return {1., 0.};
+            // Only the part ahead of the midpoint can push a parcel out.
+            const double start = std::max(lo, -.5 * reach_b);
+            const double weight = std::clamp((area(hi) - area(lo)) / span, 0., 1.);
+            const double front = hi <= start ? 0. :
+                (area(hi) - area(start) - area(hi + reach_b) + area(start + reach_b)) / span;
+            return {weight, std::clamp(front, 0., weight)};
+        }
+        // At the tapered corners sample both ends of each push together.
+        const double p = coverage(a + .2113 * sweep_a, b + .2113 * sweep_b);
+        const double q = coverage(a + .7887 * sweep_a, b + .7887 * sweep_b);
+        const double weight = .5 * (p + q);
+        if (weight <= 0.) return {};
+        const double u = coverage(a + shift_a + .2113 * sweep_a, b + shift_b + .2113 * sweep_b);
+        const double v = coverage(a + shift_a + .7887 * sweep_a, b + shift_b + .7887 * sweep_b);
+        const double front = oil_clock ? .5 * (std::max(0., p - u) + std::max(0., q - v))
+                                       : std::max(0., weight - .5 * (u + v));
+        return {weight, front};
     };
     for (int y = top; y < bottom; ++y) {
         for (int x = left; x < right; ++x) {
             const double px = (x + .5) * pitch - cx, py = (y + .5) * pitch - cy;
             const double a = px * ux + py * uy, b = px * vx + py * vy;
-            const double weight = swept_coverage(a, b);
+            const auto [weight, front] = sweep(a, b);
             if (weight <= 0.)
                 continue;
             const Cell &cell = canvas[size_t(y) * w + x];
@@ -120,16 +156,22 @@ void knife_contact(WetTool &tool, const WetToolStep &step) {
             // Release into the coating gap, with marginal bearing on raised
             // ground during a feather-light pass.
             const double gap = std::min(film, std::max(0., local_plane - height));
-            const double release = weight * release_rate * load_factor * gap * volume_per_um;
-            const double target_a = a + pitch * (tx * ux + ty * uy);
-            const double target_b = b + pitch * (tx * vx + ty * vy);
-            const double front = std::max(0., weight - swept_coverage(target_a, target_b));
-            const double moving_depth = std::min(excess, coating);
-            const double push = pressure * (compliant ? 1.25 : .28 + .20 * edge) * push_rate * front *
-                                moving_depth * volume_per_um;
-            const double scrape = pressure * (compliant ? .14 + .40 * edge : .18 + .82 * edge) * scrape_rate * weight * excess * volume_per_um;
+            // Partial contact shortens the time under the blade. Apply that
+            // to the rate before computing the amount that crosses the face.
+            double feed = release_rate, lift = scrape_rate, slide = push_rate * front;
+            if (oil_clock) {
+                if (weight < 1. && gap > 0.) feed = -std::expm1(-weight * release_dose);
+                if (weight < 1. && excess > 0.) lift = -std::expm1(-weight * scrape_dose);
+                slide = std::min(1., slide);
+            } else {
+                feed = weight * release_rate * load_factor;
+                lift = grip * scrape_rate * weight;
+            }
+            const double release = feed * gap * volume_per_um;
+            const double scrape = lift * excess * volume_per_um;
+            const double push = slide * std::min(excess, coating) * volume_per_um;
             if (release > 0. || scrape > 0. || push > 0.)
-                contacts.push_back({x, y, release, scrape, push});
+                contacts.push_back({x, y, release, scrape, push, oil_clock ? excess : 0.});
             requested_release += release;
         }
     }
@@ -144,7 +186,7 @@ void knife_contact(WetTool &tool, const WetToolStep &step) {
     }
     for (const Contact &site : contacts) {
         if (site.scrape > 0.)
-            tool_collect(tool, site.x, site.y, site.scrape, step.time);
+            tool_collect(tool, site.x, site.y, site.scrape, step.time, unlimited, site.cut * volume_per_um);
     }
     if (tx == 0 && ty == 0)
         return;
@@ -176,7 +218,8 @@ void knife_contact(WetTool &tool, const WetToolStep &step) {
         for (const auto &q : outlets)
             if (tool_site(site.x + q.x, site.y + q.y)) total += q.share;
         if (total <= 0.) continue;
-        auto parcel = tool_take(site.x, site.y, site.push * total, step.time);
+        auto parcel = tool_take(site.x, site.y, site.push * total, step.time, unlimited,
+                                std::min(site.cut, coating) * volume_per_um);
         if (parcel.amount <= 0.) continue;
         for (const auto &q : outlets) {
             const int x = site.x + q.x, y = site.y + q.y;
