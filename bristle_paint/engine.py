@@ -23,7 +23,7 @@ from .oil_mixture import WINTON, calibration, optical_rows, volumes
 ROOT = Path(__file__).resolve().parent
 WET_TOOL_KINDS = {"knife": 0, "pad": 1, "sponge": 2, "brayer": 3}
 GAP_ROUTING = {"gap":0,"sliding-gap":1,"layered-slide":2,"layered-flow":3}
-RECEDING_CONTACT = ("receding_contact", "shared_receding_contact")
+RECEDING_CONTACT = ("receding_contact", "shared_receding_contact", "sliding_film")
 FORMAT = "bristle-paint/2"
 DAY = 86400
 MIN_BRUSH_WIDTH_UNITS = 0.25
@@ -949,8 +949,7 @@ class Engine:
         if "ground_map" in c["canvas"]:
             g = c["canvas"]["ground_map"]
             if c.get("wet_exchange") in RECEDING_CONTACT:
-                enable = (self.lib.bp_shared_receding_contact if c["wet_exchange"] == "shared_receding_contact"
-                          else self.lib.bp_receding_contact)
+                enable = getattr(self.lib, "bp_" + c["wet_exchange"])
                 enable.argtypes = [ct.c_void_p, ct.c_double]
                 enable.restype = None
                 enable(self.handle, 1000 * g["mm_per_unit"])

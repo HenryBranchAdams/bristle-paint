@@ -79,6 +79,11 @@ Mixtures blend rates by volume. Deeper films take longer, following the
 trend in [oil film experiments](https://publikationen.bibliothek.kit.edu/1000162025/151394380#page=132).
 These are estimates of brush access. They do not predict full chemical cure.
 
+On a measured ground, set `"wet_exchange": "sliding_film"` to carry picked-up
+color along the stroke. Try a wiped flat through a wet stripe, then repeat
+with the flat loaded. The first spreads oil along the sides of the hairs.
+The second feeds streaks of the old color through the loaded tips.
+
 For an ordinary panel, `from bristle_paint import mix` gives you
 `color=mix(blue=1, yellow=1)` as a single hex color.
 
