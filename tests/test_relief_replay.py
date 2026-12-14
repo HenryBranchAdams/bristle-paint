@@ -103,9 +103,30 @@ class ReliefReplay(unittest.TestCase):
                 self.assertEqual(height_range(frame), expected)
                 self.assertEqual(height_range(memoryview(frame)), expected)
 
+    def test_installed_renderer_runs_without_a_source_checkout(self):
+        from argparse import Namespace
+        from bristle_paint import relief_replay
+
+        with TemporaryDirectory() as temp:
+            folder = Path(temp)
+            (folder / "fields.bin").touch()
+            (folder / "manifest.json").write_text("{}")
+            args = Namespace(op="relief-replay", source=folder, output=folder / "out.png",
+                             cpu=True, finish=None, profile=None)
+            with patch.object(relief_replay, "ADAPTER", folder / "missing"):
+                # A wheel has no Rust crate, even if Cargo is on PATH.
+                with patch.object(shutil, "which", side_effect={"cargo": "/bin/cargo"}.get):
+                    with self.assertRaisesRegex(RuntimeError, "Install bristle-relief"):
+                        relief_replay.renderer_command(True, "profile")
+                # Run a real child process so a nonexistent working directory fails.
+                probe = "import json, sys; assert json.load(sys.stdin)['source'] == sys.argv[1]"
+                command = [sys.executable, "-c", probe, str(folder.resolve())]
+                with patch.object(relief_replay, "renderer_command", return_value=(command, None)):
+                    relief_replay.render(args)
+
     def test_older_installed_renderer_cannot_claim_the_new_default(self):
         # The installed v1 binary reports the same wire protocol and its original feature.
-        from bristle_paint.relief_replay import renderer_command
+        from bristle_paint.relief_replay import ADAPTER, renderer_command
         paths = {"bristle-relief": "/bin/example-renderer", "cargo": "/bin/example-cargo"}
 
         def probe(command, **_):
@@ -113,14 +134,15 @@ class ReliefReplay(unittest.TestCase):
             return subprocess.CompletedProcess(command, 0, stdout=text)
 
         with patch("bristle_paint.relief_replay.shutil.which", side_effect=paths.get), patch("bristle_paint.relief_replay.subprocess.run", side_effect=probe):
-            self.assertEqual(renderer_command(True, "fresh-oil-v1"), [paths["bristle-relief"]])
-            self.assertEqual(renderer_command(True, "fresh-oil-v1", meter=True)[0], paths["cargo"])
-            self.assertEqual(renderer_command(True, "fresh-oil-v2")[0], paths["cargo"])
-            self.assertEqual(renderer_command(True, "profile", painting=True)[0], paths["cargo"])
-            self.assertEqual(renderer_command(True, "fresh-oil-v1", painting=True)[0], paths["cargo"])
+            self.assertEqual(renderer_command(True, "fresh-oil-v1"), ([paths["bristle-relief"]], None))
+            for finish, options in (("fresh-oil-v1", {"meter": True}), ("fresh-oil-v2", {}),
+                                    ("profile", {"painting": True}), ("fresh-oil-v1", {"painting": True})):
+                command, cwd = renderer_command(True, finish, **options)
+                self.assertEqual((command[0], cwd), (paths["cargo"], ADAPTER))
             paths["fframes-cargo"] = "/bin/wrapper"
-            self.assertEqual(renderer_command(True, "fresh-oil-v1"), [paths["bristle-relief"]])
-            command = renderer_command(True, "fresh-oil-v2")
+            self.assertEqual(renderer_command(True, "fresh-oil-v1"), ([paths["bristle-relief"]], None))
+            command, cwd = renderer_command(True, "fresh-oil-v2")
+            self.assertEqual(cwd, ADAPTER)
             self.assertEqual(command[0], paths.pop("fframes-cargo"))
             self.assertEqual(command[command.index("--bin") + 1], "bristle-relief")
             del paths["cargo"]

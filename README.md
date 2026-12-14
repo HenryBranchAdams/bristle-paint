@@ -30,7 +30,9 @@ width and height in pixels. The light turns in degrees for that print only.
 
 The second mark uses blue left on the brush. Pass `amount=.4` with a color
 for a partial load. Brush widths are in pixels. A width alone gives a flat,
-so a kit might be `{"flat": 48, "tip": (8, "round-v3")}`.
+so a kit might be `{"flat": 48, "tip": (8, "round-v3")}`. Use `brush="tip"`
+for the round. The default brush is the one named `flat`, or the first
+brush in case-sensitive name order if there’s no `flat`.
 
 Try `brush="flat", turn=(0, 90)` to go from a broad face to a narrow edge
 in one pull. Add `lean=(-.5, .5)` to shift the weight from one side to
@@ -167,6 +169,8 @@ make check-artifacts check-engine
 With `ruff` and `ty` installed, run `make check-static` for Python lint and type checks.
 Run `npm ci` in `integrations/web-viewer` before `make check-browser`.
 For the native replay renderer and its checks, use `make check-fframes`.
+To use it outside the checkout, run `cargo install --path integrations/fframes --locked`
+here and put `bristle-relief` on your `PATH`.
 
 The [source for studies 85–97](https://github.com/HenryBranchAdams/bristle-paint/tree/f8d35ee628a18737e69e9151006a114a3375b8e8)
 includes their reference planner, portrait film tools and original tests.
