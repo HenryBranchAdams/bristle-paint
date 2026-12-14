@@ -1477,6 +1477,36 @@ static void receiving_film() {
     assert(press(.025f,1.5,true)==0);
 }
 
+// Each increasing sample presses farther through the same partly set coat.
+// Only lifting and pressing again meets the residue as a new obstruction.
+static void press_setting_paint() {
+    for (int steps : {1,2,8,64}) for (int mode : {0,1}) {
+        constexpr int n=9, center=n*n/2;
+        constexpr float day=86400;
+        Engine e(n,n,7,0xffffff,day,false,1);
+        oil_panel(e,1);
+        if (mode) bp_pressure_rim(&e,1);
+        auto &c=e.canvas[center];
+        c.pass.add(2,{{0,0,0,1},1});
+        bp_wait(&e,day);
+        close_to(e.mobile_depth(c,day),1.);
+        auto press=[&]() {
+            for (int i=1;i<=steps;++i)
+                e.squeeze({{4.5,4.5,2.,.25*i/steps}},day,0,8);
+        };
+        press();
+        const double reach=e.previous_patch.at(4,4);
+        close_to(2.-RidgeFlow::height(c),reach*.5);
+        e.squeeze({{4.5,4.5,2.,.25}},day,0,8);
+        close_to(2.-RidgeFlow::height(c),reach*.5);
+        e.squeeze({},day,0,8);
+        press();
+        close_to(2.-RidgeFlow::height(c),reach*.75);
+        close_to(bp_canvas_amount(&e),2.);
+        close_to(bp_canvas_donor(&e),2.);
+    }
+}
+
 static void pressure_over_set_paint() {
     auto press=[](bool limit,bool set,bool coat,bool duplicate,int steps) {
         constexpr int n=32, edge=n/2;
@@ -1572,6 +1602,7 @@ int main() {
     overlapping_receding_tips(false);
     overlapping_receding_tips(true);
     receiving_film();
+    press_setting_paint();
     pressure_over_set_paint();
     suspended_coat_control();
     bundle_pair_control();

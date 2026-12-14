@@ -2,7 +2,8 @@
 // All depths use native paint units, and all lateral distances here use pixels.
 struct SqueezePatch {
     int left=0, top=0, right=0, bottom=0;
-    std::vector<float> depth;
+    struct Site { float depth=0, fixed=0; };
+    std::vector<Site> sites;
     std::vector<uint16_t> occupied;
     double open_fraction(int x,int y) const {
         if (!contains(x,y)) return 1.;
@@ -15,7 +16,17 @@ struct SqueezePatch {
         return x>=left && x<right && y>=top && y<bottom;
     }
     size_t index(int x,int y) const { return size_t(y-top)*(right-left)+x-left; }
-    float at(int x,int y) const { return contains(x,y) ? depth[index(x,y)] : 0.f; }
+    float at(int x,int y) const { return contains(x,y) ? sites[index(x,y)].depth : 0.f; }
+    double closing(const SqueezePatch &previous,int x,int y) {
+        Site &now=sites[index(x,y)];
+        if (!previous.contains(x,y)) return now.depth;
+        const auto &old=previous.sites[previous.index(x,y)];
+        const double change=double(now.depth)-old.depth;
+        // Keep the depth already pressed through set pigment while seated.
+        // Opening the gap backs out of that material first.
+        now.fixed=float(std::max(0.,old.fixed+std::min(0.,change)));
+        return change;
+    }
     struct Tip { double x,y,r,depth,plane_um=0,dx=0,dy=0; bool sustained=false; };
 
     // Geometry for an interval between two resolved tuft poses. Vector slots are
@@ -44,9 +55,9 @@ struct SqueezePatch {
             top=std::min(top,std::clamp(int(std::floor(a.y-a.r)),0,h));
             bottom=std::max(bottom,std::clamp(int(std::ceil(a.y+a.r)),0,h));
         }
-        if (left>=right || top>=bottom) { depth.clear(); return; }
-        depth.assign(size_t(right-left)*(bottom-top),0.f);
-        if (sample_area) occupied.assign(depth.size(),0);
+        if (left>=right || top>=bottom) { sites.clear(); return; }
+        sites.assign(size_t(right-left)*(bottom-top),{});
+        if (sample_area) occupied.assign(sites.size(),0);
         for (const auto &a : tips) {
             auto disk=EllipticFootprint::oriented(a.r,a.r,1.,0.);
             int x0=std::max(left,int(std::floor(a.x-a.r))), y0=std::max(top,int(std::floor(a.y-a.r)));
@@ -59,7 +70,7 @@ struct SqueezePatch {
                         if (dx*dx+dy*dy<a.r*a.r) occupied[cell]|=1u<<(4*j+i);
                     }
                 }
-                auto &value=depth[cell];
+                auto &value=sites[cell].depth;
                 if (float(a.depth) > value)
                     value=std::max(value,float(a.depth*disk.mean<false>(x+.5-a.x,y+.5-a.y,1.)));
             }
