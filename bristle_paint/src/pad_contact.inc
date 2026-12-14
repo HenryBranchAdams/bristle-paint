@@ -25,6 +25,8 @@ void pad_contact(WetTool &tool, const WetToolStep &step) {
         ((step.touchdown ? .65 : 0.) + .004 * step.elapsed_ms +
          3.4 * step.distance / tool.depth);
     const double intake = dose * (1. - saturation);
+    const double contact = cell_area * pose.pressure;
+    const double cut = oil_clock ? -std::expm1(-intake / contact) : 0.;
     // A loaded pad leaves a weak print where pickup fails to fill its demand.
     // Bound this step's release by what the pad was carrying on entry.
     const double print = dose * .10 * saturation * saturation;
@@ -39,8 +41,7 @@ void pad_contact(WetTool &tool, const WetToolStep &step) {
     // canvas. Sample its area so the smallest supported pad can still dab.
     const bool subcell = std::min(half_width, half_depth) * pixels_per_unit < 1.5;
 
-    struct Site { int x, y; double request, demand, offer; };
-    std::vector<Site> sites;
+    std::vector<ToolContact> sites;
     double demand_sum = 0., offer_sum = 0.;
     for (int y = top; y < bottom; ++y) {
         for (int x = left; x < right; ++x) {
@@ -62,12 +63,17 @@ void pad_contact(WetTool &tool, const WetToolStep &step) {
                 continue;
 
             const double request = intake * weight;
-            if (tool.proportional_pickup) {
-                const double demand = request > 0 ? tool_available(x,y,step.time,request) : 0.;
-                const double unfilled = request > 0 ? std::clamp(1. - demand / request, 0., 1.) : 1.;
+            if (oil_clock || tool.proportional_pickup) {
+                const double reach = oil_clock ? contact * weight : request;
+                const double demand = request > 0. ? (oil_clock ? cut : 1.) *
+                    tool_available(x,y,step.time,reach,oil_clock) : 0.;
+                // Compare pickup with the full press even when the pad
+                // is nearly full. A last drop must not switch printing off.
+                const double full = oil_clock ? dose * weight : request;
+                const double unfilled = full > 0. ? std::clamp(1. - demand / full, 0., 1.) : 1.;
                 const double offer = print * weight * unfilled;
                 if (demand > 0 || offer > 0)
-                    sites.push_back({x, y, request, demand, offer});
+                    sites.push_back({x, y, offer, demand, reach});
                 demand_sum += demand;
                 offer_sum += offer;
                 continue;
@@ -80,18 +86,19 @@ void pad_contact(WetTool &tool, const WetToolStep &step) {
         }
     }
 
+    if (oil_clock) return tool_exchange(tool, sites, step.time);
     // Capacity is shared over the contact patch. Scarcity inside the pad
     // does not turn an otherwise wet site into a receiver for weak printing.
     if (demand_sum > 0) {
         const double share = std::min(1., (tool.capacity - starting_load) / demand_sum);
-        for (const Site &site : sites)
-            if (site.demand > 0)
-                tool_collect(tool, site.x, site.y, site.request, step.time, share*site.demand);
+        for (const auto &site : sites)
+            if (site.collect > 0)
+                tool_collect(tool, site.x, site.y, site.reach, step.time, share*site.collect);
     }
     if (offer_sum > 0) {
         const double share = std::min(1., starting_load / offer_sum);
-        for (const Site &site : sites)
-            if (site.offer > 0)
-                tool_release(tool, site.x, site.y, share * site.offer, step.time);
+        for (const auto &site : sites)
+            if (site.release > 0)
+                tool_release(tool, site.x, site.y, share * site.release, step.time);
     }
 }

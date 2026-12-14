@@ -11,11 +11,16 @@
     }
 
     static constexpr double unlimited=std::numeric_limits<double>::infinity();
-    double tool_available(int x, int y, double now, double request=unlimited) {
+    // A sponge or pad can reach through its print. As with brush hairs,
+    // the fresh film takes up part of the reach and stays on the panel.
+    double tool_available(int x, int y, double now, double request=unlimited, bool printing=false) {
         const size_t index = size_t(y)*w+x;
         Cell &c = canvas[index];
         settle_workable(c,float(now));
-        if (oil_clock) return cell_area*contact_depth(c,request/cell_area);
+        if (oil_clock) {
+            const double fresh = printing && c.contact == stroke_number ? RidgeFlow::upper(c) : 0.;
+            return cell_area*std::max(0.,contact_depth(c,request/cell_area)-fresh);
+        }
         const int strata = tool_workable_strata(index);
         const auto depth = [](const Paint &paint, double roundoff) {
             return std::max(0., double(paint.amount) + roundoff);
@@ -28,19 +33,23 @@
 
     // Tool parcels use volume. Canvas strata and the pressure solver use cell depth.
     RidgeFlow::Mixture tool_take(int x, int y, double volume, double now, double room=unlimited, double reach=0.) {
+        if (!tool_site(x,y) || volume <= 0 || room <= 0) return {};
+        Cell &c = canvas[size_t(y)*w+x];
+        settle_workable(c,float(now));
+        // A short sample of a deep cut still touches the full depth.
+        double budget = contact_depth(c,std::max(volume,reach)/cell_area);
+        if (reach > volume) budget *= volume/reach;
+        return tool_lift(x,y,std::min(budget,room/cell_area),false);
+    }
+
+    RidgeFlow::Mixture tool_lift(int x, int y, double budget, bool printing) {
         RidgeFlow::Mixture parcel, result;
-        if (!tool_site(x,y) || volume <= 0 || room <= 0) return result;
         size_t index = size_t(y)*w+x;
         Cell &c = canvas[index];
-        settle_workable(c,float(now));
         const int strata = tool_workable_strata(index);
-        // A short sample of a deep cut still reaches the same paint. Apply
-        // its share to the mobile part of the cut, then limit it by capacity.
-        double budget = contact_depth(c,std::max(reach,volume)/cell_area);
-        if (reach > volume) budget *= volume/reach;
-        budget = std::min(budget,room/cell_area);
         const double height = RidgeFlow::height(c);
-        lift_wet(c.pass,c.pass_roundoff,c.pass_film,budget,parcel);
+        if (!printing || c.contact != stroke_number)
+            lift_wet(c.pass,c.pass_roundoff,c.pass_film,budget,parcel);
         if (strata >= 2)
             lift_wet(c.exposed,c.exposed_roundoff,c.exposed_film,budget,parcel);
         if (strata >= 3)
@@ -59,12 +68,15 @@
         paper_paint += parcel.amount;
     }
 
-    double tool_collect(WetTool &tool, int x, int y, double volume, double now, double limit=unlimited, double reach=0.) {
-        auto parcel = tool_take(x,y,volume,now,std::min(limit,tool.capacity-tool.retained.amount),reach);
+    double tool_collect(WetTool &tool, const RidgeFlow::Mixture &parcel) {
         tool.retained.add_fraction(parcel,1.);
         transferred_in += parcel.amount;
         picked_tracer += parcel.tag;
         return parcel.amount;
+    }
+
+    double tool_collect(WetTool &tool, int x, int y, double volume, double now, double limit=unlimited) {
+        return tool_collect(tool,tool_take(x,y,volume,now,std::min(limit,tool.capacity-tool.retained.amount)));
     }
 
     double tool_release(RidgeFlow::Mixture &retained, bool ordered_contact,
@@ -85,6 +97,46 @@
 
     double tool_release(WetTool &tool, int x, int y, double volume, double now) {
         return tool_release(tool.retained,tool.kind == 2,x,y,volume,now);
+    }
+
+    // Volumes at one position. In oil, collect is the paint accessible
+    // within the reach, before limiting the whole footprint by capacity.
+    struct ToolContact {
+        int x, y;
+        double release, collect, reach = 0., push = 0.;
+    };
+    // A single touch can print its old load and leave with fresh pickup.
+    // Share both the load and the free space over the whole footprint.
+    void tool_exchange(WetTool &tool, const std::vector<ToolContact> &sites, double now) {
+        double release = 0., request = 0.;
+        for (const auto &site : sites) {
+            release += site.release;
+            request += site.collect;
+        }
+        const double start = tool.retained.amount;
+        const double print = release > start ? start / release : 1.;
+        if (!oil_clock) {
+            for (const auto &site : sites)
+                if (site.release > 0.) tool_release(tool,site.x,site.y,site.release*print,now);
+            for (const auto &site : sites)
+                if (site.collect > 0.) tool_collect(tool,site.x,site.y,site.collect,now);
+            return;
+        }
+        auto loaded = tool.retained;
+        if (release > 0.) {
+            tool.retained = {};
+            if (release < start) tool.retained.add_fraction(loaded,1.-release/start);
+        }
+        const double room = std::max(0.,tool.capacity - tool.retained.amount);
+        const double share = request > room ? room / request : 1.;
+        for (const auto &site : sites) {
+            if (site.collect > 0. && share > 0.) {
+                const double take = std::min(site.collect*share,tool.capacity-tool.retained.amount);
+                if (take > 0.) tool_collect(tool,tool_lift(site.x,site.y,take/cell_area,tool.kind!=0));
+            }
+            if (site.release > 0.)
+                tool_release(loaded,tool.kind == 2,site.x,site.y,site.release*print,now);
+        }
     }
 
 #ifdef BRISTLE_KNIFE_CONTACT
@@ -137,8 +189,7 @@
         advance(hover,poses[0]);
         if (observe) observe(0);
         double next = interval;
-        const bool knife = oil_clock && tool.kind == 0;
-        const double spacing = knife ? std::min(.72, double(pitch)) : .72;
+        const double spacing = oil_clock ? std::min(.72, double(pitch)) : .72;
         for (int i=1; i<count; ++i) {
             const Pose &a = poses[i-1], &b = poses[i];
             const double turn = std::remainder(b.angle-a.angle,360.);
@@ -150,9 +201,8 @@
                 + .3*std::abs(b.pressure-a.pressure) + .2*std::abs(b.lean-a.lean));
             const double steps = contact ? std::max(sweep/spacing, std::clamp(span/12.5,1.,64.)) : 1.;
             const int n = int(std::ceil(steps));
-            // For a knife, extend only the last step. An extra fraction of
-            // travel must not shift every previous contact on the canvas.
-            const double intervals = knife ? steps : n;
+            // A fractional last step keeps the earlier contacts in place.
+            const double intervals = oil_clock ? steps : n;
             Pose prior = a;
             for (int j=1; j<=n; ++j) {
                 double u = j == n ? 1. : j/intervals;

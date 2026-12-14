@@ -131,8 +131,8 @@ def tool_schemas(scale=None):
             ]
         elif kind == "pad":
             props["pickup_allocation"] = dict(type="string", const="proportional",
-                                              description="Spread remaining pickup capacity across the contact. "
-                                                          "Omit for the ordinary pad pickup model.")
+                                              description="Spread pickup capacity across the contact. "
+                                                          "Pads on the oil clock always do this.")
         elif kind == "sponge":
             props["pattern_seed"] = quantity("Seed for the sponge's repeatable pore pattern.", "seed",
                                              0, 0xffffffff, integer=True, default=1)

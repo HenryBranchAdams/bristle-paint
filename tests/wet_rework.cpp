@@ -1094,6 +1094,33 @@ static void blade_film() {
     }
 }
 
+static void tool_footprint() {
+    // A dab straddles two equal bands. Rotate the panel and tool together:
+    // limited room must not give the first row its choice of pigment.
+    auto touch=[](int kind, bool flip, double load) {
+        Engine e(24,24,7,0xffffff,86400,false,1);
+        oil_panel(e,.75f);
+        for (int i=0; i<24*24; ++i)
+            e.canvas[i].pass.add(1.5f,Tint({1,0,0,0},(i<24*12)!=flip ? 1 : 0));
+        WetTool tool{kind,18.,8.,1.,1357};
+        tool.retained.add_color(Tint({0,0,1,0}),load);
+        tool.retained.wet=load;
+        Pose pose{0.,12.,12.,1.,flip ? 180. : 0.,0.};
+        e.wet_tool_stroke(tool,&pose,1,nullptr,0);
+        close_to(e.deposited_tracer,0.);
+        close_to(bp_canvas_amount(&e)+tool.retained.amount,24*24*1.5+load,.0001);
+        close_to(bp_canvas_donor(&e)+tool.retained.tag,24*12*1.5,.0001);
+        return std::array<double,3>{tool.retained.tag,e.transferred_in,e.transferred_out};
+    };
+    for (int kind : {0,1,2}) {
+        const auto plain=touch(kind,false,0.);
+        close_to(plain[1],1.);
+        close_to(plain[0],touch(kind,true,0.)[0]);
+        close_to(plain[1],touch(kind,false,1.e-7)[1],.00001);
+        close_to(touch(kind,false,1.)[2],touch(kind,false,1.-1.e-7)[2],.00001);
+    }
+}
+
 static void displaced_age() {
     Engine e(3,1,7,0xffffff,60,false,1);
     bp_rework_depth(&e,1);
@@ -1379,6 +1406,7 @@ int main() {
     for (int passes : {1,11}) thin_skin(passes);
     blade_push();
     blade_film();
+    tool_footprint();
     for (int steps : {1,60}) for (bool buried : {false,true}) traveling_age(buried,steps);
     for (int scale : {1,2,4}) surface_light_control(scale);
     for (int scale : {1,2,4}) firm_bed_control(scale);

@@ -75,13 +75,12 @@ void sponge_contact(WetTool &tool, const WetToolStep &step) {
     const double fill = std::clamp(starting_load / tool.capacity, 0., 1.);
     const double print = 1.15 * dose * cell_area * pressure * fill;
     const double intake = 1.35 * dose * cell_area * pressure * (1. - fill);
+    const double cut = oil_clock ? -std::expm1(-dose * (1. - fill)) : 0.;
     const int samples = std::min(8, std::max(1,
         int(std::ceil(5. / (std::min(half_width, half_depth) * pixels_per_unit)))));
     const double pitch = 1. / pixels_per_unit;
-    struct Site { int x, y; double release, collect; };
-    std::vector<Site> sites;
+    std::vector<ToolContact> sites;
     sites.reserve(size_t(right - left) * (bottom - top));
-    double offered = 0.;
     for (int y = top; y < bottom; ++y) {
         for (int x = left; x < right; ++x) {
             const double height = free_surface_um(canvas[size_t(y)*w+x]);
@@ -121,17 +120,15 @@ void sponge_contact(WetTool &tool, const WetToolStep &step) {
             weight /= samples * samples;
             if (weight <= 0.)
                 continue;
-            // Partition this step into releasing lands and intake at weaker
-            // contacts. They cannot immediately collect this step's print.
             release /= samples * samples;
-            const double collect = release > 0. ? 0. : weight * intake;
+            // Compression sets the depth. Contact time determines how
+            // much of the oil within that depth can enter the sponge.
+            const double reach = 1.35 * cell_area * pressure * weight;
+            double collect = release > 0. ? 0. : weight * intake;
+            if (oil_clock)
+                collect = cut > 0. ? cut * tool_available(x,y,step.time,reach,true) : 0.;
             sites.push_back({x, y, release, collect});
-            offered += release;
         }
     }
-    const double release_scale = offered > starting_load ? starting_load / offered : 1.;
-    for (const auto &site : sites)
-        if (site.release > 0.) tool_release(tool, site.x, site.y, site.release * release_scale, step.time);
-    for (const auto &site : sites)
-        if (site.collect > 0.) tool_collect(tool, site.x, site.y, site.collect, step.time);
+    tool_exchange(tool, sites, step.time);
 }
