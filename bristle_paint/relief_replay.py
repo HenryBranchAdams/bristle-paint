@@ -385,6 +385,8 @@ def add_cli(sub):
                             help="override the captured lamp direction in degrees")
         render.add_argument("--softbox", action="store_true",
                             help="show a broad reflection that follows the studio light")
+        render.add_argument("--groove-shadows", action="store_true",
+                            help="reduce indirect light between raised paint ridges")
         render.add_argument("--finish", choices=("profile", "fresh-oil-v1", "fresh-oil-v2"),
                             help="fresh oil on subdued canvas by default, or a historical finish")
         render.add_argument("--profile",
@@ -464,6 +466,8 @@ def render(args):
         features.add("studio-softbox-v1" if args.softbox else "studio-meter-v1")
     elif args.softbox:
         raise ValueError("--softbox needs the studio light. Omit --profile and --finish profile")
+    if options.get("groove_shadows"):
+        features.add("groove-shadows-v1")
     if options.get("timing") == "painting":
         features.add("painting-timing-v3")
     if options.get("crop_to") is not None:

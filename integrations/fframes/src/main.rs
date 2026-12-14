@@ -36,6 +36,8 @@ struct ViewOptions {
     #[serde(default)]
     softbox: bool,
     #[serde(default)]
+    groove_shadows: bool,
+    #[serde(default)]
     output_profile: StillOutput,
 }
 
@@ -384,6 +386,10 @@ impl View {
         } else {
             finish
         })?;
+        if options.groove_shadows && (profile.unlit || options.flat) {
+            return Err("--groove-shadows needs lit relief".into());
+        }
+        replay.set_groove_shadows(options.groove_shadows);
         let mut bounds = replay.bounds(false);
         bounds.min.y = bounds.min.y.min(0.);
         bounds.max.y = bounds.max.y.max(0.);
@@ -968,6 +974,7 @@ fn run(command: Command, scratch: &Path) -> Result<()> {
                     "appearance": projection.profile, "appearance_catalog_sha256": catalog_sha256(),
                     "finish": projection.finish, "ground_f32le_sha256": replay.finish_ground_sha256(),
                     "recorded_roughness": replay.uses_recorded_roughness(),
+                    "groove_shadows": view.groove_shadows,
                     "restored_ground_f32le_sha256": replay.restored_ground_sha256(),
                     "light_directions": projection.directions, "metering": projection.metering,
                     "environment_model": projection.profile.environment.as_ref().map(|_| PANEL_MODEL),
@@ -1004,6 +1011,7 @@ fn run(command: Command, scratch: &Path) -> Result<()> {
                     "appearance": projection.profile, "appearance_catalog_sha256": catalog_sha256(),
                     "finish": projection.finish, "ground_f32le_sha256": replay.finish_ground_sha256(),
                     "recorded_roughness": replay.uses_recorded_roughness(),
+                    "groove_shadows": view.groove_shadows,
                     "restored_ground_f32le_sha256": replay.restored_ground_sha256(),
                     "light_directions": projection.directions, "metering": projection.metering,
                     "environment_model": projection.profile.environment.as_ref().map(|_| PANEL_MODEL),
@@ -1026,7 +1034,7 @@ fn main() -> Result<()> {
     }
     if scratch == "--replay-features" {
         println!(
-            "fresh-oil-restoration-v1\nfresh-oil-ground-v2\nzstd-shuffle-v1\npainting-timing-v2\npainting-timing-v3\nstudio-meter-v1\nstudio-softbox-v1\noil-roughness-v1\ncamera-travel-v1\nframe-cues-v1"
+            "fresh-oil-restoration-v1\nfresh-oil-ground-v2\nzstd-shuffle-v1\npainting-timing-v2\npainting-timing-v3\nstudio-meter-v1\nstudio-softbox-v1\noil-roughness-v1\ncamera-travel-v1\nframe-cues-v1\ngroove-shadows-v1"
         );
         return Ok(());
     }

@@ -50,5 +50,6 @@ python3 paint.py relief-replay render work/take work/reveal.mp4 \
 
 `recorded_roughness` in the JSON confirms the changing sheen captured
 with `oil-relief-v2`. Depth alone cannot tell wet paint from dry. At phone
-size, compare the softbox with the default light. Keep the one that shows
-the ridge without losing the pigment color.
+size, compare the softbox with the default light. For a close-up, try
+`--groove-shadows` on the same capture. It dims the light between ridges
+and can darken the whole painting. Keep the version that holds the color.

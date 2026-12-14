@@ -206,7 +206,7 @@ class ReliefReplay(unittest.TestCase):
         with patch("bristle_paint.relief_replay.shutil.which", side_effect=paths.get), patch("bristle_paint.relief_replay.subprocess.run", side_effect=probe):
             self.assertEqual(renderer_command(True, "fresh-oil-v1"), ([paths["bristle-relief"]], None))
             for feature in ("studio-meter-v1", "studio-softbox-v1", "camera-travel-v1", "painting-timing-v3",
-                            "oil-roughness-v1", "zstd-shuffle-v1", "frame-cues-v1"):
+                            "oil-roughness-v1", "zstd-shuffle-v1", "frame-cues-v1", "groove-shadows-v1"):
                 command, cwd = renderer_command(True, "fresh-oil-v1", features={feature})
                 self.assertEqual((command[0], cwd), (paths["cargo"], ADAPTER))
             paths["fframes-cargo"] = "/bin/wrapper"
@@ -370,9 +370,9 @@ class ReliefReplay(unittest.TestCase):
 
             # A flat free surface with primer on the left and a deep paint deposit on
             # the right. Both halves have exactly the same color, height and normal.
-            def fresh_sides(name, *angles):
-                path = folder / name
-                receipt = json.loads(cli("relief-replay", "still", folder, path, "--cpu", *angles).stdout)
+            def fresh_sides(name, *angles, source=folder):
+                path = source / name
+                receipt = json.loads(cli("relief-replay", "still", source, path, "--cpu", *angles).stdout)
                 pixels = subprocess.check_output(["ffmpeg", "-v", "error", "-i", path, "-pix_fmt",
                                                   "rgb24", "-f", "rawvideo", "-"])
                 centers = [(size // 2 * size + x) * 3 for x in (size // 4, size * 3 // 4)]
@@ -383,20 +383,32 @@ class ReliefReplay(unittest.TestCase):
             self.assertEqual(fallback["finish"], "fresh-oil-v2")
             self.assertIsNone(fallback["ground_f32le_sha256"])
             self.assertEqual(sides[0], sides[1])
+            shaded, _ = fresh_sides("level.png", "--light", 0, 85, "--groove-shadows")
+            self.assertTrue(shaded["groove_shadows"])
+            self.assertEqual((folder / "level.png").read_bytes(), (folder / "ambiguous.png").read_bytes())
 
             # A vintage capture might contain a real raised mark with no separate ground.
             ridge = folder / "unregistered-ridge"
             ridge.mkdir()
-            depth = [max(0., 80. - 12. * abs(x - 12)) for x in range(size)] * size
+            # Include a narrow channel between ridges, with a flat floor at x=24.
+            depth = [80. if x in (22, 26) else max(0., 80. - 12. * abs(x - 12)) for x in range(size)] * size
             relief = color + struct.pack(f"<{len(depth)}f", *depth)
             blob = zlib.compress(relief)
             (ridge / "fields.bin").write_bytes(blob)
             (ridge / "manifest.json").write_text(json.dumps(dict(manifest, max_um=80., fields=[
                 dict(offset=0, size=len(blob), sha256=sha256(relief).hexdigest())])))
-            for name, options in (("new", ()), ("previous", ("--finish", "fresh-oil-v1")), ("flat", ("--flat",))):
-                cli("relief-replay", "still", ridge, ridge / (name + ".png"), "--cpu", *options)
+            _, (slope, floor) = fresh_sides("new.png", source=ridge)
+            _, (same_slope, shadow) = fresh_sides("shadows.png", "--groove-shadows", source=ridge)
+            self.assertEqual(slope, same_slope)
+            self.assertLess(shadow[2], floor[2])
+            fresh_sides("previous.png", "--finish", "fresh-oil-v1", source=ridge)
+            fresh_sides("flat.png", "--flat", source=ridge)
             self.assertEqual((ridge / "new.png").read_bytes(), (ridge / "previous.png").read_bytes())
             self.assertNotEqual((ridge / "new.png").read_bytes(), (ridge / "flat.png").read_bytes())
+            for flags in (("--flat",), ("--profile", "neutral-v1")):
+                bad = cli("relief-replay", "still", ridge, ridge / "bad.png", "--cpu",
+                          "--groove-shadows", *flags, check=False)
+                self.assertIn("--groove-shadows needs lit relief", bad.stderr)
 
             ground = struct.pack("<" + "f" * size, *([0.] * (size // 2) + [-100.] * (size // 2))) * size
             ground_bytes = zlib.compress(ground)
