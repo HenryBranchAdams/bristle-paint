@@ -791,6 +791,51 @@ static void traveling_age(bool deep, int wait_steps) {
     close_to(bp_canvas_donor(&e),5.,2e-6);
 }
 
+static void surface_sheen() {
+    constexpr float day=86400;
+    Engine e(5,1,7,0xffffff,day,false,1);
+    e.paint_unit_um=40;
+    bp_rework_depth(&e,1);
+    bp_ordered_buried_optics(&e);
+    bp_pickup_undercoat(&e,2);
+    bp_oil_clock(&e);
+    auto lay=[&](int x,float amount) {
+        Cell &c=e.canvas[x];
+        ++e.stroke_number;
+        e.expose(c,e.time,0,1);
+        c.pass.add(amount,Tint{});
+        e.date_deposit(c,amount,e.time);
+    };
+    auto skin=[&](int x) {
+        const Cell &c=e.canvas[x];
+        return OilSurface(e,c,e.time,40.*RidgeFlow::height(c));
+    };
+    for (int x=1;x<5;++x) lay(x,3);
+    bp_wait(&e,6*day);
+    lay(0,.2f);
+    lay(1,.2f);
+    for (int i=0;i<8;++i) lay(2,.025f);
+    lay(3,.025f);
+    close_to(skin(0).wet,1.);
+    close_to(skin(1).wet,1.); // Same thin film over 120 micrometres of dry paint.
+    close_to(skin(2).wet,1.);
+    close_to(skin(3).wet,.25); // The thin edge reveals part of the dry surface.
+    close_to(skin(4).wet,0.);
+    bp_wait(&e,60);
+    close_to(skin(1).shine,std::exp(-1.));
+    close_to(skin(1).shine,skin(2).shine);
+    bp_wait(&e,2.5*day-60);
+    close_to(skin(1).wet,.5);
+    close_to(skin(2).wet,.5);
+    close_to(skin(1).shine,0.);
+    bp_wait(&e,2.5*day);
+    close_to(skin(1).wet,0.);
+    e.canvas[1].glaze(e.time,8,0,0,0);
+    close_to(skin(1).shine,1.);
+    bp_wait(&e,5*day);
+    close_to(skin(1).wet,0.);
+}
+
 static void finite_oil() {
     OilSpectrum oils{};
     for (auto &s : oils.scattering) s.fill(2.);
@@ -1152,6 +1197,7 @@ int main() {
     peeling_sources();
     displaced_age();
     finite_oil();
+    surface_sheen();
     for (int steps : {1,24,600}) oil_drying(steps);
     for (int steps : {1,60}) for (bool buried : {false,true}) traveling_age(buried,steps);
     for (int scale : {1,2,4}) surface_light_control(scale);

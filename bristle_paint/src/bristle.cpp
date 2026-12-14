@@ -1411,21 +1411,26 @@ struct Engine {
         Tint wash; // A glaze has no tube recipe. Use the ordinary oil rate.
         return OilClock(t,open_seconds,c.glaze_um,false).advance(wash,c.glaze_at);
     }
-    // Project the mobile inventory without advancing any clock.
+    // Read from the surface down without advancing the painting's clocks.
+    template<class Visit> void oil_layers(const Cell &c,Visit visit) const {
+        const auto &active=curing[size_t(&c-canvas.data())];
+        auto set=[&](int i) { return active ? active->strata[i].amount : 0.; };
+        if (!visit(c.pass.color,RidgeFlow::upper(c),c.pass_at,set(2))) return;
+        if (!visit(c.exposed.color,RidgeFlow::lower(c),c.exposed_at,set(1))) return;
+        if (active && active->buried) {
+            auto &layers=*active->buried;
+            for (auto i=layers.rbegin();i!=layers.rend();++i)
+                if (!visit(i->color,i->wet,c.buried_at,i->fixed.amount)) return;
+        } else visit(c.buried.color,RidgeFlow::undercoat(c),c.buried_at,set(0));
+    }
     double oil_available(const Cell &c,float t,bool donor=false) const {
         auto clock=oil_at(c,t);
         double sum=0;
-        auto add=[&](Tint color,double amount,float at) {
+        oil_layers(c,[&](Tint color,double amount,float at,double) {
             if (amount>0)
                 sum+=amount*clock.advance(color,at)*(donor ? color.tracer : 1.);
-        };
-        add(c.pass.color,RidgeFlow::upper(c),c.pass_at);
-        add(c.exposed.color,RidgeFlow::lower(c),c.exposed_at);
-        const auto &active=curing[size_t(&c-canvas.data())];
-        if (active && active->buried) {
-            auto &layers=*active->buried;
-            for (auto i=layers.rbegin();i!=layers.rend();++i) add(i->color,i->wet,c.buried_at);
-        } else add(c.buried.color,RidgeFlow::undercoat(c),c.buried_at);
+            return !clock.closed;
+        });
         return sum;
     }
     void age_oil(Cell &c,float t) {
@@ -4049,6 +4054,7 @@ struct Engine {
 };
 } // namespace
 
+#include "ggx_shader.hpp"
 #include "optical_render.inc"
 
 extern "C" {
@@ -4766,5 +4772,4 @@ double bp_pickup_film(const Engine *e) {
 }
 
 #include "checkpoint.hpp"
-#include "ggx_shader.hpp"
 #include "studio_lens.hpp"

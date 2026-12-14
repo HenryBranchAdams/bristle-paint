@@ -1,6 +1,6 @@
 """Public inputs for a portable study's material, lighting and contact models."""
 from .configuration_help import named_map, object_schema, quantity
-from .engine import CAST_SHADOW_LIMITS, GAP_ROUTING, OIL_RELIEF_LIGHT_LIMITS, OIL_RELIEF_LIGHT_MODEL
+from .engine import CAST_SHADOW_LIMITS, GAP_ROUTING, OIL_LIGHTS, OIL_RELIEF_LIGHT_LIMITS, OIL_RELIEF_LIGHT_MODEL
 
 
 def choice(description, values, **annotations):
@@ -72,20 +72,20 @@ def light_schema(description):
                                   "degrees", 0, 90),
         "ambient": quantity("Ambient fraction for local slope lighting. At 1, that lighting is uniform.",
                             "fraction", 0, 1),
-        "model": choice("Select the oil relief finish. Omit to use the standard raking light.",
-                        (OIL_RELIEF_LIGHT_MODEL,)),
+        "model": choice("Use oil-relief-v2 on the oil drying clock to see fresh reflections soften. "
+                        "Use oil-relief-v1 to light ridges by depth. Omit to use the standard raking light.", OIL_LIGHTS),
         "ground_gain": quantity("Fraction of the ground height used to light the surface. The full paint "
                                 "thickness still forms its own ridges. An explicit oil lamp uses 1 when omitted.",
                                 "fraction", 0, 1),
         "slope_gain": quantity("Scale the measured surface slope for oil relief shading. Zero suppresses "
-                               "the shading. Requires model oil-relief-v1.", "multiplier",
+                               "the shading. Requires an oil relief lamp.", "multiplier",
                                *OIL_RELIEF_LIGHT_LIMITS["slope_gain"]),
         "wet_depth_um": quantity("Paint thickness at which oil relief reaches about 63% of its full response. "
-                                 "Requires model oil-relief-v1.", "micrometres",
+                                 "Requires an oil relief lamp.", "micrometres",
                                  *OIL_RELIEF_LIGHT_LIMITS["wet_depth_um"]),
         "cast_shadow": object_schema(
             "Optional extended light source for shadows cast by the free surface onto paint or ground. "
-            "Requires model oil-relief-v1. Omit to use local relief lighting alone.",
+            "Requires an oil relief lamp. Omit to use local relief lighting alone.",
             shadow_schema, tuple(key for key in shadow_schema if key != "bias_um"),
             examples=[dict(azimuth_deg=230, azimuth_halfwidth_deg=0, elevation_low_deg=2.2,
                            elevation_high_deg=11, direct_fraction=.63)]),

@@ -6,7 +6,7 @@ from .configuration_help import (
     extinction_schema, inherited_implement_names, named_map, object_schema, palette_schema,
     path_value, quantity, setup_example, tool_schemas,
 )
-from .engine import BRUSH_PROFILES, DAY, FORMAT, GAP_ROUTING, LEGACY_FORMAT, MIN_BRUSH_WIDTH_UNITS, RECEDING_CONTACT
+from .engine import BRUSH_PROFILES, DAY, FORMAT, GAP_ROUTING, LEGACY_FORMAT, MIN_BRUSH_WIDTH_UNITS, OIL_SHEEN_MODEL, RECEDING_CONTACT
 from .journal_discovery import CLI
 from .study_actions import actions_schema
 from .study_materials import (
@@ -54,6 +54,10 @@ def study_conditions():
         "not": {"properties": {"kind": {"const": "brayer"}}, "required": ["kind"]}}}}}
     no_buried = {"properties": {"wet_rework": {"not": {"required": ["buried_optics"]}}}}
     rules = [
+        {"if": {"properties": {"canvas": {"required": ["light"], "properties": {
+            "light": {"required": ["model"], "properties": {"model": {"const": OIL_SHEEN_MODEL}}}}}}},
+         "then": {"required": ["wet_rework"], "properties": {"wet_rework": {
+             "required": ["drying_clock"], "properties": {"drying_clock": {"const": "oil"}}}}}},
         {"if": {"required": ["wet_rework"], "properties": {"wet_rework": {
             "required": ["drying_clock"], "properties": {"drying_clock": {"const": "oil"}}}}},
          "then": {"properties": {"open_seconds": {"const": DAY}, "canvas": {"required": ["ground_map"]}}},

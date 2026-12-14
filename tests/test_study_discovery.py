@@ -332,7 +332,7 @@ class StudyDiscovery(unittest.TestCase):
             "canvas.ground_map.tuft_surface": "bare firm_at_touchdown",
             "canvas.ground_map.tip_transfer": "local_relief scumble_relief fill_relief",
             "canvas.ground_map.surface_response": "local_relief",
-            "canvas.light.model": "oil-relief-v1",
+            "canvas.light.model": "oil-relief-v1 oil-relief-v2",
             "brush_heads.<name>": " ".join(BRUSH_HEADS),
             "brush_tint.<name>": "pressure-release-v1",
             "brush_profiles.<name>": "firm-sparse-v1 compliant-dense-v1", "tools.knife.profile": "card compliant_edge",
