@@ -164,7 +164,8 @@ def render(document, destination, frames=None, through=None, motion=None, fps=No
                     atomic_write(frames/f"{i:05d}.png", png(pixels()))
             elif action["op"]=="wait":
                 clock_ms += action["seconds"]*1000
-                if motion and action.get("set_glaze") and "leveling" not in engine.config:
+                if motion and "leveling" not in engine.config and (
+                        action.get("set_glaze") or engine.config.get("wet_rework", {}).get("drying_clock") == "oil"):
                     record(i, clock_ms)
             elif motion and action["op"] == "glaze":
                 record(i, clock_ms)
@@ -269,7 +270,7 @@ COAT_EXTINCTION_ENGINE = "28e24c0514c7b84721c2e193e9bc240f9c57836ce03640a61ee80c
 
 _EARLY, _COAT, _BRAYER, _HEADS, _TINT, _FILM, _SHADOW, _FINISH, _ROUND, _MOP, _PALETTE, _DETAIL, _SURFACE, _OIL = range(14)
 _SAVED_SETUP = {
-    "fc85cbf7c65b9ec9fec2fd13c23e515a0e2c1a68b203a8337022df19ef934f63": _OIL,
+    "fb51ee61a86a7680285427e19ce7e584de248cc36e198a3a9829aebe2ce5f277": _OIL,
     "7aa13e0db8daf859a2da350fab0e5085c5bf081cbd4741a5b1f6b263990ffb4b": _SURFACE,
     "2ed1a4311f3c875059ec46c0dce6ae610369cf9537a93f7843bef8b8f51910ca": _DETAIL,
     "b5bf27b64d7c9d7a005c2573463507769682f58ebbe5f2cdb65d079042cbbfbc": _DETAIL,

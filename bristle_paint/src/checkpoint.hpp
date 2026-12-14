@@ -244,7 +244,8 @@ bool restart_payload(Engine &e, RestartStream &out, uint64_t *sections) {
     if (!out.plane(e.canvas)) return false;
     if (!out.writing && e.oil_clock)
         for (const Cell &c : e.canvas)
-            if (!valid_exposure(c.pass.color) || !valid_exposure(c.exposed.color) ||
+            if (!(c.glaze_at>=0 && c.glaze_at<=float(e.time)) ||
+                !valid_exposure(c.pass.color) || !valid_exposure(c.exposed.color) ||
                 !valid_exposure(c.buried.color)) return false;
     if (!e.film_backings.empty()) {
         if (!out.plane(e.film_backings)) return false;

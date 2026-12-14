@@ -317,7 +317,8 @@ def glaze_schema(canvas=None):
         required.append("id")
         example["id"] = "glaze-1"
     return request_schema("glaze", fields, required, examples=[example],
-                          description="Glaze the whole panel, one region or a soft path. The finish stays on top until a wait with set_glaze.",
+                          description="Glaze the whole panel, one region or a soft path. The finish sets with set_glaze "
+                                      "or when both wash and paint beneath dry on the oil clock.",
                           dependentRequired={"points": ["width"], "width": ["points"]},
                           **{"not": {"required": ["region", "points"]}})
 

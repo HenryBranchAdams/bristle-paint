@@ -119,7 +119,7 @@ class Panel:
 
         Join the points with straight segments. Width is in pixels, with soft
         edges. A pass coats each spot once. Further passes deepen the color.
-        The glaze stays on top until you call dry().
+        Call dry() to set it. On the oil clock a long wait sets it too.
         """
         path = [list(p) for p in points]
         glaze_path(path, width, self._session.engine.config["canvas"])

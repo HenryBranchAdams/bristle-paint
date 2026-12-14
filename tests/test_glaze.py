@@ -7,7 +7,7 @@ import unittest
 import numpy as np
 
 from bristle_paint import create, resume
-from bristle_paint.engine import Engine
+from bristle_paint.engine import DAY, Engine
 from bristle_paint.film_view import FilmView
 from bristle_paint.oil_optics import extract_optical_fields, shade_oil_ggx
 from bristle_paint.material_grid import regrid
@@ -25,6 +25,33 @@ def rgb(engine):
 
 
 class GlazeTest(unittest.TestCase):
+    def test_oil_glazes_set_locally_after_the_paint_beneath_can_no_longer_move(self):
+        doc = ground()
+        doc.update(open_seconds=DAY, palette="winton-v1", brushes={"flat": 18})
+        doc["wet_rework"].update(pickup_layers="surface", drying_clock="oil")
+        with Engine(doc) as e:
+            e.apply(dict(op="load", color={"red": 1}, amount=1))
+            e.apply(dict(op="stroke", points=[[0, 9, 15, .8, 90], [160, 64, 15, .8, 90]]))
+            e.apply(dict(op="glaze", thickness_um=15, color="#28185b", opacity=.72))
+            spot = (31, 42, 1, 1)
+            initial = e.pixels(spot, albedo=True)
+            roughness = e.surface("roughness", spot)[0]
+            e.apply(dict(op="wait", seconds=4*DAY))
+            self.assertGreater(e.surface("roughness", spot)[0], roughness)
+            e.apply(dict(op="glaze", thickness_um=10, color="#521533", opacity=.5,
+                         points=[[53, 35], [53, 65]], width=12))
+            e.apply(dict(op="wait", seconds=DAY))
+            self.assertEqual(e.pixels(spot, albedo=True), initial)
+            self.assertEqual(e.surface("glaze_um", spot)[0], 0)
+            self.assertEqual(e.surface("glaze_um", (53, 42, 1, 1))[0], 25)
+            self.assertGreater(e.surface("mobile", (31, 15, 1, 1))[0], 0)
+            self.assertEqual(e.surface("glaze_um", (31, 15, 1, 1))[0], 15)
+            e.apply(dict(op="load", color={"white": 1}, amount=1))
+            e.apply(dict(op="stroke", points=[[0, 31, 30, .8, 0], [160, 31, 58, .8, 0]]))
+            self.assertGreater(rgb(e)[42, 31].min(), 190)
+            e.apply(dict(op="wait", seconds=5*DAY))
+            self.assertFalse(any(e.surface("glaze_um")))
+
     def test_dry_keeps_the_glazed_color_under_an_opaque_highlight(self):
         with TemporaryDirectory() as folder:
             journal = Path(folder) / "pond.sqlite"
@@ -149,6 +176,16 @@ class GlazeTest(unittest.TestCase):
             dry = dict(op="wait", seconds=780, set_glaze=True)
             with self.assertRaisesRegex(ValueError, "dried glaze"):
                 FilmView(e, PALETTE, [*doc["actions"], dry])
+        oil = ground()
+        oil["wet_rework"].update(pickup_layers="surface", drying_clock="oil")
+        oil["open_seconds"] = DAY
+        oil["actions"] = [doc["actions"][-1], dict(op="wait", seconds=6*DAY)]
+        with Engine(oil) as e:
+            view = FilmView(e, PALETTE, oil["actions"], diffuse_crop=e.rectangle())
+            for action in oil["actions"]:
+                e.apply(action)
+            with self.assertRaisesRegex(ValueError, "dried glaze"):
+                view.diffuse_reading()
         with Engine(dict(ground(), oil_film_response="layered-coverage-v1")) as film:
             with self.assertRaisesRegex(ValueError, "oil_film_response"):
                 film.apply(dry)

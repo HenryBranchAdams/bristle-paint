@@ -7,14 +7,14 @@ struct LayerHistory {
         uint32_t previous, count;
     };
     int x = 0, y = 0, width = 0, height = 0;
-    bool failed = false;
+    bool failed = false, bound_glaze = false;
     std::vector<uint32_t> surface;
     std::vector<Deposit> deposits;
 
     void start(int x0, int y0, int w, int h) {
         surface.assign(size_t(w)*h, empty);
         deposits.clear();
-        x=x0; y=y0; width=w; height=h; failed=false;
+        x=x0; y=y0; width=w; height=h; failed=bound_glaze=false;
     }
     bool contains(int x0, int y0, int w, int h) const {
         return x0>=x && y0>=y && x0+w<=x+width && y0+h<=y+height;

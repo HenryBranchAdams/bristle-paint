@@ -190,6 +190,7 @@ def binding():
         "bp_surface_tiles": (integer, [ptr, ct.POINTER(ct.c_uint64), integer, integer, integer, integer,
                                        integer, ct.POINTER(ct.c_uint8), integer]),
         "bp_record_layers": (integer, [ptr, integer, integer, integer, integer]),
+        "bp_bound_glaze": (integer, [ptr]),
         "bp_read_layers": (ct.c_int64, [ptr, integer, integer, integer, integer, ct.POINTER(ct.c_uint64),
                                         ct.POINTER(ct.c_double), ct.POINTER(ct.c_double),
                                         ct.POINTER(ct.c_uint8), ct.c_uint64]),
@@ -1459,7 +1460,9 @@ class Engine:
         if not self.lib.bp_record_layers(self.handle, *rect):
             raise ValueError("layer recording requires a fresh canvas and an allocatable region")
 
-    def layers(self, crop=None):
+    def layers(self, crop=None, *, separate_glaze=False):
+        if separate_glaze and self.lib.bp_bound_glaze(self.handle):
+            raise ValueError("the two-color film view cannot separate a dried glaze. Omit film_palette.")
         rect = self.rectangle(crop)
         count = self.lib.bp_read_layers(self.handle, *rect, None, None, None, None, 0)
         if count < 0:

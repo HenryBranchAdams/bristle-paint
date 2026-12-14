@@ -86,7 +86,7 @@ class FilmView:
         engine = self.engine
         w, h = self.width, self.height
         step = engine.pixels_per_unit
-        stack = engine.layers(self.crop)
+        stack = engine.layers(self.crop, separate_glaze=self.glazed)
         offsets, amount, donor = (stack[key] for key in ("layer_offsets", "layer_amount", "layer_donor"))
         depth = None if self.diffuse else engine.surface("amount")
         tint = [engine.surface("glaze_abs_" + c, self.crop) for c in "rgb"] if self.glazed else None

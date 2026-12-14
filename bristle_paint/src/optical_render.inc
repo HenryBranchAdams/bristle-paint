@@ -271,7 +271,7 @@ void bp_surface(const Engine *e, float *out, int plane, int x, int y, int w, int
                     alpha = 0.55 * (1.0 - coverage) + paint_alpha * coverage;
                 }
                 if (c.glaze_um > 0.f) {
-                    double glaze_blend = 1.0 - std::exp(-double(c.glaze_um) / 18.0);
+                    double glaze_blend = (1.0 - std::exp(-double(c.glaze_um) / 18.0)) * e->open_glaze(c,t);
                     alpha = alpha * (1.0 - glaze_blend) + 0.05 * glaze_blend;
                 }
                 *pixel++ = float(std::clamp(alpha, 0.05, 0.55));

@@ -138,9 +138,10 @@ with resume("work/second.sqlite") as p:
     p.render("work/highlight.png")
 ```
 
-One pass coats each spot once. A second pass deepens the color. The glaze
-stays on top until `dry()` sets the whole panel. Its color stays in the
-dry paint and its gloss disappears. Use `wait(seconds)` for partial drying.
+One pass coats each spot once. A second pass deepens the color. Use `dry()`
+to set the whole panel before adding a highlight. On the oil clock a thin
+glaze also sets after five days, or later if the paint beneath is still wet.
+Its color stays in the dry paint as the surface loses its gloss.
 
 ## Replay
 
