@@ -1096,16 +1096,20 @@ class Engine:
     def __exit__(self, *_):
         self.close()
 
-    def load_color(self, value, field="color"):
+    def load_color(self, value, field="color", *, medium=0):
         """Validate the panel's color format before a load can empty the brush."""
+        fraction = number(medium, "medium", 0, 1)
+        if fraction and self.config.get("wet_rework", {}).get("drying_clock") != "oil":
+            raise ValueError("clear medium needs the oil drying clock")
         if "palette" in self.config:
             try:
                 parts = volumes(value)
             except ValueError as exc:
                 raise ValueError(f"{field} needs a {WINTON} recipe. {exc}") from exc
-            return (ct.c_float * 4)(*parts)
-        rgb = color(value)
-        return (ct.c_float * 4)(*((rgb >> shift & 255) / 255 for shift in (16, 8, 0)))
+        else:
+            rgb = color(value)
+            parts = [(rgb >> shift & 255) / 255 for shift in (16, 8, 0)] + [0.]
+        return (ct.c_float * 5)(*parts, fraction)
 
     def apply(self, action, observer=None, interval_ms=40, transfer_sink=None, transfer_crop=None):
         if not isinstance(action, dict):
@@ -1149,9 +1153,10 @@ class Engine:
         tool = self.brushes[name]
         if op == "load":
             fields(action, ("op", "brush", "color", "donor_color", "amount", "mass_mg", "volume_mm3", "range", "mode", "feather", "tracer",
-                            "tip_fraction", "coat_fraction"), "load")
-            tint = self.load_color(action["color"])
-            donor_tint = self.load_color(action["donor_color"], "donor_color") if "donor_color" in action else tint
+                            "tip_fraction", "coat_fraction", "medium"), "load")
+            medium = action.get("medium", 0)
+            tint = self.load_color(action["color"], medium=medium)
+            donor_tint = self.load_color(action["donor_color"], "donor_color", medium=medium) if "donor_color" in action else tint
             if "donor_color" in action and "tracer" not in action:
                 raise ValueError("a two-color load needs tracer, the donor volume fraction")
             lo, hi, feather = ferrule_range(action)
@@ -1283,7 +1288,7 @@ class Engine:
         brayer = spec["kind"] == "brayer"
         op = action.get("op")
         if op == "load":
-            allowed = ("op", "tool", "color", "amount", "tracer", "mode")
+            allowed = ("op", "tool", "color", "amount", "tracer", "mode", "medium")
             fields(action, (*allowed, "sectors") if brayer else allowed, "tool load")
             check_tool_load(spec)
             mode = action.get("mode", "replace")
@@ -1291,7 +1296,8 @@ class Engine:
                 raise ValueError("load mode must be replace or topup")
             tracer = number(action.get("tracer", 0), "tracer", 0, 1)
             amount = number(action.get("amount", 1), "amount", 0, 1)
-            args = (self.handle, index, self.load_color(action["color"]), amount, tracer, mode == "replace")
+            tint = self.load_color(action["color"], medium=action.get("medium", 0))
+            args = (self.handle, index, tint, amount, tracer, mode == "replace")
             if brayer:
                 count = spec["rolling"]["sectors"]
                 span = action.get("sectors", [0, count])

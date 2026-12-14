@@ -11,7 +11,7 @@ struct RidgeFlow {
     // fractions keep their inventory when differently aged coats meet.
     struct Mixture {
         double amount = 0, wet = 0, film = 0, tag = 0, exposure = 0;
-        std::array<double, 4> parts{};
+        std::array<double, Recipe{}.size()> parts{};
         float workable_until = 0;
         void add_color(const Tint &color, double q) {
             amount += q;

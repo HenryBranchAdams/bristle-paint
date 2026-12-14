@@ -137,6 +137,11 @@ def paint_schema(tubes: bool, description: str = "Fresh paint.") -> dict:
     }
 
 
+def medium_schema() -> dict:
+    return quantity("Clear share of the fresh load by volume on an oil-clock panel. "
+                    "0 gives undiluted paint, 1 gives clear medium.", "volume fraction", 0, 1, default=0)
+
+
 def brush_fields(operation: str, config: dict) -> dict:
     props = dict(
         range=ferrule_range(),
@@ -201,6 +206,8 @@ def charge_schema(operation: str, config: dict, selector: dict | None = None, *,
     conditions: list[dict] = []
     if operation == "load":
         required.append("color")
+        if config.get("wet_rework", {}).get("drying_clock") == "oil":
+            props["medium"] = medium_schema()
         props.update(
             color=paint_schema("palette" in config),
             amount=quantity("Fresh paint as a fraction of capacity, per selected bin on a roller. "
@@ -321,7 +328,7 @@ def charge_failure(request: dict, exc: Exception) -> tuple[str, str] | None:
         if error.startswith(prefix):
             return "invalid_value", field
     field = error.partition(" must be between ")[0]
-    if field in ("amount", "fraction", "tracer", "feather", "tip_fraction", "coat_fraction"):
+    if field in ("amount", "medium", "fraction", "tracer", "feather", "tip_fraction", "coat_fraction"):
         return "invalid_value", field
     return None
 

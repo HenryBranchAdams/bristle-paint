@@ -54,7 +54,7 @@ class Panel:
 
     def stroke(
         self, *points: Point, brush: str | None = None, color: Paint | tuple[Paint, Paint] | None = None,
-        amount: float | None = None, pressure: Control = (.08, .68, .55, .03),
+        amount: float | None = None, medium: float | None = None, pressure: Control = (.08, .68, .55, .03),
         ms: float | None = None, turn: Control = 0., lean: Control = 0.,
     ) -> int:
         """Follow a smooth curve. Omit color to reuse the paint on the brush.
@@ -65,6 +65,8 @@ class Panel:
         clean brush. On a flat moving right without a turn, the first
         color runs along the top. Set ms for the duration in milliseconds.
 
+        Medium is the clear fraction of the fresh load by volume. Try .5
+        for half the pigment at the same thickness, or 1 for clear oil.
         Amount and pressure range from 0 to 1. Turn rotates a flat, fan or
         tool across its path (−180 to 180 degrees). Other heads steer
         themselves. Lean shifts contact toward one edge (−1 to 1).
@@ -86,6 +88,8 @@ class Panel:
         for row in gesture["points"]:
             check_position(row[1], row[2], engine.width, engine.height)
         if color is None:
+            if medium is not None:
+                raise ValueError("medium needs a fresh color")
             if amount is not None:
                 raise ValueError("amount needs a fresh color")
             return self._session.append(gesture)
@@ -94,10 +98,12 @@ class Panel:
         load: dict[str, object] = dict(op="load", **selected)
         if amount is not None:
             load["amount"] = number(amount, "amount", 0, 1)
+        if medium is not None:
+            load["medium"] = medium
 
         def checked(paint: Paint) -> str | dict[str, float]:
             value = dict(paint) if isinstance(paint, Mapping) else paint
-            engine.load_color(value)
+            engine.load_color(value, medium=load.get("medium", 0))
             return value
 
         if isinstance(color, tuple):

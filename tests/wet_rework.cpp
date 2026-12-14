@@ -848,6 +848,13 @@ static void finite_oil() {
         oils.coat(whole,red,0.);
         assert(whole==split);
         oils.coat(whole,red,.65);
+        // Same pigment column in four times the volume of liquid.
+        auto diluted = split;
+        const Recipe wash{.25f,0,0,0,.75f};
+        oils.coat(diluted,wash,4*.65);
+        assert(diluted == whole);
+        oils.coat(diluted,{0,0,0,0,1},.9);
+        assert(diluted == whole);
         for (int i=0;i<20;++i) oils.coat(split,red,.65/20.);
         for (int i=0;i<OilSpectrum::bands;++i) close_to(whole[i],split[i]);
         // No absorption in band zero. In an opaque coat the ground disappears.

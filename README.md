@@ -149,9 +149,29 @@ can both use it after checking the journal. You can discard the checkpoint.
 Editing a copy of a slow painting can give it its own shortcut.
 The SQLite journal alone holds the painting.
 
-## Paint over a glaze
+## Lay a transparent wash
 
-Deepen a shadow with transparent color, let it dry, then bring back the light.
+For a wash you can pick up and move, use an ordinary stroke with clear
+medium. `amount` controls how full the brush is. `medium=.6` replaces 60%
+of that volume with clear oil. The same load now makes a translucent mark.
+A clean brush can draw it across the canvas until it sets.
+
+```python
+from bristle_paint import create
+
+with create("work/wash.sqlite", 224, 152, brushes={"flat": 30}) as p:
+    p.stroke((12, 64), (198, 52), color="#1b416a", medium=.6)
+    p.wipe("flat")
+    p.stroke((110, 48), (156, 130), pressure=.4)
+    p.render("work/wash.png")
+```
+
+New panels support medium from 0 to 1 with either palette. It travels with
+the pigment and dries at the middle oil rate. This models dilution at the
+same handling consistency. It does not simulate solvent evaporation.
+
+For an even tint that stays in place under the brush, use `glaze`. Let
+the glaze set before bringing back a light.
 
 ```python
 with resume("work/second.sqlite") as p:

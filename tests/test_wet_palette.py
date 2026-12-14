@@ -24,6 +24,43 @@ class WetPalette(unittest.TestCase):
             with Engine(doc) as e:
                 self.assertEqual(e.pixels(albedo=True)[2], paper * 96)
 
+    def test_clear_medium_travels_with_the_paint_without_changing_the_load(self):
+        for palette, color in ((None, "#143169"), ("winton-v1", {"blue": 1})):
+            with self.subTest(palette=palette), TemporaryDirectory() as folder:
+                def pull(medium, palette=palette, color=color):
+                    path = Path(folder) / f"wash-{medium}.sqlite"
+                    with create(path, 126, 56, paper="#eecbaa", palette=palette,
+                                brushes={"flat": 25, "pull": 14}) as p:
+                        p.stroke((7, 26), (63, 26), color=color, medium=medium, pressure=.82)
+                        p.stroke((31, 26), (120, 26), brush="pull", pressure=.82)
+                        e = p._session.engine
+                        relief = e.surface("free_surface_um")
+                        paint = e.pixels(albedo=True)[2]
+                        p.dry()
+                        self.assertEqual(paint, e.pixels(albedo=True)[2])
+                    with resume(path) as p:
+                        self.assertEqual(paint, p._session.engine.pixels(albedo=True)[2])
+                    return relief, paint
+
+                thick, opaque = pull(0.)
+                light, wash = pull(.8)
+                clear, blank = pull(1.)
+                self.assertEqual(thick, light)
+                self.assertEqual(thick, clear)
+                self.assertEqual(blank, bytes.fromhex("eecbaa") * (126 * 56))
+                for a, b in ((7, 60), (71, 120)):
+                    sites = [3*(126*y+x) for y in range(56) for x in range(a, b)]
+                    self.assertGreater(sum(opaque[i] < wash[i] < blank[i] for i in sites), 10)
+
+    def test_invalid_dilution_leaves_the_brush_and_journal_alone(self):
+        with TemporaryDirectory() as folder, create(Path(folder)/"wash.sqlite", 64, 32) as p:
+            for invalid in (-.1, 1.1, True, float("nan")):
+                with self.assertRaisesRegex(ValueError, "medium"):
+                    p.stroke((7, 26), (63, 26), color="#312048", medium=invalid)
+            with self.assertRaisesRegex(ValueError, "medium needs a fresh color"):
+                p.stroke((7, 26), (63, 26), medium=.5)
+            self.assertEqual(p.revision, 0)
+
     def test_light_crosses_the_actual_blue_and_yellow_layers_before_and_after_drying(self):
         # The offline film solver uses separate reflection and transmission.
         rows = optical_rows()

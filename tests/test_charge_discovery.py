@@ -77,7 +77,8 @@ class ChargeDiscovery(unittest.TestCase):
                     _, implement = exchange(journal, directory["implements"][brush]["lookup"])
                     _, load, wipe = exchange(journal, *(implement["operations"][op] for op in ("load", "wipe")))
                     props = load["input_schema"]["properties"]
-                    self.assertEqual(set(props), EDIT_ENVELOPE | doses | {
+                    oil_fields = {"medium"} if name == "oil" else set()
+                    self.assertEqual(set(props), EDIT_ENVELOPE | doses | oil_fields | {
                         "op", "brush", "color", "range", "feather", "mode", "donor_color", "tracer",
                         "tip_fraction", "coat_fraction"})
                     self.assertEqual(set(wipe["input_schema"]["properties"]), EDIT_ENVELOPE | {
@@ -127,7 +128,7 @@ class ChargeDiscovery(unittest.TestCase):
                 schema = card["input_schema"]
                 Draft202012Validator.check_schema(schema)
                 general[card["operation"]] = Draft202012Validator(schema)
-            load_common = {"color", "amount", "tracer", "mode"}
+            load_common = {"color", "amount", "medium", "tracer", "mode"}
             brush_only = {"range", "feather", "tip_fraction", "coat_fraction", "volume_mm3", "donor_color"}
             for name, entry in directory["implements"].items():
                 selector = "brush" if name in KIT["brushes"] else "tool"
@@ -159,6 +160,8 @@ class ChargeDiscovery(unittest.TestCase):
                         _, result = exchange(journal, edit)
                         self.assertTrue(result["ok"], result)
             cases: list[tuple[str, dict, bool]] = [
+                ("load", {"medium": .45}, True), ("load", {"medium": 1.01}, False),
+                ("load", {"tool": "scraper", "medium": .7}, True),
                 ("load", {}, True), ("load", {"brush": "pin", "range": [0, .5], "feather": .5}, True),
                 ("load", {"donor_color": "#cabCab", "tracer": 1}, True),
                 ("load", {"amount": 1, "volume_mm3": 0}, False), ("load", {"donor_color": "#AABBcc"}, False),
