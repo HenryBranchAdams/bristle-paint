@@ -19,7 +19,7 @@ void pad_contact(WetTool &tool, const WetToolStep &step) {
     const int top = std::max(0, int(std::floor((center_y - reach_y) * pixels_per_unit)));
     const int bottom = std::min(h, int(std::ceil((center_y + reach_y) * pixels_per_unit)));
 
-    const double starting_load = tool.retained.amount;
+    const double starting_load = tool.load();
     const double saturation = std::clamp(starting_load / tool.capacity, 0., 1.);
     const double dose = cell_area * pose.pressure *
         ((step.touchdown ? .65 : 0.) + .004 * step.elapsed_ms +
@@ -73,7 +73,8 @@ void pad_contact(WetTool &tool, const WetToolStep &step) {
                 const double unfilled = full > 0. ? std::clamp(1. - demand / full, 0., 1.) : 1.;
                 const double offer = print * weight * unfilled;
                 if (demand > 0 || offer > 0)
-                    sites.push_back({x, y, offer, demand, reach});
+                    sites.push_back({x, y, offer, demand, reach, 0.,
+                                     (cs*dx+sn*dy)/half_width, (-sn*dx+cs*dy+bias)*2./(tool.depth*spread)});
                 demand_sum += demand;
                 offer_sum += offer;
                 continue;

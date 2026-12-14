@@ -14,6 +14,9 @@ void knife_contact(WetTool &tool, const WetToolStep &step) {
     const double face_fraction = compliant ? .44 - .26 * edge : 1. - recession * edge;
     const double half_depth = std::max(.5 * double(pitch), .5 * tool.depth * face_fraction);
     const double offset = .5 * tool.depth * recession * pose.lean;
+    // Tipping the blade exposes one edge. Laying it flat lets both
+    // edges touch again, even where the compliant contact is narrower.
+    const double contact_span = 1. - recession * edge;
     const double cx = pose.x + offset * vx, cy = pose.y + offset * vy;
     const double sweep_x = step.touchdown ? 0. : pose.x - step.previous.x;
     const double sweep_y = step.touchdown ? 0. : pose.y - step.previous.y;
@@ -35,7 +38,7 @@ void knife_contact(WetTool &tool, const WetToolStep &step) {
     const double plane = clearance + (.45 - .20 * edge) * coating;
     const double bearing = (step.touchdown ? .33 : 0.) + step.elapsed_ms / 48. +
                            step.distance / std::max(2. * half_depth, 2. * pitch);
-    const double load = std::clamp(tool.retained.amount / tool.capacity, 0., 1.);
+    const double load = std::clamp(tool.load() / tool.capacity, 0., 1.);
     const double load_factor = std::sqrt(load);
     const double grip = pressure * (compliant ? .14 + .40 * edge : .18 + .82 * edge);
     const double spread = pressure * (compliant ? 1.25 : .28 + .20 * edge);
@@ -168,7 +171,9 @@ void knife_contact(WetTool &tool, const WetToolStep &step) {
                 : lift * excess * volume_per_um;
             const double push = slide * std::min(excess, coating) * volume_per_um;
             if (release > 0. || scrape > 0. || push > 0.)
-                contacts.push_back({x, y, release, scrape, excess * volume_per_um, push});
+                contacts.push_back({x, y, release, scrape, excess * volume_per_um, push,
+                                    (a+.5*sweep_a)/half_width,
+                                    std::clamp((b+.5*sweep_b)/half_depth,-1.,1.)*contact_span + recession*pose.lean});
         }
     }
 

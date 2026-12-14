@@ -4457,16 +4457,12 @@ static void discard_tool_paint(Engine &e, RidgeFlow::Mixture &retained, double f
 }
 void bp_wipe_wet_tool(Engine *e, int index, double fraction) {
     auto &tool = e->wet_tools[index];
-    if (tool.kind == brayer_kind) {
-        for (auto &bin : tool.brayer.bins)
-            discard_tool_paint(*e,bin,fraction);
-    } else {
-        discard_tool_paint(*e,tool.retained,fraction);
-    }
+    discard_tool_paint(*e,tool.retained,fraction);
+    for (auto &bin : tool.bins) discard_tool_paint(*e,bin,fraction);
+    if (tool.kind != brayer_kind && fraction == 1.) tool.bins.clear();
 }
-static void charge_tool_paint(Engine &e, RidgeFlow::Mixture &retained, double capacity,
-                              const Paint &sample, float tracer, double amount) {
-    const double charge = std::min(capacity*amount,capacity-retained.amount);
+static void charge_tool_paint(Engine &e, RidgeFlow::Mixture &retained, const Paint &sample,
+                              float tracer, double charge) {
     if (charge <= 0) return;
     retained.add(sample,0.,charge,charge);
     e.supplied += charge;
@@ -4480,7 +4476,8 @@ void bp_charge_tool(Engine *e, int index, const float *tint, double amount, floa
     color.tracer = tracer;
     Paint sample;
     sample.add(1.,color);
-    charge_tool_paint(*e,tool.retained,tool.capacity,sample,tracer,amount);
+    const double charge = std::min(tool.capacity*amount,tool.capacity-tool.load());
+    charge_tool_paint(*e,tool.retained,sample,tracer,charge);
 }
 int bp_add_brayer(Engine *e, int width, int sectors, double radius, double compliance, double capacity) {
 #ifdef BRISTLE_BRAYER_CONTACT
@@ -4494,7 +4491,7 @@ int bp_add_brayer(Engine *e, int width, int sectors, double radius, double compl
     tool.brayer.circumference_px = 2. * std::acos(-1.) * radius;
     tool.brayer.compliance_um = compliance;
     try {
-        tool.brayer.bins.resize(size_t(width) * sectors);
+        tool.bins.resize(size_t(width) * sectors);
         e->wet_tools.push_back(std::move(tool));
     } catch (const std::bad_alloc &) {
         return -1;
@@ -4515,9 +4512,9 @@ void bp_charge_brayer(Engine *e, int index, const float *tint, double amount, fl
     sample.add(1.,color);
     const double capacity = tool.bin_capacity();
     for (int i = first * brayer.width; i < end * brayer.width; ++i) {
-        auto &bin = brayer.bins[i];
+        auto &bin = tool.bins[i];
         if (replace) discard_tool_paint(*e,bin,1.);
-        charge_tool_paint(*e,bin,capacity,sample,tracer,amount);
+        charge_tool_paint(*e,bin,sample,tracer,std::min(capacity*amount,capacity-bin.amount));
     }
 }
 double bp_brayer_phase(const Engine *e, int index) {
@@ -4525,13 +4522,9 @@ double bp_brayer_phase(const Engine *e, int index) {
 }
 void bp_wet_tool_stats(const Engine *e, int index, double *out) {
     const auto &tool = e->wet_tools[index];
-    out[0] = tool.retained.amount;
-    out[1] = tool.retained.tag;
+    out[0] = tool.load();
+    out[1] = tool.donor();
     out[2] = tool.capacity;
-    for (const auto &bin : tool.brayer.bins) {
-        out[0] += bin.amount;
-        out[1] += bin.tag;
-    }
 }
 void bp_wet_tool_stroke(Engine *e, int index, const Pose *poses, int count, Observer observe,
                         double interval) {

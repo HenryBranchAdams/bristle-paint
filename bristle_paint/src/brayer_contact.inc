@@ -15,7 +15,7 @@
             const double bearing = pressure * std::max(0.,1. - (crest - height) /
                                                         (pressure * brayer.compliance_um));
             if (bearing <= 0.) continue;
-            auto &bin = brayer.bins[size_t(sector) * brayer.width + y - first_y];
+            auto &bin = tool.bins[size_t(sector) * brayer.width + y - first_y];
             const double starting_load = bin.amount;
             // Collect from the old canvas, print from the old charge, then retain pickup.
             auto pickup = tool_take(x,y,.9 * bearing * (capacity - starting_load),now);

@@ -122,8 +122,10 @@ A rigid `(36, "card")` catches more of the cotton weave.
 
 For broken highlights, add `"dab": (28, "sponge")` alongside a brush.
 Try `p.stroke((64, 72), (129, 60), brush="dab", color="#ffefc6")`.
-After `p.wipe("dab")`, pass the sponge over wet paint to pick up a trace
-of color for the next stroke.
+Try pressing a wiped sponge across two wet colors. Turn it a quarter turn
+and press again. On oil panels the colors turn with the sponge. Knives,
+cards and pads remember where they picked up paint too.
+
 For a clean cut through wet paint, use `"tip": (3, "pad")` with no color.
 Call `p.wipe("tip")` to empty it between cuts.
 

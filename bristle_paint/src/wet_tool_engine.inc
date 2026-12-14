@@ -63,9 +63,13 @@
         return result;
     }
 
-    void tool_place(int x, int y, const RidgeFlow::Mixture &parcel, double now, bool ordered_contact=false) {
+    void tool_print(int x, int y, RidgeFlow::Mixture &parcel, double now, bool ordered_contact) {
+        parcel.wet = parcel.amount;
+        parcel.workable_until = deposition_clock ? float(now) + 12.f * open_seconds : 0.f;
         receive_displacement(x,y,parcel,1./cell_area,true,float(now),0,0,ordered_contact);
         paper_paint += parcel.amount;
+        transferred_out += parcel.amount;
+        deposited_tracer += parcel.tag;
     }
 
     double tool_collect(WetTool &tool, const RidgeFlow::Mixture &parcel) {
@@ -79,19 +83,22 @@
         return tool_collect(tool,tool_take(x,y,volume,now,std::min(limit,tool.capacity-tool.retained.amount)));
     }
 
-    double tool_release(RidgeFlow::Mixture &retained, bool ordered_contact,
-                        int x, int y, double volume, double now) {
-        if (!tool_site(x,y) || volume <= 0 || retained.amount <= 0) return 0;
-        double fraction = std::min(volume/retained.amount,1.);
+    static RidgeFlow::Mixture withdraw(RidgeFlow::Mixture &retained, double volume) {
+        if (volume <= 0. || retained.amount <= 0.) return {};
+        const double fraction = std::min(volume/retained.amount,1.);
         RidgeFlow::Mixture parcel, remainder;
         parcel.add_fraction(retained,fraction);
         remainder.add_fraction(retained,1.-fraction);
         retained = remainder;
-        parcel.wet = parcel.amount;
-        parcel.workable_until = deposition_clock ? float(now) + 12.f * open_seconds : 0.f;
-        tool_place(x,y,parcel,now,ordered_contact);
-        transferred_out += parcel.amount;
-        deposited_tracer += parcel.tag;
+        return parcel;
+    }
+
+    double tool_release(RidgeFlow::Mixture &retained, bool ordered_contact,
+                        int x, int y, double volume, double now) {
+        if (!tool_site(x,y)) return 0;
+        auto parcel = withdraw(retained,volume);
+        if (parcel.amount <= 0.) return 0;
+        tool_print(x,y,parcel,now,ordered_contact);
         return parcel.amount;
     }
 
@@ -104,38 +111,83 @@
     struct ToolContact {
         int x, y;
         double release, collect, reach = 0., push = 0.;
+        double u = 0., v = 0.; // Position on the tool, from -1 to 1.
     };
     // A single touch can print its old load and leave with fresh pickup.
     // Share both the load and the free space over the whole footprint.
     void tool_exchange(WetTool &tool, const std::vector<ToolContact> &sites, double now) {
-        double release = 0., request = 0.;
-        for (const auto &site : sites) {
-            release += site.release;
-            request += site.collect;
-        }
-        const double start = tool.retained.amount;
-        const double print = release > start ? start / release : 1.;
-        if (!oil_clock) {
+        if (sites.empty()) return;
+        double request = 0.;
+        for (const auto &site : sites) request += site.collect;
+        if (!oil_clock || (request == 0. && tool.bins.empty())) {
+            double release = 0.;
+            for (const auto &site : sites) release += site.release;
+            const double start = tool.retained.amount;
+            const double print = release > start ? start / release : 1.;
             for (const auto &site : sites)
                 if (site.release > 0.) tool_release(tool,site.x,site.y,site.release*print,now);
             for (const auto &site : sites)
                 if (site.collect > 0.) tool_collect(tool,site.x,site.y,site.collect,now);
             return;
         }
-        auto loaded = tool.retained;
-        if (release > 0.) {
-            tool.retained = {};
-            if (release < start) tool.retained.add_fraction(loaded,1.-release/start);
+        const auto shape = tool.face(pixels_per_unit);
+        const int cols = shape.first, rows = shape.second;
+        if (tool.bins.empty()) tool.bins.resize(size_t(cols)*rows);
+        // Deposit and retrieve with the same four weights so the color
+        // follows a turn of the tool without snapping to a new cell.
+        const auto visit = [&](const ToolContact &c, auto use) {
+            const double x = std::clamp(.5*(c.u+1.)*cols-.5, 0., cols-1.);
+            const double y = std::clamp(.5*(c.v+1.)*rows-.5, 0., rows-1.);
+            const int i = std::min(cols-2,int(x)), j = std::min(rows-2,int(y));
+            const double fx = x-i, fy = y-j;
+            const int at = j*cols+i;
+            use(at,(1.-fx)*(1.-fy));
+            use(at+1,fx*(1.-fy));
+            use(at+cols,(1.-fx)*fy);
+            use(at+cols+1,fx*fy);
+        };
+        // Meet the request from local pickup first. Only the shortfall
+        // draws from the uniform charge. New pickup is held for the next touch.
+        struct Print { double demand=0., missing=0.; RidgeFlow::Mixture pigment; };
+        std::vector<Print> face(tool.bins.size());
+        for (const auto &site : sites)
+            if (site.release>0.) visit(site,[&](int i,double w) {face[i].demand += site.release*w;});
+        double needed=0.;
+        for (size_t i=0; i<face.size(); ++i) {
+            auto &cell=face[i];
+            if (cell.demand<=0.) continue;
+            cell.pigment=withdraw(tool.bins[i],cell.demand);
+            cell.missing=std::max(0.,cell.demand-cell.pigment.amount);
+            needed+=cell.missing;
         }
-        const double room = std::max(0.,tool.capacity - tool.retained.amount);
+        if (needed>0. && tool.retained.amount>0.) {
+            const double total=std::max(needed,tool.retained.amount);
+            for (auto &cell : face)
+                if (cell.missing>0.) cell.pigment.add_fraction(tool.retained,cell.missing/total);
+            RidgeFlow::Mixture left;
+            left.add_fraction(tool.retained,1.-needed/total);
+            tool.retained=left;
+        }
+        double room = std::max(0.,tool.capacity - tool.load());
         const double share = request > room ? room / request : 1.;
         for (const auto &site : sites) {
+            RidgeFlow::Mixture taken, mark;
             if (site.collect > 0. && share > 0.) {
-                const double take = std::min(site.collect*share,tool.capacity-tool.retained.amount);
-                if (take > 0.) tool_collect(tool,tool_lift(site.x,site.y,take/cell_area,tool.kind!=0));
+                const double take = std::min(site.collect*share,room);
+                if (take > 0.) taken=tool_lift(site.x,site.y,take/cell_area,tool.kind!=0);
+                transferred_in+=taken.amount;
+                picked_tracer+=taken.tag;
+                room-=taken.amount;
             }
-            if (site.release > 0.)
-                tool_release(loaded,tool.kind == 2,site.x,site.y,site.release*print,now);
+            if (site.release<=0. && taken.amount<=0.) continue;
+            visit(site,[&](int i,double w) {
+                if (w<=0.) return;
+                if (taken.amount>0.) tool.bins[i].add_fraction(taken,w);
+                const auto &cell=face[i];
+                if (site.release>0. && cell.pigment.amount>0.)
+                    mark.add_fraction(cell.pigment,site.release*w/cell.demand);
+            });
+            if (mark.amount>0.) tool_print(site.x,site.y,mark,now,tool.kind==2);
         }
     }
 
