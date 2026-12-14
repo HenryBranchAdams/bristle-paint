@@ -1455,8 +1455,10 @@ struct Engine {
     // Convert a penetration into a mobile depth, from the air down.
     // At half mobility a hair reaching 30 µm can draw on 15 µm of oil.
     // Use up the whole reach before letting it sample a deeper color.
-    double contact_depth(const Cell &c,double reach) const {
-        if (!oil_clock) return reach;
+    double contact_depth(const Cell &c,double step,float *seated=nullptr) const {
+        if (!oil_clock) return step;
+        const double depth=step+(seated ? *seated : 0.);
+        double reach=depth;
         double lifted=0,limit=1.;
         oil_layers(c,[&](Tint color,double wet,float,double fixed) {
             if (wet<=0 && fixed<=0) return true;
@@ -1464,7 +1466,10 @@ struct Engine {
             lifted+=OilClock::sample(reach,wet+fixed,wet,open);
             return reach>0 && limit>0;
         });
-        return lifted;
+        // A continuous press already crossed the residue left by earlier
+        // increments. A new contact starts from the surface again.
+        if (seated) *seated=float(std::max(0.,depth-reach-lifted));
+        return std::min(step,lifted);
     }
     // Pressure needs only the first wet coat under a hair and a connected
     // film at the rim. Stop reading a deep stack once it exceeds that depth.
@@ -1663,7 +1668,8 @@ struct Engine {
     void squeeze_at(int x,int y,double reach,float t,RidgeFlow::Mixture &older,RidgeFlow::Mixture &fresh) {
         Cell &c=canvas[size_t(y)*w+x];
         settle_workable(c,t);
-        displace(c,x,y,contact_depth(c,reach),older,fresh);
+        auto &site=current_patch.sites[current_patch.index(x,y)];
+        displace(c,x,y,contact_depth(c,reach,&site.fixed),older,fresh);
     }
     void displace(Cell &c,int x,int y,double budget,RidgeFlow::Mixture &older,RidgeFlow::Mixture &fresh) {
         double height=RidgeFlow::height(c);
@@ -2061,7 +2067,7 @@ struct Engine {
                 }
                 continue;
             }
-            double closing=depth-previous_patch.at(x,y);
+            double closing=current_patch.closing(previous_patch,x,y);
             if (closing>0 && has_mobile(cell,t)) {
                 field.source[k]=closing;
                 loaded=true;
@@ -2139,7 +2145,7 @@ struct Engine {
         }
         for (int y=current_patch.top;y<current_patch.bottom;++y) {
             for (int x=current_patch.left;x<current_patch.right;++x) {
-                double budget=double(current_patch.at(x,y))-previous_patch.at(x,y);
+                double budget=current_patch.closing(previous_patch,x,y);
                 if (budget<=0) continue;
                 Cell &c=canvas[size_t(y)*w+x];
                 if (mobile_depth(c,t)<=0) continue;
