@@ -30,6 +30,8 @@ DAY = 86400
 MIN_BRUSH_WIDTH_UNITS = 0.25
 KNIFE_PROFILES = {"card": (1, 0.), "compliant_edge": (2, 45.)}
 OIL_RELIEF_LIGHT_MODEL = "oil-relief-v1"
+OIL_SHEEN_MODEL = "oil-relief-v2"
+OIL_LIGHTS = (OIL_RELIEF_LIGHT_MODEL, OIL_SHEEN_MODEL)
 OIL_RELIEF_LIGHT_LIMITS = {"slope_gain": (0, 32), "wet_depth_um": (.01, 1000)}
 CAST_SHADOW_LIMITS = {"azimuth_deg": (-360, 360), "azimuth_halfwidth_deg": (0, 180),
                       "elevation_low_deg": (0, 90), "elevation_high_deg": (0, 90),
@@ -268,7 +270,7 @@ def binding():
                                     ct.c_double, ct.c_double, ct.c_double, ct.c_double]),
         "bp_oil_relief_light": (None, [ptr, ct.POINTER(ct.c_uint8), integer, integer, integer, integer,
                                       ct.c_double, ct.c_double, ct.c_double, ct.c_double,
-                                      ct.c_double, ct.c_double, ct.c_double, ct.c_double]),
+                                      ct.c_double, ct.c_double, ct.c_double, ct.c_double, integer]),
         "bp_render_surface": (None, [ptr, ct.POINTER(number), ct.c_double, ct.c_double]),
         "bp_surface": (None, [ptr, ct.POINTER(number), integer, integer, integer, integer, integer]),
         "bp_cast_shadow": (integer, [ct.POINTER(number), integer, integer, ct.POINTER(ct.c_uint8),
@@ -501,12 +503,13 @@ def feed_config(spec, brushes):
     return parameters(spec)
 
 
-def default_surface_light():
+def default_surface_light(*, oil=False):
     """Native oil finish. Each caller receives its own editable lamp."""
-    return dict(model=OIL_RELIEF_LIGHT_MODEL, azimuth_deg=225, elevation_deg=28,
-                ambient=.62, slope_gain=1, wet_depth_um=16.5, ground_gain=.04,
-                cast_shadow=dict(azimuth_deg=230, azimuth_halfwidth_deg=20,
-                                 elevation_low_deg=16, elevation_high_deg=40,
+    elevation = 60 if oil else 28
+    return dict(model=OIL_SHEEN_MODEL if oil else OIL_RELIEF_LIGHT_MODEL, azimuth_deg=225, elevation_deg=elevation,
+                ambient=.5 if oil else .62, slope_gain=2 if oil else 1, wet_depth_um=16.5, ground_gain=.04,
+                cast_shadow=dict(azimuth_deg=225 if oil else 230, azimuth_halfwidth_deg=20,
+                                 elevation_low_deg=elevation-12, elevation_high_deg=elevation+12,
                                  direct_fraction=.35, bias_um=0))
 
 
@@ -518,8 +521,8 @@ def light_config(light, canvas):
                    elevation_deg=number(light.get("elevation_deg"), "elevation_deg", 0, 90),
                    ambient=number(light.get("ambient"), "ambient", 0, 1))
     if "model" in light:
-        if light["model"] != OIL_RELIEF_LIGHT_MODEL:
-            raise ValueError(f"model must be {OIL_RELIEF_LIGHT_MODEL}")
+        if light["model"] not in OIL_LIGHTS:
+            raise ValueError(f"model must be {OIL_RELIEF_LIGHT_MODEL} or {OIL_SHEEN_MODEL}")
         setting["model"] = light["model"]
         for key, (low, high) in OIL_RELIEF_LIGHT_LIMITS.items():
             setting[key] = number(light.get(key), key, low, high)
@@ -537,7 +540,7 @@ def light_config(light, canvas):
     else:
         for key in (*OIL_RELIEF_LIGHT_LIMITS, "ground_gain", "cast_shadow"):
             if key in light:
-                raise ValueError(f"{key} requires model {OIL_RELIEF_LIGHT_MODEL}")
+                raise ValueError(f"{key} requires model {OIL_RELIEF_LIGHT_MODEL} or {OIL_SHEEN_MODEL}")
     return setting
 
 
@@ -869,6 +872,8 @@ def config_of(document):
         if fraction < 1:
             settings["timestep_fraction"] = fraction
         config["leveling"] = settings
+    if surface.get("light", {}).get("model") == OIL_SHEEN_MODEL and config.get("wet_rework", {}).get("drying_clock") != "oil":
+        raise ValueError("oil-relief-v2 needs the oil drying clock")
     if config.get("coat_extinction") == "finite-oil-v1":
         if config.get("palette") != WINTON or "ground_map" not in surface:
             raise ValueError("finite-oil-v1 requires winton-v1 and ground_map for physical layer thickness")
@@ -1406,10 +1411,13 @@ class Engine:
         pitch_um = 1000 * units.get("mm_per_unit", .2) / self.pixels_per_unit
         settings = (self.handle, buf, *rect, pitch_um,
                     light["azimuth_deg"], light["elevation_deg"], light["ambient"])
-        if light.get("model") == OIL_RELIEF_LIGHT_MODEL:
+        if light.get("model") in OIL_LIGHTS:
             paint_unit = units.get("paint_unit_um", 40.)
             ground_gain = light.get("ground_gain", 1.)
-            self.lib.bp_oil_relief_light(*settings, light["slope_gain"], light["wet_depth_um"], paint_unit, ground_gain)
+            reflect = light["model"] == OIL_SHEEN_MODEL
+            if reflect and self.config.get("wet_rework", {}).get("drying_clock") != "oil":
+                raise ValueError("oil-relief-v2 needs the oil drying clock")
+            self.lib.bp_oil_relief_light(*settings, light["slope_gain"], light["wet_depth_um"], paint_unit, ground_gain, reflect)
             shadow = light.get("cast_shadow")
             if shadow and shadow["direct_fraction"] > 0 and shadow["elevation_low_deg"] < 90:
                 plane = (ct.c_float * (self.width * self.height))()
@@ -1496,6 +1504,10 @@ class Engine:
             planes["ridge_pressure"] = 9
         if "wet_rework" in self.config:
             planes.update(buried=10,buried_tracer=11,mobile_tracer=12)
+            if self.config["wet_rework"].get("drying_clock") == "oil":
+                planes["wetness"] = 19
+                if self.config["canvas"].get("light", {}).get("model") == OIL_SHEEN_MODEL:
+                    planes["roughness"] = 20
         if name not in planes:
             raise ValueError("unknown surface plane")
         x, y, w, h = self.rectangle(crop)

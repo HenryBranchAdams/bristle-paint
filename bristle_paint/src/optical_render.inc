@@ -2,6 +2,77 @@
 // the Engine definition to share native material types without publishing
 // them or creating a separate copy of the pigment and height rules.
 namespace {
+float observation_time(const Engine &e) {
+    return std::max(float(std::max(e.time,e.ridge.time)),e.last_sample_time);
+}
+
+// The first sharp reflection broadens in minutes. Oil remains workable for
+// much longer. Read both from the same exposure the paint carries with it.
+struct OilSurface {
+    static constexpr double skin_um=4.;
+    double wet=0, shine=0;
+    OilSurface(const Engine &e,const Cell &c,float now,double depth_um) {
+        // Only the outer few micrometres contribute. A new coat on a tall
+        // dry ridge should shine as much as it would on a low one.
+        const double skin=std::min(skin_um,depth_um+c.glaze_um);
+        if (skin<=0) return;
+        double left=skin;
+        auto add=[&](double um,double open,double seconds) {
+            double covered=std::min(left,um);
+            left-=covered;
+            const double portion=covered/skin*open;
+            wet+=portion;
+            shine+=portion*std::exp(-seconds/60.);
+        };
+        if (c.glaze_um>0) add(c.glaze_um,e.open_glaze(c,now),std::max(0.f,now-c.glaze_at));
+        if (left<=0 || !(c.pass.amount>0 || c.exposed.amount>0 || c.buried.amount>0)) return;
+        auto clock=e.oil_at(c,now);
+        e.oil_layers(c,[&](Tint color,double amount,float at,double fixed) {
+            if (amount<=0) return fixed<=0;
+            if (clock.advance(color,at)<=0) return false;
+            const double seconds=color.exposure*e.open_seconds/clock.daily_rate(color.parts);
+            add((amount+fixed)*e.paint_unit_um,OilClock::workable(color.exposure),seconds);
+            return left>0;
+        });
+    }
+    double roughness(double thickness_um) const {
+        // For a dielectric GGX lobe, the peak is proportional to 1/alpha².
+        const double broad=.42-.14*wet;
+        const double peak=shine/(.06*.06)+(1.-shine)/(broad*broad);
+        const double primer=std::exp(-thickness_um/skin_um);
+        return .55*primer+(1.-primer)/std::sqrt(peak);
+    }
+};
+
+// Average the normal seen by the reflection over the pixel footprint.
+// Unresolved slopes broaden a highlight instead of producing pinpricks.
+template<class Height>
+double reflected_light(const Height &height,int x,int y,double scale,double dx,double dy,
+                       double lx,double ly,double lz,double alpha) {
+    constexpr double weight[]={1,4,6,4,1};
+    double sx=0,sy=0;
+    for (int j=-2;j<=2;++j) {
+        for (int i=-2;i<=2;++i) {
+            const double z=weight[j+2]*weight[i+2]*height(x+i,y+j);
+            sx+=i*z;
+            sy+=j*z;
+        }
+    }
+    sx*=scale/256.;
+    sy*=scale/256.;
+    const double variance=((dx-sx)*(dx-sx)+(dy-sy)*(dy-sy))/3.;
+    // A studio source about five degrees wide. Meter the level reflection
+    // down to leave room for glints on ridges and keep dark pigments legible.
+    const double spread=std::sqrt(std::min(1.,alpha*alpha+.085*.085+variance));
+    const double view=1./std::sqrt(1.+sx*sx+sy*sy);
+    const double incident=(lz-lx*sx-ly*sy)*view;
+    const double half_z=std::sqrt((1.+lz)/2.);
+    const double halfway=std::clamp((incident+view)/(2.*half_z),0.,1.);
+    const double spec=bp_ggx::ggx_spec(std::max(0.,incident),view,halfway,half_z,spread);
+    const double level=bp_ggx::ggx_spec(lz,1.,half_z,half_z,spread);
+    return (2.*pi/3.)*std::max(0.,spec-2.*level/3.);
+}
+
 Color Engine::surface_color(const Cell &c,size_t i) const {
     return surface_color(c,i,c.base);
 }
@@ -188,7 +259,8 @@ void bp_render_surface(const Engine *e, float *out, double paint_unit_um, double
 }
 void bp_oil_relief_light(const Engine *e, uint8_t *rgb, int x, int y, int w, int h,
                          double pitch_um, double azimuth, double elevation, double ambient,
-                         double slope_gain, double wet_depth_um, double paint_unit_um, double ground_gain) {
+                         double slope_gain, double wet_depth_um, double paint_unit_um, double ground_gain,
+                         int reflection) {
     if (ambient == 1 || slope_gain == 0) return;
     const double radians = std::acos(-1.) / 180.;
     const double elevation_radians = elevation * radians;
@@ -196,8 +268,10 @@ void bp_oil_relief_light(const Engine *e, uint8_t *rgb, int x, int y, int w, int
     const double lx = horizontal * std::cos(azimuth * radians);
     const double ly = horizontal * std::sin(azimuth * radians);
     const double lz = std::sin(elevation_radians);
+    const float now=observation_time(*e);
     const auto height = [&](int col, int row) {
-        return render_height_um(e->canvas[size_t(row) * e->w + col], paint_unit_um, ground_gain);
+        const size_t i=size_t(std::clamp(row,0,e->h-1))*e->w+std::clamp(col,0,e->w-1);
+        return render_height_um(e->canvas[i],paint_unit_um,ground_gain);
     };
     render_rows(y, h, w, [&](int row) {
         auto *pixel = rgb + 3 * size_t(row - y) * w;
@@ -205,14 +279,32 @@ void bp_oil_relief_light(const Engine *e, uint8_t *rgb, int x, int y, int w, int
         for (int col = x; col < x + w; ++col, pixel += 3) {
             const Cell &cell = e->canvas[size_t(row) * e->w + col];
             const double paint_um = paint_unit_um * RidgeFlow::height(cell);
-            if (paint_um <= 0) continue;
+            const double thickness=paint_um+(reflection ? cell.glaze_um : 0);
+            if (thickness <= 0) continue;
             int left = std::max(0, col - 1), right = std::min(e->w - 1, col + 1);
             double dx = slope_gain * (height(right, row) - height(left, row)) / (pitch_um * std::max(1, right - left));
             double dy = slope_gain * (height(col, bottom) - height(col, top)) / (pitch_um * std::max(1, bottom - top));
-            const double incidence = (lz - lx * dx - ly * dy) / std::sqrt(1 + dx * dx + dy * dy);
+            const double length = std::sqrt(1 + dx * dx + dy * dy);
+            const double incidence = (lz - lx * dx - ly * dy) / length;
             // Compare to the same paint under a level normal. Thin deposits
             // approach their unlit color and unpainted cells keep their base.
-            const double oil = -std::expm1(-paint_um / wet_depth_um);
+            const double oil = -std::expm1(-thickness / wet_depth_um);
+            if (reflection) {
+                const double alpha=OilSurface(*e,cell,now,paint_um).roughness(thickness);
+                const double spec=reflected_light(height,col,row,slope_gain/pitch_um,dx,dy,lx,ly,lz,alpha);
+                const double key=oil*(1.-ambient);
+                const double diffuse=(std::max(0.,incidence)-lz)/std::max(.1,ambient+(1.-ambient)*lz);
+                // Illuminate in linear light. Roll highlights off as they
+                // approach white so pigment detail survives bright reflections.
+                for (int k=0;k<3;++k) {
+                    const double base=srgb.decoded[pixel[k]];
+                    const double delta=key*(diffuse*base+spec);
+                    const double room=1.-base;
+                    const double change=delta>0 ? room*delta/(room+delta) : delta;
+                    pixel[k]=srgb.encode(base+change);
+                }
+                continue;
+            }
             const double offset = 255. * (1 - ambient) * oil * (std::max(0., incidence) - lz);
             for (int band = 0; band < 3; ++band)
                 pixel[band] = uint8_t(std::lround(std::clamp(pixel[band] + offset, 0., 255.)));
@@ -230,7 +322,7 @@ int bp_cast_shadow(const float *height, int width, int height_px, uint8_t *rgb,
 }
 // Same cells, layers and material units used by the solver. Observation is read-only.
 void bp_surface(const Engine *e, float *out, int plane, int x, int y, int w, int h) {
-    float t = std::max(float(std::max(e->time, e->ridge.time)), e->last_sample_time);
+    const float t=observation_time(*e);
     render_rows(y, h, w, [&](int row) {
         auto *pixel = out + size_t(row - y) * w;
         for (int col = x; col < x + w; ++col) {
@@ -296,7 +388,11 @@ void bp_surface(const Engine *e, float *out, int plane, int x, int y, int w, int
                 *pixel++ = c.glaze_abs[1];
             else if (plane == 18)
                 *pixel++ = c.glaze_abs[2];
-            else
+            else if (plane == 19 || plane == 20) {
+                const double depth=RidgeFlow::height(c)*e->paint_unit_um;
+                const OilSurface skin(*e,c,t,depth);
+                *pixel++=float(plane==19 ? skin.wet : skin.roughness(depth+c.glaze_um));
+            } else
                 *pixel++ = float(e->ridge.pressure_at(e->canvas, col, row));
         }
     });

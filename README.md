@@ -78,6 +78,13 @@ omit `open_seconds` and set `wet_rework` to include `"buried_optics": "ordered"`
 a thin umber stroke resists pickup while white can still move. A dry skin
 protects even a slower color underneath.
 
+The studio pairs the oil clock with `oil-relief-v2`. Try the same mark
+immediately, after five minutes and after five days. A fresh layer on
+a dry ridge catches the light, then its reflection broadens while the
+paint still moves. This follows the trend in [measured paint reflections](https://cave.cs.columbia.edu/Statics/publications/pdfs/Sun_EUROGRAPHICS06.pdf#page=6).
+The timescale, surface depth and finish are estimates. A saved lamp
+retains its original lighting.
+
 The [Winton drying groups](https://www.winsornewton.com/en-ca/blogs/guides/understanding-drying-times-for-oil-colour)
 guide the thin-film estimates. Umber takes two days, blue and white five.
 The model uses seven days for the slower red and yellow, five for hex colors.

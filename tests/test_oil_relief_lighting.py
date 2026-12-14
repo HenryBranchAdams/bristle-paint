@@ -13,8 +13,9 @@ from zipfile import ZipFile
 
 from test_brush_heads import Engine, coupon, dab
 from test_relief_replay import cli
-from bristle_paint.engine import default_surface_light, png
-from bristle_paint.painting import PRE_CAST_SHADOW_ENGINE, PRE_DEFAULT_FINISH_ENGINE, Session, new_session, validate_saved_setup
+from bristle_paint.engine import DAY, default_surface_light, png
+from bristle_paint.painting import (PRE_CAST_SHADOW_ENGINE, PRE_DEFAULT_FINISH_ENGINE, Session, new_session,
+                                    studio_document, validate_saved_setup)
 from bristle_paint.replay_ground import registration
 
 
@@ -22,6 +23,45 @@ LAMP = {"model": "oil-relief-v1", "azimuth_deg": 275.6875, "elevation_deg": 59.7
         "ambient": .39, "slope_gain": 2.08, "wet_depth_um": 11.27}
 SHADOW = dict(azimuth_deg=230, azimuth_halfwidth_deg=0, elevation_low_deg=2.2,
               elevation_high_deg=11, direct_fraction=.63, bias_um=0)
+
+
+class SurfaceSheen(unittest.TestCase):
+    def test_same_stroke_loses_shine_before_it_stops_moving(self):
+        doc = studio_document(dict(canvas=dict(width=106, height=64, paper="#736751"), brushes={"flat": 38},
+                                   wet_rework=dict(pickup_layers="surface", drying_clock="oil")))
+        lamp = default_surface_light(oil=True)
+        self.assertEqual(doc["canvas"]["light"], lamp)
+        with self.assertRaisesRegex(ValueError, "oil drying"):
+            Engine(dict(doc, wet_rework=dict(doc["wet_rework"], drying_clock="deposition")))
+        with Engine(doc) as e:
+            blank = e.pixels(albedo=True)
+            self.assertEqual(e.pixels(), blank)
+            self.assertFalse(any(e.surface("wetness")))
+            e.apply(dict(op="load", color="#3c3751", amount=1))
+            e.apply(dict(op="stroke", points=[[0, 10, 36, .75, 73], [240, 96, 25, .82, 98]]))
+            heights = e.surface("amount")
+            paint = e.pixels(albedo=True)
+            tip = heights.index(max(heights))
+            early = e.pixels()
+            self.assertGreater(e.surface("wetness")[tip], .99)
+            rough = e.surface("roughness")[tip]
+            self.assertEqual(e.pixels(light=dict(LAMP, model="oil-relief-v2", ambient=1)), paint)
+            self.assertEqual(e.pixels((9, 8, 72, 28))[2],
+                             b"".join(early[2][3*(106*y+9):3*(106*y+81)] for y in range(8, 36)))
+            e.apply(dict(op="wait", seconds=300))
+            matte = e.pixels()
+            self.assertNotEqual(early, matte)
+            self.assertGreater(e.surface("roughness")[tip], rough)
+            self.assertGreater(e.surface("wetness")[tip], .99)
+            self.assertGreater(sum(e.surface("mobile")), .999 * sum(heights))
+            e.apply(dict(op="wait", seconds=6 * DAY))
+            self.assertFalse(any(e.surface("wetness")))
+            self.assertFalse(any(e.surface("mobile")))
+            self.assertNotEqual(early, e.pixels())
+            self.assertEqual(heights, e.surface("amount"))
+            self.assertEqual(paint, e.pixels(albedo=True))
+        with self.assertRaisesRegex(ValueError, "oil-relief-v2"):
+            validate_saved_setup(doc, "44005f6435c9e67ff890f3aea8109981afab1885163af7f0d49f09218fb47093")
 
 
 class OilReliefLighting(unittest.TestCase):
