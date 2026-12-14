@@ -1507,6 +1507,39 @@ static void press_setting_paint() {
     }
 }
 
+// A thin film resists the last part of a press. Check the fluid limit,
+// then check a partly set layer and an undercoat just reaching its dry day.
+static void thin_oil_press() {
+    constexpr float day=86400;
+    auto press=[](float age,float lower_age,int steps) {
+        Engine e(9,9,7,0xffffff,day,false,1);
+        oil_panel(e,1);
+        bp_pressure_rim(&e,1);
+        Cell &c=e.canvas[40];
+        if (lower_age>0) {
+            c.pass.add(1,{{0,0,0,1},1});
+            bp_wait(&e,lower_age);
+        }
+        ++e.stroke_number;
+        e.expose(c,e.time,0,8);
+        c.pass.add(.05f,Tint{}); // 2 µm white
+        e.date_deposit(c,c.pass.amount,e.time);
+        if (age>0) bp_wait(&e,age);
+        const double before=RidgeFlow::height(c);
+        for (int j=1;j<=steps;++j)
+            e.squeeze({{4.5,4.5,2.,.25*j/steps}},e.time,0,8);
+        close_to(bp_canvas_amount(&e),before);
+        return 40.*(before-RidgeFlow::height(c));
+    };
+    // The parabolic disk presses 23/24 of its peak in the central cell.
+    const double push=10.*23./24.;
+    for (int n : {1,32}) {
+        close_to(press(0,0,n),2.-2./std::sqrt(1.+push));
+        close_to(press(2.5*day,0,n),press(2.5*day,0,1));
+        close_to(press(100,2*day-101,n),press(100,2*day-99,n));
+    }
+}
+
 static void pressure_over_set_paint() {
     auto press=[](bool limit,bool set,bool coat,bool duplicate,int steps) {
         constexpr int n=32, edge=n/2;
@@ -1603,6 +1636,7 @@ int main() {
     overlapping_receding_tips(true);
     receiving_film();
     press_setting_paint();
+    thin_oil_press();
     pressure_over_set_paint();
     suspended_coat_control();
     bundle_pair_control();

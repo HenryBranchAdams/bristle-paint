@@ -1663,13 +1663,35 @@ struct Engine {
         settle_workable(c,t);
         displace(c,x,y,budget,older,fresh);
     }
-    // A squeeze specifies a change in gap. Sliding and blending already
-    // request volumes of mobile paint, so they bypass this conversion.
+    double squeeze_amount(const Cell &c,double step,float &fixed) const {
+        if (!oil_clock || paint_unit_um<=0) return contact_depth(c,step,&fixed);
+        const double wet=RidgeFlow::upper(c)+RidgeFlow::lower(c)+RidgeFlow::undercoat(c);
+        const double grain=OilClock::grain_um/paint_unit_um;
+        const float start=fixed;
+        const double full=contact_depth(c,step,&fixed);
+        if (full<=0 || wet>=full+grain) return full;
+
+        // The approach is shared between crossing set pigment and expelling
+        // oil. Start with pure liquid. Only a partly set layer needs a search
+        // for the depth where both limits agree. Each trial reads the same bed.
+        double lo=SqueezePatch::expelled(wet,step,grain),hi=step;
+        double reach=lo;
+        for (int i=0;;++i) {
+            fixed=start;
+            const double moved=contact_depth(c,reach,&fixed);
+            const double through=SqueezePatch::expelled(wet,step-(reach-moved),grain);
+            if (std::abs(moved-through)<=1e-10 || i==32) return moved;
+            if (moved<through) lo=reach;
+            else hi=reach;
+            reach=.5*(lo+hi);
+        }
+    }
+    // Sliding and blending already request volumes of mobile paint.
     void squeeze_at(int x,int y,double reach,float t,RidgeFlow::Mixture &older,RidgeFlow::Mixture &fresh) {
         Cell &c=canvas[size_t(y)*w+x];
         settle_workable(c,t);
         auto &site=current_patch.sites[current_patch.index(x,y)];
-        displace(c,x,y,contact_depth(c,reach,&site.fixed),older,fresh);
+        displace(c,x,y,squeeze_amount(c,reach,site.fixed),older,fresh);
     }
     void displace(Cell &c,int x,int y,double budget,RidgeFlow::Mixture &older,RidgeFlow::Mixture &fresh) {
         double height=RidgeFlow::height(c);
