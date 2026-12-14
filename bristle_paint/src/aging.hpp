@@ -1,20 +1,18 @@
 // A coat can lose mobility while staying above a differently colored wet coat.
-// Within a single pass, keep the recipe of the setting paint by volume.
-// Older RGB finishes instead fold changes of color into an affine prefix.
+// The two fractions normally share one recipe. If the brush keeps stirring
+// a coat that has started to set, retain the recipe of the fixed part.
 struct CoatOptics {
     struct Slice { double amount; float donor; };
     struct Timing {
         double last_wet=-1;
         float last_at=0, expires=0;
     };
-    // Only older clocks and explicitly recorded cross sections need a
-    // history beyond the fixed recipe, thickness and diluted portion.
     struct Record {
         Color additive{}, transmission{1,1,1};
+        Recipe last{};
         Timing timing;
         std::vector<Slice> slices;
     };
-    Recipe last{};
     double amount=0, film=0;
     std::unique_ptr<Record> history;
 
@@ -37,18 +35,25 @@ struct CoatOptics {
         auto a=history->additive,t=history->transmission;
         return {a.r+ground.r*t.r,a.g+ground.g*t.g,a.b+ground.b*t.b};
     }
-    Color render(CoatingResponse response,Color ground,const Paint &wet={},float wet_film=0) const {
+    void keep_fixed_color(const Recipe &wet) {
+        if (amount>0 && !history) extend().last=wet;
+    }
+    const Recipe &recipe(const Recipe &wet) const {
+        return history ? history->last : wet;
+    }
+    Color render(CoatingResponse response,Color ground,const Paint &wet,float wet_film=0) const {
         Color under=prefix(ground);
+        const auto &last=recipe(wet.color.parts);
         if (amount && last==wet.color.parts)
             return optics.coat(under,last,float(amount+wet.amount),float(film+wet_film),response);
         return optics.coat(optics.coat(under,last,float(amount),float(film),response),wet.color.parts,wet.amount,wet_film,response);
     }
     void fold_last(CoatingResponse response) {
         if (!amount) return;
-        auto coat=optics.layer(last,float(amount),float(film),response);
+        auto &record=extend();
+        auto coat=optics.layer(record.last,float(amount),float(film),response);
         auto white=coat.over({1,1,1});
         auto black=coat.over({});
-        auto &record=extend();
         record.additive=coat.over(record.additive);
         auto &t=record.transmission;
         t={t.r*(white.r-black.r),t.g*(white.g-black.g),t.b*(white.b-black.b)};
@@ -56,11 +61,14 @@ struct CoatOptics {
     }
     void add(CoatingResponse response,double q,double thin,Tint color,bool record) {
         if (q<=0) return;
-        if (amount && color.parts!=last) {
-            if (response.oil_clock || response.finite()) color.parts=mix(last,color,float(q/(q+amount))).parts;
-            else fold_last(response);
+        if (!response.oil_clock || history || record) {
+            auto &last=extend().last;
+            if (amount && color.parts!=last) {
+                if (response.oil_clock || response.finite()) color.parts=mix(last,color,float(q/(q+amount))).parts;
+                else fold_last(response);
+            }
+            last=color.parts;
         }
-        last=color.parts;
         amount+=q;
         film+=thin;
         if (record) {
@@ -70,9 +78,9 @@ struct CoatOptics {
         }
     }
     void over(CoatingResponse response,CoatOptics &&top) {
-        if (response.oil_clock || response.finite()) {
+        if (response.finite()) {
             // The corresponding mobile stores are combined in the same step.
-            top.add(response,amount,film,last,false);
+            if (amount) top.add(response,amount,film,extend().last,false);
         } else {
             fold_last(response);
             if (history) {
@@ -181,7 +189,10 @@ struct OilClock {
     }
     static double workable(double x) {
         if (float(x)>=1.f) return 0.;
-        return (1.-x)*(1.-x)*(1.+2.*x);
+        // As at the dry end, stop at the precision of the stored film.
+        // A subsecond touch should not start a second pigment inventory.
+        const double fraction=(1.-x)*(1.-x)*(1.+2.*x);
+        return float(fraction)==1.f ? 1. : fraction;
     }
     // Return this coat's mobility and update the limit for the coat below.
     // A trace thinner than a pigment grain only screens part of the cell.

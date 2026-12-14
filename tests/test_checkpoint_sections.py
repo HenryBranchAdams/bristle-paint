@@ -39,15 +39,15 @@ class CheckpointSections(unittest.TestCase):
                     data = BytesIO()
                     tag = capture_paint_state(panel, data, packed=packed)
                     if not packed:
-                        # Oil omits the old clock and RGB prefix. The two
-                        # layouts must never be mistaken for one another.
-                        self.assertEqual(HEADER.unpack_from(data.getbuffer())[1], 2)
-                        old = BytesIO(data.getvalue())
-                        old.seek(4)
-                        old.write(U32.pack(1))
-                        old.seek(0)
-                        with self.assertRaisesRegex(ValueError, "invalid native checkpoint"):
-                            restore_paint_state(restored, old, tag)
+                        # Both earlier layouts wrote a recipe for every fixed slot.
+                        self.assertEqual(HEADER.unpack_from(data.getbuffer())[1], 3)
+                        for version in (1, 2):
+                            old = BytesIO(data.getvalue())
+                            old.seek(4)
+                            old.write(U32.pack(version))
+                            old.seek(0)
+                            with self.assertRaisesRegex(ValueError, "invalid native checkpoint"):
+                                restore_paint_state(restored, old, tag)
                     data.seek(0)
                     restore_paint_state(restored, data, tag)
                     restored.apply(dict(op="stroke", tool="lift", points=line))

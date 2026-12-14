@@ -1357,9 +1357,9 @@ struct Engine {
         }
         return *cell;
     }
-    void seal(Cell &c, size_t i, const CoatOptics &coat) {
-        if (auto *light=backing(i)) palette->coat(*light,coat.last,coat.amount*optical_depth_scale);
-        else bind_optics(c,[&](Color under) { return coat.render(coating(),under); });
+    void seal(Cell &c, size_t i, const CoatOptics &coat, const Tint &color) {
+        if (auto *light=backing(i)) palette->coat(*light,coat.recipe(color.parts),coat.amount*optical_depth_scale);
+        else bind_optics(c,[&](Color under) { return coat.render(coating(),under,{0,color}); });
         for (const auto &slice : coat.recorded_slices())
             layers.bind(i,w,slice.amount,slice.donor);
     }
@@ -1537,8 +1537,9 @@ struct Engine {
                 size_t i=size_t(&c-canvas.data());
                 if (auto &cell=curing[i]) {
                     if (cell->buried)
-                        for (const auto &layer : *cell->buried) seal(c,i,layer.fixed);
-                    for (auto &coat : cell->strata) seal(c,i,coat);
+                        for (const auto &layer : *cell->buried) seal(c,i,layer.fixed,layer.color);
+                    auto slots=wet_slots(c);
+                    for (size_t j=0;j<slots.size();++j) seal(c,i,cell->strata[j],slots[j].paint.color);
                     cell.reset();
                 }
                 // A filter can join the backing once the glaze and the
@@ -2178,7 +2179,7 @@ struct Engine {
             if (cell.buried) {
                 auto &buried=*cell.buried;
                 auto live=std::find_if(buried.begin(),buried.end(),[](const BuriedCoat &layer){return layer.wet>0;});
-                for (auto it=buried.begin();it!=live;++it) seal(c,i,it->fixed);
+                for (auto it=buried.begin();it!=live;++it) seal(c,i,it->fixed,it->color);
                 buried.erase(buried.begin(),live);
                 // A scrape can expose any of these colors. Only the older
                 // pooled pickup model combines the deepest two coats.
@@ -2193,6 +2194,8 @@ struct Engine {
                 }
             } else {
                 bands[0]=std::move(bands[1]);
+                // The wet portion may already have been lifted.
+                if (oil_clock) c.buried.color=c.exposed.color;
             }
         }
         bands[1]=std::move(bands[2]);
@@ -2219,7 +2222,7 @@ struct Engine {
                     preserve_buried_order(c,i);
                 } else if (fixed) {
                     auto &bands=fixed->strata;
-                    seal(c,i,bands[0]);
+                    seal(c,i,bands[0],c.buried.color);
                     bands[0]=std::move(bands[1]);
                     bands[1]=std::move(bands[2]);
                     bands[2]={};
@@ -2247,6 +2250,11 @@ struct Engine {
             // setting coat would trap the ridge and recolor it as it dries.
             if (oil_clock && (c.exposed.amount>0 || (fixed && fixed->strata[1].amount>0))) lower_pass();
             c.contact = stroke_number;
+        } else if (oil_clock) {
+            if (const auto &fixed=curing[size_t(&c-canvas.data())]) {
+                fixed->strata[1].keep_fixed_color(c.exposed.color.parts);
+                fixed->strata[2].keep_fixed_color(c.pass.color.parts);
+            }
         }
         c.last_touch = distance;
         // Aging binds part of the lower coat in place. Its visible color remains continuous.
