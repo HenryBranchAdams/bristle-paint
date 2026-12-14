@@ -1449,6 +1449,13 @@ struct Engine {
             if (wet<=0 && fixed<=0) return true;
             open=std::min(open,OilClock::workable(color.exposure));
             if (open<=0) return false;
+            // wet/open is the depth still carrying mobile paint. Previous
+            // passes can strip oil from the surface and leave its set part
+            // behind. Cross that residue before reaching more wet paint.
+            if (fixed>0) {
+                reach-=std::max(0.,wet+fixed-wet/open);
+                if (reach<=0) return false;
+            }
             if (wet>=reach*open) {
                 lifted+=reach*open;
                 return false;

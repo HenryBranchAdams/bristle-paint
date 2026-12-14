@@ -914,7 +914,10 @@ static void oil_drying(int steps) {
     RidgeFlow::Mixture old,recent;
     e.take_displacement(0,0,.125,day,old,recent);
     e.receive_displacement(6,0,old,1.,false,day,0,1);
-    auto ink=e.tool_take(0,0,.25,day); // Half the reached paint is mobile.
+    // Lifting 5 µm from a half-set film also uncovers 5 µm of set
+    // pigment. A 15 µm reach now touches 10 µm of undisturbed film.
+    close_to(e.tool_available(0,0,day,.25),.0625);
+    auto ink=e.tool_take(0,0,.375,day);
     close_to(ink.amount,.125);
     e.tool_release(ink,false,7,0,.125,day);
     for (int x : {6,7}) close_to(e.tool_available(x,0,day),.125);
@@ -970,6 +973,18 @@ static void setting_surface(int coats,int waits) {
         close_to(cut.tag,sample.tracer*cut.amount);
     }
     close_to(bp_canvas_amount(&e)+.75,mass);
+    close_to(bp_canvas_donor(&e)+.25,2.);
+
+    // The 60 µm umber layer still has 30 µm of set paint. Repeated
+    // 30 µm lifts can remove oil, but cannot reach the red beneath it.
+    double lifted=.375;
+    for (int pass=0;pass<8;++pass) {
+        auto cut=e.tool_take(0,0,.75,day);
+        close_to(cut.tag,0.);
+        close_to(cut.amount,std::ldexp(.375,-1-pass));
+        lifted+=cut.amount;
+    }
+    close_to(bp_canvas_amount(&e)+lifted+.375,mass);
     close_to(bp_canvas_donor(&e)+.25,2.);
 }
 
