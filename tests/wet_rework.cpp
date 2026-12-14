@@ -1058,6 +1058,43 @@ static void transferred_skin(double um) {
     close_to(40*(bp_canvas_amount(&e)+cut.amount),20+2*um,1.e-5);
 }
 
+static void overpaint_clock(int steps) {
+    constexpr double day=86400;
+    const Tint earth({0,0,0,1}), red({1,0,0,0}), white({},1);
+    for (double seconds : {-1.,1.}) {
+        Engine e(1,1,7,0xffffff,day,false,1);
+        oil_panel(e,1);
+        auto &c=e.canvas[0];
+        // Put 30 µm of white on 1 mm of umber just before or after
+        // the umber sets. It should make less than a second's difference.
+        c.pass.add(25,earth);
+        bp_wait(&e,3.2*day+seconds);
+        ++e.stroke_number;
+        e.expose(c,e.time,0,1);
+        c.pass.add(.75,white);
+        e.date_deposit(c,.75,e.time);
+        for (int i=0;i<steps;++i) bp_wait(&e,2.5*day/steps);
+        close_to(40*e.oil_available(c,e.time,true),15.,.001);
+        for (int i=0;i<steps;++i) bp_wait(&e,2.5*day/steps);
+        close_to(40*e.tool_available(0,0,e.time),0.,.001);
+    }
+    // 1 mm red, 1 µm umber, 20 µm white. The umber sets after two
+    // thin-film days. It covers half a grain, so the red stays connected
+    // until the white is half set. One day later 21.6% of white can move.
+    Engine e(1,1,7,0xffffff,day,false,1);
+    oil_panel(e,1);
+    auto &c=e.canvas[0];
+    for (auto [ink,um] : {std::pair{red,1000.}, {earth,1.}, {white,20.}}) {
+        ++e.stroke_number;
+        e.expose(c,0,0,1);
+        c.pass.add(um/40,ink);
+    }
+    const double wait=day*(2*(1+921./1500.)+.5*(1+920./1500.)+1);
+    close_to(40*e.oil_available(c,wait),4.32,.001);
+    for (int i=0;i<steps;++i) bp_wait(&e,wait/steps);
+    close_to(40*e.tool_available(0,0,e.time),4.32,.001);
+}
+
 static void thin_skin(int coats) {
     constexpr float day=86400;
     for (double um : {0.,1.e-8,1.,2.}) {
@@ -1471,6 +1508,7 @@ int main() {
     surface_sheen();
     lift_setting_stack();
     for (int steps : {1,24,600}) oil_drying(steps);
+    for (int steps : {1,24}) overpaint_clock(steps);
     for (int passes : {1,8}) for (int waits : {1,24}) setting_surface(passes,waits);
     for (int passes : {1,11}) thin_skin(passes);
     for (double um : {.001,1.,4.,8.}) transferred_skin(um);
