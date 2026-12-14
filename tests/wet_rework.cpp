@@ -1058,6 +1058,38 @@ static void transferred_skin(double um) {
     close_to(40*(bp_canvas_amount(&e)+cut.amount),20+2*um,1.e-5);
 }
 
+// Push 20 µm of white across a partly scraped bed of umber. A ridge
+// pushed ahead of the brush must sit as high as a stroke from its tip.
+static void displaced_color() {
+    constexpr float day=86400;
+    for (bool touched : {false,true}) {
+        Engine e(2,1,7,0xffffff,day,false,1);
+        oil_panel(e,1);
+        e.palette->absorption[3].fill(8.);
+        assert(bp_finite_oil(&e));
+        for (auto &c : e.canvas) c.pass.add(1,Tint({0,0,0,1}));
+        bp_wait(&e,day);
+        ++e.stroke_number;
+        RidgeFlow::Mixture white;
+        white.add_color(Tint({},1),.5);
+        white.wet=white.amount;
+        for (int x : {0,1}) {
+            close_to(e.tool_take(x,0,.75,day).amount,.375);
+            if (touched) e.expose(e.canvas[x],day,0,1);
+            e.receive_displacement(x,0,white,1.,x==1,day,0,1);
+        }
+        const auto fresh=e.surface_color(e.canvas[1],1);
+        for (int x : {0,1}) {
+            close_to(e.tool_available(x,0,day,.5),.5);
+            close_to(e.surface_color(e.canvas[x],x).r,fresh.r);
+        }
+        bp_wait(&e,6*day);
+        for (int x : {0,1}) close_to(e.surface_color(e.canvas[x],x).r,fresh.r);
+        close_to(bp_canvas_amount(&e),2.25);
+        close_to(bp_canvas_donor(&e),1);
+    }
+}
+
 static void overpaint_clock(int steps) {
     constexpr double day=86400;
     const Tint earth({0,0,0,1}), red({1,0,0,0}), white({},1);
@@ -1507,6 +1539,7 @@ int main() {
     finite_oil();
     surface_sheen();
     lift_setting_stack();
+    displaced_color();
     for (int steps : {1,24,600}) oil_drying(steps);
     for (int steps : {1,24}) overpaint_clock(steps);
     for (int passes : {1,8}) for (int waits : {1,24}) setting_surface(passes,waits);
