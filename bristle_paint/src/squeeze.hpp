@@ -3,6 +3,16 @@
 struct SqueezePatch {
     int left=0, top=0, right=0, bottom=0;
     struct Site { float depth=0, fixed=0; };
+    // A thick bed can move by the full approach of a bristle. Below
+    // a grain use the same cubic conductance as the receiving rim.
+    // Integrate dh/ds = -(h/grain)^3 over the remaining approach s.
+    static double expelled(double wet,double step,double grain) {
+        const double bulk=std::max(0.,wet-grain);
+        if (step<=bulk) return step;
+        const double thin=wet-bulk;
+        const double ratio=thin/grain;
+        return wet-thin/std::sqrt(1.+2.*(step-bulk)*ratio*ratio/grain);
+    }
     std::vector<Site> sites;
     std::vector<uint16_t> occupied;
     double open_fraction(int x,int y) const {
