@@ -348,9 +348,13 @@ def dry_time(config) -> float:
     return 13. * config["open_seconds"]
 
 
+def oil_clock(config):
+    return config.get("wet_rework", {}).get("drying_clock") == "oil"
+
+
 def wait_limit(config=None):
     # Study inspection has no selected setup. Application checks the saved clock.
-    return 31 * DAY if config is None or config.get("wet_rework", {}).get("drying_clock") == "oil" else DAY
+    return 31 * DAY if config is None or oil_clock(config) else DAY
 
 
 def wait_seconds(seconds, config=None):
@@ -873,7 +877,7 @@ def config_of(document):
         if fraction < 1:
             settings["timestep_fraction"] = fraction
         config["leveling"] = settings
-    if surface.get("light", {}).get("model") == OIL_SHEEN_MODEL and config.get("wet_rework", {}).get("drying_clock") != "oil":
+    if surface.get("light", {}).get("model") == OIL_SHEEN_MODEL and not oil_clock(config):
         raise ValueError("oil-relief-v2 needs the oil drying clock")
     if config.get("coat_extinction") == "finite-oil-v1":
         if config.get("palette") != WINTON or "ground_map" not in surface:
@@ -927,7 +931,7 @@ class Engine:
                 self.lib.bp_ordered_buried_optics(self.handle)
             if "contact_boundary" in c["wet_rework"]:
                 self.lib.bp_split_at_lift(self.handle, 1)
-            if c["wet_rework"].get("drying_clock") == "oil":
+            if oil_clock(c):
                 self.lib.bp_oil_clock(self.handle)
             elif "drying_clock" in c["wet_rework"]:
                 self.lib.bp_deposition_clock(self.handle)
@@ -1096,11 +1100,12 @@ class Engine:
     def __exit__(self, *_):
         self.close()
 
+    def load_fields(self, action, allowed, where):
+        fields(action, (*allowed, "medium") if oil_clock(self.config) else allowed, where)
+
     def load_color(self, value, field="color", *, medium=0):
         """Validate the panel's color format before a load can empty the brush."""
         fraction = number(medium, "medium", 0, 1)
-        if fraction and self.config.get("wet_rework", {}).get("drying_clock") != "oil":
-            raise ValueError("clear medium needs the oil drying clock")
         if "palette" in self.config:
             try:
                 parts = volumes(value)
@@ -1152,8 +1157,8 @@ class Engine:
             raise ValueError("unknown brush")
         tool = self.brushes[name]
         if op == "load":
-            fields(action, ("op", "brush", "color", "donor_color", "amount", "mass_mg", "volume_mm3", "range", "mode", "feather", "tracer",
-                            "tip_fraction", "coat_fraction", "medium"), "load")
+            self.load_fields(action, ("op", "brush", "color", "donor_color", "amount", "mass_mg", "volume_mm3",
+                                      "range", "mode", "feather", "tracer", "tip_fraction", "coat_fraction"), "load")
             medium = action.get("medium", 0)
             tint = self.load_color(action["color"], medium=medium)
             donor_tint = self.load_color(action["donor_color"], "donor_color", medium=medium) if "donor_color" in action else tint
@@ -1288,8 +1293,8 @@ class Engine:
         brayer = spec["kind"] == "brayer"
         op = action.get("op")
         if op == "load":
-            allowed = ("op", "tool", "color", "amount", "tracer", "mode", "medium")
-            fields(action, (*allowed, "sectors") if brayer else allowed, "tool load")
+            allowed = ("op", "tool", "color", "amount", "tracer", "mode")
+            self.load_fields(action, (*allowed, "sectors") if brayer else allowed, "tool load")
             check_tool_load(spec)
             mode = action.get("mode", "replace")
             if mode not in ("replace", "topup"):
@@ -1422,7 +1427,7 @@ class Engine:
             paint_unit = units.get("paint_unit_um", 40.)
             ground_gain = light.get("ground_gain", 1.)
             reflect = light["model"] == OIL_SHEEN_MODEL
-            if reflect and self.config.get("wet_rework", {}).get("drying_clock") != "oil":
+            if reflect and not oil_clock(self.config):
                 raise ValueError("oil-relief-v2 needs the oil drying clock")
             self.lib.bp_oil_relief_light(*settings, light["slope_gain"], light["wet_depth_um"], paint_unit, ground_gain, reflect)
             shadow = light.get("cast_shadow")
@@ -1520,7 +1525,7 @@ class Engine:
             planes["ridge_pressure"] = 9
         if "wet_rework" in self.config:
             planes.update(buried=10,buried_tracer=11,mobile_tracer=12)
-            if self.config["wet_rework"].get("drying_clock") == "oil":
+            if oil_clock(self.config):
                 planes["wetness"] = 19
                 if self.config["canvas"].get("light", {}).get("model") == OIL_SHEEN_MODEL:
                     planes["roughness"] = 20

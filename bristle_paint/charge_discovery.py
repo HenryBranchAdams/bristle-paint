@@ -6,6 +6,7 @@ import re
 from typing import Any
 
 from .configuration_help import quantity
+from .engine import oil_clock
 from .journal_discovery import (BRUSH_MARKS, HEAD_FIELDS, MARKS, brush_family, default_brush, edit_fields, implement_operations,
                                lookup, name_field, request_schema, required_selector, unknown_field)
 from .oil_mixture import TUBES
@@ -206,7 +207,7 @@ def charge_schema(operation: str, config: dict, selector: dict | None = None, *,
     conditions: list[dict] = []
     if operation == "load":
         required.append("color")
-        if config.get("wet_rework", {}).get("drying_clock") == "oil":
+        if oil_clock(config):
             props["medium"] = medium_schema()
         props.update(
             color=paint_schema("palette" in config),

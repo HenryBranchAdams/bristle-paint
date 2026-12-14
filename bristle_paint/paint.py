@@ -8,7 +8,7 @@ from pathlib import Path
 
 from .brush_path import MAX_PATH_POSES
 from .engine import (BRUSH_HEADS as BRUSH_HEADS, atomic_write, check_position, check_tool_load, check_wait,
-                     dry_time, glaze_absorption, glaze_path, number, png, wait_seconds)
+                     dry_time, glaze_absorption, glaze_path, number, oil_clock, png, wait_seconds)
 from .film_view import turned_light
 from .painting import AUTO_CHECKPOINT_MIB, MIB, Session, fork, new_session, studio_document
 from .stroke_edit import expand_stroke_path
@@ -99,6 +99,8 @@ class Panel:
         if amount is not None:
             load["amount"] = number(amount, "amount", 0, 1)
         if medium is not None:
+            if not oil_clock(engine.config):
+                raise ValueError("clear medium needs the oil drying clock")
             load["medium"] = medium
 
         def checked(paint: Paint) -> str | dict[str, float]:
