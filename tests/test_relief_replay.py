@@ -182,7 +182,7 @@ class ReliefReplay(unittest.TestCase):
             (folder / "fields.bin").touch()
             (folder / "manifest.json").write_text("{}")
             args = Namespace(op="relief-replay", source=folder, output=folder / "out.png",
-                             cpu=True, finish=None, profile=None)
+                             cpu=True, finish=None, profile=None, softbox=False)
             with patch.object(relief_replay, "ADAPTER", folder / "missing"):
                 # A wheel has no Rust crate, even if Cargo is on PATH.
                 with patch.object(shutil, "which", side_effect={"cargo": "/bin/cargo"}.get):
@@ -205,10 +205,9 @@ class ReliefReplay(unittest.TestCase):
 
         with patch("bristle_paint.relief_replay.shutil.which", side_effect=paths.get), patch("bristle_paint.relief_replay.subprocess.run", side_effect=probe):
             self.assertEqual(renderer_command(True, "fresh-oil-v1"), ([paths["bristle-relief"]], None))
-            for finish, options in (("fresh-oil-v1", {"meter": True}), ("fresh-oil-v2", {}),
-                                    ("profile", {"painting": True}), ("fresh-oil-v1", {"painting": True}),
-                                    ("profile", {"roughness": True})):
-                command, cwd = renderer_command(True, finish, **options)
+            for feature in ("studio-meter-v1", "studio-softbox-v1", "painting-timing-v3",
+                            "oil-roughness-v1", "zstd-shuffle-v1"):
+                command, cwd = renderer_command(True, "fresh-oil-v1", features={feature})
                 self.assertEqual((command[0], cwd), (paths["cargo"], ADAPTER))
             paths["fframes-cargo"] = "/bin/wrapper"
             self.assertEqual(renderer_command(True, "fresh-oil-v1"), ([paths["bristle-relief"]], None))
@@ -421,6 +420,13 @@ class ReliefReplay(unittest.TestCase):
                     self.assertEqual(view["light_directions"][0], [225, 28])
                 self.assertEqual(view["metering"], "studio-meter-v1")
             self.assertIsNone(neutral["metering"])
+            _, (_, gallery) = fresh_sides("gallery.png", "--light", 225, 85)
+            box, (_, gleam) = fresh_sides("softbox.png", "--softbox", "--light", 225, 85)
+            self.assertEqual(box["metering"], "studio-softbox-v1")
+            self.assertNotEqual(gleam, gallery)
+            bad = cli("relief-replay", "still", folder, folder / "bad.png",
+                      "--profile", "neutral-v1", "--softbox", check=False)
+            self.assertIn("--softbox needs the studio light", bad.stderr)
             manifest["light_direction"] = [132, 23]
             (folder / "manifest.json").write_text(json.dumps(manifest))
             saved, _ = fresh_sides("saved.png")

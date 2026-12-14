@@ -1,5 +1,6 @@
 """Capture registered native paint fields and hand them to the optional FFrames renderer."""
 from array import array
+from collections.abc import Collection
 from contextlib import nullcontext
 from hashlib import sha256
 import json
@@ -382,6 +383,8 @@ def add_cli(sub):
         render.add_argument("--long-edge", type=int, help="output long edge in pixels (default: native dimensions)")
         render.add_argument("--light", type=float, nargs=2, metavar=("AZIMUTH", "ELEVATION"),
                             help="override the captured lamp direction in degrees")
+        render.add_argument("--softbox", action="store_true",
+                            help="show a broad reflection that follows the studio light")
         render.add_argument("--finish", choices=("profile", "fresh-oil-v1", "fresh-oil-v2"),
                             help="fresh oil on subdued canvas by default, or a historical finish")
         render.add_argument("--profile",
@@ -418,25 +421,19 @@ def add_cli(sub):
                                 help="tag a relit sRGB still (default), preserve the legacy PNG, or write the unlit grid")
 
 
-def renderer_command(cpu, finish, *, zstd_archive=False, painting=False, meter=False, roughness=False):
+def renderer_command(cpu: bool, finish: str, *, features: Collection[str] = ()):
     """Return the command and its working directory. Only Cargo needs the pinned checkout."""
-    required = {"studio-meter-v1"} if meter else set()
+    required = set(features)
     if finish != "profile":
         required.add("fresh-oil-ground-v2" if finish == "fresh-oil-v2" else "fresh-oil-restoration-v1")
-    if zstd_archive:
-        required.add("zstd-shuffle-v1")
-    if roughness:
-        required.add("oil-roughness-v1")
-    if painting:
-        required.add("painting-timing-v3")
     installed = shutil.which("bristle-relief")
     if installed:
         probe = subprocess.run([installed, "--protocol-version"], input="", capture_output=True, text=True)
         if probe.returncode == 0 and probe.stdout.strip() == "bristle-relief-cli/2":
             if not required:
                 return [installed], None
-            features = subprocess.run([installed, "--replay-features"], input="", capture_output=True, text=True)
-            if features.returncode == 0 and required.issubset(features.stdout.splitlines()):
+            supported = subprocess.run([installed, "--replay-features"], input="", capture_output=True, text=True)
+            if supported.returncode == 0 and required.issubset(supported.stdout.splitlines()):
                 return [installed], None
     cargo = shutil.which("fframes-cargo") or shutil.which("cargo")
     if cargo and (ADAPTER / "Cargo.toml").is_file():
@@ -457,9 +454,14 @@ def render(args):
         raise FileExistsError(f"destination already exists: {args.output}")
 
     options["finish"] = args.finish or ("profile" if args.profile else "fresh-oil-v2")
-    meter = args.profile is None and options["finish"] != "profile"
-    if meter:
+    features = set()
+    if args.profile is None and options["finish"] != "profile":
         options["studio_light"] = light_direction(default_surface_light())
+        features.add("studio-softbox-v1" if args.softbox else "studio-meter-v1")
+    elif args.softbox:
+        raise ValueError("--softbox needs the studio light. Omit --profile and --finish profile")
+    if options.get("timing") == "painting":
+        features.add("painting-timing-v3")
     args.output.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=args.output.parent.resolve(), prefix=".bristle-relief-") as temp:
         archive = prepare_source(source, Path(temp))
@@ -467,10 +469,11 @@ def render(args):
         # to a small prefix, with fallback to its own format rejection.
         with (archive / "manifest.json").open("rb") as manifest:
             prefix = manifest.read(256)
-        driver, cwd = renderer_command(
-            args.cpu, options["finish"], meter=meter, zstd_archive=b'bristle-native-tile-replay/2' in prefix,
-            roughness=b'bristle-native-tile-replay/3' in prefix,
-            painting=options.get("timing") == "painting")
+        if b"bristle-native-tile-replay/2" in prefix:
+            features.add("zstd-shuffle-v1")
+        if b"bristle-native-tile-replay/3" in prefix:
+            features.add("oil-roughness-v1")
+        driver, cwd = renderer_command(args.cpu, options["finish"], features=features)
         options["source"] = str(archive)
         run = subprocess.run([*driver, temp], cwd=cwd, input=json.dumps(options), text=True)
         if run.returncode:
