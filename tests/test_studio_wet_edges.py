@@ -9,6 +9,42 @@ from bristle_paint.restart import capture_paint_state, restore_paint_state
 
 
 class StudioWetEdges(unittest.TestCase):
+    def test_swept_film_travels_with_the_hairs_before_the_brush_lifts(self):
+        # A broad pull runs across the same wet stripe, first with a clean
+        # brush, then with a full red one. Only the stripe carries a tracer.
+        doc = studio_document(dict(canvas=dict(width=480, height=976), brushes={"donor": 40, "mark": 38}))
+        doc["canvas"].update(width=120, height=244, pixels_per_unit=1)
+        doc["wet_rework"].update(pickup_layers="surface", drying_clock="oil")
+        doc.update(seed=845, open_seconds=DAY, wet_exchange="sliding_film")
+        with self.assertRaisesRegex(ValueError, "sliding_film"):
+            validate_saved_setup(config_of(doc), "fb51ee61a86a7680285427e19ce7e584de248cc36e198a3a9829aebe2ce5f277")
+
+        def pull(model, loaded=False, dry=False):
+            with Engine(dict(doc, wet_exchange=model)) as e:
+                e.apply(dict(op="load", brush="donor", color="#1a52ef", tracer=1, amount=.8))
+                e.apply(dict(op="stroke", brush="donor", points=[[0, 6, 46, .85, 90], [300, 114, 46, .85, 90]]))
+                if dry:
+                    e.apply(dict(op="wait", seconds=7*DAY))
+                if loaded:
+                    e.apply(dict(op="load", brush="mark", color="#ff492f", amount=.95))
+                e.apply(dict(op="stroke", brush="mark", points=[
+                    [0, 60, 6, .78, 0], [460, 60, 195, .78, 0], [540, 60, 223, 0, 0]]))
+                blue = e.surface("tracer")
+                ledger = e.stats()["tracer"]
+                self.assertAlmostEqual((sum(blue) + sum(ledger["on_brushes"].values())) / ledger["supplied"], 1., places=6)
+                return (*[sum(blue[y*120:(y+38)*120]) for y in (76, 114, 152, 196)], ledger["on_brushes"]["mark"])
+
+        _, old_middle, _, old_end, _ = pull("shared_receding_contact")
+        near, middle, far, end, held = pull("sliding_film")
+        self.assertGreater(near, middle)
+        self.assertGreater(middle, far)
+        self.assertGreater(far, 0)
+        self.assertGreater(held, 0)
+        self.assertGreater(middle, old_middle)
+        self.assertLess(end, old_end)
+        self.assertTrue(all(v > 0 for v in pull("sliding_film", loaded=True)))
+        self.assertEqual(pull("sliding_film", loaded=True, dry=True), (0, 0, 0, 0, 0))
+
     def test_oil_pickup_after_a_rest_and_restart(self):
         doc = studio_document(dict(palette="winton-v1", canvas=dict(width=112, height=94),
                                    brushes={"base": 46, "sweeper": 22}, brush_heads={"base": "filbert-v1"}))

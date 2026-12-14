@@ -1095,7 +1095,29 @@ static void overlapping_receding_tips(bool reverse) {
     close_to(bp_canvas_donor(&engine), .08 - a.tip.amount);
 }
 
+// Lifting straight up, only a tip diameter of the outside coating
+// participates. Extra samples on the way up must not reopen the bridge.
+static void coated_lift(int steps) {
+    Engine e(9,9,7,0xffffff,60,false,1);
+    e.paint_unit_um = 40;
+    bp_sliding_film(&e, 200);
+    e.canvas[4*9+4].pass.add(4, {{0,0,0},0});
+    Hair a{};
+    a.radius = .5f;
+    a.tip.add(.5f,{{1,0,0},0});
+    a.skin.add(1.25f,{{0,0,1},1});
+    for (int i=0;i<steps;++i)
+        e.split_receding_beads({{&a,4.5f,4.5f,1.f-float(i)/steps,1.f-float(i+1)/steps}},
+                               12,0,0,.01f/steps,0);
+    const double blue = .5*1.25/(1.+.38*12);
+    close_to(.5 - a.tip.amount,.25);
+    close_to(1.25 - a.skin.amount,blue);
+    close_to(e.edge_bead,.25+blue);
+    close_to(bp_canvas_donor(&e),blue);
+}
+
 int main() {
+    for (int steps : {1,2,30}) coated_lift(steps);
     overlapping_receding_tips(false);
     overlapping_receding_tips(true);
     receiving_film();

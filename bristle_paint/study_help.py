@@ -137,10 +137,9 @@ def study_schema():
                              "integrate contact over the swept cells along the stroke.",
                              ("center", "cell_integral", "swept_cell_integral"), default="center"),
          "charge_calibration": calibration_schema(), "brush_feed": feed_schema(),
-         "wet_exchange": choice("Choose how paint splits and transfers between the wet canvas and coated "
-                                "tips. Integrated contact accounts for the contact sweep. Receding modes "
-                                "release oil at lift and require canvas.ground_map; shared receding contact "
-                                "shares the available film among lifting tips. Omit for native wet exchange.",
+         "wet_exchange": choice("Sliding film carries picked-up oil along each hair's path. It and the "
+                                "receding modes release paint at lift and require canvas.ground_map. "
+                                "Sliding film and shared receding contact share the wet patch among lifting tips.",
                                 ("film_split", "coated_contact", "integrated_coated_contact", *RECEDING_CONTACT)),
          "wet_rework": wet_rework_schema(),
          "tip_recession_um": tip_profile_schema(),
