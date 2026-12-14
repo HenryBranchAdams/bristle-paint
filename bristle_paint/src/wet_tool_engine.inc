@@ -27,14 +27,18 @@
     }
 
     // Tool parcels use volume. Canvas strata and the pressure solver use cell depth.
-    RidgeFlow::Mixture tool_take(int x, int y, double volume, double now, double room=unlimited) {
+    RidgeFlow::Mixture tool_take(int x, int y, double volume, double now, double room=unlimited, double reach=0.) {
         RidgeFlow::Mixture parcel, result;
         if (!tool_site(x,y) || volume <= 0 || room <= 0) return result;
         size_t index = size_t(y)*w+x;
         Cell &c = canvas[index];
         settle_workable(c,float(now));
         const int strata = tool_workable_strata(index);
-        double budget = std::min(contact_depth(c,volume/cell_area),room/cell_area);
+        // A short sample of a deep cut still reaches the same paint. Apply
+        // its share to the mobile part of the cut, then limit it by capacity.
+        double budget = contact_depth(c,std::max(reach,volume)/cell_area);
+        if (reach > volume) budget *= volume/reach;
+        budget = std::min(budget,room/cell_area);
         const double height = RidgeFlow::height(c);
         lift_wet(c.pass,c.pass_roundoff,c.pass_film,budget,parcel);
         if (strata >= 2)
@@ -55,8 +59,8 @@
         paper_paint += parcel.amount;
     }
 
-    double tool_collect(WetTool &tool, int x, int y, double volume, double now, double limit=unlimited) {
-        auto parcel = tool_take(x,y,volume,now,std::min(limit,tool.capacity-tool.retained.amount));
+    double tool_collect(WetTool &tool, int x, int y, double volume, double now, double limit=unlimited, double reach=0.) {
+        auto parcel = tool_take(x,y,volume,now,std::min(limit,tool.capacity-tool.retained.amount),reach);
         tool.retained.add_fraction(parcel,1.);
         transferred_in += parcel.amount;
         picked_tracer += parcel.tag;
@@ -133,6 +137,8 @@
         advance(hover,poses[0]);
         if (observe) observe(0);
         double next = interval;
+        const bool knife = oil_clock && tool.kind == 0;
+        const double spacing = knife ? std::min(.72, double(pitch)) : .72;
         for (int i=1; i<count; ++i) {
             const Pose &a = poses[i-1], &b = poses[i];
             const double turn = std::remainder(b.angle-a.angle,360.);
@@ -142,11 +148,14 @@
             const bool contact = a.pressure > 0 || b.pressure > 0;
             const double sweep = length + extent * (std::abs(turn)*pi/360.
                 + .3*std::abs(b.pressure-a.pressure) + .2*std::abs(b.lean-a.lean));
-            const int n = contact ? std::max(int(std::ceil(sweep/.72)),
-                int(std::ceil(std::clamp(span/12.5,1.,64.)))) : 1;
+            const double steps = contact ? std::max(sweep/spacing, std::clamp(span/12.5,1.,64.)) : 1.;
+            const int n = int(std::ceil(steps));
+            // For a knife, extend only the last step. An extra fraction of
+            // travel must not shift every previous contact on the canvas.
+            const double intervals = knife ? steps : n;
             Pose prior = a;
             for (int j=1; j<=n; ++j) {
-                double u = double(j)/n;
+                double u = j == n ? 1. : j/intervals;
                 Pose p{a.ms+u*span,a.x+u*(b.x-a.x),a.y+u*(b.y-a.y),
                        a.pressure+u*(b.pressure-a.pressure),a.angle+u*turn,
                        a.lean+u*(b.lean-a.lean)};

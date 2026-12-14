@@ -1058,6 +1058,42 @@ static void blade_push() {
     }
 }
 
+static void blade_film() {
+    // Leave the edge on half-set umber for 480 ms. It cuts to 5 + .45*22
+    // µm above the 30 µm support. Only half of that cut can still move.
+    for (int steps : {1, 8, 128}) {
+        Engine e(1,1,7,0xffffff,86400,false,1);
+        oil_panel(e,.75f);
+        e.canvas[0].pass.add(1.5f,Tint({0,0,0,1},1));
+        bp_wait(&e,86400);
+        WetTool blade{0,8.,4.,2.,0,{},2,14.};
+        Pose p{0,.5,.5,1.,0,0};
+        for (int i=0; i<steps; ++i)
+            e.knife_contact(blade,{p,p,e.time,480./steps,0.,false});
+        const double available = .5 * (30. - 5. - .45*22.);
+        close_to(blade.retained.tag*40, available * -std::expm1(-.14*480./48.), .0001);
+    }
+
+    // A full edge crossing a level film moves oil from start to finish.
+    // Away from the ends, each point sees the same sweep. Sampling the
+    // motion must not cut grooves in the paint.
+    for (double angle : {0., 27., 45.}) {
+        Engine e(100,100,7,0xffffff,86400,false,4);
+        oil_panel(e,.75f);
+        for (Cell &c : e.canvas) c.pass.add(1.5f,Tint({1,0,0,0},1));
+        WetTool blade{0,8.,1.,1.,0,{},2,14.};
+        blade.retained.amount=blade.retained.wet=1.;
+        const double dx=std::cos(angle*pi/180.), dy=std::sin(angle*pi/180.);
+        Pose stroke[]={{0,12.5-8.3*dx,12.5-8.3*dy,.94,angle+90,0},
+                       {213,12.5+8.3*dx,12.5+8.3*dy,.94,angle+90,0}};
+        e.wet_tool_stroke(blade,stroke,2,nullptr,0);
+        assert(e.squeezed_volume>0 && e.picked_tracer==0 && e.transferred_out==0);
+        for (int y=44; y<56; ++y) for (int x=44; x<56; ++x)
+            close_to(e.free_surface_um(e.canvas[y*100+x]),60.,.01);
+        close_to(bp_canvas_donor(&e),100*100*1.5/16);
+    }
+}
+
 static void displaced_age() {
     Engine e(3,1,7,0xffffff,60,false,1);
     bp_rework_depth(&e,1);
@@ -1342,6 +1378,7 @@ int main() {
     for (int passes : {1,8}) for (int waits : {1,24}) setting_surface(passes,waits);
     for (int passes : {1,11}) thin_skin(passes);
     blade_push();
+    blade_film();
     for (int steps : {1,60}) for (bool buried : {false,true}) traveling_age(buried,steps);
     for (int scale : {1,2,4}) surface_light_control(scale);
     for (int scale : {1,2,4}) firm_bed_control(scale);
