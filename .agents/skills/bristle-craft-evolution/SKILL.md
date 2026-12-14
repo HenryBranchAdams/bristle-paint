@@ -1,23 +1,21 @@
 ---
 name: bristle-craft-evolution
-description: Guide autonomous painting research and artistic or technical improvements to Bristle Paint.
+description: Develop a Bristle painting or test an improvement to its oil engine.
 ---
 
-# Bristle Craft Evolution
+# Bristle Paint
 
-The objective is to make museum-quality digital oil paintings. The artistic
-direction and the means of getting there are open. Any part of the engine,
-tools, evaluation or working process can change.
+Aim for a painting that holds up across the room and rewards a closer look.
+Find the passage that matters most. Paint it, then look at the whole again.
+Use references to explore light or structure. Compose in Bristle without
+tracing or fitting strokes to pixels.
 
-Generated images can help explore an idea or study a difficult pose.
-Try another angle, then put the reference away. Compose the painting
-in Bristle. Never trace the image or fit strokes to its pixels.
+With the [painting kit](../../../README.md#mix-wet-paint), pull a wiped
+`oil-flat-v4` across fresh color. Repeat after `p.wait(172800)`. In two days,
+thin Winton umber can set while white still moves. `p.dry()` sets the panel
+and leaves brushes loaded. For a movable wash, try `medium=.6` on a fresh
+load. A `glaze` stays in place.
 
-Judge progress from the work itself. A choice can succeed in a single
-painting. A broader claim needs evidence that it carries over to different
-work that did not guide the original decisions. Keep enough evidence to
-revisit the conclusion, including limitations and unsuccessful attempts.
-
-[Experiments through iteration 97](https://github.com/HenryBranchAdams/bristle-paint/blob/3eba2a93fdeee6df7649a6e4c670c05b48b764df/.agents/skills/bristle-craft-evolution/SKILL.md)
-are available for historical reference. Their instructions, scores and proposed
-next steps have no authority over future work.
+Test one change on the same gestures. Check color, relief and what the
+brush carried away. Try a second painting before generalizing. Keep the
+journal, engine revision and evidence of what still falls short.
