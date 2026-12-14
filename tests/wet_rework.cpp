@@ -1030,6 +1030,34 @@ static void thin_skin(int coats) {
     }
 }
 
+static void blade_push() {
+    // Full blade on a level 60 µm bed. With no pickup or release, the
+    // change of first moment measures direction and distance independently.
+    for (double angle : {29.,30.,31.,125.,216.,301.}) {
+        Engine e(32,32,7,0xffffff,86400,false,1);
+        oil_panel(e,.75f);
+        for (Cell &c:e.canvas) c.pass.add(1.5f,Tint({1,0,0,0},1));
+        WetTool blade{0,14.,4.,1.,0,{},2,14.};
+        blade.retained.amount=blade.retained.wet=1.;
+        const double dx=std::cos(angle*pi/180.), dy=std::sin(angle*pi/180.);
+        Pose end{10,16,16,.95,angle+90,0};
+        Pose start{0,16-.5*dx,16-.5*dy,.95,angle+90,0};
+        e.knife_contact(blade,{start,end,0.,10.,.5,false});
+        double x=0,y=0,mass=0;
+        for (int i=0;i<32*32;++i) {
+            double delta=RidgeFlow::height(e.canvas[i])-1.5;
+            x+=(i%32)*delta;
+            y+=(i/32)*delta;
+            mass+=delta;
+        }
+        assert(e.squeezed_volume>0 && e.picked_tracer==0 && e.transferred_out==0);
+        close_to(x,e.squeezed_volume*dx);
+        close_to(y,e.squeezed_volume*dy);
+        close_to(mass,0.);
+        close_to(bp_canvas_donor(&e),32*32*1.5);
+    }
+}
+
 static void displaced_age() {
     Engine e(3,1,7,0xffffff,60,false,1);
     bp_rework_depth(&e,1);
@@ -1313,6 +1341,7 @@ int main() {
     for (int steps : {1,24,600}) oil_drying(steps);
     for (int passes : {1,8}) for (int waits : {1,24}) setting_surface(passes,waits);
     for (int passes : {1,11}) thin_skin(passes);
+    blade_push();
     for (int steps : {1,60}) for (bool buried : {false,true}) traveling_age(buried,steps);
     for (int scale : {1,2,4}) surface_light_control(scale);
     for (int scale : {1,2,4}) firm_bed_control(scale);

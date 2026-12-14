@@ -47,7 +47,8 @@ void knife_contact(WetTool &tool, const WetToolStep &step) {
     // All requests are computed before transfer, so the new ridge does not
     // change which existing sites bear on the blade within this sample.
     const double reach = std::max(1., .65 * half_depth / pitch);
-    const int tx = int(std::lround(mx * reach)), ty = int(std::lround(my * reach));
+    const double tx = oil_clock ? mx * reach : std::round(mx * reach);
+    const double ty = oil_clock ? my * reach : std::round(my * reach);
     const double push_distance = std::hypot(tx, ty) * pitch;
     const double push_rate = -std::expm1(-step.distance / std::max(push_distance, double(pitch)));
 
@@ -147,11 +148,43 @@ void knife_contact(WetTool &tool, const WetToolStep &step) {
     }
     if (tx == 0 && ty == 0)
         return;
+    // Process the front first so no parcel can be pushed twice in a step.
+    if (oil_clock)
+        contacts.erase(std::remove_if(contacts.begin(), contacts.end(),
+            [](const Contact &site) { return site.push <= 0.; }), contacts.end());
     std::sort(contacts.begin(), contacts.end(), [&](const Contact &a, const Contact &b) {
-        return a.x * double(tx) + a.y * double(ty) > b.x * double(tx) + b.y * double(ty);
+        return a.x * tx + a.y * ty > b.x * tx + b.y * ty;
     });
+    // Split the square across its off-axis corners. The triangle containing
+    // the endpoint gives the right center of mass without returning any
+    // paint to the source, even for a one-pixel diagonal. Integer reaches
+    // still have just one outlet, as in older journals.
+    const int x0 = int(tx), y0 = int(ty);
+    const int x1 = x0 + (tx < 0 ? -1 : 1), y1 = y0 + (ty < 0 ? -1 : 1);
+    const double fx = std::abs(tx - x0), fy = std::abs(ty - y0);
+    const bool far = fx + fy > 1.;
+    struct Outlet { int x, y; double share; };
+    const Outlet outlets[] = {
+        {x1, y0, far ? 1. - fy : fx},
+        {x0, y1, far ? 1. - fx : fy},
+        {far ? x1 : x0, far ? y1 : y0, std::abs(1. - (fx + fy))}
+    };
     for (const Contact &site : contacts) {
-        if (site.push > 0.)
-            tool_push(site.x, site.y, site.x + tx, site.y + ty, site.push, step.time);
+        if (site.push <= 0.) continue;
+        // Leave the part that would cross a canvas edge on the donor.
+        double total = 0.;
+        for (const auto &q : outlets)
+            if (tool_site(site.x + q.x, site.y + q.y)) total += q.share;
+        if (total <= 0.) continue;
+        auto parcel = tool_take(site.x, site.y, site.push * total, step.time);
+        if (parcel.amount <= 0.) continue;
+        for (const auto &q : outlets) {
+            const int x = site.x + q.x, y = site.y + q.y;
+            if (q.share > 0. && tool_site(x, y))
+                receive_displacement(x, y, parcel, q.share / total / cell_area, true, now, 0, 0);
+        }
+        paper_paint += parcel.amount;
+        squeezed_volume += parcel.amount;
+        squeezed_donor += parcel.tag;
     }
 }

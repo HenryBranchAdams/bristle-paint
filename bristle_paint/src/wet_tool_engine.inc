@@ -83,16 +83,6 @@
         return tool_release(tool.retained,tool.kind == 2,x,y,volume,now);
     }
 
-    double tool_push(int x, int y, int target_x, int target_y, double volume, double now) {
-        if (!tool_site(target_x,target_y) || (x == target_x && y == target_y)) return 0;
-        auto parcel = tool_take(x,y,volume,now);
-        if (parcel.amount > 0)
-            tool_place(target_x,target_y,parcel,now);
-        squeezed_volume += parcel.amount;
-        squeezed_donor += parcel.tag;
-        return parcel.amount;
-    }
-
 #ifdef BRISTLE_KNIFE_CONTACT
 #include "knife_contact.inc"
 #endif
