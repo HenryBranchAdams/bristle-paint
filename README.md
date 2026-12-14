@@ -77,8 +77,10 @@ New panels use real seconds. Time moves when you paint or call `p.wait(seconds)`
 After `p.wait(172800)`, a thin umber stroke resists pickup while white can
 still move. As the surface stiffens it resists the brush and shields softer
 paint below. Lift the movable umber and the residue keeps setting overnight.
-A nearly clean wipe leaves more of the lower color accessible. Call `p.dry()`
-to set the panel in one step. Saved paintings keep their own clocks.
+A nearly clean wipe leaves more of the lower color accessible. The panel
+keeps wet coats in order so a deep scrape can reveal the first color.
+Call `p.dry()` to set the panel in one step and free the wet stacks.
+Saved paintings keep their own clocks.
 
 The studio pairs the oil clock with `oil-relief-v2`. Try the same mark
 immediately, after five minutes and after five days. A fresh layer on

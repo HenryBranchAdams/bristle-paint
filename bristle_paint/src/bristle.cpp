@@ -2178,7 +2178,12 @@ struct Engine {
                 auto live=std::find_if(buried.begin(),buried.end(),[](const BuriedCoat &layer){return layer.wet>0;});
                 for (auto it=buried.begin();it!=live;++it) seal(c,i,it->fixed);
                 buried.erase(buried.begin(),live);
-                cell.make_room(coating(),surface_pickup);
+                // A scrape can expose any of these colors. Only the older
+                // pooled pickup model combines the deepest two coats.
+                if (!surface_pickup && buried.size()==CuringCell::pooled_coats) {
+                    buried.front().add_on_top(coating(),std::move(buried[1]));
+                    buried.erase(buried.begin()+1);
+                }
                 buried.push_back({std::move(bands[1]),c.exposed.color,RidgeFlow::lower(c),c.exposed_film});
                 bands[0].last_wet=bands[1].last_wet;
                 bands[0].last_at=bands[1].last_at;

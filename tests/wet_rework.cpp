@@ -334,7 +334,7 @@ static void ordered_buried_coat(int steps) {
     }
     close_to(e.mobile_depth(c,803),0);
 
-    for (unsigned i=0;i<CuringCell::max_buried_coats+3;++i) {
+    for (unsigned i=0;i<CuringCell::pooled_coats+3;++i) {
         c.pass.add(.13f,i%2 ? blue : pale);
         c.pass_at=803;
         ++e.stroke_number;
@@ -342,9 +342,9 @@ static void ordered_buried_coat(int steps) {
     }
     assert(e.curing.at(4));
     const auto &layers=e.curing[4]->buried;
-    assert(layers && layers->size()==CuringCell::max_buried_coats);
-    close_to(RidgeFlow::height(c)+collected.amount,3.24+.13*(CuringCell::max_buried_coats+3));
-    close_to(bp_canvas_donor(&e)+collected.tag,2.01+.13*((CuringCell::max_buried_coats+3)/2));
+    assert(layers && layers->size()==CuringCell::pooled_coats);
+    close_to(RidgeFlow::height(c)+collected.amount,3.24+.13*(CuringCell::pooled_coats+3));
+    close_to(bp_canvas_donor(&e)+collected.tag,2.01+.13*((CuringCell::pooled_coats+3)/2));
 }
 
 // A cut through 60 um of cream over 80 um of blue must give the same
@@ -1048,7 +1048,7 @@ static void thin_skin(int coats) {
         assert(e.has_mobile(c,2*day)==(e.mobile_depth(c,2*day)>0));
         bp_wait(&e,2*day);
         // A vanishing trace leaves the red workable. One micrometre
-        // screens half the column, including across the buried-coat limit.
+        // screens half the column, even when split across eleven coats.
         const double wet=e.tool_available(0,0,e.time);
         if (um<1.) close_to(wet,OilClock::workable(2./7.));
         else close_to(wet,1.-um/2.);
