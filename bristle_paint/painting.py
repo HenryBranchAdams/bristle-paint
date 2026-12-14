@@ -269,8 +269,9 @@ OIL_HEAD_ENGINE = "eccea26129979e3cc881d3b767b6670d299483ad65d2a3c6a31b836782f2a
 COAT_EXTINCTION_ENGINE = "28e24c0514c7b84721c2e193e9bc240f9c57836ce03640a61ee80c90f40d5062"
 
 (_EARLY, _COAT, _BRAYER, _HEADS, _TINT, _FILM, _SHADOW, _FINISH,
- _ROUND, _MOP, _PALETTE, _DETAIL, _SURFACE, _OIL, _SLIDE, _FINITE, _SHEEN) = range(17)
+ _ROUND, _MOP, _PALETTE, _DETAIL, _SURFACE, _OIL, _SLIDE, _FINITE, _SHEEN, _BEVEL) = range(18)
 _SAVED_SETUP = {
+    "734b4efcb138e73d204dd65eb83dfc1472c2c1d25714171db24842c2961d6f63": _BEVEL,
     "6a563232f16b4778ff37139e4908623672b745a4a38bff85950fc695eea825dc": _SHEEN,
     "105d301322d71af2d8ce6ea41bf50b733caa3d3cbd98b33091c1f3736a186e45": _SHEEN,
     "44005f6435c9e67ff890f3aea8109981afab1885163af7f0d49f09218fb47093": _FINITE,
@@ -390,6 +391,7 @@ def validate_saved_setup(config: dict, saved_engine: str) -> None:
     require(_SLIDE, "sliding_film", config.get("wet_exchange") == "sliding_film")
     require(_FINITE, "finite-oil-v1", config.get("coat_extinction") == "finite-oil-v1")
     require(_SHEEN, "oil-relief-v2", light.get("model") == runtime.OIL_SHEEN_MODEL)
+    require(_BEVEL, "oil-flat-v4", "oil-flat-v4" in heads)
     require(_DETAIL, "round-v3", "round-v3" in heads)
     require(_PALETTE, "palette", "palette" in config)
     require(_MOP, "mop-v1", "mop-v1" in heads)

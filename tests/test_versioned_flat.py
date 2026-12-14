@@ -44,6 +44,27 @@ def fields(engine, crop=None):
 
 
 class VersionedFlatTests(unittest.TestCase):
+    def test_oil_flat_opens_progressively_across_and_along_the_edge(self):
+        doc = panel({"flat": "oil-flat-v4"})
+        for dx, dy in [(72, 0), (64, 24), (0, 54)]:
+            with self.subTest(dx=dx, dy=dy), Engine(doc) as engine:
+                engine.apply(charge("flat", "#176580"))
+                spans = []
+
+                def measure(ms, spans=spans):
+                    count, _, _, _, _, lo, _, hi, _ = engine.contact("flat")
+                    if count:
+                        spans.append((ms, (hi - lo) / doc["brushes"]["flat"]))
+
+                engine.apply(dict(op="stroke", brush="flat", points=[
+                    [0, 32, 21, .18, 90], [600, 32+dx, 21+dy, .95, 90],
+                    [720, 32+dx, 21+dy, .95, 90]]), observer=measure, interval_ms=10)
+                widths = [w for _, w in spans]
+                self.assertGreater(len(widths), 25)
+                self.assertTrue(.65 < max(widths) < 1.25)
+                self.assertLess(max(abs(b-a) for a, b in zip(widths, widths[1:], strict=False)), .25)
+                self.assertTrue(any(.3 < w < .6 for ms, w in spans if 160 < ms < 470))
+
     def test_film_uses_explicit_physical_units_without_a_ground_map(self):
         doc = panel({"flat": "oil-flat-v3"}, film=True)
         del doc["canvas"]["ground_map"]
@@ -164,6 +185,7 @@ class VersionedFlatTests(unittest.TestCase):
             native_stream(e, state, True)
             intact = fields(e)
         for heads, film in [(selection, False), (dict(selection, b="oil-flat-v2"), True),
+                            (dict(selection, b="oil-flat-v4"), True),
                             ({"a": "oil-flat-v3", "b": "oil-flat-v2"}, True)]:
             with self.subTest(heads=heads, film=film), Engine(panel(heads, film=film)) as e:
                 before = fields(e)

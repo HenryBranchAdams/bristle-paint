@@ -34,6 +34,9 @@ so a kit might be `{"flat": 48, "tip": (8, "round-v3")}`. Use `brush="tip"`
 for the round. The default brush is the one named `flat`, or the first
 brush in case-sensitive name order if there’s no `flat`.
 
+For a flat that widens gradually as you press, use `{"flat": (48, "oil-flat-v4")}`.
+Its beveled edge lets you turn a corner without suddenly fanning out.
+
 Try `brush="flat", turn=(0, 90)` to go from a broad face to a narrow edge
 in one pull. Add `lean=(-.5, .5)` to shift the weight from one side to
 the other. Pressure, turn and lean each take one value or a sequence spaced
