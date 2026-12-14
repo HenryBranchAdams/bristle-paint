@@ -1423,8 +1423,17 @@ struct Engine {
     }
     OilClock oil_at(const Cell &c,float t) const {
         const auto &active=curing[size_t(&c-canvas.data())];
-        const double depth=RidgeFlow::height(c)-(active ? active->ground : c.bound);
-        return OilClock(t,open_seconds,depth*paint_unit_um,bool(palette));
+        const double um=(RidgeFlow::height(c)-(active ? active->ground : c.bound))*paint_unit_um;
+        if (!active || um<=OilClock::thin_um) return OilClock(t,open_seconds,um,bool(palette));
+        OilClock clock(t,open_seconds,0.,bool(palette));
+        clock.adjust_for_layers([&](auto visit) {
+            oil_layers(c,[&](Tint color,double wet,float at,double fixed) {
+                if (wet<=0 && fixed<=0) return true;
+                const double speed=std::max(0.f,t-at)*clock.rate*clock.daily_rate(color.parts);
+                return visit((wet+fixed)*paint_unit_um,color.exposure,speed,wet>0);
+            });
+        });
+        return clock;
     }
     double open_glaze(const Cell &c,float t) const {
         if (!oil_clock || !film_backings.empty()) return 1.;

@@ -95,7 +95,8 @@ guide the thin-film estimates. Umber takes two days, blue and white five.
 The model uses seven days for the slower red and yellow, five for hex colors.
 Mixtures blend rates by volume. Deeper films take longer, following the
 trend in [oil film experiments](https://publikationen.bibliothek.kit.edu/1000162025/151394380#page=132).
-For traces, the engine estimates partial coverage below two micrometres,
+When a thick undercoat sets, it stops slowing the paint above it, even
+partway through a wait. The engine estimates partial coverage below two micrometres,
 roughly [one pigment grain](https://publikationen.bibliothek.kit.edu/1000162025/151394380#page=44).
 These are estimates of brush access. They do not predict full chemical cure.
 

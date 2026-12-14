@@ -167,8 +167,10 @@ struct OilClock {
     bool palette;
     double before=1,after=1,open=1;
 
+    static constexpr double grain_um=2., thin_um=100.;
+    static double delay(double um) { return 1.+std::max(0.,um-thin_um)/1500.; }
     OilClock(float t,double seconds_per_day,double depth_um,bool winton)
-        : now(t),rate(1./(seconds_per_day*(1.+std::max(0.,depth_um-100.)/1500.))),palette(winton) {}
+        : now(t),rate(1./(seconds_per_day*delay(depth_um))),palette(winton) {}
 
     double daily_rate(const Recipe &p) const {
         if (!palette) return 1./5.;
@@ -185,11 +187,62 @@ struct OilClock {
     // A trace thinner than a pigment grain only screens part of the cell.
     // Add the covered fractions so splitting a film leaves the same limit.
     static double screen(double &limit,double exposure,double um) {
-        constexpr double grain_um=2.;
         const double open=workable(exposure);
         if (open>=limit) return limit;
         limit=std::max(open,limit-(1.-open)*(um/grain_um));
         return open;
+    }
+    // Connected wet coats slow the clock only until they set. A skin
+    // can cut off all the coats below it at once. Measure these changes
+    // in fractions of the wait on a thin film, common to every pigment.
+    template<class Layers> void adjust_for_layers(Layers layers) {
+        int coats=0;
+        auto closed=[&](double progress) {
+            double limit=1.;
+            int seen=0;
+            layers([&](double um,double age,double speed,bool) {
+                screen(limit,age+progress*speed,um);
+                return ++seen<coats && limit>0.;
+            });
+            return limit<=0.;
+        };
+        std::vector<std::pair<double,double>> changes;
+        double total=0.,connected_until=1.;
+        layers([&](double um,double age,double speed,bool wet) {
+            ++coats;
+            double end=connected_until;
+            if (age>=1.) end=0.;
+            else if (speed*end>1.-age) end=(1.-age)/speed;
+            if (wet) {
+                total+=um;
+                if (end<1.) changes.emplace_back(end,um);
+            }
+            if (end<connected_until) {
+                if (um>=grain_um || closed(end)) connected_until=end;
+                else if (closed(connected_until)) {
+                    // A trace can close the last gap later as the surface
+                    // stiffens. Locate that point along the thin-film clock.
+                    double low=end;
+                    while (connected_until-low>1.e-10) {
+                        const double mid=.5*(low+connected_until);
+                        if (closed(mid)) connected_until=mid;
+                        else low=mid;
+                    }
+                }
+            }
+            return connected_until>0.;
+        });
+        // Spend the wait in order at the delay for each remaining depth.
+        std::sort(changes.begin(),changes.end());
+        double progress=0.,left=1.;
+        for (auto [end,um]:changes) {
+            const double cost=(end-progress)*delay(total);
+            if (cost>=left) break;
+            left-=cost;
+            progress=end;
+            total-=um;
+        }
+        rate*=progress+left/delay(total);
     }
     // A previous lift leaves set pigment above the undisturbed paint.
     // A reprint carries the age, but the set pigment stayed at the source.
