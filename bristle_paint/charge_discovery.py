@@ -6,6 +6,7 @@ import re
 from typing import Any
 
 from .configuration_help import quantity
+from .engine import oil_clock
 from .journal_discovery import (BRUSH_MARKS, HEAD_FIELDS, MARKS, brush_family, default_brush, edit_fields, implement_operations,
                                lookup, name_field, request_schema, required_selector, unknown_field)
 from .oil_mixture import TUBES
@@ -137,6 +138,11 @@ def paint_schema(tubes: bool, description: str = "Fresh paint.") -> dict:
     }
 
 
+def medium_schema() -> dict:
+    return quantity("Clear share of the fresh load by volume on an oil-clock panel. "
+                    "0 gives undiluted paint, 1 gives clear medium.", "volume fraction", 0, 1, default=0)
+
+
 def brush_fields(operation: str, config: dict) -> dict:
     props = dict(
         range=ferrule_range(),
@@ -201,6 +207,8 @@ def charge_schema(operation: str, config: dict, selector: dict | None = None, *,
     conditions: list[dict] = []
     if operation == "load":
         required.append("color")
+        if oil_clock(config):
+            props["medium"] = medium_schema()
         props.update(
             color=paint_schema("palette" in config),
             amount=quantity("Fresh paint as a fraction of capacity, per selected bin on a roller. "
@@ -321,7 +329,7 @@ def charge_failure(request: dict, exc: Exception) -> tuple[str, str] | None:
         if error.startswith(prefix):
             return "invalid_value", field
     field = error.partition(" must be between ")[0]
-    if field in ("amount", "fraction", "tracer", "feather", "tip_fraction", "coat_fraction"):
+    if field in ("amount", "medium", "fraction", "tracer", "feather", "tip_fraction", "coat_fraction"):
         return "invalid_value", field
     return None
 

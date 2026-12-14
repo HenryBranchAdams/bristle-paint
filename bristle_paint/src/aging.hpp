@@ -179,7 +179,8 @@ struct OilClock {
     double daily_rate(const Recipe &p) const {
         if (!palette) return 1./5.;
         // The named pigments are red, yellow, blue and umber. White is
-        // the balance. Blue and white share the middle drying group.
+        // the balance after clear medium. Treat the medium as drying
+        // at the middle rate, like blue and white.
         return 1./5.+p[3]*(1./2.-1./5.)+(p[0]+p[1])*(1./7.-1./5.);
     }
     static double workable(double x) {

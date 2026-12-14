@@ -1,4 +1,4 @@
-// The five tube paints travel by volume, with white as the balance.
+// The five tube paints and clear medium travel by volume. White is the balance.
 // Keep the light returning from set paint until the next coat covers it.
 struct OilSpectrum {
     static constexpr int bands = 31;
@@ -46,7 +46,8 @@ struct OilSpectrum {
     }
 
     template<class Fn> void mixture(const Recipe &p, Fn band) const {
-        const double white = std::max(0., 1. - p[0] - p[1] - p[2] - p[3]);
+        // Clear medium adds thickness, with zero absorption and scattering.
+        const double white = std::max(0., 1. - p[0] - p[1] - p[2] - p[3] - p[4]);
         for (int i = 0; i < bands; ++i) {
             auto sum = [&](const Curve *curve) {
                 return curve[0][i]*p[0] + curve[1][i]*p[1] + curve[2][i]*p[2] +
@@ -67,7 +68,7 @@ struct OilSpectrum {
     // Dividing by cosh avoids overflow in opaque paint. The zero-absorption
     // limit is pure scattering. Depth is relative to the white calibration.
     void coat(Film &light, const Recipe &p, double depth) const {
-        if (depth<=0) return;
+        if (depth<=0 || p[4]>=1) return;
         mixture(p,[&](int i, double k, double s) {
             const double g=light[i], b=std::sqrt(k*(k+2*s));
             const double path=b>0 ? std::tanh(b*depth)/b : depth;

@@ -57,13 +57,13 @@ Color mix(Color a, Color b, float f) {
     return {blend(a.r, b.r, f), blend(a.g, b.g, f), blend(a.b, b.b, f)};
 }
 
-// A panel mixes either three optical densities or four volume fractions.
+// The last component is clear medium by volume. The first four are
+// pigment volume fractions (or three RGB densities) per unit of mixture.
 // The tracer labels paint for observations and never changes its appearance.
-using Recipe = std::array<float, 4>;
+using Recipe = std::array<float, 5>;
 struct Tint {
     Recipe parts;
     float tracer;
-    uint32_t reserved = 0; // No uninitialized padding in native checkpoints.
     double exposure = 0; // Progress toward touch-dry, carried with this paint.
     Tint(Recipe parts = {}, float tracer = 0) : parts(parts), tracer(tracer) {}
 };
@@ -126,9 +126,11 @@ struct Tables {
         return blend(trans[i], trans[i + 1], q - i);
     }
     Color appearance(const Recipe &d, const OilSpectrum *palette) const {
+        if (d[4] >= 1.f) return {1,1,1};
         if (palette) return palette->reflectance(d);
-        return {unit(1.02f * exp_minus(d[0]) - .02f), unit(1.02f * exp_minus(d[1]) - .02f),
-                unit(1.02f * exp_minus(d[2]) - .02f)};
+        const float scale = 1.f/(1.f-d[4]);
+        return {unit(1.02f * exp_minus(d[0]*scale) - .02f), unit(1.02f * exp_minus(d[1]*scale) - .02f),
+                unit(1.02f * exp_minus(d[2]*scale) - .02f)};
     }
     struct Layer {
         Color color, transmission;
@@ -138,14 +140,16 @@ struct Tables {
         }
     };
     Layer layer(Recipe paint, float amount, float film, CoatingResponse response) const {
+        if (paint[4] >= 1.f) return {{},{1,1,1}};
         Color color = appearance(paint, response.palette);
-        float depth = response.depth_scale * 3.9f;
+        float depth = response.depth_scale * 3.9f * (1.f-paint[4]);
         if (response.uniform_extinction) {
             float t = exp_minus(depth * amount);
             return {color, {t, t, t}};
         }
         // Three-band approximation for the return through a thin layer.
         if (response.palette) paint = pigment(color).parts;
+        else if (paint[4]>0) for (int i=0; i<3; ++i) paint[i]/=1.f-paint[4];
         film = std::clamp(film, 0.f, amount);
         float mean = .02f + (paint[0] + paint[1] + paint[2]) / 3.f;
         auto transmit = [&](float absorption) {
@@ -1335,8 +1339,10 @@ struct Engine {
     }
     CoatingResponse coating() const { return {optical_depth_scale, uniform_extinction, palette.get()}; }
     Tint tint(const float *c) const {
-        if (palette) return {{c[0], c[1], c[2], c[3]}};
-        return pigment({c[0], c[1], c[2]});
+        Tint result = palette ? Tint{{c[0],c[1],c[2],c[3]}} : pigment({c[0],c[1],c[2]});
+        for (auto &part : result.parts) part *= 1.f-c[4];
+        result.parts[4] = c[4];
+        return result;
     }
     bool ordered_aging = true;
     bool ordered_buried_optics = false;
