@@ -197,12 +197,15 @@ bool restart_payload(Engine &e, RestartStream &out, uint64_t *sections) {
     constexpr uint32_t legacy_magic = 0x42525354, framed_magic = 0x42525355;
     constexpr uint32_t format_version = 1;
     enum : uint32_t { brayer = 1u, film = 2u, settling_flat = 4u, ordered_buried = 8u,
-                      spectrum = 16u, columns = 32u, surface = 64u, oil = 128u, sliding = 256u, finite_oil = 512u };
+                      spectrum = 16u, columns = 32u, surface = 64u, oil = 128u, sliding = 256u, finite_oil = 512u,
+                      pickup_face = 1024u };
+    const bool face = e.oil_clock && std::any_of(e.wet_tools.begin(),e.wet_tools.end(),
+                                       [](const WetTool &tool) { return tool.kind != brayer_kind; });
     const uint32_t features = (has_brayer ? brayer : 0u) |
         (e.film_backings.empty() ? 0u : film) | (has_settling_flat ? settling_flat : 0u) |
         (e.ordered_buried_optics ? ordered_buried : 0u) | (e.palette ? spectrum : 0u) |
         (e.surface_pickup ? surface : 0u) | (e.oil_clock ? oil : 0u) | (e.sliding_film ? sliding : 0u) |
-        (e.coating().finite() ? finite_oil : 0u);
+        (e.coating().finite() ? finite_oil : 0u) | (face ? pickup_face : 0u);
     uint32_t magic = out.framed ? framed_magic : legacy_magic;
     uint32_t version = out.framed ? format_version : legacy_version;
     out.fields(magic, version);
@@ -293,10 +296,19 @@ bool restart_payload(Engine &e, RestartStream &out, uint64_t *sections) {
                 brayer.phase_px >= brayer.circumference_px)
                 return false;
             const double capacity = tool.bin_capacity();
-            for (auto &bin : brayer.bins)
+            for (auto &bin : tool.bins)
                 if (!transfer_mixture(bin,capacity)) return false;
         } else if (!transfer_mixture(tool.retained,tool.capacity)) {
             return false;
+        } else if (face) {
+            uint32_t count = uint32_t(tool.bins.size());
+            out.fields(count);
+            auto [cols,rows] = tool.face(e.pixels_per_unit);
+            if (!out.ok || (count && count != uint32_t(cols*rows))) return false;
+            if (!out.writing) tool.bins.resize(count);
+            for (auto &bin : tool.bins)
+                if (!transfer_mixture(bin,tool.capacity)) return false;
+            if (tool.load() > tool.capacity * (1.+1.e-12) + 1.e-10) return false;
         }
     }
     if (!out.section(3)) return false;

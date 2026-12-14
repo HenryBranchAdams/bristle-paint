@@ -1071,7 +1071,7 @@ static void blade_film() {
         for (int i=0; i<steps; ++i)
             e.knife_contact(blade,{p,p,e.time,480./steps,0.,false});
         const double available = .5 * (30. - 5. - .45*22.);
-        close_to(blade.retained.tag*40, available * -std::expm1(-.14*480./48.), .0001);
+        close_to(blade.donor()*40, available * -std::expm1(-.14*480./48.), .0001);
     }
 
     // A full edge crossing a level film moves oil from start to finish.
@@ -1108,9 +1108,9 @@ static void tool_footprint() {
         Pose pose{0.,12.,12.,1.,flip ? 180. : 0.,0.};
         e.wet_tool_stroke(tool,&pose,1,nullptr,0);
         close_to(e.deposited_tracer,0.);
-        close_to(bp_canvas_amount(&e)+tool.retained.amount,24*24*1.5+load,.0001);
-        close_to(bp_canvas_donor(&e)+tool.retained.tag,24*12*1.5,.0001);
-        return std::array<double,3>{tool.retained.tag,e.transferred_in,e.transferred_out};
+        close_to(bp_canvas_amount(&e)+tool.load(),24*24*1.5+load,.0001);
+        close_to(bp_canvas_donor(&e)+tool.donor(),24*12*1.5,.0001);
+        return std::array<double,3>{tool.donor(),e.transferred_in,e.transferred_out};
     };
     for (int kind : {0,1,2}) {
         const auto plain=touch(kind,false,0.);
@@ -1118,6 +1118,19 @@ static void tool_footprint() {
         close_to(plain[0],touch(kind,true,0.)[0]);
         close_to(plain[1],touch(kind,false,1.e-7)[1],.00001);
         close_to(touch(kind,false,1.)[2],touch(kind,false,1.-1.e-7)[2],.00001);
+    }
+    // The clean edge of a tilted blade must leave its load on the other edge.
+    Engine e(72,24,7,0xffffff,86400,false,1);
+    oil_panel(e,.75f);
+    for (int y=0; y<24; ++y) for (int x=0; x<24; ++x)
+        e.canvas[y*72+x].pass.add(1.5f,Tint({1,0,0,0},1));
+    WetTool blade{0,18.,10.,8.,0};
+    for (int i=0; i<3; ++i) {
+        Pose dab{0.,12.+24.*i,12.,1.,0.,i==1 ? -1. : 1.};
+        e.wet_tool_stroke(blade,&dab,1,nullptr,0);
+        if (i==0) assert(blade.donor()>0.);
+        if (i==1) close_to(e.deposited_tracer,0.);
+        if (i==2) assert(e.deposited_tracer>0.);
     }
 }
 

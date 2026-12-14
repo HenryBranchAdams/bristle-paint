@@ -71,7 +71,7 @@ void sponge_contact(WetTool &tool, const WetToolStep &step) {
     if (left >= right || top >= bottom)
         return;
 
-    const double starting_load = tool.retained.amount;
+    const double starting_load = tool.load();
     const double fill = std::clamp(starting_load / tool.capacity, 0., 1.);
     const double print = 1.15 * dose * cell_area * pressure * fill;
     const double intake = 1.35 * dose * cell_area * pressure * (1. - fill);
@@ -127,7 +127,9 @@ void sponge_contact(WetTool &tool, const WetToolStep &step) {
             double collect = release > 0. ? 0. : weight * intake;
             if (oil_clock)
                 collect = cut > 0. ? cut * tool_available(x,y,step.time,reach,true) : 0.;
-            sites.push_back({x, y, release, collect});
+            const double dx = (x+.5)*pitch - pose.x, dy = (y+.5)*pitch - pose.y;
+            sites.push_back({x, y, release, collect, 0., 0.,
+                             (cs*dx+sn*dy)/half_width, (-sn*dx+cs*dy)/half_depth});
         }
     }
     tool_exchange(tool, sites, step.time);

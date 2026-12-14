@@ -1,5 +1,6 @@
 """Check the explicit native checkpoint envelope and same-layout legacy payloads."""
 from io import BytesIO
+from math import tau
 import struct
 import unittest
 
@@ -14,6 +15,34 @@ SECTION = struct.Struct("=IQ")
 
 
 class CheckpointSections(unittest.TestCase):
+    def test_picked_up_color_turns_with_the_tool_after_restore(self):
+        # The top stripe carries a tracer. A quarter turn puts it on the right.
+        roller = dict(kind="brayer", width=26, capacity=145,
+                      rolling=dict(version=1, radius_px=56/tau, sectors=56, compliance_um=500))
+        for kind in ("knife", "pad", "sponge"):
+            tool = dict(kind=kind, width=42, depth=36, capacity=10)
+            doc = studio_document(dict(canvas=dict(width=128, height=64, smooth_ground=True),
+                                       tools=dict(base=roller, tip=tool), brushes=dict(flat=8)))
+            with self.subTest(kind=kind), Engine(doc) as e, Engine(doc) as resumed:
+                for y, color in [(19, "#f1bf19"), (45, "#982437")]:
+                    e.apply(dict(op="load", tool="base", color=color, tracer=int(y < 32)))
+                    e.apply(dict(op="stroke", tool="base", points=[[0,4,y,1,90], [100,60,y,1,90]]))
+                e.apply(dict(op="stroke", tool="tip", points=[[0,32,32,1,0]]))
+                saved = BytesIO()
+                tracer = capture_paint_state(e, saved)
+                saved.seek(0)
+                restore_paint_state(resumed, saved, tracer)
+                for panel in (e, resumed):
+                    panel.apply(dict(op="stroke", tool="tip", points=[[0,96,32,1,90]]))
+                self.assertEqual(e.pixels(), resumed.pixels())
+                self.assertEqual(e.stats(), resumed.stats())
+                tag = e.surface("tracer")
+                left = sum(t for i, t in enumerate(tag) if 64 <= i % 128 < 96)
+                right = sum(t for i, t in enumerate(tag) if i % 128 >= 96)
+                self.assertGreater(right, 10 * left)
+                depth = e.surface("amount")
+                self.assertGreater(sum(v for i, v in enumerate(depth) if 64 <= i % 128 < 96), right / 2)
+
     def test_rewind_discards_coats_added_outside_the_saved_paint(self):
         document = studio_document({"canvas": {"width": 64, "height": 64}, "brushes": {"flat": 8}})
         with Engine(document) as engine:
