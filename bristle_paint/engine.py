@@ -25,6 +25,7 @@ WET_TOOL_KINDS = {"knife": 0, "pad": 1, "sponge": 2, "brayer": 3}
 GAP_ROUTING = {"gap":0,"sliding-gap":1,"layered-slide":2,"layered-flow":3}
 RECEDING_CONTACT = ("receding_contact", "shared_receding_contact")
 FORMAT = "bristle-paint/2"
+DAY = 86400
 MIN_BRUSH_WIDTH_UNITS = 0.25
 KNIFE_PROFILES = {"card": (1, 0.), "compliant_edge": (2, 45.)}
 OIL_RELIEF_LIGHT_MODEL = "oil-relief-v1"
@@ -189,6 +190,7 @@ def binding():
         "bp_surface_tiles": (integer, [ptr, ct.POINTER(ct.c_uint64), integer, integer, integer, integer,
                                        integer, ct.POINTER(ct.c_uint8), integer]),
         "bp_record_layers": (integer, [ptr, integer, integer, integer, integer]),
+        "bp_bound_glaze": (integer, [ptr]),
         "bp_read_layers": (ct.c_int64, [ptr, integer, integer, integer, integer, ct.POINTER(ct.c_uint64),
                                         ct.POINTER(ct.c_double), ct.POINTER(ct.c_double),
                                         ct.POINTER(ct.c_uint8), ct.c_uint64]),
@@ -206,6 +208,7 @@ def binding():
         "bp_set_peak_slump_um": (integer, [ptr, number]),
         "bp_set_optical_depth": (integer, [ptr, number]),
         "bp_deposition_clock": (None, [ptr]),
+        "bp_oil_clock": (None, [ptr]),
         "bp_legacy_aging": (None, [ptr]),
         "bp_set_retained_bend": (None, [ptr, integer, number, number]),
         "bp_set_tip_profile": (None, [ptr, integer, ct.POINTER(ct.c_double), integer]),
@@ -335,17 +338,22 @@ def color(value):
 
 
 def dry_time(config) -> float:
-    # Contact stays workable for twelve open periods. Leave one more
-    # so rounding at the cutoff cannot leave a wet coat behind.
+    # A deliberate full set, even for impasto. The older exponential
+    # clock needs more than twelve periods to clear its cutoff.
     return 13. * config["open_seconds"]
 
 
-def wait_seconds(seconds):
-    return number(seconds, "seconds", 0, 86400)
+def wait_limit(config=None):
+    # Study inspection has no selected setup. Application checks the saved clock.
+    return 31 * DAY if config is None or config.get("wet_rework", {}).get("drying_clock") == "oil" else DAY
+
+
+def wait_seconds(seconds, config=None):
+    return number(seconds, "seconds", 0, wait_limit(config))
 
 
 def check_wait(config, seconds, setting):
-    wait_seconds(seconds)
+    wait_seconds(seconds, config)
     if type(setting) is not bool:
         raise ValueError("set_glaze must be true or false")
     if setting and seconds < dry_time(config):
@@ -740,9 +748,16 @@ def config_of(document):
                 raise ValueError("wet_rework.contact_boundary must be lift_off")
             config["wet_rework"]["contact_boundary"] = "lift_off"
         if "drying_clock" in option:
-            if option["drying_clock"] != "deposition" or document["format"] != FORMAT:
-                raise ValueError("wet_rework.drying_clock requires deposition and bristle-paint/2")
-            config["wet_rework"]["drying_clock"] = "deposition"
+            clock = option["drying_clock"]
+            if clock not in ("deposition", "oil") or document["format"] != FORMAT:
+                raise ValueError("wet_rework.drying_clock requires deposition or oil and bristle-paint/2")
+            if clock == "oil":
+                if option.get("pickup_layers") != "surface" or "ground_map" not in surface:
+                    raise ValueError("oil drying requires surface pickup and a ground_map with physical film depth")
+                if document.get("open_seconds", DAY) != DAY:
+                    raise ValueError("oil drying uses real seconds. Omit open_seconds or set it to 86400")
+                config["open_seconds"] = DAY
+            config["wet_rework"]["drying_clock"] = clock
         if "pickup_layers" in option:
             pickup = option["pickup_layers"]
             if pickup not in ("workable", "surface"):
@@ -897,7 +912,9 @@ class Engine:
                 self.lib.bp_ordered_buried_optics(self.handle)
             if "contact_boundary" in c["wet_rework"]:
                 self.lib.bp_split_at_lift(self.handle, 1)
-            if "drying_clock" in c["wet_rework"]:
+            if c["wet_rework"].get("drying_clock") == "oil":
+                self.lib.bp_oil_clock(self.handle)
+            elif "drying_clock" in c["wet_rework"]:
                 self.lib.bp_deposition_clock(self.handle)
             if "pickup_layers" in c["wet_rework"]:
                 self.lib.bp_pickup_undercoat(self.handle, 2 if c["wet_rework"]["pickup_layers"] == "surface" else 1)
@@ -1443,7 +1460,9 @@ class Engine:
         if not self.lib.bp_record_layers(self.handle, *rect):
             raise ValueError("layer recording requires a fresh canvas and an allocatable region")
 
-    def layers(self, crop=None):
+    def layers(self, crop=None, *, separate_glaze=False):
+        if separate_glaze and self.lib.bp_bound_glaze(self.handle):
+            raise ValueError("the two-color film view cannot separate a dried glaze. Omit film_palette.")
         rect = self.rectangle(crop)
         count = self.lib.bp_read_layers(self.handle, *rect, None, None, None, None, 0)
         if count < 0:

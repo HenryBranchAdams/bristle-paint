@@ -6,7 +6,7 @@ from .configuration_help import (
     inherited_implement_names, named_map, object_schema, palette_schema,
     path_value, quantity, setup_example, tool_schemas,
 )
-from .engine import BRUSH_PROFILES, FORMAT, GAP_ROUTING, LEGACY_FORMAT, MIN_BRUSH_WIDTH_UNITS, RECEDING_CONTACT
+from .engine import BRUSH_PROFILES, DAY, FORMAT, GAP_ROUTING, LEGACY_FORMAT, MIN_BRUSH_WIDTH_UNITS, RECEDING_CONTACT
 from .journal_discovery import CLI
 from .study_actions import actions_schema
 from .study_materials import (
@@ -54,6 +54,10 @@ def study_conditions():
         "not": {"properties": {"kind": {"const": "brayer"}}, "required": ["kind"]}}}}}
     no_buried = {"properties": {"wet_rework": {"not": {"required": ["buried_optics"]}}}}
     rules = [
+        {"if": {"required": ["wet_rework"], "properties": {"wet_rework": {
+            "required": ["drying_clock"], "properties": {"drying_clock": {"const": "oil"}}}}},
+         "then": {"properties": {"open_seconds": {"const": DAY}, "canvas": {"required": ["ground_map"]}}},
+         "else": {"properties": {"actions": {"items": {"properties": {"seconds": {"maximum": DAY}}}}}}},
         {"if": {"required": ["palette"]}, "then": load_colors("object"), "else": load_colors("string")},
         {"not": {"required": ["palette", "charge_calibration"]}},
         {"if": {"allOf": [no_ground, {"not": {"required": ["charge_calibration"]}}]},
@@ -125,7 +129,7 @@ def study_schema():
                           integer=True, default=1),
          "open_seconds": quantity("Time scale for paint to lose mobility as the drying clock advances.",
                                   "seconds", .05, 86400, default=12, **{"x-omission":
-                                  "A full study uses 12 seconds when omitted. The blank oil starter specifies 60 seconds."}),
+                                  "Oil drying uses 86400 seconds per day. Other studies default to 12 seconds."}),
          **study_implements(),
          "actions": actions_schema(),
          "leveling": leveling_schema(),

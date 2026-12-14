@@ -63,12 +63,15 @@ using Recipe = std::array<float, 4>;
 struct Tint {
     Recipe parts;
     float tracer;
+    uint32_t reserved = 0; // No uninitialized padding in native checkpoints.
+    double exposure = 0; // Progress toward touch-dry, carried with this paint.
     Tint(Recipe parts = {}, float tracer = 0) : parts(parts), tracer(tracer) {}
 };
 Tint mix(Tint a, Tint b, float f) {
     for (size_t i = 0; i < a.parts.size(); ++i)
         a.parts[i] = blend(a.parts[i], b.parts[i], f);
     a.tracer = blend(a.tracer, b.tracer, f);
+    a.exposure += (b.exposure-a.exposure)*f;
     return a;
 }
 uint32_t hash32(uint32_t n) {
@@ -186,10 +189,11 @@ struct Tables {
 const Tables optics;
 struct Paint {
     float amount = 0;
-    Tint color{};
     // Absolute cutoff of the youngest constituent on the canvas. Zero uses
     // the original effective timestamp rule. Brush stores have no drying law.
     float workable_until = 0;
+    Tint color{};
+    Paint(float q = 0, Tint ink = {}, float until = 0) : amount(q), workable_until(until), color(ink) {}
     void add(float q, Tint c) {
         if (q <= 0)
             return;
@@ -207,21 +211,30 @@ struct Paint {
 #include "pickup_rate.hpp"
 struct Cell {
     Color base;          // Paper plus pigment already bound to it.
+    float tooth = 0;
     Paint exposed, pass, buried; // Earlier coat, active contact and workable underpaint.
-    float exposed_at = 0, pass_at = 0, last_touch = 0, tooth = 0, bound = 0, bed = 0;
+    float exposed_at = 0, pass_at = 0, last_touch = 0, bound = 0, bed = 0;
     float ground_um = 0; // Relative to the coupon's working datum. Stored separately from paint inventory.
     float rubbed = 0; // Part of the surface inventory lying on crowns from light rubbing.
     float exposed_film = 0, pass_film = 0; // Thin fraction of the two coats, already in their inventories.
     float bound_tracer = 0;
     uint32_t contact = 0;
+    float glaze_at = 0;
     double exposed_roundoff = 0, pass_roundoff = 0; // Sub-float material retained between conservative steps.
     float buried_at = 0, buried_film = 0;
     double buried_roundoff = 0;
     float glaze_um = 0; // Translucent glaze/varnish layer thickness above free_surface_um.
     float glaze_abs[3] = {0, 0, 0}; // Per-channel Beer-Lambert optical absorption (tau) in the glaze layer.
+    void glaze(float now,float thickness,float red,float green,float blue) {
+        glaze_at = now;
+        glaze_um += thickness;
+        glaze_abs[0] += red;
+        glaze_abs[1] += green;
+        glaze_abs[2] += blue;
+    }
     void set_glaze() {
         base = {srgb.glazed(base.r, glaze_abs[0]), srgb.glazed(base.g, glaze_abs[1]), srgb.glazed(base.b, glaze_abs[2])};
-        glaze_um = 0;
+        glaze_at = glaze_um = 0;
         for (float &depth : glaze_abs) depth = 0;
     }
 };
@@ -266,15 +279,16 @@ struct Hair {
     float bridge_threshold = 0, film = 0, outer = 0, compression = 0, deflection = 0;
     float exterior_share = 1;
     float rim_side = 1;
-    Paint lateral_in;
     float lateral_out = 0;
+    Paint lateral_in;
     WetFoot foot;
+    float nominal_approach = 0;
     Paint belly, tip, skin, pocket; // Picked-up color may also sit between touching hairs.
-    float nominal_approach = 0, tip_overlap = 0;
+    float tip_overlap = 0;
     bool bridged_left = false, down = false, sheltered = false;
     bool mechanical_contact = false; // Distinguishes a pressed tip from a stretched liquid bridge.
     bool immersed_only = false;
-    uint8_t reserved[3]{};
+    uint8_t reserved[7]{};
     double center_clearance_um = 0; // At the predicted hair center before this pose exchanges paint.
     void update_bend(float x, float y, float cs, float sn, float approach, bool pressed,
                      float indentation, float limit) {
@@ -1142,10 +1156,10 @@ struct Engine {
         finish_time(now);
         if (!set_glaze && !(ordered_aging && full_rework_depth > 0)) return;
         for (Cell &cell : canvas) {
-            const bool glazed = set_glaze && cell.glaze_um > 0;
+            const bool glazed = (set_glaze || oil_clock) && cell.glaze_um > 0;
             if (glazed || cell.pass.amount > 0 || cell.exposed.amount > 0 || cell.buried.amount > 0)
                 settle_workable(cell, float(now), set_glaze);
-            if (glazed) cell.set_glaze();
+            if (glazed && set_glaze) cell.set_glaze();
         }
     }
     void discard(Paint &paint, float fraction) {
@@ -1307,6 +1321,7 @@ struct Engine {
         }
     }
     bool deposition_clock = false;
+    bool oil_clock = false;
     void date_deposit(Cell &c, float added, float t) const {
         if (deposition_clock && added > 0) c.pass.workable_until = t + 12.f*open_seconds;
         if (ridge.enabled() && c.pass.amount > added && c.pass_at < t) {
@@ -1331,7 +1346,7 @@ struct Engine {
         auto &cell=curing[i];
         if (!cell) {
             cell=std::make_unique<CuringCell>();
-            cell->bound=canvas[i].bound;
+            cell->ground=cell->bound=canvas[i].bound;
             cell->donor=canvas[i].bound_tracer;
         }
         return *cell;
@@ -1397,13 +1412,88 @@ struct Engine {
         correction=wet-p.amount;
         at=t;
     }
+    OilClock oil_at(const Cell &c,float t) const {
+        const auto &active=curing[size_t(&c-canvas.data())];
+        const double depth=RidgeFlow::height(c)-(active ? active->ground : c.bound);
+        return OilClock(t,open_seconds,depth*paint_unit_um,bool(palette));
+    }
+    double open_glaze(const Cell &c,float t) const {
+        if (!oil_clock || !film_backings.empty()) return 1.;
+        Tint wash; // A glaze has no tube recipe. Use the ordinary oil rate.
+        return OilClock(t,open_seconds,c.glaze_um,false).advance(wash,c.glaze_at);
+    }
+    // Project the mobile inventory without advancing any clock.
+    double oil_available(const Cell &c,float t,bool donor=false) const {
+        auto clock=oil_at(c,t);
+        double sum=0;
+        auto add=[&](Tint color,double amount,float at) {
+            if (amount>0)
+                sum+=amount*clock.advance(color,at)*(donor ? color.tracer : 1.);
+        };
+        add(c.pass.color,RidgeFlow::upper(c),c.pass_at);
+        add(c.exposed.color,RidgeFlow::lower(c),c.exposed_at);
+        const auto &active=curing[size_t(&c-canvas.data())];
+        if (active && active->buried) {
+            auto &layers=*active->buried;
+            for (auto i=layers.rbegin();i!=layers.rend();++i) add(i->color,i->wet,c.buried_at);
+        } else add(c.buried.color,RidgeFlow::undercoat(c),c.buried_at);
+        return sum;
+    }
+    void age_oil(Cell &c,float t) {
+        if ((c.pass.amount<=0 || c.pass_at>=t) && (c.exposed.amount<=0 || c.exposed_at>=t) &&
+            (c.buried.amount<=0 || c.buried_at>=t)) return;
+        const size_t i=size_t(&c-canvas.data());
+        auto &cell=curing_cell(i);
+        auto clock=oil_at(c,t);
+        const bool record=layers.contains(int(i%w),int(i/w),1,1);
+        auto age=[&](Tint &color,double &amount,double &film,float at,CoatOptics &fixed) {
+            if (amount<=0) return;
+            const double fraction=clock.advance(color,at);
+            if (fraction==1.) return;
+            const double set=amount*(1.-fraction),thin=film*(1.-fraction);
+            fixed.add(coating(),set,thin,color,record);
+            record_bound_film(c,thin);
+            cell.bound+=set;
+            cell.donor+=set*color.tracer;
+            amount*=fraction;
+            film*=fraction;
+        };
+        auto slots=wet_slots(c);
+        for (int j=2;j>=0;--j) {
+            auto &slot=slots[j];
+            if (slot.paint.amount<=0) continue;
+            if (j==0 && cell.buried) {
+                auto &stack=*cell.buried;
+                RidgeFlow::Mixture left;
+                for (auto it=stack.rbegin();it!=stack.rend();++it) {
+                    age(it->color,it->wet,it->film,slot.at,it->fixed);
+                    left.add_color(it->color,it->wet);
+                    left.film+=it->film;
+                }
+                left.wet=left.amount;
+                left.store(slot.paint,slot.remainder,slot.film,slot.at,t,open_seconds);
+            } else {
+                double amount=slot.depth(),film=slot.film;
+                age(slot.paint.color,amount,film,slot.at,cell.strata[j]);
+                slot.paint.amount=float(amount);
+                slot.remainder=amount-slot.paint.amount;
+                slot.film=float(film);
+                slot.at=t;
+            }
+        }
+        c.bound=float(cell.bound);
+        c.bound_tracer=float(cell.donor);
+    }
     // Setting a glaze also binds paint moved by the last leveling step.
     void settle_workable(Cell &c,float t,bool dry=false) {
         before_surface_write(c);
         if (ordered_aging) {
-            age_coat(c,0,c.buried,c.buried_roundoff,c.buried_film,c.buried_at,t,dry);
-            age_coat(c,1,c.exposed,c.exposed_roundoff,c.exposed_film,c.exposed_at,t,dry);
-            age_coat(c,2,c.pass,c.pass_roundoff,c.pass_film,c.pass_at,t,dry);
+            if (oil_clock && !dry) age_oil(c,t);
+            else {
+                age_coat(c,0,c.buried,c.buried_roundoff,c.buried_film,c.buried_at,t,dry);
+                age_coat(c,1,c.exposed,c.exposed_roundoff,c.exposed_film,c.exposed_at,t,dry);
+                age_coat(c,2,c.pass,c.pass_roundoff,c.pass_film,c.pass_at,t,dry);
+            }
             if (c.buried.amount==0 && c.exposed.amount==0 && c.pass.amount==0) {
                 size_t i=size_t(&c-canvas.data());
                 if (auto &cell=curing[i]) {
@@ -1411,6 +1501,12 @@ struct Engine {
                         for (const auto &layer : *cell->buried) seal(c,i,layer.fixed);
                     for (auto &coat : cell->strata) seal(c,i,coat);
                     cell.reset();
+                }
+                // A filter can join the backing once the glaze and the
+                // paint below have both set. Leave adjacent wet washes alone.
+                if (!dry && c.glaze_um>0 && open_glaze(c,t)==0) {
+                    if (layers.contains(int(i%w),int(i/w),1,1)) layers.bound_glaze=true;
+                    c.set_glaze();
                 }
             }
             return;
@@ -2627,6 +2723,7 @@ struct Engine {
         return cell_at(x, y).bed;
     }
     float mobile_depth(const Cell &c, float t) const {
+        if (oil_clock) return float(oil_available(c,t));
         if (full_rework_depth>0 || c.buried.amount>0)
             return float(RidgeFlow::available(c.buried,RidgeFlow::undercoat(c),c.buried_at,t,open_seconds)+
                          RidgeFlow::available(c.exposed,RidgeFlow::lower(c),c.exposed_at,t,open_seconds)+
@@ -3798,9 +3895,7 @@ struct Engine {
         for (auto &hair : b.hairs) {
             for (Paint *store : {&hair.tip, &hair.belly, &hair.skin, &hair.pocket}) {
                 if (store->amount <= 0.f) continue;
-                const float tag = store->color.tracer;
-                store->color = mix(store->color, sampled_canvas_tint.color, share);
-                store->color.tracer = tag;
+                store->color.parts = mix(store->color, sampled_canvas_tint.color, share).parts;
             }
         }
         sampled_canvas_tint = {};
@@ -3977,6 +4072,7 @@ int bp_record_layers(Engine *e, int x, int y, int w, int h) {
     try { e->layers.start(x,y,w,h); return 1; }
     catch (const std::bad_alloc &) { return 0; }
 }
+int bp_bound_glaze(const Engine *e) { return e->layers.bound_glaze; }
 int64_t bp_read_layers(const Engine *e, int x, int y, int w, int h,
                        uint64_t *offsets, double *amount, double *donor, uint8_t *kind, uint64_t capacity) {
     if (!e || x<0 || y<0 || w<1 || h<1 || w>e->w-x || h>e->h-y ||
@@ -4072,6 +4168,7 @@ int bp_set_peak_slump_um(Engine *e, float limit_um) {
     return 1;
 }
 void bp_deposition_clock(Engine *e) { e->deposition_clock=true; }
+void bp_oil_clock(Engine *e) { e->oil_clock=true; }
 void bp_legacy_aging(Engine *e) { e->ordered_aging=false; }
 void bp_ordered_buried_optics(Engine *e) { e->ordered_buried_optics=true; }
 void bp_rework_depth(Engine *e, float depth) {
@@ -4381,10 +4478,7 @@ int bp_glaze_stroke(Engine *e, const float *points, int count, float width, floa
         Cell &cell = e->canvas[i];
         if (cap > 0) fraction = std::min(fraction, (cap-cell.glaze_um)/thickness);
         if (fraction <= 0) continue;
-        cell.glaze_um += thickness * fraction;
-        cell.glaze_abs[0] += red * fraction;
-        cell.glaze_abs[1] += green * fraction;
-        cell.glaze_abs[2] += blue * fraction;
+        cell.glaze(float(e->time),thickness*fraction,red*fraction,green*fraction,blue*fraction);
         ++touched;
     }
     if (touched) e->surface_tiles.invalidate();
@@ -4402,10 +4496,7 @@ int bp_apply_glaze(Engine *e, int x, int y, int w, int h,
     for (int row = y; row < y + h; ++row) {
         for (int col = x; col < x + w; ++col) {
             Cell &c = e->canvas[size_t(row) * e->w + col];
-            c.glaze_um += thickness_um;
-            c.glaze_abs[0] += abs_r;
-            c.glaze_abs[1] += abs_g;
-            c.glaze_abs[2] += abs_b;
+            c.glaze(float(e->time),thickness_um,abs_r,abs_g,abs_b);
         }
     }
     return 1;

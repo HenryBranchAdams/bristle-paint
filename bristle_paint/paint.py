@@ -119,7 +119,7 @@ class Panel:
 
         Join the points with straight segments. Width is in pixels, with soft
         edges. A pass coats each spot once. Further passes deepen the color.
-        The glaze stays on top until you call dry().
+        Call dry() to set it. On the oil clock a long wait sets it too.
         """
         path = [list(p) for p in points]
         glaze_path(path, width, self._session.engine.config["canvas"])
@@ -129,7 +129,7 @@ class Panel:
 
     def wait(self, seconds: float) -> int:
         """Advance the paint's drying clock."""
-        return self._session.append(dict(op="wait", seconds=wait_seconds(seconds)))
+        return self._session.append(dict(op="wait", seconds=wait_seconds(seconds, self._session.engine.config)))
 
     def dry(self) -> int:
         """Set the whole panel before painting over it.

@@ -10,12 +10,13 @@ struct RidgeFlow {
     // Extensive quantities for an upwind update. The mobile and stationary
     // fractions keep their inventory when differently aged coats meet.
     struct Mixture {
-        double amount = 0, wet = 0, film = 0, tag = 0;
+        double amount = 0, wet = 0, film = 0, tag = 0, exposure = 0;
         std::array<double, 4> parts{};
         float workable_until = 0;
         void add_color(const Tint &color, double q) {
             amount += q;
             tag += q * color.tracer;
+            exposure += q * color.exposure;
             for (size_t i = 0; i < parts.size(); ++i) parts[i] += q * color.parts[i];
         }
         void add(const Paint &p, float film_depth, double q, double mobile_part) {
@@ -33,11 +34,13 @@ struct RidgeFlow {
             film+=share*p.film;
             for (size_t i = 0; i < parts.size(); ++i) parts[i] += share * p.parts[i];
             tag+=share*p.tag;
+            exposure+=share*p.exposure;
         }
         Tint color() const {
             Tint result;
             for (size_t i = 0; i < parts.size(); ++i) result.parts[i] = float(parts[i] / amount);
             result.tracer = float(std::clamp(tag / amount, 0., 1.));
+            result.exposure = std::clamp(exposure / amount, 0., 1.);
             return result;
         }
         void store(Paint &p, double &roundoff, float &thin, float &at, double time, double lifetime) const {

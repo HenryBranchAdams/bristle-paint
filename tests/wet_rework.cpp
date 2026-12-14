@@ -791,6 +791,64 @@ static void traveling_age(bool deep, int wait_steps) {
     close_to(bp_canvas_donor(&e),5.,2e-6);
 }
 
+// Same-age films. The first four columns give the thin, thick and stacked
+// controls. A slow top stays workable. An earth skin screens the slower red.
+static void oil_drying(int steps) {
+    constexpr float day=86400;
+    Engine e(8,1,7,0xffffff,day,false,1);
+    e.paint_unit_um=40;
+    e.palette=std::make_unique<OilSpectrum>();
+    for (auto &s : e.palette->scattering) s.fill(1.);
+    bp_rework_depth(&e,2);
+    bp_ordered_buried_optics(&e);
+    bp_pickup_undercoat(&e,2);
+    bp_oil_clock(&e);
+    const Tint earth({0,0,0,1},1), white, red({1,0,0,0});
+    auto lay=[&](int x,Tint ink,float amount=1) {
+        Cell &c=e.canvas[x];
+        ++e.stroke_number;
+        e.expose(c,0,0,1);
+        c.pass.add(amount,ink);
+        e.date_deposit(c,amount,0);
+    };
+    lay(0,earth);
+    lay(1,earth,25);
+    lay(2,earth); lay(2,white);
+    lay(3,red); lay(3,earth);
+    lay(4,red,.25f); lay(4,earth,.25f);
+    for (int j=0;j<4;++j) lay(4,white,.25f);
+    lay(5,red);
+    const double stock=bp_canvas_amount(&e),tag=bp_canvas_donor(&e);
+    for (int n=0;n<steps;++n) bp_wait(&e,day/steps);
+    close_to(e.tool_available(0,0,day),.5);
+    // Neither a squeezed parcel nor a tool load becomes fresh paint again.
+    RidgeFlow::Mixture old,recent;
+    e.take_displacement(0,0,.125,day,old,recent);
+    e.receive_displacement(6,0,old,1.,false,day,0,1);
+    auto ink=e.tool_take(0,0,.125,day);
+    e.tool_release(ink,false,7,0,.125,day);
+    for (int x : {6,7}) close_to(e.tool_available(x,0,day),.125);
+    // Read-only projections must agree with the later settlement.
+    float projected[8],wet[8],donor[8];
+    e.last_sample_time=2*day;
+    bp_surface(&e,projected,1,0,0,8,1);
+    for (int n=0;n<steps;++n) bp_wait(&e,day/steps);
+    bp_surface(&e,wet,1,0,0,8,1);
+    bp_surface(&e,donor,12,0,0,8,1);
+    for (int x=0;x<8;++x) close_to(projected[x],wet[x],1.e-5);
+    for (int x : {0,3,6,7}) assert(wet[x]==0 && e.tool_available(x,0,2*day)==0);
+    assert(wet[1]>0 && wet[1]<25 && wet[5]>wet[2]);
+    close_to(wet[2],.648);
+    close_to(wet[4],wet[2]); // Thin white passes across the buried stack, no red below the earth.
+    assert(!donor[2] && !donor[4]);
+    bp_wait(&e,3*day);
+    assert(e.tool_available(2,0,5*day)==0 && e.tool_available(5,0,5*day)>0);
+    bp_wait(&e,2*day);
+    for (int x=0;x<8;++x) assert(!e.tool_available(x,0,7*day));
+    close_to(bp_canvas_amount(&e),stock);
+    close_to(bp_canvas_donor(&e),tag);
+}
+
 static void displaced_age() {
     Engine e(3,1,7,0xffffff,60,false,1);
     bp_rework_depth(&e,1);
@@ -1047,6 +1105,7 @@ int main() {
     idle_coat_observation();
     peeling_sources();
     displaced_age();
+    for (int steps : {1,24,600}) oil_drying(steps);
     for (int steps : {1,60}) for (bool buried : {false,true}) traveling_age(buried,steps);
     for (int scale : {1,2,4}) surface_light_control(scale);
     for (int scale : {1,2,4}) firm_bed_control(scale);

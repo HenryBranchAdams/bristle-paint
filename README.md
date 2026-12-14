@@ -66,6 +66,19 @@ then add `white`, `red` or `umber`. The measurements estimate the color
 of an opaque mixture in daylight. Bristle approximates thinner layers.
 Paper and glazes still use hex colors.
 
+To try drying in real seconds in a full study, use a measured ground,
+omit `open_seconds` and set `wet_rework` to include `"buried_optics": "ordered"`,
+`"pickup_layers": "surface"` and `"drying_clock": "oil"`. After `wait(172800)`,
+a thin umber stroke resists pickup while white can still move. A dry skin
+protects even a slower color underneath.
+
+The [Winton drying groups](https://www.winsornewton.com/en-ca/blogs/guides/understanding-drying-times-for-oil-colour)
+guide the thin-film estimates. Umber takes two days, blue and white five.
+The model uses seven days for the slower red and yellow, five for hex colors.
+Mixtures blend rates by volume. Deeper films take longer, following the
+trend in [oil film experiments](https://publikationen.bibliothek.kit.edu/1000162025/151394380#page=132).
+These are estimates of brush access. They do not predict full chemical cure.
+
 For an ordinary panel, `from bristle_paint import mix` gives you
 `color=mix(blue=1, yellow=1)` as a single hex color.
 
@@ -125,9 +138,10 @@ with resume("work/second.sqlite") as p:
     p.render("work/highlight.png")
 ```
 
-One pass coats each spot once. A second pass deepens the color. The glaze
-stays on top until `dry()` sets the whole panel. Its color stays in the
-dry paint and its gloss disappears. Use `wait(seconds)` for partial drying.
+One pass coats each spot once. A second pass deepens the color. Use `dry()`
+to set the whole panel before adding a highlight. On the oil clock a thin
+glaze also sets after five days, or later if the paint beneath is still wet.
+Its color stays in the dry paint as the surface loses its gloss.
 
 ## Replay
 

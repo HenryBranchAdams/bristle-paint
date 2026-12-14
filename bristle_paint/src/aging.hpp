@@ -109,7 +109,7 @@ struct CuringCell {
     FixedCoat strata[3]; // Buried, exposed, current pass, in deposition order.
     static constexpr unsigned max_buried_coats=8;
     std::unique_ptr<std::vector<BuriedCoat>> buried;
-    double bound=0,donor=0;
+    double bound=0,donor=0,ground=0;
 
     void make_room(CoatingResponse response,bool surface) {
         auto &coats=*buried;
@@ -161,3 +161,38 @@ struct CuringCell {
 
 // Same index as the canvas. Only cells with curing paint own a layer stack.
 using CuringPlane = std::vector<std::unique_ptr<CuringCell>>;
+
+// One traversal from the air down to the ground. A continuous dry surface
+// screens any softer paint beneath it from further brush or knife contact.
+struct OilClock {
+    float now;
+    double rate;
+    bool palette;
+    bool closed=false;
+
+    OilClock(float t,double seconds_per_day,double depth_um,bool winton)
+        : now(t),rate(1./(seconds_per_day*(1.+std::max(0.,depth_um-100.)/1500.))),palette(winton) {}
+
+    double daily_rate(const Recipe &p) const {
+        if (!palette) return 1./5.;
+        // The named pigments are red, yellow, blue and umber. White is
+        // the balance. Blue and white share the middle drying group.
+        return 1./5.+p[3]*(1./2.-1./5.)+(p[0]+p[1])*(1./7.-1./5.);
+    }
+    static double workable(double x) {
+        return (1.-x)*(1.-x)*(1.+2.*x);
+    }
+    // The amount in a wet store has already lost its earlier fixed share.
+    // Use a ratio so two waits and their sum leave the same amount.
+    double advance(Tint &color,float at) {
+        if (closed) return 0.;
+        if (at>=now) return 1.;
+        const double x=color.exposure;
+        color.exposure=std::min(1.,x+(now-at)*rate*daily_rate(color.parts));
+        if (float(color.exposure)>=1.f) {
+            closed=true;
+            return 0.;
+        }
+        return std::min(1.,workable(color.exposure)/workable(x));
+    }
+};
