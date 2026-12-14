@@ -1372,11 +1372,15 @@ struct Engine {
         auto &cell=curing_cell(i);
         auto &coat=cell.strata[slot];
         double initial=double(paint.amount)+remainder;
-        if (deposition_clock)
-            coat.expires=paint.workable_until;
-        else if (initial!=coat.last_wet || at!=coat.last_at)
-            coat.expires=at+12.f*open_seconds;
-        double wet=dry || t>=coat.expires ? 0 : RidgeFlow::mobile(initial,at,t,open_seconds);
+        double wet=0.;
+        if (!dry) {
+            auto &old=coat.extend().timing;
+            if (deposition_clock) old.expires=paint.workable_until;
+            else if (initial!=old.last_wet || at!=old.last_at) old.expires=at+12.f*open_seconds;
+            if (t<old.expires) wet=RidgeFlow::mobile(initial,at,t,open_seconds);
+            old.last_wet=wet;
+            old.last_at=t;
+        }
         double fixed=initial-wet, thin=film*(fixed/initial);
         const bool record=layers.contains(int(i%w),int(i/w),1,1);
         if (slot==0 && cell.buried) {
@@ -1390,8 +1394,6 @@ struct Engine {
         } else {
             coat.add(coating(),fixed,thin,paint.color,record);
         }
-        coat.last_wet=wet;
-        coat.last_at=t;
         record_bound_film(c,thin);
         cell.bound+=fixed;
         cell.donor+=fixed*paint.color.tracer;
@@ -2170,7 +2172,6 @@ struct Engine {
             if (!cell.buried && (c.buried.amount>0 || bands[0].present())) {
                 cell.buried=std::make_unique<std::vector<BuriedCoat>>();
                 cell.buried->push_back({std::move(bands[0]),c.buried.color,RidgeFlow::undercoat(c),c.buried_film});
-                // FixedCoat's scalar fields survive its move.
                 bands[0]={};
             }
             if (cell.buried) {
@@ -2185,9 +2186,10 @@ struct Engine {
                     buried.erase(buried.begin()+1);
                 }
                 buried.push_back({std::move(bands[1]),c.exposed.color,RidgeFlow::lower(c),c.exposed_film});
-                bands[0].last_wet=bands[1].last_wet;
-                bands[0].last_at=bands[1].last_at;
-                bands[0].expires=bands[1].expires;
+                if (!oil_clock) {
+                    const auto &record=buried.back().fixed.history;
+                    bands[0].extend().timing=record ? record->timing : CoatOptics::Timing{};
+                }
             } else {
                 bands[0]=std::move(bands[1]);
             }
