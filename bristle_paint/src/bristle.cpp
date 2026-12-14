@@ -722,6 +722,13 @@ struct Engine {
         float pressed_belly = 0.f, skin_limit = 0.f;
         double height_um=0.;
     };
+    struct TipExchange {
+        int ix,iy;
+        float tip=0,skin=0,pressed=0,side=0;
+        float peel_tip=0,peel_skin=0,peel_belly=0;
+        float deep=0,depth=0,take=0;
+    };
+    std::vector<TipExchange> exchanges;
     bool scumble_relief=false, fill_relief=false;
     std::vector<TipReceiver> tip_receivers;
     std::vector<TipReceiver> wet_point_receivers;
@@ -2525,9 +2532,13 @@ struct Engine {
         float refused_oil = 0.f;
         bool after_first_contact = false;
         if (receiver_head > 0.f) wet_point_receivers.clear();
-        auto pick_up = [&](Cell &c,int ix,int iy,float room,float pickup_shape) {
+        struct Amounts {
+            double tip=0,skin=0,belly=0,lift=0,pickup=0;
+        } requested_oil;
+        exchanges.clear();
+        auto sample_coat = [&](TipExchange &site,Cell &c,float room,float pickup_shape) {
             // A hair can lay down paint without touching any earlier coat.
-            if (pickup_shape<=0 || (room<=0 && !tint_contact)) return;
+            if (pickup_shape<=0 || (!oil_clock && room<=0 && !tint_contact)) return;
             if (c.exposed.amount<=0 && c.buried.amount<=0) return;
             auto [top,deep]=reachable(c,contact);
             float depth=top+deep;
@@ -2566,8 +2577,60 @@ struct Engine {
             }
             // Tint and pickup sample the same contact column.
             const float sampled=tint_contact ? std::min(available,entrained*tint_pickup_gate) : 0.f;
-            const float take=brush.samples_canvas_tint ? 0.f : std::min({room,available,entrained});
             if (sampled>0) sampled_canvas_tint.add(sampled,brush_pickup(c,deep,depth,0));
+            if (!brush.samples_canvas_tint) {
+                site.take=std::min(available,entrained);
+                if (!oil_clock) site.take=std::min(room,site.take);
+                site.depth=depth;
+                site.deep=deep;
+            }
+        };
+        auto transfer = [&](const TipExchange &move,const Amounts &share) {
+            const int ix=move.ix,iy=move.iy;
+            auto &c=canvas[size_t(iy)*w+ix];
+            const float pressed=float(move.pressed*share.belly);
+            float qt=float(move.tip*share.tip),qs=float(move.skin*share.skin),qb=pressed;
+            const float side=float(move.side*share.skin);
+            if (trace) {
+                trace->record(TransferKind::tip, ix, iy, a.ordinal, a.ordinal, a.contact_kind(),
+                              double(qt)+qs,double(qt)*a.tip.color.tracer+double(qs)*a.skin.color.tracer);
+                trace->record(TransferKind::flank, ix, iy, a.ordinal, a.ordinal, a.contact_kind(),
+                              side,double(side)*a.skin.color.tracer);
+            }
+            if (side>0) {
+                qs+=side;
+                c.pass_film+=side/cell_area;
+                pickup_film+=side;
+            }
+            if (move.peel_skin>0 || move.peel_tip>0 || move.peel_belly>0) {
+                const float surface=float(move.peel_skin*share.skin);
+                const float film_tip=float(move.peel_tip*share.lift);
+                const double shortfall=brush.feed.active() ? 0 : move.peel_tip*(1.-share.lift);
+                const float shank=float((move.peel_belly+shortfall)*share.belly);
+                if (trace)
+                    trace->record(TransferKind::peeling_sheet, ix, iy, a.ordinal, a.ordinal, a.contact_kind(),
+                                  double(surface) + film_tip + shank, double(surface) * a.skin.color.tracer +
+                                  double(film_tip) * a.tip.color.tracer + double(shank) * a.belly.color.tracer);
+                qs+=surface;
+                qt+=film_tip;
+                qb+=shank;
+                if (!oil_clock) from_shank+=shank;
+                c.pass_film+=(surface+film_tip+shank)/cell_area;
+                moving_deposit+=double(surface)+film_tip+shank;
+                peeling_supply[0]+=surface;
+                peeling_supply[1]+=film_tip;
+                peeling_supply[2]+=shank;
+                lift_film+=surface+film_tip+shank;
+            }
+            if (trace && pressed>0)
+                trace->record(TransferKind::pressed_belly,ix,iy,a.ordinal,a.ordinal,a.contact_kind(),
+                              pressed,double(pressed)*a.belly.color.tracer);
+            if (!oil_clock || after_first_contact) {
+                from_shank+=pressed;
+                from_tip+=qt;
+                from_skin+=qs;
+            }
+            const float take=float(move.take*share.pickup),deep=move.deep,depth=move.depth;
             if (take>0) {
                 Tint picked_color=brush_pickup(c,deep,depth,take);
                 if (trace)
@@ -2578,6 +2641,18 @@ struct Engine {
                 if (c.exposed.amount == 0)
                     c.exposed_roundoff = 0;
                 picked += take;
+            }
+            if (qt + qs + qb > 0) {
+                float deposit = (qt + qs + qb) / cell_area;
+                c.rubbed = c.rubbed * optics.exp_minus(6.f * deposit * (1.f - crown_contact)) +
+                           deposit * crown_contact;
+                c.pass.add(qt / cell_area, a.tip.color);
+                c.pass.add(qs / cell_area, a.skin.color);
+                c.pass.add(qb / cell_area, a.belly.color);
+                deposited_tracer += double(qt) * a.tip.color.tracer + double(qs) * a.skin.color.tracer +
+                                    double(qb) * a.belly.color.tracer;
+                ridge.mark(ix, iy);
+                date_deposit(c, deposit, t);
             }
         };
         auto exchange_at = [&](TipReceiver site) {
@@ -2591,15 +2666,16 @@ struct Engine {
                 // tip stock. Throttling the core cannot uncover another area.
                 float uncovered = std::max(0.f, demand - qs - qt);
                 if (brush.feed.active()) {
-                    qt = std::min({tip_left, (demand - qs) * tip_share, std::max(0.f, tip_budget - swept_tip)});
-                    swept_tip += qt;
+                    qt = std::min(tip_left,(demand-qs)*tip_share);
+                    if (!oil_clock) {
+                        qt=std::min(qt,std::max(0.f,tip_budget-swept_tip));
+                        swept_tip+=qt;
+                    }
                 }
                 qs += std::min(skin_left - qs, uncovered);
                 if (sliding_film) qs = std::min(qs, skin_limit);
                 qs *= 1.f - flank;
-                if (trace && qt + qs > 0)
-                    trace->record(TransferKind::tip, ix, iy, a.ordinal, a.ordinal, a.contact_kind(),
-                                  double(qt) + qs, double(qt) * a.tip.color.tracer + double(qs) * a.skin.color.tracer);
+                TipExchange move{ix,iy,qt,qs};
                 if (coating > 0) {
                     // A point already covered by mobile paint accepts less of the
                     // incoming film. Unaccepted material stays on this bristle.
@@ -2607,12 +2683,8 @@ struct Engine {
                     float gap = .018f + .075f * (1.f - exposed_tooth);
                     float mobile_share = sliding_film ? 1.f : unit(1.f - gap / film_head);
                     float q = std::min(skin_left - qs, coating * mobile_share / (1.f + 4.f * surface_depth));
-                    if (trace)
-                        trace->record(TransferKind::flank, ix, iy, a.ordinal, a.ordinal, a.contact_kind(),
-                                      q, double(q) * a.skin.color.tracer);
-                    qs += q;
-                    c.pass_film += q / cell_area;
-                    pickup_film += q;
+                    move.side=q;
+                    qs+=q;
                 }
                 float qb = 0;
                 if (sheet > 0) {
@@ -2623,21 +2695,15 @@ struct Engine {
                         surface_demand = std::max(surface_demand, sheet * .5f * covered_flank);
                     float surface = std::min(skin_left - qs, surface_demand);
                     if (sliding_film) surface *= a.end_share(width);
-                    float film_tip = std::min(tip_left - qt, (sheet - surface) * (brush.feed.active() ? 1.f : .58f + .37f * tip_fill));
-                    qb = brush.feed.active() ? 0.f : std::min(shank, sheet - surface - film_tip);
-                    if (trace)
-                        trace->record(TransferKind::peeling_sheet, ix, iy, a.ordinal, a.ordinal, a.contact_kind(),
-                                      double(surface) + film_tip + qb, double(surface) * a.skin.color.tracer +
-                                      double(film_tip) * a.tip.color.tracer + double(qb) * a.belly.color.tracer);
-                    qs += surface;
-                    qt += film_tip;
-                    from_shank += qb;
-                    c.pass_film += (surface + film_tip + qb) / cell_area;
-                    moving_deposit+=double(surface)+film_tip+qb;
-                    peeling_supply[0] += surface;
-                    peeling_supply[1] += film_tip;
-                    peeling_supply[2] += qb;
-                    lift_film += surface + film_tip + qb;
+                    float film_tip=(sheet-surface)*(brush.feed.active() ? 1.f : .58f+.37f*tip_fill);
+                    if (!oil_clock) film_tip=std::min(tip_left-qt,film_tip);
+                    if (!brush.feed.active())
+                        qb=oil_clock ? sheet-surface-film_tip : std::min(shank,sheet-surface-film_tip);
+                    move.peel_skin=surface;
+                    move.peel_tip=film_tip;
+                    move.peel_belly=qb;
+                    qs+=surface;
+                    qt+=film_tip;
                 }
                 if (pressed_belly > 0) {
                     if (receiver_head > 0.f) {
@@ -2651,30 +2717,20 @@ struct Engine {
                             wet_point_receivers.push_back({ix, iy, 0, 0, exposed_tooth, 0, 0, 0});
                         }
                     }
-                    const float pressed = std::min(std::max(0.f, a.belly.amount - from_shank), pressed_belly);
-                    if (trace)
-                        trace->record(TransferKind::pressed_belly, ix, iy, a.ordinal, a.ordinal, a.contact_kind(),
-                                      pressed, double(pressed) * a.belly.color.tracer);
-                    qb += pressed;
-                    from_shank += pressed;
+                    move.pressed=oil_clock && !after_first_contact ? pressed_belly :
+                        std::min(std::max(0.f,a.belly.amount-(from_shank+qb)),pressed_belly);
+                    qb+=move.pressed;
                 }
-                // A swept hair can accumulate an external coat even with a fully loaded belly.
-                float room = std::max(0.f, pickup_capacity - skin_left + qs - picked);
-                pick_up(c,ix,iy,room,pickup_shape);
-                if (qt + qs + qb > 0) {
-                    float deposit = (qt + qs + qb) / cell_area;
-                    c.rubbed = c.rubbed * optics.exp_minus(6.f * deposit * (1.f - crown_contact)) +
-                               deposit * crown_contact;
-                    c.pass.add(qt / cell_area, a.tip.color);
-                    c.pass.add(qs / cell_area, a.skin.color);
-                    c.pass.add(qb / cell_area, a.belly.color);
-                    deposited_tracer += double(qt) * a.tip.color.tracer + double(qs) * a.skin.color.tracer +
-                                        double(qb) * a.belly.color.tracer;
-                    ridge.mark(ix, iy);
-                    date_deposit(c, deposit, t);
-                    from_tip += qt;
-                    from_skin += qs;
-                }
+                sample_coat(move,c,std::max(0.f,pickup_capacity-skin_left+qs-picked),pickup_shape);
+                if (oil_clock && !after_first_contact) {
+                    if (move.take<=0 && qt+qs+qb<=0) return;
+                    requested_oil.tip+=move.tip;
+                    requested_oil.lift+=move.peel_tip;
+                    requested_oil.skin+=qs;
+                    requested_oil.belly+=qb;
+                    requested_oil.pickup+=move.take;
+                    exchanges.push_back(move);
+                } else transfer(move,{1,1,1,1,1});
         };
         for (int iy = y0; iy <= y1; ++iy)
             for (int ix = x0; ix <= x1; ++ix) {
@@ -2820,6 +2876,26 @@ struct Engine {
                     site.demand*=float((1.-receiver_focus)+receiver_focus*scale*site.height_um);
                 exchange_at(site);
             }
+        }
+        // All cells touch the same hair at once. Divide each reservoir
+        // across its footprint, then share the room the print has freed.
+        if (!exchanges.empty()) {
+            auto serve=[](double request,double stock,float &used) {
+                const double amount=std::min(request,stock);
+                used+=float(amount);
+                return amount<request ? amount/request : 1.;
+            };
+            Amounts share;
+            share.tip=serve(requested_oil.tip,tip_budget,from_tip);
+            share.lift=serve(requested_oil.lift,std::max(0.f,a.tip.amount-from_tip),from_tip);
+            // Without a wick, the belly can feed the lifting sheet
+            // after the tip runs out.
+            if (!brush.feed.active()) requested_oil.belly+=requested_oil.lift*(1.-share.lift);
+            share.belly=serve(requested_oil.belly,a.belly.amount,from_shank);
+            share.skin=serve(requested_oil.skin,a.skin.amount,from_skin);
+            const double room=std::max(0.,double(pickup_capacity)-a.skin.amount+from_skin);
+            share.pickup=requested_oil.pickup>room ? room/requested_oil.pickup : 1.;
+            for (const auto &move:exchanges) transfer(move,share);
         }
         if (refused_oil > 0.f) {
             // Oil turned away by a high patch can spread to lower cells under this
