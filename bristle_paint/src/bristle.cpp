@@ -1452,16 +1452,8 @@ struct Engine {
         oil_layers(c,[&](Tint color,double wet,float,double fixed) {
             if (wet<=0 && fixed<=0) return true;
             const double open=OilClock::screen(limit,color.exposure,(wet+fixed)*paint_unit_um);
-            if (fixed>0) reach-=OilClock::residue(wet+fixed,wet,open);
-            if (reach<=0 || limit<=0) return false;
-            if (open<=0) return true;
-            if (wet>=reach*open) {
-                lifted+=reach*open;
-                return false;
-            }
-            lifted+=wet;
-            reach-=wet/open;
-            return reach>0;
+            lifted+=OilClock::sample(reach,wet+fixed,wet,open);
+            return reach>0 && limit>0;
         });
         return lifted;
     }

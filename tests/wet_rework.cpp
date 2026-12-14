@@ -1032,6 +1032,32 @@ static void setting_surface(int coats,int waits) {
     close_to(bp_canvas_donor(&e)+.25,2.);
 }
 
+// Transfer the wet half of a one-day-old earth stroke onto fresh red.
+// Only that half travels. The other half cannot shield the red.
+static void transferred_skin(double um) {
+    constexpr float day=86400;
+    Engine e(2,1,7,0xffffff,day,false,1);
+    oil_panel(e,1);
+    e.canvas[0].pass.add(2*um/40,Tint({0,0,0,1}));
+    bp_wait(&e,day);
+    auto stamp=e.tool_take(0,0,1.,day);
+    close_to(stamp.amount,um/40);
+    auto &c=e.canvas[1];
+    c.pass.add(.5f,Tint({1,0,0,0},1));
+    e.date_deposit(c,.5f,day);
+    ++e.stroke_number;
+    e.tool_release(stamp,false,1,0,1.,day);
+    const double height=RidgeFlow::height(c);
+    close_to(e.tool_available(1,0,day,height),height);
+    OilSurface skin(e,c,day,40*height);
+    const auto cut=e.tool_take(1,0,.1,day);
+    close_to(cut.amount,.1);
+    close_to(cut.tag,std::max(0.,4.-um)/40);
+    close_to(skin.wet,10*cut.amount);
+    close_to(skin.shine,10*cut.tag); // Only the fresh red still shines.
+    close_to(40*(bp_canvas_amount(&e)+cut.amount),20+2*um,1.e-5);
+}
+
 static void thin_skin(int coats) {
     constexpr float day=86400;
     for (double um : {0.,1.e-8,1.,2.}) {
@@ -1447,6 +1473,7 @@ int main() {
     for (int steps : {1,24,600}) oil_drying(steps);
     for (int passes : {1,8}) for (int waits : {1,24}) setting_surface(passes,waits);
     for (int passes : {1,11}) thin_skin(passes);
+    for (double um : {.001,1.,4.,8.}) transferred_skin(um);
     blade_push();
     blade_film();
     tool_footprint();
