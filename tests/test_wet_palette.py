@@ -1,18 +1,81 @@
 """Pigment proportions survive loading, lifting, a pause and the next stroke."""
 from io import BytesIO
+from itertools import product
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
 from bristle_paint import create, mix, resume
-from bristle_paint.engine import Engine, FORMAT, png
-from bristle_paint.oil_mixture import calibration
-from bristle_paint.painting import open_painting, operation_detail, validate_saved_setup
+from bristle_paint.engine import DAY, Engine, FORMAT, png
+from bristle_paint.finite_film import Material
+from bristle_paint.oil_mixture import calibration, optical_rows
+from bristle_paint.painting import open_painting, operation_detail, studio_document, validate_saved_setup
 from bristle_paint.restart import capture_paint_state, restore_paint_state
 
 
 class WetPalette(unittest.TestCase):
     panel = dict(format=FORMAT, canvas=dict(width=32, height=20), brushes={"flat": 12})
+
+    def test_spectral_ground_preserves_the_rgb_cube(self):
+        doc = studio_document(dict(canvas=dict(width=12, height=8), palette="winton-v1", coat_extinction="finite-oil-v1"))
+        for color in product((0, 128, 255), repeat=3):
+            paper = bytes(color)
+            doc["canvas"]["paper"] = "#" + paper.hex()
+            with Engine(doc) as e:
+                self.assertEqual(e.pixels(albedo=True)[2], paper * 96)
+
+    def test_light_crosses_the_actual_blue_and_yellow_layers_before_and_after_drying(self):
+        # The offline film solver uses separate reflection and transmission.
+        rows = optical_rows()
+        data = dict(format="bristle-finite-paint/1", backings={"white": [1.] * 31},
+                    spectrum_to_linear_srgb=calibration()[0]["spectrum_to_linear_srgb"],
+                    paints={name: dict(absorption=rows[i::13], scattering=rows[i+5::13])
+                            for i, name in ((1, "yellow"), (2, "blue"))})
+        doc = studio_document(dict(canvas=dict(width=55, height=40, paper="#ffffff"), brushes={"flat": 14},
+                                   palette="winton-v1", coat_extinction="finite-oil-v1",
+                                   wet_rework=dict(pickup_layers="surface", drying_clock="oil")))
+        film = Material(data, "yellow", "blue", depth_scale=doc["optical_depth_scale"])
+        dry = dict(op="wait", seconds=13 * DAY, set_glaze=True)
+        with Engine(doc) as e:
+            expected = [film.ground] * (e.width * e.height)
+            for color, path in (("blue", [(3, 20), (52, 20)]), ("yellow", [(25, 4), (25, 36)])):
+                before = e.surface("amount")
+                e.apply(dict(op="load", color={color: 1}))
+                e.apply(dict(op="stroke", points=[[i*200, x, y, .8, 90 if color == "blue" else 0]
+                                                  for i, (x, y) in enumerate(path)]))
+                depths = [a-b for a, b in zip(e.surface("amount"), before)]
+                self.assertGreater(sum(d > .02 for d in depths), 50)
+                expected = [film.coat(g, float(color == "yellow"), max(0., d)) for g, d in zip(expected, depths)]
+                reference = b"".join(map(film.rgb, expected))
+                wet = e.pixels(albedo=True)[2]
+                self.assertLessEqual(max(abs(a-b) for a, b in zip(reference, wet)), 1)
+                e.apply(dry)
+                self.assertEqual(e.pixels(albedo=True)[2], wet)
+            e.apply(dict(op="glaze", color="#675432", thickness_um=8, opacity=.4))
+            glazed = e.pixels(albedo=True)
+            self.assertNotEqual(glazed[2], wet)
+            e.apply(dry)
+            self.assertEqual(e.pixels(albedo=True), glazed)
+            state = BytesIO()
+            tagged = capture_paint_state(e, state)
+            with Engine(doc) as copy:
+                restore_paint_state(copy, BytesIO(state.getvalue()), tagged)
+                self.assertEqual(copy.pixels(albedo=True), glazed)
+            with Engine(dict(doc, coat_extinction="uniform-rgb-v1")) as plain:
+                with self.assertRaisesRegex(ValueError, "checkpoint"):
+                    restore_paint_state(plain, BytesIO(state.getvalue()), tagged)
+
+    def test_finite_oil_requires_pigments_and_ordered_layers(self):
+        doc = studio_document(dict(coat_extinction="finite-oil-v1"))
+        with self.assertRaisesRegex(ValueError, "winton"):
+            Engine(doc)
+        doc["palette"] = "winton-v1"
+        with self.assertRaisesRegex(ValueError, "oil_film_response"):
+            Engine(dict(doc, oil_film_response="layered-coverage-v1"))
+        with self.assertRaisesRegex(ValueError, "buried_optics"):
+            Engine(dict(doc, wet_rework={"full_contact_depth": 1}))
+        with self.assertRaisesRegex(ValueError, "finite-oil"):
+            validate_saved_setup(doc, "8f3a163e224a4fcba0d745d73858aa38776b56248b0d8623f2dcb8535c2fe440")
 
     def test_volume_in_the_brush_and_weight_on_the_palette_agree(self):
         tubes = calibration()[0]["paints"]

@@ -24,6 +24,7 @@ ROOT = Path(__file__).resolve().parent
 WET_TOOL_KINDS = {"knife": 0, "pad": 1, "sponge": 2, "brayer": 3}
 GAP_ROUTING = {"gap":0,"sliding-gap":1,"layered-slide":2,"layered-flow":3}
 RECEDING_CONTACT = ("receding_contact", "shared_receding_contact", "sliding_film")
+COAT_EXTINCTION = ("uniform-rgb-v1", "finite-oil-v1")
 FORMAT = "bristle-paint/2"
 DAY = 86400
 MIN_BRUSH_WIDTH_UNITS = 0.25
@@ -60,7 +61,7 @@ _KERNEL = b"\x00".join(p.read_bytes() for p in (SOURCE, SOURCE.parent / "ridge.h
                                                 SOURCE.parent / "sliding_contact.hpp", SOURCE.parent / "pickup_rate.hpp",
                                                 SOURCE.parent / "checkpoint.hpp", SOURCE.parent / "wet_tools.hpp",
                                                 SOURCE.parent / "wet_tool_engine.inc", SOURCE.parent / "optical_render.inc"))
-for extra_source in ("knife_contact.inc", "pad_contact.inc", "sponge_contact.inc", "brayer_contact.inc", "cast_shadow.hpp", "parallel_rows.hpp", "ggx_shader.hpp", "studio_lens.hpp"):
+for extra_source in ("knife_contact.inc", "pad_contact.inc", "sponge_contact.inc", "brayer_contact.inc", "cast_shadow.hpp", "parallel_rows.hpp", "ggx_shader.hpp", "studio_lens.hpp", "oil_spectrum.hpp"):
     path = SOURCE.parent / extra_source
     if path.is_file():
         _KERNEL += b"\x00" + extra_source.encode() + b"\x00" + path.read_bytes()
@@ -205,6 +206,7 @@ def binding():
         "bp_ridge_options": (None, [ptr, ct.c_double, integer, ct.c_double]),
         "bp_local_film_response": (integer, [ptr, ct.c_double]),
         "bp_uniform_extinction": (integer, [ptr]),
+        "bp_finite_oil": (integer, [ptr]),
         "bp_set_peak_slump_um": (integer, [ptr, number]),
         "bp_set_optical_depth": (integer, [ptr, number]),
         "bp_deposition_clock": (None, [ptr]),
@@ -696,8 +698,8 @@ def config_of(document):
         calibration()
         config["palette"] = WINTON
     if "coat_extinction" in document:
-        if document["coat_extinction"] != "uniform-rgb-v1" or document["format"] != FORMAT:
-            raise ValueError("coat_extinction requires uniform-rgb-v1 and bristle-paint/2")
+        if document["coat_extinction"] not in COAT_EXTINCTION or document["format"] != FORMAT:
+            raise ValueError("coat_extinction requires uniform-rgb-v1 or finite-oil-v1 and bristle-paint/2")
         config["coat_extinction"] = document["coat_extinction"]
     if "optical_depth_scale" in document:
         config["optical_depth_scale"] = number(document["optical_depth_scale"], "optical depth scale", 1e-6, 1e6)
@@ -867,6 +869,13 @@ def config_of(document):
         if fraction < 1:
             settings["timestep_fraction"] = fraction
         config["leveling"] = settings
+    if config.get("coat_extinction") == "finite-oil-v1":
+        if config.get("palette") != WINTON or "ground_map" not in surface:
+            raise ValueError("finite-oil-v1 requires winton-v1 and ground_map for physical layer thickness")
+        if config.get("wet_rework", {}).get("buried_optics") != "ordered":
+            raise ValueError("finite-oil-v1 requires ordered buried_optics")
+        if "oil_film_response" in config:
+            raise ValueError("finite-oil-v1 cannot use the alternate oil_film_response backing")
     return config
 
 
@@ -892,7 +901,7 @@ class Engine:
             if not self.lib.bp_local_film_response(self.handle, units["paint_unit_um"]):
                 self.close()
                 raise MemoryError("could not allocate the oil film backings")
-        if "coat_extinction" in c and not self.lib.bp_uniform_extinction(self.handle):
+        if c.get("coat_extinction") == "uniform-rgb-v1" and not self.lib.bp_uniform_extinction(self.handle):
             raise ValueError("could not set coat extinction before painting")
         if "optical_depth_scale" in c:
             if not self.lib.bp_set_optical_depth(self.handle, c["optical_depth_scale"]):
@@ -966,6 +975,8 @@ class Engine:
                                               g["full_indent_um"], g["paint_unit_um"], color(c["canvas"]["paper"]),
                                               ("cell", "source_tip", "source_area").index(g.get("contact_sampling", "cell"))):
                     raise ValueError("could not set the measured ground")
+                if c.get("coat_extinction") == "finite-oil-v1" and not self.lib.bp_finite_oil(self.handle):
+                    raise MemoryError("could not allocate the spectral backing")
                 if g.get("tuft_surface") == "firm_at_touchdown":
                     self.lib.bp_firm_tuft_bed(self.handle, 1)
                 if not relative_surface and "tip_transfer" in g:

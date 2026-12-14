@@ -1,7 +1,6 @@
 // A coat can lose mobility while staying above a differently colored wet coat.
-// For repeated deposits within one stratum, fold older fixed colors into an
-// affine RGB coating. Keep the last color explicit so repeated aging of an
-// unmoved film evaluates its combined optical thickness just once.
+// Within a single pass, keep the recipe of the setting paint by volume.
+// Older RGB finishes instead fold changes of color into an affine prefix.
 struct CoatOptics {
     struct Slice { double amount; float donor; };
     Color additive{}, transmission{1,1,1};
@@ -39,7 +38,10 @@ struct CoatOptics {
     }
     void add(CoatingResponse response,double q,double thin,Tint color,bool record) {
         if (q<=0) return;
-        if (amount && color.parts!=last) fold_last(response);
+        if (amount && color.parts!=last) {
+            if (response.finite()) color=mix(last,color,float(q/(q+amount)));
+            else fold_last(response);
+        }
         last=color.parts;
         amount+=q;
         film+=thin;
@@ -50,10 +52,15 @@ struct CoatOptics {
         }
     }
     void over(CoatingResponse response,CoatOptics &&top) {
-        fold_last(response);
-        top.additive=top.prefix(additive);
-        top.transmission={transmission.r*top.transmission.r,transmission.g*top.transmission.g,
-                          transmission.b*top.transmission.b};
+        if (response.finite()) {
+            // At the buried-coat limit the corresponding wet colors merge too.
+            top.add(response,amount,film,last,false);
+        } else {
+            fold_last(response);
+            top.additive=top.prefix(additive);
+            top.transmission={transmission.r*top.transmission.r,transmission.g*top.transmission.g,
+                              transmission.b*top.transmission.b};
+        }
         if (history) {
             if (top.history) history->insert(history->end(),top.history->begin(),top.history->end());
             top.history=std::move(history);
@@ -80,10 +87,6 @@ struct BuriedCoat {
     CoatOptics fixed;
     Tint color{};
     double wet=0, film=0;
-
-    Color render(CoatingResponse response,Color under) const {
-        return fixed.render(response,under,{float(wet),color},float(film));
-    }
 
     // Increase in volume-weighted squared recipe error if these neighbors
     // share a single mobile color. A diagnostic tag never affects the choice.

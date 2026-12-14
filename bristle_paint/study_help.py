@@ -3,7 +3,7 @@ from functools import lru_cache
 
 from .configuration_help import (
     MISSING, brush_blend_schema, brush_heads_schema, brush_tint_schema, film_response_schema, configuration_card, configuration_request,
-    inherited_implement_names, named_map, object_schema, palette_schema,
+    extinction_schema, inherited_implement_names, named_map, object_schema, palette_schema,
     path_value, quantity, setup_example, tool_schemas,
 )
 from .engine import BRUSH_PROFILES, DAY, FORMAT, GAP_ROUTING, LEGACY_FORMAT, MIN_BRUSH_WIDTH_UNITS, RECEDING_CONTACT
@@ -60,6 +60,9 @@ def study_conditions():
          "else": {"properties": {"actions": {"items": {"properties": {"seconds": {"maximum": DAY}}}}}}},
         {"if": {"required": ["palette"]}, "then": load_colors("object"), "else": load_colors("string")},
         {"not": {"required": ["palette", "charge_calibration"]}},
+        {"if": {"required": ["coat_extinction"], "properties": {"coat_extinction": {"const": "finite-oil-v1"}}},
+         "then": {"required": ["palette", "wet_rework"], "not": {"required": ["oil_film_response"]},
+                  "properties": {"canvas": {"required": ["ground_map"]}, "wet_rework": {"required": ["buried_optics"]}}}},
         {"if": {"allOf": [no_ground, {"not": {"required": ["charge_calibration"]}}]},
          "then": {"properties": {"wet_rework": {"not": {"required": ["peak_slump_um"]}}}}},
         {"if": {"properties": {"tools": {"maxProperties": 0}}}, "then": {
@@ -151,8 +154,7 @@ def study_schema():
                                          "more backing at the same deposited thickness.", "ratio", 1e-6, 1e6,
                                          default=1),
          "oil_film_response": film_response_schema(),
-         "coat_extinction": choice("Use equal RGB attenuation as a coat thins. Requires bristle-paint/2. "
-                                   "Omit for selective attenuation.", ("uniform-rgb-v1",)),
+         "coat_extinction": extinction_schema(),
          "pose_sampling": choice("Drive pose sampling from the contact clock. Omit for the ordinary stroke "
                                  "sampling schedule.", ("contact_clock",)),
          "wet_tip_shape": choice("Set wet tip footprint from the fraction of paint held outside the hairs. "

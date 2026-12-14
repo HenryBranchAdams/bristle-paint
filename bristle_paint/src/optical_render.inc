@@ -6,20 +6,33 @@ Color Engine::surface_color(const Cell &c,size_t i) const {
     return surface_color(c,i,c.base);
 }
 Color Engine::surface_color(const Cell &c,size_t i,Color base) const {
-    if (const auto &cell=curing[i]) {
-        const auto &coats=cell->strata;
-        Color under=base;
-        if (cell->buried) {
-            for (const auto &layer : *cell->buried) under=layer.render(coating(),under);
-        } else {
-            under=coats[0].render(coating(),under,c.buried,c.buried_film);
-        }
-        under=coats[1].render(coating(),under,c.exposed,c.exposed_film);
-        return coats[2].render(coating(),under,c.pass,c.pass_film);
+    const auto &cell=curing[i];
+    const auto response=coating();
+    auto layers=[&](auto add) {
+        if (cell && cell->buried) {
+            for (const auto &layer : *cell->buried)
+                add(&layer.fixed,layer.color.parts,layer.wet,layer.film);
+        } else add(cell ? &cell->strata[0] : nullptr,c.buried.color.parts,c.buried.amount,c.buried_film);
+        add(cell ? &cell->strata[1] : nullptr,c.exposed.color.parts,c.exposed.amount,c.exposed_film);
+        add(cell ? &cell->strata[2] : nullptr,c.pass.color.parts,c.pass.amount,c.pass_film);
+    };
+    if (response.finite()) {
+        auto light=palette->backing[i];
+        layers([&](const CoatOptics *set,const Recipe &recipe,double wet,double) {
+            if (set && set->amount>0) {
+                if (set->last==recipe) wet+=set->amount;
+                else palette->coat(light,set->last,set->amount*response.depth_scale);
+            }
+            palette->coat(light,recipe,wet*response.depth_scale);
+        });
+        if (c.glaze_um>0) OilSpectrum::glaze(light,c.glaze_abs);
+        return palette->daylight(light);
     }
-    Color under=optics.coat(base,c.buried.color.parts,c.buried.amount,c.buried_film,coating());
-    under=optics.coat(under,c.exposed.color.parts,c.exposed.amount,c.exposed_film,coating());
-    return optics.coat(under,c.pass.color.parts,c.pass.amount,c.pass_film,coating());
+    layers([&](const CoatOptics *set,const Recipe &recipe,double wet,double film) {
+        base=set ? set->render(response,base,{float(wet),recipe},float(film))
+                 : optics.coat(base,recipe,float(wet),float(film),response);
+    });
+    return base;
 }
 float Engine::film_coverage(const Cell &c, double height, double bound_film) const {
     // Measured single-pigment response. Interior bins span one quarter octave
@@ -87,7 +100,7 @@ void Engine::image(uint8_t *out, int x, int y, int width, int height, bool depth
             const float bands[] = {color.r, color.g, color.b};
             for (int k = 0; k < 3; ++k) {
                 uint8_t value = uint8_t(std::lround(255.f * unit(bands[k])));
-                if (c.glaze_abs[k] > 0)
+                if (c.glaze_abs[k] > 0 && !coating().finite())
                     value = srgb.encode(srgb.decoded[value] * std::exp(-2. * c.glaze_abs[k]));
                 *pixel++ = value;
             }
