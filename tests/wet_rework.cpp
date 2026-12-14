@@ -887,6 +887,69 @@ static void oil_panel(Engine &e,float reach) {
     bp_oil_clock(&e);
 }
 
+static void shared_footprint() {
+    // Turn the brush and two equal wet colors together. Reading either
+    // side first must give the same pickup, even on a saturated hair.
+    for (bool full : {false,true}) for (int sign : {-1,1}) {
+        Engine e(32,32,7,0xffffff,86400,false,4);
+        oil_panel(e,.75f);
+        bp_integrate_footprint(&e,1);
+        bp_sliding_film(&e,40);
+        bp_split_wet_film(&e,1);
+        bp_coated_contact(&e,1);
+        for (int i=0;i<32*32;++i) {
+            Cell &c=e.canvas[i];
+            c.tooth=.5f;
+            bool blue=(i%32<16)==(sign>0);
+            c.pass.add(1.5f,blue ? Tint({0,0,1,0},1) : Tint({1,0,0,0}));
+        }
+        ++e.stroke_number;
+        Hair a{};
+        a.radius=.55f;
+        a.grip=1.5f;
+        a.skin_share=.8f;
+        a.tip_capacity=a.belly_capacity=10;
+        a.skin_capacity=20;
+        if (full) a.skin.add(20,Tint{});
+        Brush b{16};
+        b.feed.wet_length_widths=1;
+        e.touch(a,4,4,.25,.25,.8,.25,b,0,0,0,.8,0,sign,sign,0);
+        assert(e.transferred_in>.05);
+        close_to(e.picked_tracer,.5*e.transferred_in);
+        if (full) close_to(e.transferred_in,e.transferred_out);
+        close_to(bp_canvas_amount(&e)+e.transferred_in-e.transferred_out,96.);
+        close_to(bp_canvas_donor(&e)+e.picked_tracer,48.);
+    }
+    // The last drop stretches across the lifting tip. A dry tip
+    // can also draw the film out of an unmetered belly.
+    for (bool fed : {false,true}) {
+        Engine e(24,24,7,0xffffff,86400,false,2);
+        oil_panel(e,.75f);
+        bp_integrate_footprint(&e,1);
+        bp_sliding_film(&e,40);
+        bp_split_wet_film(&e,1);
+        bp_coated_contact(&e,1);
+        bp_inventory_tip_shape(&e,1);
+        for (auto &c : e.canvas) c.tooth=.5f;
+        Hair a{};
+        a.radius=a.flex=.7f;
+        a.grip=1.5f;
+        a.skin_share=.8f;
+        a.mechanical_contact=true;
+        a.tip_capacity=10;
+        a.skin_capacity=20;
+        a.belly_capacity=30;
+        (fed ? a.tip : a.belly).add(.001f,Tint{});
+        Brush b{16};
+        if (fed) b.feed.wet_length_widths=1;
+        e.touch(a,6,6,.75,.75,.8,1,b,0,0,.8,.8,0,1,1,0);
+        close_to(bp_canvas_amount(&e),.001,1e-9);
+        close_to(a.tip.amount+a.belly.amount,0.,1e-9);
+        for (int i=0;i<24*12;++i)
+            close_to(RidgeFlow::height(e.canvas[i]),RidgeFlow::height(e.canvas[24*24-1-i]),1e-10);
+    }
+}
+
 // Two fluid colors fit in the cell. They still shield and age each other
 // when the first wait carries the faster undercoat past its dry day.
 static void fresh_coats() {
@@ -1677,6 +1740,7 @@ int main() {
     surface_sheen();
     lift_setting_stack();
     fresh_coats();
+    shared_footprint();
     displaced_color();
     setting_during_contact();
     for (int steps : {1,24,600}) oil_drying(steps);
