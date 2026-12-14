@@ -123,6 +123,8 @@ struct CuringCell {
     static constexpr unsigned pooled_coats=8;
     std::unique_ptr<std::vector<BuriedCoat>> buried;
     double bound=0,donor=0,ground=0;
+    CuringCell()=default;
+    explicit CuringCell(const Cell &c) : bound(c.bound),donor(c.bound_tracer),ground(c.bound) {}
 
     // Undo rounding when subtracting the very coats summed to get a
     // lift. Even a one-bit remainder would keep the layer stack alive.

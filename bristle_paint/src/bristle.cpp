@@ -1350,11 +1350,7 @@ struct Engine {
     bool ordered_buried_optics = false;
     CuringCell &curing_cell(size_t i) {
         auto &cell=curing[i];
-        if (!cell) {
-            cell=std::make_unique<CuringCell>();
-            cell->ground=cell->bound=canvas[i].bound;
-            cell->donor=canvas[i].bound_tracer;
-        }
+        if (!cell) cell=std::make_unique<CuringCell>(canvas[i]);
         return *cell;
     }
     void seal(Cell &c, size_t i, const CoatOptics &coat, const Tint &color) {
@@ -1424,7 +1420,7 @@ struct Engine {
     OilClock oil_at(const Cell &c,float t) const {
         const auto &active=curing[size_t(&c-canvas.data())];
         const double um=(RidgeFlow::height(c)-(active ? active->ground : c.bound))*paint_unit_um;
-        if (!active || um<=OilClock::thin_um) return OilClock(t,open_seconds,um,bool(palette));
+        if (um<=OilClock::thin_um) return OilClock(t,open_seconds,um,bool(palette));
         OilClock clock(t,open_seconds,0.,bool(palette));
         clock.adjust_for_layers([&](auto visit) {
             oil_layers(c,[&](Tint color,double wet,float at,double fixed) {
@@ -1488,7 +1484,11 @@ struct Engine {
         if ((c.pass.amount<=0 || c.pass_at>=t) && (c.exposed.amount<=0 || c.exposed_at>=t) &&
             (c.buried.amount<=0 || c.buried_at>=t)) return;
         const size_t i=size_t(&c-canvas.data());
-        auto &cell=curing_cell(i);
+        // The first pass can age for many touches before any pigment
+        // binds. Only keep a curing record when there is something in it.
+        CuringCell first(c);
+        auto &active=curing[i];
+        auto &cell=active ? *active : first;
         auto clock=oil_at(c,t);
         const bool record=layers.contains(int(i%w),int(i/w),1,1);
         auto age=[&](Tint &color,double &amount,double &film,float at,CoatOptics &fixed) {
@@ -1530,6 +1530,8 @@ struct Engine {
         }
         c.bound=float(cell.bound);
         c.bound_tracer=float(cell.donor);
+        if (!active && (cell.strata[0].amount>0 || cell.strata[1].amount>0 || cell.strata[2].amount>0))
+            active=std::make_unique<CuringCell>(std::move(first));
     }
     // Setting a glaze also binds paint moved by the last leveling step.
     void settle_workable(Cell &c,float t,bool dry=false) {
@@ -2209,6 +2211,9 @@ struct Engine {
         wet.store(c.buried,c.buried_roundoff,c.buried_film,c.buried_at,t,open_seconds);
     }
     void preserve_buried_order(Cell &c,size_t i) {
+        // Until two colors need the buried slot together, the cell
+        // already carries every wet color in order.
+        if (oil_clock && !curing[i] && (c.exposed.amount<=0 || c.buried.amount<=0)) return;
         auto &cell=curing_cell(i);
         auto &bands=cell.strata;
         if (c.exposed.amount>0 || bands[1].present()) {
