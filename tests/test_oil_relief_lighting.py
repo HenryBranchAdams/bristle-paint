@@ -166,6 +166,28 @@ class OilReliefLighting(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "cast_shadow unavailable"):
             validate_saved_setup(doc, PRE_CAST_SHADOW_ENGINE)
 
+    def test_shadow_sweep_matches_direct_rays_across_tile_and_canvas_edges(self):
+        width, height = 39, 35
+        # Diagonal ridges, a dark trough and a high point at the boundary.
+        z = (ct.c_float * (width * height))(*[
+            90 if (x, y) == (0, 17) else (18 if x == y else -43 if x + y == 35 else -19)
+            for y in range(height) for x in range(width)
+        ])
+        with Engine(coupon()) as engine:
+            def shade(angle, spread, start, rows):
+                rgb = (ct.c_uint8 * (width * rows * 3))()
+                ct.memset(rgb, 200, len(rgb))
+                self.assertEqual(engine.lib.bp_cast_shadow(
+                    z, width, height, rgb, 0, start, width, rows, 8., angle, spread, 12., 37., .7, .3), 1)
+                return bytes(rgb)
+
+            for angle, spread in ((0, 0), (45, 0), (135, 0), (225, 0), (315, 0), (359, 20), (90, 180)):
+                # A single row traces every ray, including casters outside the crop.
+                reference = b"".join(shade(angle, spread, y, 1) for y in range(height))
+                self.assertLess(min(reference), 200)
+                self.assertEqual(max(reference), 200)
+                self.assertEqual(shade(angle, spread, 0, height), reference, (angle, spread))
+
     def test_raised_edge_blocks_the_expected_fraction_of_the_source_beyond_the_crop(self):
         # The receiver looks 100 pixels across a level surface to a 20 µm step.
         # At 1 µm per pixel its horizon slope is exactly 0.2. A negative datum

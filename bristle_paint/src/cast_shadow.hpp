@@ -64,6 +64,41 @@ struct ShadowField {
         }
     }
 
+    // Upper bound on how high any occluder can appear from this cell.
+    // One horizontal and one vertical sweep find the maximum height minus
+    // a drop per grid step. Manhattan distance is at most sqrt(2) times the
+    // distance along a ray. Inside a quadrant it interpolates linearly, so
+    // the same bound holds between samples. Keep 0.7 below 1/sqrt(2) to
+    // leave room for roundoff. Use the original rays at grazing angles.
+    std::vector<uint8_t> candidates(double rise, double bias, bool west, bool east, bool north, bool south) const {
+        if (rise <= std::numeric_limits<float>::epsilon() * std::max(std::abs(lowest), std::abs(highest)))
+            return {};
+        const double drop = .7 * rise;
+        // Retain just the preceding row and a byte per receiver. A lamp
+        // straddling the horizontal needs one sweep from each side.
+        std::vector<uint8_t> mask(size_t(width) * height_px);
+        std::vector<double> row(width);
+        auto sweep = [&](int start, int step) {
+            for (int y = start; y >= 0 && y < height_px; y += step) {
+                size_t base = size_t(y) * width;
+                if (y == start || !(north || south))
+                    std::copy_n(height + base, width, row.begin());
+                else
+                    for (int x = 0; x < width; ++x)
+                        row[x] = std::max(double(height[base + x]), row[x] - drop);
+                if (west) for (int x = 1; x < width; ++x)
+                    row[x] = std::max(row[x], row[x-1] - drop);
+                if (east) for (int x = width - 2; x >= 0; --x)
+                    row[x] = std::max(row[x], row[x+1] - drop);
+                for (int x = 0; x < width; ++x)
+                    mask[base + x] |= row[x] > double(height[base + x]) + bias;
+            }
+        };
+        if (north || !south) sweep(0, 1);
+        if (south) sweep(height_px - 1, -1);
+        return mask;
+    }
+
     double horizon(int x, int y, const std::vector<ShadowOffset> &ray,
                    double bias, double low_slope, double high_slope) const {
         const double base = height[size_t(y) * width + x] + bias;
@@ -118,20 +153,29 @@ inline void cast_oil_shadow(const float *height, int width, int height_px, uint8
     const double weight_range = std::pow(std::sin(high * radians), 2) - floor_weight;
     double reach = std::hypot(width - 1., height_px - 1.);
     if (low_slope > 0) reach = std::min(reach, rise / (pitch * low_slope));
+    if (reach < .5) return;
+    bool west = false, east = false, north = false, south = false;
     auto rays = shadow_source(azimuth, halfwidth);
     for (auto &ray : rays) {
         const double angle = ray.angle * radians;
         double dx = std::cos(angle), dy = std::sin(angle);
         if (std::abs(dx) < 1e-14) dx = 0;
         if (std::abs(dy) < 1e-14) dy = 0;
+        west |= dx < 0; east |= dx > 0;
+        north |= dy < 0; south |= dy > 0;
         for (double d = .5; d <= reach; d += d < 8 ? .5 : 1.) {
             const int ix = int(std::floor(dx * d)), iy = int(std::floor(dy * d));
             ray.offsets.push_back({ix, iy, dx * d - ix, dy * d - iy, d * pitch});
         }
     }
+    // A tight crop can trace its few rays directly using the full height field.
+    std::vector<uint8_t> mask;
+    if (size_t(w) * h * 16 >= size_t(width) * height_px)
+        mask = field.candidates(pitch * low_slope, bias, west, east, north, south);
     render_rows(y, h, w, [&](int row) {
         auto *pixel = rgb + 3 * size_t(row - y) * w;
         for (int col = x; col < x + w; ++col, pixel += 3) {
+            if (!mask.empty() && !mask[size_t(row) * width + col]) continue;
             double blocked = 0;
             for (const auto &ray : rays) {
                 const double s = field.horizon(col, row, ray.offsets, bias, low_slope, high_slope);
