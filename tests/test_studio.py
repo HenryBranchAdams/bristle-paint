@@ -111,7 +111,7 @@ class StudioTest(unittest.TestCase):
             detail = path.with_suffix(".png")
             with create(path, 132, 68, brushes={"flat": 34, "tip": (4, "pad")}) as p:
                 p.stroke((1, 34), (131, 34), color="#dfac5b", pressure=.8)
-                p.wait(1800)
+                p.dry()
                 p.stroke((1, 34), (131, 34), color="#142743", pressure=.8)
                 p.render(detail)
                 before = detail.read_bytes()
@@ -126,7 +126,7 @@ class StudioTest(unittest.TestCase):
                     red = paint.getchannel("R")
                     self.assertGreater(red.getpixel((54, 34)), max(red.getpixel((54, y)) for y in (28, 40)))
                 self.assertEqual(p.wipe("tip"), 7)
-                p.wait(1800)
+                p.dry()
                 p.render(detail)
                 dry = detail.read_bytes()
                 p.stroke((10, 28), (120, 28), brush="tip", pressure=1.)
@@ -142,6 +142,7 @@ class StudioTest(unittest.TestCase):
 
     def test_an_empty_mop_uses_wet_paint_and_replays_the_same_stroke(self):
         from bristle_paint.painting import PRE_CURING_PLANE_ENGINE, PRE_MOP_ENGINE, open_painting, validate_saved_setup
+        from bristle_paint.painting import studio_document
 
         with TemporaryDirectory() as folder:
             root = Path(folder)
@@ -160,6 +161,10 @@ class StudioTest(unittest.TestCase):
                 reopened.render(root / "reopened.png")
             self.assertEqual((root / "reopened.png").read_bytes(), wet)
             document = open_painting(journal).document
+            with self.assertRaisesRegex(ValueError, "surface pickup"):
+                validate_saved_setup(document, PRE_CURING_PLANE_ENGINE)
+            document = studio_document(dict(brushes=dict(flat=28, soft=26),
+                                            brush_heads=dict(flat="filbert-v1", soft="mop-v1")), legacy=True)
             validate_saved_setup(document, PRE_CURING_PLANE_ENGINE)
             with self.assertRaisesRegex(ValueError, "mop-v1"):
                 validate_saved_setup(document, PRE_MOP_ENGINE)
@@ -192,14 +197,17 @@ class StudioTest(unittest.TestCase):
         with TemporaryDirectory() as folder:
             root = Path(folder)
             still = root / "print.png"
-            with create(root / "panel.sqlite", 100, 64, brushes={"ridge": 18}) as p:
-                mark = p.stroke((17, 56), (52, 9), (73, 48), color="#865337", pressure=.72)
+            with create(root / "panel.sqlite", 100, 64, brushes={"ridge": (18, "oil-flat-v4")}) as p:
+                # Build enough relief to cast a shadow under the high studio light.
+                for _ in range(3):
+                    p.stroke((17, 56), (52, 9), (73, 48), color="#865337", pressure=.72, amount=1.)
+                mark = p.revision
                 p.render(still)
                 before = still.read_bytes()
                 engine = p._session.engine
                 lamp = engine.current_light()
-                # A half turn preserves the five-degree offset of the shadow source.
-                turned = dict(lamp, azimuth_deg=45, cast_shadow=dict(lamp["cast_shadow"], azimuth_deg=50))
+                # The oil light and its shadow both start at 225 degrees.
+                turned = dict(lamp, azimuth_deg=45, cast_shadow=dict(lamp["cast_shadow"], azimuth_deg=45))
                 expected = png(engine.pixels(light=turned))
                 self.assertNotEqual(expected, before)
                 self.assertNotEqual(expected, png(engine.pixels(light=dict(lamp, azimuth_deg=45))))

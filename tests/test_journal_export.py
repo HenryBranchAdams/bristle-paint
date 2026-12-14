@@ -61,8 +61,16 @@ class JournalExport(unittest.TestCase):
         self.assertEqual(source.read_bytes(), before)
 
     def test_panel_from_before_output_protection_still_renders_and_continues(self):
+        from bristle_paint.painting import studio_document
+
         # The kernel at 258bd43 already supports ground_gain and these brush heads.
         author = "1f66f29152447878404f74abad4d123985a649de5d82746dd061ef216fe1ef80"
+        self.export()
+        doc = studio_document(dict(canvas=dict(width=40, height=40), brushes=dict(flat=8)), legacy=True)
+        doc["actions"] = json.loads(self.destination.read_bytes())["actions"]
+        self.destination.write_text(json.dumps(doc))
+        self.journal = self.folder / "historical.sqlite"
+        cli("serve", self.journal, "--study", self.destination, commands='{"op":"quit"}\n')
         expected = self.folder / "expected.png"
         cli("render", self.journal, expected)
         with closing(sqlite3.connect(self.journal)) as db, db:
