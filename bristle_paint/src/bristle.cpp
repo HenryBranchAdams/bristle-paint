@@ -2447,6 +2447,61 @@ struct Engine {
         float refused_oil = 0.f;
         bool after_first_contact = false;
         if (receiver_head > 0.f) wet_point_receivers.clear();
+        auto pick_up = [&](Cell &c,int ix,int iy,float room,float pickup_shape) {
+            // A hair can lay down paint without touching any earlier coat.
+            if (pickup_shape<=0 || (room<=0 && !tint_contact)) return;
+            if (c.exposed.amount<=0 && c.buried.amount<=0) return;
+            auto [top,deep]=reachable(c,contact);
+            float depth=top+deep;
+            float available = depth * cell_area;
+            if (available <= 0) return;
+            // A pressed, uncharged flat entrains the wet bed across its face.
+            // Oil can escape sideways at the free edges of the contact patch.
+            // On a thin coat, isolated hair grip again controls pickup.
+            float bath = ease(depth / .45f) * bare_core;
+            float pickup_grip = blend(a.grip, flooded_grip, bath);
+            float entrained = 0;
+            if (integrate_pickup) {
+                double grip = draw * pickup_shape * pickup_grip * (1. - .985*peel);
+                double film = pickup_radius * travel * contact * pickup_shape * wet_core * (1.-peel);
+                entrained = float(cell_area * integrated_pickup(depth,grip,film));
+            } else {
+                entrained = draw * pickup_shape * pickup_grip * (1.f - .985f * peel) *
+                                  (.25f + .75f * std::min(1.f, depth)) * cell_area;
+                if (sliding_film) {
+                    // Empty hairs lose suction at the free sides. Once
+                    // wetted, each tuft exchanges a fraction of the oil it
+                    // actually crosses, even on a nearly bare support.
+                    entrained *= blend(1.f, pressure_head * pressure_head, bare_core);
+                    if (wet_core > 0) {
+                        float sweep = 2.f * pickup_radius * travel * contact * pickup_shape * (1.f-peel);
+                        float swept = available * -std::expm1(-a.grip * sweep);
+                        entrained = blend(entrained, swept, wet_core);
+                    }
+                } else if (split_wet_film && wet_core > 0) {
+                    // The sliding wet diameter intercepts a fraction of the mobile bed.
+                    // Equal partition is the symmetric liquid-bridge approximation.
+                    float swept = 2.f * pickup_radius * travel * contact * pickup_shape;
+                    float exchange = .5f * available * wet_core * (1.f - peel) * -std::expm1(-swept);
+                    entrained = std::max(entrained, exchange);
+                }
+            }
+            // Tint and pickup sample the same contact column.
+            const float sampled=tint_contact ? std::min(available,entrained*tint_pickup_gate) : 0.f;
+            const float take=brush.samples_canvas_tint ? 0.f : std::min({room,available,entrained});
+            if (sampled>0) sampled_canvas_tint.add(sampled,brush_pickup(c,deep,depth,0));
+            if (take>0) {
+                Tint picked_color=brush_pickup(c,deep,depth,take);
+                if (trace)
+                    trace->record(TransferKind::pickup, ix, iy, a.ordinal, a.ordinal, a.contact_kind(),
+                                  take, double(take) * picked_color.tracer);
+                uptake.add(take, picked_color);
+                picked_tracer += double(take) * picked_color.tracer;
+                if (c.exposed.amount == 0)
+                    c.exposed_roundoff = 0;
+                picked += take;
+            }
+        };
         auto exchange_at = [&](TipReceiver site) {
                 auto [ix,iy,demand,coat_share,exposed_tooth,pickup_shape,coating,sheet,pressed_belly,skin_limit,height_um]=site;
                 Cell &c = canvas[size_t(iy) * w + ix];
@@ -2527,59 +2582,7 @@ struct Engine {
                 }
                 // A swept hair can accumulate an external coat even with a fully loaded belly.
                 float room = std::max(0.f, pickup_capacity - skin_left + qs - picked);
-                auto [top,deep]=reachable(c,contact);
-                float depth=top+deep;
-                float available = depth * cell_area;
-                // A pressed, uncharged flat entrains the wet bed across its face.
-                // Oil can escape sideways at the free edges of the contact patch.
-                // On a thin coat, isolated hair grip again controls pickup.
-                float bath = ease(depth / .45f) * bare_core;
-                float pickup_grip = blend(a.grip, flooded_grip, bath);
-                float entrained = 0;
-                if (integrate_pickup) {
-                    if ((room > 0 || tint_contact) && available > 0 && pickup_shape > 0) {
-                        double grip = draw * pickup_shape * pickup_grip * (1. - .985*peel);
-                        double film = pickup_radius * travel * contact * pickup_shape * wet_core * (1.-peel);
-                        entrained = float(cell_area * integrated_pickup(depth,grip,film));
-                    }
-                } else {
-                    entrained = draw * pickup_shape * pickup_grip * (1.f - .985f * peel) *
-                                      (.25f + .75f * std::min(1.f, depth)) * cell_area;
-                    if (sliding_film) {
-                        // Empty hairs lose suction at the free sides. Once
-                        // wetted, each tuft exchanges a fraction of the oil it
-                        // actually crosses, even on a nearly bare support.
-                        entrained *= blend(1.f, pressure_head * pressure_head, bare_core);
-                        if (available > 0 && wet_core > 0 && pickup_shape > 0) {
-                            float sweep = 2.f * pickup_radius * travel * contact * pickup_shape * (1.f-peel);
-                            float swept = available * -std::expm1(-a.grip * sweep);
-                            entrained = blend(entrained, swept, wet_core);
-                        }
-                    } else if (split_wet_film && available > 0 && wet_core > 0 && pickup_shape > 0) {
-                        // The sliding wet diameter intercepts a fraction of the mobile bed.
-                        // Equal partition is the symmetric liquid-bridge approximation.
-                        float swept = 2.f * pickup_radius * travel * contact * pickup_shape;
-                        float exchange = .5f * available * wet_core * (1.f - peel) * -std::expm1(-swept);
-                        entrained = std::max(entrained, exchange);
-                    }
-                }
-                // Tint and pickup sample the same contact column.
-                const float sampled=tint_contact ? std::min(available,entrained*tint_pickup_gate) : 0.f;
-                const float take=brush.samples_canvas_tint ? 0.f : std::min({room,available,entrained});
-                if (sampled>0) {
-                    sampled_canvas_tint.add(sampled,brush_pickup(c,deep,depth,0));
-                }
-                if (take>0) {
-                    Tint picked_color=brush_pickup(c,deep,depth,take);
-                    if (trace)
-                        trace->record(TransferKind::pickup, ix, iy, a.ordinal, a.ordinal, a.contact_kind(),
-                                      take, double(take) * picked_color.tracer);
-                    uptake.add(take, picked_color);
-                    picked_tracer += double(take) * picked_color.tracer;
-                    if (c.exposed.amount == 0)
-                        c.exposed_roundoff = 0;
-                    picked += take;
-                }
+                pick_up(c,ix,iy,room,pickup_shape);
                 if (qt + qs + qb > 0) {
                     float deposit = (qt + qs + qb) / cell_area;
                     c.rubbed = c.rubbed * optics.exp_minus(6.f * deposit * (1.f - crown_contact)) +
