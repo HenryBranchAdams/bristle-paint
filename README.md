@@ -75,8 +75,10 @@ the spectra of hex colors are estimates.
 
 New panels use real seconds. Time moves when you paint or call `p.wait(seconds)`.
 After `p.wait(172800)`, a thin umber stroke resists pickup while white can
-still move. A dry skin protects a slower color underneath. Call `p.dry()`
-to set the panel in one step. Saved paintings keep their own clocks.
+still move. As the surface stiffens it resists the brush and shields softer
+paint below. A shallow pass through half-set umber takes less color from
+the same depth. Call `p.dry()` to set the panel in one step. Saved paintings
+keep their own clocks.
 
 The studio pairs the oil clock with `oil-relief-v2`. Try the same mark
 immediately, after five minutes and after five days. A fresh layer on

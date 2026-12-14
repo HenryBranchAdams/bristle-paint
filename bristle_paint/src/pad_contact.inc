@@ -39,7 +39,7 @@ void pad_contact(WetTool &tool, const WetToolStep &step) {
     // canvas. Sample its area so the smallest supported pad can still dab.
     const bool subcell = std::min(half_width, half_depth) * pixels_per_unit < 1.5;
 
-    struct Site { int x, y; double demand, offer; };
+    struct Site { int x, y; double request, demand, offer; };
     std::vector<Site> sites;
     double demand_sum = 0., offer_sum = 0.;
     for (int y = top; y < bottom; ++y) {
@@ -63,11 +63,11 @@ void pad_contact(WetTool &tool, const WetToolStep &step) {
 
             const double request = intake * weight;
             if (tool.proportional_pickup) {
-                const double demand = request > 0 ? std::min(request, tool_available(x, y, step.time)) : 0.;
+                const double demand = request > 0 ? tool_available(x,y,step.time,request) : 0.;
                 const double unfilled = request > 0 ? std::clamp(1. - demand / request, 0., 1.) : 1.;
                 const double offer = print * weight * unfilled;
                 if (demand > 0 || offer > 0)
-                    sites.push_back({x, y, demand, offer});
+                    sites.push_back({x, y, request, demand, offer});
                 demand_sum += demand;
                 offer_sum += offer;
                 continue;
@@ -86,7 +86,7 @@ void pad_contact(WetTool &tool, const WetToolStep &step) {
         const double share = std::min(1., (tool.capacity - starting_load) / demand_sum);
         for (const Site &site : sites)
             if (site.demand > 0)
-                tool_collect(tool, site.x, site.y, share * site.demand, step.time);
+                tool_collect(tool, site.x, site.y, site.request, step.time, share*site.demand);
     }
     if (offer_sum > 0) {
         const double share = std::min(1., starting_load / offer_sum);

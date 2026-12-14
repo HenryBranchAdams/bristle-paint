@@ -165,13 +165,14 @@ struct CuringCell {
 // Same index as the canvas. Only cells with curing paint own a layer stack.
 using CuringPlane = std::vector<std::unique_ptr<CuringCell>>;
 
-// One traversal from the air down to the ground. A continuous dry surface
-// screens any softer paint beneath it from further brush or knife contact.
+// Paint keeps its own age. The stiffest coat between here and the
+// surface limits how much of each color can travel.
 struct OilClock {
     float now;
     double rate;
     bool palette;
     bool closed=false;
+    double before=0,after=0;
 
     OilClock(float t,double seconds_per_day,double depth_um,bool winton)
         : now(t),rate(1./(seconds_per_day*(1.+std::max(0.,depth_um-100.)/1500.))),palette(winton) {}
@@ -190,13 +191,14 @@ struct OilClock {
     // Use a ratio so two waits and their sum leave the same amount.
     double advance(Tint &color,float at) {
         if (closed) return 0.;
-        if (at>=now) return 1.;
         const double x=color.exposure;
-        color.exposure=std::min(1.,x+(now-at)*rate*daily_rate(color.parts));
+        if (at<now) color.exposure=std::min(1.,x+(now-at)*rate*daily_rate(color.parts));
         if (float(color.exposure)>=1.f) {
             closed=true;
             return 0.;
         }
-        return std::min(1.,workable(color.exposure)/workable(x));
+        before=std::max(before,x);
+        after=std::max(after,color.exposure);
+        return std::min(1.,workable(after)/workable(before));
     }
 };

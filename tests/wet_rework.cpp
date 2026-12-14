@@ -867,18 +867,21 @@ static void finite_oil() {
     }
 }
 
-// Same-age films. The first four columns give the thin, thick and stacked
-// controls. A slow top stays workable. An earth skin screens the slower red.
-static void oil_drying(int steps) {
-    constexpr float day=86400;
-    Engine e(8,1,7,0xffffff,day,false,1);
+static void oil_panel(Engine &e,float reach) {
     e.paint_unit_um=40;
     e.palette=std::make_unique<OilSpectrum>();
     for (auto &s : e.palette->scattering) s.fill(1.);
-    bp_rework_depth(&e,2);
+    bp_rework_depth(&e,reach);
     bp_ordered_buried_optics(&e);
     bp_pickup_undercoat(&e,2);
     bp_oil_clock(&e);
+}
+
+// Same-age films. A slow top stays workable. An earth skin screens the slower red.
+static void oil_drying(int steps) {
+    constexpr float day=86400;
+    Engine e(8,1,7,0xffffff,day,false,1);
+    oil_panel(e,2);
     const Tint earth({0,0,0,1},1), white, red({1,0,0,0});
     auto lay=[&](int x,Tint ink,float amount=1) {
         Cell &c=e.canvas[x];
@@ -901,7 +904,8 @@ static void oil_drying(int steps) {
     RidgeFlow::Mixture old,recent;
     e.take_displacement(0,0,.125,day,old,recent);
     e.receive_displacement(6,0,old,1.,false,day,0,1);
-    auto ink=e.tool_take(0,0,.125,day);
+    auto ink=e.tool_take(0,0,.25,day); // Half the reached paint is mobile.
+    close_to(ink.amount,.125);
     e.tool_release(ink,false,7,0,.125,day);
     for (int x : {6,7}) close_to(e.tool_available(x,0,day),.125);
     // Read-only projections must agree with the later settlement.
@@ -923,6 +927,40 @@ static void oil_drying(int steps) {
     for (int x=0;x<8;++x) assert(!e.tool_available(x,0,7*day));
     close_to(bp_canvas_amount(&e),stock);
     close_to(bp_canvas_donor(&e),tag);
+}
+
+// A 30 µm reach into 60 µm of half-set umber cannot touch the slow
+// red underneath. With only 10 µm of umber, the same reach sees both.
+static void setting_surface(int coats,int waits) {
+    constexpr float day=86400;
+    Engine e(2,1,7,0xffffff,day,false,1);
+    oil_panel(e,.75f);
+    for (int x : {0,1}) {
+        Cell &c=e.canvas[x];
+        for (int j=0;j<=coats;++j) {
+            ++e.stroke_number;
+            e.expose(c,0,0,1);
+            float depth=j ? (x ? .25f : 1.5f)/coats : 1.f;
+            c.pass.add(depth,j ? Tint({0,0,0,1}) : Tint({1,0,0,0},1));
+            e.date_deposit(c,depth,0);
+        }
+    }
+    for (int j=0;j<waits;++j) bp_wait(&e,day/waits);
+    const double mass=bp_canvas_amount(&e);
+    for (int x : {0,1}) {
+        auto &cell=e.canvas[x];
+        ++e.stroke_number;
+        e.expose(cell,day,0,1);
+        auto [top,deep]=e.reachable(cell,1);
+        close_to(top+deep,.375);
+        auto sample=e.brush_pickup(cell,deep,top+deep,0);
+        auto cut=e.tool_take(x,0,.75,day);
+        close_to(cut.amount,.375);
+        close_to(cut.tag,x ? .25 : 0.);
+        close_to(cut.tag,sample.tracer*cut.amount);
+    }
+    close_to(bp_canvas_amount(&e)+.75,mass);
+    close_to(bp_canvas_donor(&e)+.25,2.);
 }
 
 static void displaced_age() {
@@ -1206,6 +1244,7 @@ int main() {
     finite_oil();
     surface_sheen();
     for (int steps : {1,24,600}) oil_drying(steps);
+    for (int passes : {1,8}) for (int waits : {1,24}) setting_surface(passes,waits);
     for (int steps : {1,60}) for (bool buried : {false,true}) traveling_age(buried,steps);
     for (int scale : {1,2,4}) surface_light_control(scale);
     for (int scale : {1,2,4}) firm_bed_control(scale);

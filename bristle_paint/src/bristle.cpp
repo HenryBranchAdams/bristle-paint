@@ -1439,6 +1439,26 @@ struct Engine {
                 if (!visit(i->color,i->wet,c.buried_at,i->fixed.amount)) return;
         } else visit(c.buried.color,RidgeFlow::undercoat(c),c.buried_at,set(0));
     }
+    // Convert a penetration into a mobile depth, from the air down.
+    // At half mobility a hair reaching 30 µm can draw on 15 µm of oil.
+    // Use up the whole reach before letting it sample a deeper color.
+    double contact_depth(const Cell &c,double reach) const {
+        if (!oil_clock) return reach;
+        double lifted=0,open=1.;
+        oil_layers(c,[&](Tint color,double wet,float,double fixed) {
+            if (wet<=0 && fixed<=0) return true;
+            open=std::min(open,OilClock::workable(color.exposure));
+            if (open<=0) return false;
+            if (wet>=reach*open) {
+                lifted+=reach*open;
+                return false;
+            }
+            lifted+=wet;
+            reach-=wet/open;
+            return reach>0;
+        });
+        return lifted;
+    }
     double oil_available(const Cell &c,float t,bool donor=false) const {
         auto clock=oil_at(c,t);
         double sum=0;
@@ -1623,6 +1643,16 @@ struct Engine {
     void take_displacement(int x,int y,double budget,float t,RidgeFlow::Mixture &older,RidgeFlow::Mixture &fresh) {
         Cell &c=canvas[size_t(y)*w+x];
         settle_workable(c,t);
+        displace(c,x,y,budget,older,fresh);
+    }
+    // A squeeze specifies a change in gap. Sliding and blending already
+    // request volumes of mobile paint, so they bypass this conversion.
+    void squeeze_at(int x,int y,double reach,float t,RidgeFlow::Mixture &older,RidgeFlow::Mixture &fresh) {
+        Cell &c=canvas[size_t(y)*w+x];
+        settle_workable(c,t);
+        displace(c,x,y,contact_depth(c,reach),older,fresh);
+    }
+    void displace(Cell &c,int x,int y,double budget,RidgeFlow::Mixture &older,RidgeFlow::Mixture &fresh) {
         double height=RidgeFlow::height(c);
         lift_wet(c.pass,c.pass_roundoff,c.pass_film,budget,c.contact==stroke_number ? fresh : older);
         lift_wet(c.exposed,c.exposed_roundoff,c.exposed_film,budget,older);
@@ -2015,7 +2045,7 @@ struct Engine {
         batches.resize(size_t(nx)*ny);
         for (int i=0;i<nx*ny;++i) if (field.source[i]>0) {
             auto &p=batches[i];
-            take_displacement(x0+i%nx,y0+i/nx,field.source[i],t,p.older,p.fresh);
+            squeeze_at(x0+i%nx,y0+i/nx,field.source[i],t,p.older,p.fresh);
             field.source[i]=p.older.amount+p.fresh.amount;
         }
         field.solve();
@@ -2090,7 +2120,7 @@ struct Engine {
                 double weight=current_patch.outlets(x,y,w,h,rays,count);
                 if (count==0) continue;
                 RidgeFlow::Mixture older,fresh;
-                take_displacement(x,y,budget,t,older,fresh);
+                squeeze_at(x,y,budget,t,older,fresh);
                 if (older.amount+fresh.amount==0) continue;
                 for (int i=0;i<count;++i) {
                     const auto &r=rays[i];
@@ -2153,7 +2183,7 @@ struct Engine {
         if (full_rework_depth==0)
             return {c.exposed.amount,0};
         // New paint covers the preceding coats while the same brush is down.
-        float reach=std::max(0.f,full_rework_depth*contact-c.pass.amount);
+        float reach=std::max(0.f,float(contact_depth(c,full_rework_depth*contact))-c.pass.amount);
         return {std::min(c.exposed.amount,reach),std::min(c.buried.amount,std::max(0.f,reach-c.exposed.amount))};
     }
     void expose(Cell &c, float t, float distance, float width, bool ordered_contact=false) {
