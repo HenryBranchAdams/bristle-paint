@@ -14,8 +14,7 @@ class StudioWetEdges(unittest.TestCase):
         # brush, then with a full red one. Only the stripe carries a tracer.
         doc = studio_document(dict(canvas=dict(width=480, height=976), brushes={"donor": 40, "mark": 38}))
         doc["canvas"].update(width=120, height=244, pixels_per_unit=1)
-        doc["wet_rework"].update(pickup_layers="surface", drying_clock="oil")
-        doc.update(seed=845, open_seconds=DAY, wet_exchange="sliding_film")
+        doc.update(seed=845)
         with self.assertRaisesRegex(ValueError, "sliding_film"):
             validate_saved_setup(config_of(doc), "fb51ee61a86a7680285427e19ce7e584de248cc36e198a3a9829aebe2ce5f277")
 
@@ -50,7 +49,6 @@ class StudioWetEdges(unittest.TestCase):
                                    brushes={"base": 46, "sweeper": 22}, brush_heads={"base": "filbert-v1"}))
         doc["canvas"]["pixels_per_unit"] = 1
         doc["canvas"]["ground_map"]["mm_per_unit"] = .05
-        doc["wet_rework"].update(pickup_layers="surface", drying_clock="oil")
         del doc["open_seconds"]
         config = config_of(doc)
         self.assertEqual(config["open_seconds"], DAY)
@@ -91,7 +89,7 @@ class StudioWetEdges(unittest.TestCase):
 
     def test_shallow_crossing_shelters_the_blue_underpaint(self):
         doc = studio_document(dict(canvas=dict(width=162, height=116), brushes={"load": 54, "mark": 23},
-                                   brush_heads={"load": "filbert-v1"}))
+                                   brush_heads={"load": "filbert-v1"}, wet_rework={"drying_clock": "deposition"}))
         doc["canvas"]["pixels_per_unit"] = 1
         doc["canvas"]["ground_map"]["mm_per_unit"] = .05
         doc["wet_rework"].update(full_contact_depth=.18, pickup_layers="surface")

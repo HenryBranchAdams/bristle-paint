@@ -25,8 +25,8 @@ class RoundPressureDelivery(unittest.TestCase):
                     self.assertGreater(min(coat[36 * 152 + 32:36 * 152 + 120]), 1.)
                     self.assertLess(max(coat), 80.)
                     self.assertAlmostEqual(engine.stats()["balance_error"], 0, delta=.001)
-                    with self.assertRaisesRegex(ValueError, "round-v3"):
-                        validate_saved_setup(engine.config, PRE_GLAZE_LIGHT_ENGINE)
+        with self.assertRaisesRegex(ValueError, "round-v3"):
+            validate_saved_setup(dict(oil_starter(), brush_heads={"flat": "round-v3"}), PRE_GLAZE_LIGHT_ENGINE)
 
     def test_loaded_round_carries_one_continuous_film_across_the_cotton(self):
         for width, rise in ((8, 0), (14, 47), (24, -63)):

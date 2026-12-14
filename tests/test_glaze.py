@@ -7,7 +7,7 @@ import unittest
 import numpy as np
 
 from bristle_paint import create, resume
-from bristle_paint.engine import DAY, Engine
+from bristle_paint.engine import DAY, Engine, dry_time
 from bristle_paint.film_view import FilmView
 from bristle_paint.oil_optics import extract_optical_fields, shade_oil_ggx
 from bristle_paint.material_grid import regrid
@@ -92,7 +92,7 @@ class GlazeTest(unittest.TestCase):
                 coat = dict(op="glaze", color="#001934", opacity=.001, thickness_um=1)
                 wet.apply(coat)
                 dry.apply(coat)
-                dry.apply(dict(op="wait", seconds=780, set_glaze=True))
+                dry.apply(dict(op="wait", seconds=dry_time(dry.config), set_glaze=True))
             self.assertLess(rgb(wet).max(), 253)
             np.testing.assert_allclose(rgb(dry), rgb(wet), atol=1)
 
@@ -188,7 +188,7 @@ class GlazeTest(unittest.TestCase):
                 view.diffuse_reading()
         with Engine(dict(ground(), oil_film_response="layered-coverage-v1")) as film:
             with self.assertRaisesRegex(ValueError, "oil_film_response"):
-                film.apply(dry)
+                film.apply(dict(dry, seconds=dry_time(film.config)))
 
     def test_successive_filters_combine_in_linear_light_and_preserve_the_paint(self):
         glaze = dict(op="glaze", region=[20, 9, 40, 38], thickness_um=18, color="#ff0000", opacity=.5)

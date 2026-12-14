@@ -32,7 +32,8 @@ def swifts(panel: Panel) -> None:
     flat((400, 158), (303, 143), (224, 166), (129, 209), color="#ee7647", pressure=lift)
     flat((398, 245), (304, 220), (198, 266), color="#263448", pressure=cover)
     flat((-9, 19), (90, 4), (198, 22), (309, 23), color="#1a426b", pressure=lift)
-    panel.wait(105)
+    # Leave the sky slightly tacky so the wing edges pick up a little light.
+    panel.wait(4 * 86400)
 
     # The far bird. Omit the color to carry one load across both wings.
     tip((266, 58), (279, 47), (298, 47), (307, 50), color="#232436", pressure=lift)

@@ -68,18 +68,15 @@ for every load on this panel. Try `color={"yellow": 3, "blue": 1}`,
 then add `white`, `red` or `umber`. The measurements estimate the color
 of an opaque mixture in daylight. Paper and glazes still use hex colors.
 
-With `"palette": "winton-v1"`, try `"coat_extinction": "finite-oil-v1"`.
-Light passes through each coat in order at 31 wavelengths. Thin yellow
+New Winton panels pass light through each coat in order at 31 wavelengths. Thin yellow
 over blue can look green even when the blue is dry and stays in place.
 The absorption and scattering are relative. The thickness scale and
-the spectra of hex colors are estimates. A portable study needs a ground
-map and ordered buried optics. Leave out `oil_film_response`.
+the spectra of hex colors are estimates.
 
-To try drying in real seconds in a full study, use a measured ground,
-omit `open_seconds` and set `wet_rework` to include `"buried_optics": "ordered"`,
-`"pickup_layers": "surface"` and `"drying_clock": "oil"`. After `wait(172800)`,
-a thin umber stroke resists pickup while white can still move. A dry skin
-protects even a slower color underneath.
+New panels use real seconds. Time moves when you paint or call `p.wait(seconds)`.
+After `p.wait(172800)`, a thin umber stroke resists pickup while white can
+still move. A dry skin protects a slower color underneath. Call `p.dry()`
+to set the panel in one step. Saved paintings keep their own clocks.
 
 The studio pairs the oil clock with `oil-relief-v2`. Try the same mark
 immediately, after five minutes and after five days. A fresh layer on
@@ -95,10 +92,16 @@ Mixtures blend rates by volume. Deeper films take longer, following the
 trend in [oil film experiments](https://publikationen.bibliothek.kit.edu/1000162025/151394380#page=132).
 These are estimates of brush access. They do not predict full chemical cure.
 
-On a measured ground, set `"wet_exchange": "sliding_film"` to carry picked-up
-color along the stroke. Try a wiped flat through a wet stripe, then repeat
+Try a wiped flat through a wet stripe, then repeat
 with the flat loaded. The first spreads oil along the sides of the hairs.
 The second feeds streaks of the old color through the loaded tips.
+
+`create` and the blank studio use these settings together. To specify them
+in a full study, use a measured ground, `"wet_exchange": "sliding_film"` and
+`wet_rework` with `"buried_optics": "ordered"`, `"pickup_layers": "surface"`
+and `"drying_clock": "oil"`. Omit `open_seconds`. With Winton, add
+`"coat_extinction": "finite-oil-v1"`. Resting leveling (`--oil`) and the
+alternate `oil_film_response` backing retain their earlier defaults.
 
 For an ordinary panel, `from bristle_paint import mix` gives you
 `color=mix(blue=1, yellow=1)` as a single hex color.

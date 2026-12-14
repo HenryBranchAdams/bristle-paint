@@ -55,7 +55,9 @@ class ReleaseReview(unittest.TestCase):
             self.assertEqual(ground["tip_transfer"], "local_relief")
             self.assertEqual(new_ground["tip_transfer"], "scumble_relief")
             self.assertEqual(ground["height_um_f32le"], new_ground["height_um_f32le"])
-            self.assertEqual(a.config["wet_exchange"], "shared_receding_contact")
+            self.assertEqual(a.config["wet_exchange"], "sliding_film")
+            self.assertEqual(a.config["wet_rework"]["drying_clock"], "oil")
+            self.assertEqual(a.config["wet_rework"]["pickup_layers"], "surface")
             self.assertEqual(a.config["wet_rework"]["swept_pressure_um"], "cell")
             self.assertEqual(a.config["wet_rework"]["buried_optics"], "ordered")
             with closing(Session(fast, read_only=True)) as explicit, closing(Session(slow, read_only=True)) as leveled:

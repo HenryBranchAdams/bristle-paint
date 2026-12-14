@@ -363,6 +363,7 @@ class StudyDiscovery(unittest.TestCase):
             cli("export", original, source)
             mapped = json.loads(source.read_text())
             # Make a 200 µm cell with a 3.125 µm minimum numeric pressure step.
+            mapped["canvas"].pop("light")  # Exercise the standalone pressure example on its own clock.
             mapped["canvas"]["pixels_per_unit"] = 1
             ground = mapped["canvas"]["ground_map"]
             ground["pitch_mm"] = [ground["mm_per_unit"]] * 2
