@@ -1466,13 +1466,16 @@ struct Engine {
         });
         return lifted;
     }
-    template<bool any=false> double oil_available(const Cell &c,float t,bool donor=false) const {
+    // Pressure needs only the first wet coat under a hair and a connected
+    // film at the rim. Stop reading a deep stack once it exceeds that depth.
+    double oil_available(const Cell &c,float t,bool donor=false,
+                         double stop=std::numeric_limits<double>::infinity()) const {
         auto clock=oil_at(c,t);
         double sum=0;
         oil_layers(c,[&](Tint color,double amount,float at,double fixed) {
             if (amount>0 || fixed>0)
                 sum+=amount*clock.advance(color,at,(amount+fixed)*paint_unit_um)*(donor ? color.tracer : 1.);
-            return clock.after>0 && (!any || float(sum)==0);
+            return clock.after>0 && float(sum)<=stop;
         });
         return sum;
     }
@@ -2022,10 +2025,8 @@ struct Engine {
         }
         project_contact_gap(t,distance,width);
     }
-    // A pressure path only needs to know if there is mobile paint here.
-    // Stop at the first wet coat unless a minimum depth is configured.
     bool has_mobile(const Cell &c,float t) const {
-        return oil_clock ? float(oil_available<true>(c,t))>0 : mobile_depth(c,t)>0;
+        return oil_clock ? float(oil_available(c,t,false,0.))>0 : mobile_depth(c,t)>0;
     }
     void squeeze_by_pressure(double length,float t,float distance,float width) {
         int margin=int(std::ceil(5*length));
@@ -2035,6 +2036,8 @@ struct Engine {
         RimPressure &field=rim_field;
         field.reset(nx,ny);
         bool outlet=false,loaded=false;
+        const double rim_um=std::max(min_conducting_film_um,OilClock::grain_um);
+        const double stop=paint_unit_um>0 ? rim_um/paint_unit_um : 0.;
         for (int j=0;j<ny;++j) for (int i=0;i<nx;++i) {
             int k=j*nx+i,x=i+x0,y=j+y0;
             field.release[k]=current_patch.open_fraction(x,y)/(length*length);
@@ -2044,8 +2047,18 @@ struct Engine {
             if (depth==0) {
                 // Outside contact, dry ground and films below the conducting
                 // threshold collect paint without relaying pressure.
-                field.dry_edge[k]=min_conducting_film_um>0 ?
-                    double(mobile_depth(cell,t))*paint_unit_um<=min_conducting_film_um : !has_mobile(cell,t);
+                const double film=oil_clock ? float(oil_available(cell,t,false,stop)) : mobile_depth(cell,t);
+                const double um=film*paint_unit_um;
+                if (film<=0 || (min_conducting_film_um>0 && um<=min_conducting_film_um))
+                    field.dry_edge[k]=1;
+                else if (oil_clock && um<OilClock::grain_um) {
+                    // Below a grain the path to the next wet cell narrows.
+                    // Thin-film conductance scales with the cube of the gap.
+                    const double h=um/OilClock::grain_um;
+                    const double flow=h*h*h;
+                    if (flow<=std::numeric_limits<double>::epsilon()) field.dry_edge[k]=1;
+                    else field.release[k]/=flow;
+                }
                 continue;
             }
             double closing=depth-previous_patch.at(x,y);
