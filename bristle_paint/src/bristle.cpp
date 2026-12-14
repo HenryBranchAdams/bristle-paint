@@ -1609,14 +1609,14 @@ struct Engine {
         return color;
     }
     void lift_buried(Cell &c,double &budget,RidgeFlow::Mixture &parcel) {
-        if (budget<=0 || c.buried.amount<=0) return;
+        const double before=RidgeFlow::undercoat(c);
+        if (budget<=0 || before<=0) return;
         if (auto *stack=wet_stack(c)) {
             auto lifted=stack->contact(c,budget,1.);
             parcel.add_fraction(lifted,1.);
             budget=std::max(0.,budget-lifted.amount);
             return;
         }
-        const double before=RidgeFlow::undercoat(c);
         lift_wet(c.buried,c.buried_roundoff,c.buried_film,budget,parcel);
         scale_buried_optics(c,before);
     }
