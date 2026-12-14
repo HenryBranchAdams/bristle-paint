@@ -111,8 +111,9 @@ For an ordinary panel, `from bristle_paint import mix` gives you
 `color=mix(blue=1, yellow=1)` as a single hex color.
 
 To soften the edge where two wet colors meet, put `"soft": (24, "mop-v1")`
-in your kit. Draw along the join with `brush="soft"` and no color. Pressure
-controls the mixing. A loaded mop paints like a round.
+in your kit. Draw along the join with `brush="soft"` and no color. Light
+pressure blends the surface. Press harder to bring up color from a wet
+coat below. A dry edge stays sharp. A loaded mop paints like a round.
 
 For a broad plane of color, put `"edge": (36, "knife")` alongside a brush.
 Use `brush="edge", color="#c9c39d", pressure=.9` to spread paint with the

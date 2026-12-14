@@ -1322,6 +1322,7 @@ struct Engine {
     }
     bool deposition_clock = false;
     bool oil_clock = false;
+    double oil_unit_um = 0.;
     void date_deposit(Cell &c, float added, float t) const {
         if (deposition_clock && added > 0) c.pass.workable_until = t + 12.f*open_seconds;
         if (ridge.enabled() && c.pass.amount > added && c.pass_at < t) {
@@ -3475,18 +3476,102 @@ struct Engine {
             }
         }
     }
-    // Swap equal volumes across each wet edge. A half-pixel step at full
-    // pressure can give each of four neighbors at most a quarter of a cell.
+    // Only the film within the tuft's reach participates. Bring it to
+    // the surface once, taking in more if pressure increases.
+    void mop_contact(Cell &c,double reach,float t) {
+        if (c.pass.amount<=0. && c.exposed.amount<=0. && c.buried.amount<=0.) return;
+        expose(c,t,0.,0.);
+        const double top = RidgeFlow::upper(c);
+        if (top>=reach || (c.exposed.amount<=0. && c.buried.amount<=0.)) return;
+        double need = contact_depth(c,reach)-top;
+        if (need<=0.) return;
+        RidgeFlow::Mixture film;
+        film.add(c.pass,c.pass_film,top,top);
+        lift_wet(c.exposed,c.exposed_roundoff,c.exposed_film,need,film);
+        lift_buried(c,need,film);
+        film.store(c.pass,c.pass_roundoff,c.pass_film,c.pass_at,t,open_seconds);
+    }
+
+    // Diffuse tint along connected wet runs. Use canvas distance, so
+    // sampling the same panel more finely keeps the same soft edge.
+    void soften_oil(const Pose &pose, double radius, double travel, float t,
+                    int x0, int x1, int y0, int y1) {
+        struct Site {
+            Tint *color;
+            double mass, exchange;
+            Tint base;
+            double right, self;
+        };
+        std::vector<Site> row(std::max(x1-x0, y1-y0));
+        std::vector<Tint> horizontal(size_t(x1-x0)*(y1-y0));
+        // One 50 µm sample on the original cotton study sets the mixing
+        // length. This is an estimate. Solve rows and columns from the
+        // same paint and average them so neither direction goes first.
+        const double strength = (50./oil_unit_um) * pose.pressure * travel / (pitch*pitch);
+        auto sweep = [&](int x, int y, int dx, int dy, int count) {
+            for (int i=0; i<count; ++i) {
+                Site &a = row[i];
+                a.mass = a.exchange = 0.;
+                const int u = x+i*dx, v = y+i*dy;
+                const double rx = (u+.5)*pitch-pose.x, ry = (v+.5)*pitch-pose.y;
+                const double weight = 1. - (rx*rx+ry*ry)/(radius*radius);
+                if (weight<=0.) continue;
+                Cell &c = canvas[size_t(v)*w+u];
+                if (dx) mop_contact(c,full_rework_depth*pose.pressure*weight,t);
+                if (c.pass.amount<=0.) continue;
+                a.color = &c.pass.color;
+                a.mass = RidgeFlow::upper(c);
+                a.exchange = strength * weight * a.mass;
+            }
+            // Solve mass * (new - old) = sum(g * (neighbor - new)).
+            // Each wet pair uses the same g in both directions. Bare
+            // or set paint gives g=0 and ends the run.
+            double left = 0.;
+            for (int i=0; i<count; ++i) {
+                Site &a = row[i];
+                if (a.mass<=0.) continue;
+                const double g = i+1<count ? std::min(a.exchange,row[i+1].exchange) : 0.;
+                const double total = a.mass+left;
+                a.self = a.mass/total;
+                a.base = left>0. ? mix(*a.color,row[i-1].base,float(left/total)) : *a.color;
+                a.right = g/(g+total);
+                left = total*a.right;
+            }
+            double back = 0.;
+            Tint next;
+            for (int i=count-1; i>=0; --i) {
+                Site &a = row[i];
+                if (a.mass<=0.) continue;
+                if (trace) {
+                    // The original color's share of the finished site is
+                    // local*self. The rest exchanged with its neighbors.
+                    const double local = (1.-a.right) + a.right*back;
+                    const double out = .5 * a.mass * (1.-local*a.self) * cell_area;
+                    trace->record(TransferKind::blend,x+i*dx,y+i*dy,-1,-1,-1,out,out*a.color->tracer);
+                    back = (1.-a.self)*local;
+                }
+                next = a.right>0. ? mix(a.base,next,float(a.right)) : a.base;
+                auto &other = horizontal[size_t(y+i*dy-y0)*(x1-x0)+x+i*dx-x0];
+                if (dx) other=next;
+                else *a.color=mix(other,next,.5f);
+            }
+        };
+        for (int y=y0; y<y1; ++y) sweep(x0,y,1,0,x1-x0);
+        for (int x=x0; x<x1; ++x) sweep(x,y0,0,1,y1-y0);
+    }
+
     void soften(const Pose &pose, double width, double travel, float t) {
         if (travel == 0 || pose.pressure <= 0) return;
         const double radius = width * .5;
-        const double dose = .25 * pose.pressure * std::min(1., travel / (.5 * pitch));
         const int x0 = std::max(0, int(std::floor((pose.x - radius) / pitch)));
         const int y0 = std::max(0, int(std::floor((pose.y - radius) / pitch)));
         const int x1 = std::min(w, int(std::ceil((pose.x + radius) / pitch)));
         const int y1 = std::min(h, int(std::ceil((pose.y + radius) / pitch)));
         if (x1 <= x0 || y1 <= y0) return;
 
+        if (oil_clock) return soften_oil(pose,radius,travel,t,x0,x1,y0,y1);
+        // Older studies swap up to a quarter of a cell with each neighbor.
+        const double dose = .25 * pose.pressure * std::min(1., travel / (.5 * pitch));
         struct Site {
             Paint *layer = nullptr;
             double amount = 0, share = 0, received = 0;
@@ -4032,7 +4117,9 @@ struct Engine {
             double sweep = length + std::abs(turn) * pi / 180.0 * b.width * .52 +
                            std::abs(z.pressure - a.pressure) * b.width * .32 +
                            std::abs(z.lean - a.lean) * b.width * .12;
-            const double step = history.clean_mop ? .5 * pitch : .72;
+            // Follow the moving mop by fractions of its diameter on oil panels.
+            const double mop_step = oil_clock ? b.width / 32. : .5 * pitch;
+            const double step = history.clean_mop ? mop_step : .72;
             int n = std::max(1, int(std::ceil(sweep / step)));
             // A stationary wet foot can still fill and release. Resolve its
             // initial capillary transient in time. Grow the interval as the
@@ -4271,7 +4358,10 @@ int bp_set_peak_slump_um(Engine *e, float limit_um) {
     return 1;
 }
 void bp_deposition_clock(Engine *e) { e->deposition_clock=true; }
-void bp_oil_clock(Engine *e) { e->oil_clock=true; }
+void bp_oil_clock(Engine *e, double unit_um=50.) {
+    e->oil_clock=true;
+    e->oil_unit_um=unit_um;
+}
 void bp_legacy_aging(Engine *e) { e->ordered_aging=false; }
 void bp_ordered_buried_optics(Engine *e) { e->ordered_buried_optics=true; }
 void bp_rework_depth(Engine *e, float depth) {
