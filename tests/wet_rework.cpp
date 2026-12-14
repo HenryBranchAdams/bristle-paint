@@ -1090,6 +1090,37 @@ static void displaced_color() {
     }
 }
 
+// A long contact can change color after part of its own paint has set.
+// Recording a cross section in one column must not change the result.
+static void setting_during_contact() {
+    Engine e(2,1,7,0xffffff,86400,false,1);
+    oil_panel(e,1);
+    e.palette->absorption[3].fill(8.);
+    assert(bp_finite_oil(&e));
+    assert(bp_record_layers(&e,1,0,1,1));
+    ++e.stroke_number;
+    Tint earth({0,0,0,1},1);
+    earth.exposure=.9;
+    RidgeFlow::Mixture umber, white;
+    umber.add_color(earth,1.);
+    white.add_color(Tint{},.5);
+    umber.wet=umber.amount;
+    white.wet=white.amount;
+    for (int x : {0,1}) {
+        auto &c=e.canvas[x];
+        e.receive_displacement(x,0,umber,1.,true,0,0,1);
+        e.receive_displacement(x,0,white,1.,true,3600,0,1);
+        // Only the earth carries the tag. Its pigment and tracer inventories
+        // must still agree in both the mobile and the immobilized paint.
+        assert(e.curing[x]);
+        const auto &set=e.curing[x]->strata[2];
+        assert(set.amount>0);
+        close_to(set.amount*set.recipe(c.pass.color.parts)[3],c.bound_tracer);
+        close_to(c.pass.color.parts[3],c.pass.color.tracer);
+    }
+    close_to(e.surface_color(e.canvas[0],0).r,e.surface_color(e.canvas[1],1).r);
+}
+
 static void overpaint_clock(int steps) {
     constexpr double day=86400;
     const Tint earth({0,0,0,1}), red({1,0,0,0}), white({},1);
@@ -1540,6 +1571,7 @@ int main() {
     surface_sheen();
     lift_setting_stack();
     displaced_color();
+    setting_during_contact();
     for (int steps : {1,24,600}) oil_drying(steps);
     for (int steps : {1,24}) overpaint_clock(steps);
     for (int passes : {1,8}) for (int waits : {1,24}) setting_surface(passes,waits);

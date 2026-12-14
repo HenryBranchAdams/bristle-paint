@@ -195,8 +195,8 @@ bool restart_payload(Engine &e, RestartStream &out, uint64_t *sections) {
     // Distinct magic allows exact same-layout legacy streams to be decoded.
     // ABI metadata remains mandatory; this is not a portable saved study.
     constexpr uint32_t legacy_magic = 0x42525354, framed_magic = 0x42525355;
-    // Oil stores the age on each tint and never folds an RGB prefix.
-    const uint32_t format_version = e.oil_clock ? 2 : 1;
+    // Oil stores a second recipe only for a separately recorded fixed part.
+    const uint32_t format_version = e.oil_clock ? 3 : 1;
     enum : uint32_t { brayer = 1u, film = 2u, settling_flat = 4u, ordered_buried = 8u,
                       spectrum = 16u, columns = 32u, surface = 64u, oil = 128u, sliding = 256u, finite_oil = 512u,
                       pickup_face = 1024u };
@@ -322,7 +322,14 @@ bool restart_payload(Engine &e, RestartStream &out, uint64_t *sections) {
         return false;
     if (sections) sections[3] = out.position;
     const auto oil_fields = [](CoatOptics &coat) {
-        return std::tie(coat.last, coat.amount, coat.film);
+        return std::tie(coat.amount, coat.film);
+    };
+    const auto separate_recipe = [&](CoatOptics &coat) {
+        uint8_t separate = coat.history != nullptr;
+        out.fields(separate);
+        if (!out.ok || separate > 1) return false;
+        if (separate) out.fields(coat.extend().last);
+        return out.ok;
     };
     CoatOptics::Record empty;
     const auto legacy = [&](CoatOptics &coat) -> CoatOptics::Record & {
@@ -330,7 +337,7 @@ bool restart_payload(Engine &e, RestartStream &out, uint64_t *sections) {
     };
     const auto optics_fields = [&](CoatOptics &coat) {
         auto &prefix = legacy(coat);
-        return std::tie(prefix.additive, prefix.transmission, coat.last, coat.amount, coat.film);
+        return std::tie(prefix.additive, prefix.transmission, prefix.last, coat.amount, coat.film);
     };
     const auto fixed_fields = [&](CoatOptics &coat) {
         auto &clock = legacy(coat).timing;
@@ -380,6 +387,9 @@ bool restart_payload(Engine &e, RestartStream &out, uint64_t *sections) {
         if (!(e.oil_clock ? strata(oil_fields) : strata(fixed_fields))) return false;
         if (!e.ordered_buried_optics) continue;
         if (e.oil_clock) {
+            for (size_t i = 0; i < n; ++i)
+                for (auto &coat : e.curing[indices[i]]->strata)
+                    if (!separate_recipe(coat)) return false;
             if (!out.rows(n, [&](size_t i) { return std::tie(e.curing[indices[i]]->ground); })) return false;
             for (size_t i=0; i<n; ++i) {
                 const auto &cell = *e.curing[indices[i]];
@@ -411,7 +421,8 @@ bool restart_payload(Engine &e, RestartStream &out, uint64_t *sections) {
             };
             if (!(e.oil_clock ? row(oil_fields) : row(optics_fields))) return false;
             for (size_t i = 0; i < used; ++i) {
-                const auto &coat = *level[i];
+                auto &coat = *level[i];
+                if (e.oil_clock && !separate_recipe(coat.fixed)) return false;
                 if (!valid_exposure(coat.color) || !coat.fixed.recorded_slices().empty() || !std::isfinite(coat.wet) || coat.wet < 0 ||
                     !std::isfinite(coat.film) || coat.film < 0) return false;
             }

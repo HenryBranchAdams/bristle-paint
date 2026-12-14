@@ -95,8 +95,9 @@ Color Engine::surface_color(const Cell &c,size_t i,Color base) const {
         auto light=palette->backing[i];
         layers([&](const CoatOptics *set,const Recipe &recipe,double wet,double) {
             if (set && set->amount>0) {
-                if (set->last==recipe) wet+=set->amount;
-                else palette->coat(light,set->last,set->amount*response.depth_scale);
+                const auto &last=set->recipe(recipe);
+                if (last==recipe) wet+=set->amount;
+                else palette->coat(light,last,set->amount*response.depth_scale);
             }
             palette->coat(light,recipe,wet*response.depth_scale);
         });
