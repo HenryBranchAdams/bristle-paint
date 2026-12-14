@@ -191,10 +191,19 @@ struct OilClock {
         limit=std::max(open,limit-(1.-open)*(um/grain_um));
         return open;
     }
-    // The wet portion still occupies wet/open of the column. A previous
-    // lift can leave some set pigment on top of that undisturbed part.
-    static double residue(double total,double wet,double open) {
-        return open>0 ? std::max(0.,total-wet/open) : total;
+    // A previous lift leaves set pigment above the undisturbed paint.
+    // A reprint carries the age, but the set pigment stayed at the source.
+    // Both the brush and the surface reflection sample the actual thickness.
+    static double sample(double &reach,double total,double wet,double open) {
+        if (reach>=total) {
+            reach-=total;
+            return wet;
+        }
+        const double depth=reach;
+        reach=0;
+        if (wet>=total*open) return depth*(wet/total);
+        const double residue=total-wet/open;
+        return std::max(0.,depth-residue)*open;
     }
     // The amount in a wet store has already lost its earlier fixed share.
     // Use a ratio so two waits and their sum leave the same amount.

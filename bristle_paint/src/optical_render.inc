@@ -17,25 +17,25 @@ struct OilSurface {
         const double skin=std::min(skin_um,depth_um+c.glaze_um);
         if (skin<=0) return;
         double left=skin;
-        auto add=[&](double um,double open,double seconds) {
-            double covered=std::min(left,um);
-            left-=covered;
-            const double portion=covered/skin*open;
+        auto add=[&](double mobile,double seconds) {
+            const double portion=mobile/skin;
             wet+=portion;
             shine+=portion*std::exp(-seconds/60.);
         };
-        if (c.glaze_um>0) add(c.glaze_um,e.open_glaze(c,now),std::max(0.f,now-c.glaze_at));
+        if (c.glaze_um>0) {
+            const double covered=std::min(left,double(c.glaze_um));
+            add(covered*e.open_glaze(c,now),std::max(0.f,now-c.glaze_at));
+            left-=covered;
+        }
         if (left<=0 || !(c.pass.amount>0 || c.exposed.amount>0 || c.buried.amount>0)) return;
         auto clock=e.oil_at(c,now);
         e.oil_layers(c,[&](Tint color,double amount,float at,double fixed) {
             if (amount<=0 && fixed<=0) return true;
             const double um=(amount+fixed)*e.paint_unit_um;
             const double fraction=clock.advance(color,at,um);
-            const double residue=OilClock::residue(um,amount*fraction*e.paint_unit_um,clock.open);
-            left-=residue;
-            if (left<=0) return false;
+            const double mobile=OilClock::sample(left,um,amount*fraction*e.paint_unit_um,clock.open);
             const double seconds=color.exposure*e.open_seconds/clock.daily_rate(color.parts);
-            add(um-residue,clock.open,seconds);
+            add(mobile,seconds);
             return left>0 && clock.after>0;
         });
     }
