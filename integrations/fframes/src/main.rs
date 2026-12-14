@@ -6,7 +6,7 @@ use fframes::{
     fframes_logger::make_logger,
     three_d::{
         Aabb, Camera, Environment, Light, Node, Pixels, Renderer, Rgb, Scene, Shading, Shadow,
-        ToneMapping, Vec3, vec3, vec4,
+        SoftBox, ToneMapping, Vec3, vec3, vec4,
     },
 };
 use serde::{Deserialize, Serialize};
@@ -33,6 +33,8 @@ struct ViewOptions {
     cpu: bool,
     flat: bool,
     studio_light: Option<[f32; 2]>,
+    #[serde(default)]
+    softbox: bool,
     #[serde(default)]
     output_profile: StillOutput,
 }
@@ -209,26 +211,64 @@ fn light_direction([azimuth, elevation]: [f32; 2]) -> Result<Vec3> {
     Ok(direction([azimuth.rem_euclid(360.), elevation]))
 }
 
-// For nonmetallic paint, only the diffuse term scales with the pigment.
-// Cut glare by three stops and restore the diffuse exposure with the
-// material tint. Neither the saved color nor the relief changes.
-const GLARE_FILTER: f32 = 1. / 8.;
+#[derive(Clone, Copy, PartialEq, Serialize)]
+enum Studio {
+    #[serde(rename = "studio-meter-v1")]
+    Gallery,
+    #[serde(rename = "studio-softbox-v1")]
+    Softbox,
+}
 
-fn meter(camera: &Camera, light: Vec3, room: &Environment) -> (f32, f32) {
-    use std::f32::consts::{PI, TAU};
-    // Back off the key near a direct reflection. A glossy lobe's peak
-    // scales as 1/alpha². Keep some sheen even when looking straight at it.
-    let mirror = (camera.target - camera.position)
-        .normalize()
-        .reflect(Vec3::Y);
-    let alpha = bristle_relief::appearance::fresh_oil().loaded_alpha;
-    let key = TAU * (1. - mirror.dot(light).max(0.).powi(2)).max(alpha.powi(2));
-    // Meter against a level, diffuse white card. FFrames divides key and
-    // fill by pi, and reserves 4% of normal-incidence light for reflection.
-    let available = PI * (1. - room.irradiance(Vec3::Y).x);
-    let gain = 0.96 * light.y;
-    let key = key.min(available / gain);
-    (key, (available - key * gain).max(0.))
+impl Studio {
+    // Exposure scales reflections too. Restore the diffuse pigment separately,
+    // leaving a little highlight headroom for the brighter lamp.
+    fn exposure(self) -> f32 {
+        match self {
+            Self::Gallery => 1. / 8.,
+            Self::Softbox => 0.75,
+        }
+    }
+
+    fn tint(self) -> f32 {
+        let diffuse = match self {
+            Self::Gallery => 1.,
+            Self::Softbox => 0.98,
+        };
+        diffuse / self.exposure()
+    }
+
+    fn meter(self, camera: &Camera, light: Vec3, room: &mut Environment) -> (f32, f32) {
+        use std::f32::consts::{PI, TAU};
+        // Back off the key near a direct reflection. A glossy lobe's peak
+        // scales as 1/alpha². Keep some sheen even when looking straight at it.
+        let mirror = (camera.target - camera.position)
+            .normalize()
+            .reflect(Vec3::Y);
+        let alignment = mirror.dot(light);
+        let alpha = bristle_relief::appearance::fresh_oil().loaded_alpha;
+        let key = TAU * (1. - alignment.max(0.).powi(2)).max(alpha.powi(2));
+        // A wide strip reflected in the ridges. Fade it near a direct reflection
+        // from the level panel. Meter the remaining key and fill *after* the box.
+        let key_fraction = if self == Self::Softbox
+            && let Environment::Studio(env) = room
+        {
+            let (w, h) = (42_f32, 14_f32);
+            let solid_angle = 4. * (0.5 * w.to_radians()).sin() * (0.5 * h.to_radians()).sin();
+            let glare = ((alignment - 0.86) / 0.14).clamp(0., 1.).powi(2);
+            let power = 2.2 * (1. - 0.92 * glare) / (env.intensity * solid_angle);
+            env.softboxes
+                .push(SoftBox::new(light, w, h, Rgb::linear(power, power, power)));
+            0.08
+        } else {
+            1.
+        };
+        // Meter against a level, diffuse white card. FFrames divides key and
+        // fill by pi, and reserves 4% of normal-incidence light for reflection.
+        let available = PI * (1. - room.irradiance(Vec3::Y).x);
+        let gain = 0.96 * light.y;
+        let key = key.min(available / gain) * key_fraction;
+        (key, (available - key * gain).max(0.))
+    }
 }
 
 struct View {
@@ -237,7 +277,7 @@ struct View {
     renderer: Renderer,
     light: [Vec3; 2],
     directions: [[f32; 2]; 2],
-    metering: Option<&'static str>,
+    metering: Option<Studio>,
     profile: &'static Profile,
     finish: Finish,
     environment: Environment,
@@ -353,12 +393,20 @@ impl View {
             if options.profile.is_some() || finish == Finish::Profile {
                 return Err("metering requires the fresh oil studio".into());
             }
+            let studio = if options.softbox {
+                Studio::Softbox
+            } else {
+                Studio::Gallery
+            };
             (
-                Some("studio-meter-v1"),
+                Some(studio),
                 replay.light_direction().unwrap_or(default),
-                GLARE_FILTER,
+                studio.exposure(),
             )
         } else {
+            if options.softbox {
+                return Err("the softbox requires the fresh oil studio".into());
+            }
             (None, profile.fframes.direction, profile.fframes.exposure)
         };
         let direction = options.light.unwrap_or(lamp);
@@ -433,8 +481,8 @@ impl View {
             let nodes: Vec<_> = scene.nodes().map(|(id, _)| id).collect();
             for id in nodes {
                 if let Some(material) = scene.get_mut(id).and_then(Node::material_mut) {
-                    if self.metering.is_some() {
-                        material.color = material.color * (1. / GLARE_FILTER);
+                    if let Some(studio) = self.metering {
+                        material.color = material.color * studio.tint();
                     }
                     if self.profile.unlit {
                         material.shading = Shading::Unlit;
@@ -458,8 +506,8 @@ impl View {
         if !self.profile.unlit {
             scene.environment = self.environment.clone();
             let light = self.light[0].lerp(self.light[1], progress).normalize();
-            let (key, fill) = if self.metering.is_some() {
-                meter(&camera, light, &self.environment)
+            let (key, fill) = if let Some(studio) = self.metering {
+                studio.meter(&camera, light, &mut scene.environment)
             } else {
                 (settings.key, settings.fill)
             };
@@ -903,7 +951,7 @@ fn main() -> Result<()> {
     }
     if scratch == "--replay-features" {
         println!(
-            "fresh-oil-restoration-v1\nfresh-oil-ground-v2\nzstd-shuffle-v1\npainting-timing-v2\npainting-timing-v3\nstudio-meter-v1\noil-roughness-v1"
+            "fresh-oil-restoration-v1\nfresh-oil-ground-v2\nzstd-shuffle-v1\npainting-timing-v2\npainting-timing-v3\nstudio-meter-v1\nstudio-softbox-v1\noil-roughness-v1"
         );
         return Ok(());
     }
