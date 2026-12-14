@@ -791,6 +791,30 @@ static void traveling_age(bool deep, int wait_steps) {
     close_to(bp_canvas_donor(&e),5.,2e-6);
 }
 
+static void finite_oil() {
+    OilSpectrum oils{};
+    for (auto &s : oils.scattering) s.fill(2.);
+    for (int i=0;i<OilSpectrum::bands;++i) oils.absorption[0][i]=.3*i;
+    for (float ground : {0.f,.42f,1.f}) {
+        OilSpectrum::Film whole;
+        whole.fill(ground);
+        auto split=whole;
+        const Recipe red{1,0,0,0};
+        oils.coat(whole,red,0.);
+        assert(whole==split);
+        oils.coat(whole,red,.65);
+        for (int i=0;i<20;++i) oils.coat(split,red,.65/20.);
+        for (int i=0;i<OilSpectrum::bands;++i) close_to(whole[i],split[i]);
+        // No absorption in band zero. In an opaque coat the ground disappears.
+        close_to(whole[0],1.-(1.-ground)/(1.+1.3*(1.-ground)));
+        oils.coat(whole,red,1.e8);
+        for (int i=0;i<OilSpectrum::bands;++i) {
+            const double ratio=.3*i/2.;
+            close_to(whole[i],1./(1.+ratio+std::sqrt(ratio*(2.+ratio))));
+        }
+    }
+}
+
 // Same-age films. The first four columns give the thin, thick and stacked
 // controls. A slow top stays workable. An earth skin screens the slower red.
 static void oil_drying(int steps) {
@@ -1127,6 +1151,7 @@ int main() {
     idle_coat_observation();
     peeling_sources();
     displaced_age();
+    finite_oil();
     for (int steps : {1,24,600}) oil_drying(steps);
     for (int steps : {1,60}) for (bool buried : {false,true}) traveling_age(buried,steps);
     for (int scale : {1,2,4}) surface_light_control(scale);

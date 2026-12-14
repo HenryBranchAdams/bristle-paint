@@ -63,8 +63,14 @@ with create("work/wet.sqlite", 180, 44, palette="winton-v1", brushes=kit) as p:
 Use parts by weight of [five measured oils](https://www.aic-publishing.org/ojs/index.php/JAIC/article/view/277)
 for every load on this panel. Try `color={"yellow": 3, "blue": 1}`,
 then add `white`, `red` or `umber`. The measurements estimate the color
-of an opaque mixture in daylight. Bristle approximates thinner layers.
-Paper and glazes still use hex colors.
+of an opaque mixture in daylight. Paper and glazes still use hex colors.
+
+With `"palette": "winton-v1"`, try `"coat_extinction": "finite-oil-v1"`.
+Light passes through each coat in order at 31 wavelengths. Thin yellow
+over blue can look green even when the blue is dry and stays in place.
+The absorption and scattering are relative. The thickness scale and
+the spectra of hex colors are estimates. A portable study needs a ground
+map and ordered buried optics. Leave out `oil_film_response`.
 
 To try drying in real seconds in a full study, use a measured ground,
 omit `open_seconds` and set `wet_rework` to include `"buried_optics": "ordered"`,

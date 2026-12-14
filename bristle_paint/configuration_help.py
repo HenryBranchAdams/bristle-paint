@@ -4,7 +4,7 @@ import re
 
 from .engine import (BRUSH_BLEND_FRACTIONAL_VERSION, BRUSH_BLEND_LIMITS, BRUSH_BLEND_TRANSFER_RATE,
                     BRUSH_BLEND_VERSION, BRUSH_HEADS, BRUSH_PROFILES, BRUSH_TINT_MODEL, KNIFE_PROFILES,
-                    MIN_BRUSH_WIDTH_UNITS, WET_TOOL_KINDS)
+                    COAT_EXTINCTION, MIN_BRUSH_WIDTH_UNITS, WET_TOOL_KINDS)
 from .journal_discovery import CLI, lookup_command
 from .oil_mixture import TUBES, WINTON
 from .studio_setup import MAX_PANEL_CELLS, MAX_PANEL_SIDE
@@ -146,6 +146,12 @@ def palette_schema():
                 "Paper and glazes use #rrggbb in either case.")
 
 
+def extinction_schema():
+    return dict(type="string", enum=list(COAT_EXTINCTION),
+                description="Use uniform-rgb-v1 for equal RGB attenuation or finite-oil-v1 for light through "
+                            "ordered winton-v1 layers on a measured ground. Finite oil replaces oil_film_response.")
+
+
 def film_response_schema():
     return dict(type="string", enum=["layered-coverage-v1"],
                 description="Map oil film thickness to coverage of the cell's own layered pigment and paper. "
@@ -224,7 +230,7 @@ def setup_schema(starter):
                               "The sample mirrors at its edges and retains its physical pitch.",
                   prefixItems=[{"type": "integer", "x-unit": "native pixels", "description": meaning}
                                for meaning in ("Horizontal offset, increasing right.", "Vertical offset, increasing down.")])
-    from .study_materials import choice, wet_rework_schema
+    from .study_materials import wet_rework_schema
     wet = wet_rework_schema()
     # Setup overrides individual fields on the existing pressure-routed oil kit.
     for key in ("required", "dependentRequired", "allOf"):
@@ -260,7 +266,7 @@ def setup_schema(starter):
          "brush_heads": brush_heads_schema(),
          "wet_rework": wet,
          "optical_depth_scale": quantity("Multiply the optical thickness of deposited paint.", "ratio", 1e-6, 1e6, default=starter["optical_depth_scale"]),
-         "coat_extinction": choice("New panels reveal the underlying color equally in all three channels as paint thins.", ("uniform-rgb-v1",)),
+         "coat_extinction": extinction_schema(),
          "oil_film_response": film_response_schema(),
          "brush_blend": brush_blend_schema(),
          "brush_tint": brush_tint_schema(),
@@ -270,6 +276,8 @@ def setup_schema(starter):
                             "choose names distinct from all brushes. Browse a tool by kind, then use your own "
                             "tool name as the key in the kit.", {"oneOf": list(families.values())},
                             maxProperties=16, default=starter.get("tools", {}))},
+        allOf=[{"if": {"required": ["coat_extinction"], "properties": {"coat_extinction": {"const": "finite-oil-v1"}}},
+                "then": {"required": ["palette"], "not": {"required": ["oil_film_response"]}}}],
         **{"if": {"not": {"required": ["brushes"]}},
            "then": {"properties": inherited_implement_names(starter["brushes"])}})
 

@@ -103,39 +103,14 @@ float density(float x) {
 Tint pigment(Color c) {
     return {{density(c.r), density(c.g), density(c.b)}};
 }
-// Red, yellow, blue and umber travel as volume fractions. White is the
-// balance. Convert to an opaque daylight color at the optical boundary.
-struct OilSpectrum {
-    static constexpr int bands = 31;
-    using Curve = std::array<double, bands>;
-    Curve absorption[5], scattering[5], red, green, blue;
-
-    Color reflectance(const Recipe &p) const {
-        const double white = std::max(0., 1. - p[0] - p[1] - p[2] - p[3]);
-        Curve reflected;
-        for (int i = 0; i < bands; ++i) {
-            auto sum = [&](const Curve *curve) {
-                return curve[0][i]*p[0] + curve[1][i]*p[1] + curve[2][i]*p[2] +
-                       curve[3][i]*p[3] + curve[4][i]*white;
-            };
-            const double ratio = sum(absorption) / sum(scattering);
-            reflected[i] = 1. / (1. + ratio + std::sqrt(ratio * (ratio + 2.)));
-        }
-        double r = 0, g = 0, b = 0;
-        for (int i = 0; i < bands; ++i) {
-            r += reflected[i] * red[i];
-            g += reflected[i] * green[i];
-            b += reflected[i] * blue[i];
-        }
-        return {srgb.encode(r) / 255.f, srgb.encode(g) / 255.f, srgb.encode(b) / 255.f};
-    }
-};
+#include "oil_spectrum.hpp"
 struct CoatingResponse {
     float depth_scale;
     bool uniform_extinction;
     const OilSpectrum *palette;
     CoatingResponse(float scale = 1, bool uniform = false, const OilSpectrum *oils = nullptr)
         : depth_scale(scale), uniform_extinction(uniform), palette(oils) {}
+    bool finite() const { return palette && !palette->backing.empty(); }
 };
 struct Tables {
     float trans[4097];
@@ -232,8 +207,9 @@ struct Cell {
         glaze_abs[1] += green;
         glaze_abs[2] += blue;
     }
-    void set_glaze() {
-        base = {srgb.glazed(base.r, glaze_abs[0]), srgb.glazed(base.g, glaze_abs[1]), srgb.glazed(base.b, glaze_abs[2])};
+    void set_glaze(OilSpectrum::Film *light) {
+        if (light) OilSpectrum::glaze(*light,glaze_abs);
+        else base = {srgb.glazed(base.r, glaze_abs[0]), srgb.glazed(base.g, glaze_abs[1]), srgb.glazed(base.b, glaze_abs[2])};
         glaze_at = glaze_um = 0;
         for (float &depth : glaze_abs) depth = 0;
     }
@@ -1168,7 +1144,7 @@ struct Engine {
             const bool glazed = (set_glaze || oil_clock) && cell.glaze_um > 0;
             if (glazed || cell.pass.amount > 0 || cell.exposed.amount > 0 || cell.buried.amount > 0)
                 settle_workable(cell, float(now), set_glaze);
-            if (glazed && set_glaze) cell.set_glaze();
+            if (glazed && set_glaze) cell.set_glaze(backing(size_t(&cell-canvas.data())));
         }
     }
     void discard(Paint &paint, float fraction) {
@@ -1344,6 +1320,9 @@ struct Engine {
     bool uniform_extinction = false;
     float peak_slump_um = 0.f;
     std::unique_ptr<OilSpectrum> palette;
+    OilSpectrum::Film *backing(size_t i) {
+        return coating().finite() ? &palette->backing[i] : nullptr;
+    }
     CoatingResponse coating() const { return {optical_depth_scale, uniform_extinction, palette.get()}; }
     Tint tint(const float *c) const {
         if (palette) return {{c[0], c[1], c[2], c[3]}};
@@ -1361,7 +1340,8 @@ struct Engine {
         return *cell;
     }
     void seal(Cell &c, size_t i, const CoatOptics &coat) {
-        bind_optics(c,[&](Color under) { return coat.render(coating(),under); });
+        if (auto *light=backing(i)) palette->coat(*light,coat.last,coat.amount*optical_depth_scale);
+        else bind_optics(c,[&](Color under) { return coat.render(coating(),under); });
         for (const auto &slice : coat.recorded_slices())
             layers.bind(i,w,slice.amount,slice.donor);
     }
@@ -1515,7 +1495,7 @@ struct Engine {
                 // paint below have both set. Leave adjacent wet washes alone.
                 if (!dry && c.glaze_um>0 && open_glaze(c,t)==0) {
                     if (layers.contains(int(i%w),int(i/w),1,1)) layers.bound_glaze=true;
-                    c.set_glaze();
+                    c.set_glaze(backing(i));
                 }
             }
             return;
@@ -4205,6 +4185,19 @@ int bp_uniform_extinction(Engine *e) {
     e->surface_tiles.invalidate();
     e->uniform_extinction=true;
     return 1;
+}
+int bp_finite_oil(Engine *e) {
+    if (!e || !e->palette || !e->ordered_buried_optics || !e->ordered_aging ||
+        e->paint_unit_um<=0 || e->stroke_number || e->uniform_extinction ||
+        !e->film_backings.empty() || e->coating().finite()) return 0;
+    try {
+        // The studio's unit is 40 micrometres. Keep equal physical films
+        // equivalent on grounds with a different unit.
+        e->palette->backing.assign(e->canvas.size(),OilSpectrum::paper(e->canvas.front().base));
+        e->optical_depth_scale*=float(e->paint_unit_um/40.);
+        e->surface_tiles.invalidate();
+        return 1;
+    } catch (const std::bad_alloc &) { return 0; }
 }
 int bp_set_peak_slump_um(Engine *e, float limit_um) {
     if (!e || e->stroke_number || !std::isfinite(limit_um) || limit_um <= 0.f) return 0;

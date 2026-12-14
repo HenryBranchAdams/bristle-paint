@@ -1,7 +1,7 @@
 """Choose a panel and brush kit for a blank oil journal."""
 from base64 import b64decode, b64encode
 
-from .engine import fields, number
+from .engine import DAY, fields, number
 
 MAX_PANEL_SIDE = 4096
 MAX_PANEL_CELLS = 8_388_608
@@ -74,6 +74,8 @@ def apply_setup(document, setup):
         merged = dict(document.get("wet_rework", {}))
         merged.update(setup["wet_rework"])
         document["wet_rework"] = merged
+        if merged.get("drying_clock") == "oil":
+            document["open_seconds"] = DAY
     heads = document.get("brush_heads", {})
     feed = document.get("brush_feed")
     if isinstance(heads, dict) and "fan-v1" in heads.values() and feed and "by_brush" not in feed:

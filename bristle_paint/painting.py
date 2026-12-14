@@ -268,8 +268,10 @@ PRE_TOOL_PROFILE_ENGINE = "f97fa41deef850459615d1ddc81b4a05c9edde37d1d62b2243bc9
 OIL_HEAD_ENGINE = "eccea26129979e3cc881d3b767b6670d299483ad65d2a3c6a31b836782f2a32b"
 COAT_EXTINCTION_ENGINE = "28e24c0514c7b84721c2e193e9bc240f9c57836ce03640a61ee80c90f40d5062"
 
-_EARLY, _COAT, _BRAYER, _HEADS, _TINT, _FILM, _SHADOW, _FINISH, _ROUND, _MOP, _PALETTE, _DETAIL, _SURFACE, _OIL, _SLIDE = range(15)
+(_EARLY, _COAT, _BRAYER, _HEADS, _TINT, _FILM, _SHADOW, _FINISH,
+ _ROUND, _MOP, _PALETTE, _DETAIL, _SURFACE, _OIL, _SLIDE, _FINITE) = range(16)
 _SAVED_SETUP = {
+    "44005f6435c9e67ff890f3aea8109981afab1885163af7f0d49f09218fb47093": _FINITE,
     "8f3a163e224a4fcba0d745d73858aa38776b56248b0d8623f2dcb8535c2fe440": _SLIDE,
     "fb51ee61a86a7680285427e19ce7e584de248cc36e198a3a9829aebe2ce5f277": _OIL,
     "7aa13e0db8daf859a2da350fab0e5085c5bf081cbd4741a5b1f6b263990ffb4b": _SURFACE,
@@ -384,6 +386,7 @@ def validate_saved_setup(config: dict, saved_engine: str) -> None:
     require(_SURFACE, "surface pickup", config.get("wet_rework", {}).get("pickup_layers") == "surface")
     require(_OIL, "oil drying", config.get("wet_rework", {}).get("drying_clock") == "oil")
     require(_SLIDE, "sliding_film", config.get("wet_exchange") == "sliding_film")
+    require(_FINITE, "finite-oil-v1", config.get("coat_extinction") == "finite-oil-v1")
     require(_DETAIL, "round-v3", "round-v3" in heads)
     require(_PALETTE, "palette", "palette" in config)
     require(_MOP, "mop-v1", "mop-v1" in heads)

@@ -197,11 +197,12 @@ bool restart_payload(Engine &e, RestartStream &out, uint64_t *sections) {
     constexpr uint32_t legacy_magic = 0x42525354, framed_magic = 0x42525355;
     constexpr uint32_t format_version = 1;
     enum : uint32_t { brayer = 1u, film = 2u, settling_flat = 4u, ordered_buried = 8u,
-                      spectrum = 16u, columns = 32u, surface = 64u, oil = 128u, sliding = 256u };
+                      spectrum = 16u, columns = 32u, surface = 64u, oil = 128u, sliding = 256u, finite_oil = 512u };
     const uint32_t features = (has_brayer ? brayer : 0u) |
         (e.film_backings.empty() ? 0u : film) | (has_settling_flat ? settling_flat : 0u) |
         (e.ordered_buried_optics ? ordered_buried : 0u) | (e.palette ? spectrum : 0u) |
-        (e.surface_pickup ? surface : 0u) | (e.oil_clock ? oil : 0u) | (e.sliding_film ? sliding : 0u);
+        (e.surface_pickup ? surface : 0u) | (e.oil_clock ? oil : 0u) | (e.sliding_film ? sliding : 0u) |
+        (e.coating().finite() ? finite_oil : 0u);
     uint32_t magic = out.framed ? framed_magic : legacy_magic;
     uint32_t version = out.framed ? format_version : legacy_version;
     out.fields(magic, version);
@@ -242,6 +243,13 @@ bool restart_payload(Engine &e, RestartStream &out, uint64_t *sections) {
         !std::isfinite(e.last_sample_time) || !std::isfinite(e.current_pose_ms))
         return false;
     if (!out.plane(e.canvas)) return false;
+    if (e.coating().finite()) {
+        if (!out.plane(e.palette->backing)) return false;
+        if (!out.writing)
+            for (const auto &light : e.palette->backing)
+                for (float r : light)
+                    if (!(r>=0.f && r<=1.f)) return false;
+    }
     if (!out.writing && e.oil_clock)
         for (const Cell &c : e.canvas)
             if (!(c.glaze_at>=0 && c.glaze_at<=float(e.time)) ||
