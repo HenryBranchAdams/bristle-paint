@@ -14,8 +14,9 @@ from time import monotonic
 from zipfile import BadZipFile, ZipFile
 import zlib
 
-from .engine import ENGINE_ID, NATIVE_ID, Engine, default_surface_light, number
+from .engine import ENGINE_ID, NATIVE_ID, Engine, default_surface_light, height_range, number
 from .measurement import npy_header
+from .native_surface import changed_region, paste
 from .replay_ground import restored_ground
 from .texture_replay import MAX_CROP_SITES, MAX_FRAMES, action_duration, f32le, height_halo, observe_actions
 
@@ -72,7 +73,11 @@ class TileWriter:
         self.stream.write(packed)
         return field
 
-    def frame(self, rgb, heights, metadata, *, changed_only=False):
+    def frame(self, rgb, heights, metadata, *, changed_only=False, changed=None):
+        if changed is not None and not changed[2]:
+            if not changed_only:
+                self.frames.append(dict(self.frames[-1], **metadata))
+            return
         albedo_hash = sha256(rgb).hexdigest()
         surface_hash = sha256(heights).hexdigest()
         if changed_only and (albedo_hash, surface_hash) == (
@@ -80,8 +85,14 @@ class TileWriter:
             return
         rgb, heights = memoryview(rgb), memoryview(heights)
         tiles = []
-        for region in self.regions:
+        for index, region in enumerate(self.regions):
             x, y, w, h = region["samples"]
+            if changed is not None:
+                # Include the shared border and both extra samples used for normals.
+                left, top, width, height = changed
+                if x >= left + width or y >= top + height or x + w <= left or y + h <= top:
+                    tiles.append(self.frames[-1]["tiles"][index])
+                    continue
             offset = y * self.width + x
             color = block(rgb, self.width * 3, offset * 3, w * 3, h)
             depth = block(heights, self.width * 4, offset * 4, w * 4, h)
@@ -89,14 +100,11 @@ class TileWriter:
             digest = sha256(raw).hexdigest()
             key = digest if self.codec == "zlib" else (digest, w, h)
             if key not in self.ids:
-                z = array("f")
-                z.frombytes(depth)
-                if sys.byteorder != "little":
-                    z.byteswap()
-                if any(not math.isfinite(value) for value in z):
+                bounds = height_range(depth)
+                if bounds is None:
                     raise ValueError("Bristle produced nonfinite surface heights")
-                self.low = min(self.low, min(z))
-                self.high = max(self.high, max(z))
+                self.low = min(self.low, bounds[0])
+                self.high = max(self.high, bounds[1])
                 packed = self.pack(raw, len(color))
                 self.ids[key] = len(self.fields)
                 self.fields.append(dict(offset=self.stream.tell(), size=len(packed), sha256=digest))
@@ -178,12 +186,26 @@ def capture(document, history, destination, crop, interval, *, current=None, cod
                 report(revision)
             start_ms = 1000 * brush.stats()["time_seconds"]
 
+            generation = 0
+            ox, oy, width, height = halo
+            rgb, heights = bytearray(), bytearray()
+
             def sample(revision, time_ms, local_ms, phase, *, changed_only=False):
-                rgb = brush.pixels(halo, albedo=True)[2]
-                heights = f32le(brush.surface("free_surface_um", halo))
-                writer.frame(rgb, heights, dict(revision=revision, phase=phase,
-                                               native_ms=round(time_ms, 9), local_ms=round(local_ms, 9)),
-                             changed_only=changed_only)
+                nonlocal generation, rgb, heights
+                # A live still borrows the owner's engine. Leave its subscription alone.
+                changed = (0, 0, width, height)
+                if timed:
+                    generation, changed = changed_region(brush, halo, generation)
+                x, y, w, h = changed
+                if w == width and h == height:
+                    rgb = bytearray(brush.pixels(halo, albedo=True)[2])
+                    heights = bytearray(f32le(brush.surface("free_surface_um", halo)))
+                elif w:
+                    patch = (ox + x, oy + y, w, h)
+                    paste(rgb, width, changed, 3, brush.pixels(patch, albedo=True)[2])
+                    paste(heights, width, changed, 4, f32le(brush.surface("free_surface_um", patch)))
+                metadata = dict(revision=revision, phase=phase, native_ms=round(time_ms, 9), local_ms=round(local_ms, 9))
+                writer.frame(rgb, heights, metadata, changed_only=changed_only, changed=changed)
                 report(revision)
 
             observe_actions(brush, timed, after, interval, sample)

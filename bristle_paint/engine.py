@@ -144,6 +144,27 @@ def local_observation_key():
     return key if key is not None and native_observation_key(Path(lib._name)) == key else None
 
 
+def height_range(data):
+    """Extrema of a nonempty little-endian float32 plane, or None for invalid heights."""
+    if not data or len(data) % 4:
+        return None
+    if _BINDING is not None and type(data) is bytes and sys.byteorder == "little":
+        bounds = (ct.c_float * 2)()
+        if _BINDING[0].bp_height_range(data, len(data) // 4, bounds):
+            return bounds[0], bounds[1]
+        return None
+    # Standalone archive import and wire decoding need no compiler.
+    if sys.byteorder == "little":
+        values = memoryview(data).cast("f")
+    else:
+        values = array("f")
+        values.frombytes(data)
+        values.byteswap()
+    if all(map(math.isfinite, values)):
+        return min(values), max(values)
+    return None
+
+
 def checkpoint_binary_identity():
     binding()
     return local_observation_key()
@@ -234,6 +255,7 @@ def binding():
         "bp_trace_stroke": (integer, [ptr, integer, ct.POINTER(Pose), integer, TransferSink,
                                       integer, integer, integer, integer, Observer, ct.c_double]),
         "bp_hair_states": (integer, [ptr, integer, ct.POINTER(number), integer]),
+        "bp_height_range": (integer, [ct.c_char_p, ct.c_size_t, ct.POINTER(number)]),
         "bp_reduce_rgb": (None, [ct.c_char_p, integer, integer, integer, ct.POINTER(ct.c_uint8)]),
         "bp_image": (None, [ptr, ct.POINTER(ct.c_uint8), integer, integer, integer, integer]),
         "bp_albedo": (None, [ptr, ct.POINTER(ct.c_uint8), integer, integer, integer, integer]),

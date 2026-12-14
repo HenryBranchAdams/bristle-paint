@@ -97,6 +97,21 @@ void Engine::image(uint8_t *out, int x, int y, int width, int height, bool depth
 } // namespace
 
 extern "C" {
+// The archive and live viewer both store float32 heights as packed bytes.
+int bp_height_range(const uint8_t *data, size_t count, float *bounds) {
+    float low=std::numeric_limits<float>::infinity(), high=-low;
+    for (size_t i=0;i<count;++i) {
+        float value;
+        std::memcpy(&value,data+i*sizeof(value),sizeof(value));
+        if (!std::isfinite(value)) return 0;
+        low=std::min(low,value);
+        high=std::max(high,value);
+    }
+    bounds[0]=low;
+    bounds[1]=high;
+    return 1;
+}
+
 // Resolve an RGB8 view after all optical layers have been evaluated at material
 // resolution. A partial block at the edge has only its actual source samples.
 void bp_reduce_rgb(const uint8_t *src, int width, int height, int divisor, uint8_t *dst) {

@@ -816,6 +816,7 @@ struct Engine {
     // Mass- and tracer-conserving local lateral yield-stress slump for wet paint exceeding peak_slump_um.
     void slump_region(int rx0, int ry0, int rx1, int ry1, float t) {
         if (peak_slump_um <= 0.f || paint_unit_um <= 0.) return;
+        surface_tiles.invalidate();
         const int pad = 8;
         rx0 = std::clamp(rx0 - pad, 0, w);
         rx1 = std::clamp(rx1 + pad, rx0, w);
@@ -3700,7 +3701,7 @@ struct Engine {
         receiving_tile_heights.clear();
     }
     void before_surface_write(const Cell &c) {
-        // All brush receivers (including later tip and inter-hair deposits)
+        // Brush and tool receivers, including later inter-hair deposits,
         // expose or settle their destination first. Both BRSL planes are
         // site-local. Lit RGB and mobile depth would need different tracking.
         if (!surface_tiles.marks.empty()) {
@@ -3727,7 +3728,7 @@ struct Engine {
                                      [(y%receiving_tile_side)*receiving_tile_side+x%receiving_tile_side];
     }
     void stroke(int tool, const Pose *poses, int count, Observer observe = nullptr, double interval = 0) {
-        if (ridge.enabled() || observe || trace) surface_tiles.invalidate();
+        if (trace) surface_tiles.invalidate();
         if (fill_relief) begin_receiving_snapshot();
         Brush &b = brushes[tool];
         gap_status.fill(0);
@@ -3924,7 +3925,8 @@ int bp_surface_tiles(Engine *e, uint64_t *token, int x, int y, int w, int h,
     const bool valid = same_ground && !watch.marks.empty();
     if (valid) std::copy(watch.marks.begin(), watch.marks.end(), out);
     try {
-        watch.marks.assign(count, 0);
+        // Leveling can move paint beyond contact between two observations.
+        watch.marks.assign(e->ridge.enabled() ? 0 : count, 0);
     } catch (const std::bad_alloc &) {
         watch.invalidate_ground();
         *token = 0;
@@ -4298,7 +4300,6 @@ void bp_wet_tool_stats(const Engine *e, int index, double *out) {
 }
 void bp_wet_tool_stroke(Engine *e, int index, const Pose *poses, int count, Observer observe,
                         double interval) {
-    e->surface_tiles.invalidate();
     e->wet_tool_stroke(e->wet_tools[index],poses,count,observe,interval);
 }
 void bp_wait(Engine *e, double seconds, int set_glaze = 0, Observer observer = nullptr, double interval_ms = 0) {
