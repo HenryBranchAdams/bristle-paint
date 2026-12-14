@@ -354,7 +354,11 @@ bool restart_payload(Engine &e, RestartStream &out, uint64_t *sections) {
             auto &cell = *e.curing[index];
             for (const auto &coat : cell.strata)
                 if (coat.history) return false;
-            if (out.writing) sizes[i] = cell.buried ? uint32_t(cell.buried->size()) : 0;
+            if (out.writing) {
+                const size_t depth = cell.buried ? cell.buried->size() : 0;
+                if (depth > UINT32_MAX) return false;
+                sizes[i] = uint32_t(depth);
+            }
         }
         if (!out.rows(n, [&](size_t i) {
             auto &cell = *e.curing[indices[i]];
@@ -371,14 +375,20 @@ bool restart_payload(Engine &e, RestartStream &out, uint64_t *sections) {
         }
         if (!out.rows(n, [&](size_t i) { return std::tie(sizes[i]); })) return false;
         for (size_t i = 0; i < n; ++i) {
-            if (sizes[i] > CuringCell::max_buried_coats) return false;
+            if (!e.surface_pickup && sizes[i] > CuringCell::pooled_coats) return false;
             if (!out.writing && sizes[i])
-                e.curing[indices[i]]->buried = std::make_unique<std::vector<BuriedCoat>>(sizes[i]);
+                e.curing[indices[i]]->buried = std::make_unique<std::vector<BuriedCoat>>();
         }
         for (size_t j = 0; ; ++j) {
             size_t used = 0;
-            for (size_t i = 0; i < n; ++i)
-                if (sizes[i] > j) level[used++] = &(*e.curing[indices[i]]->buried)[j];
+            for (size_t i = 0; i < n; ++i) {
+                if (sizes[i] <= j) continue;
+                // Grow as records arrive. A count in a truncated stream
+                // must not be enough to allocate a whole column.
+                auto &stack = *e.curing[indices[i]]->buried;
+                if (!out.writing) stack.emplace_back();
+                level[used++] = &stack[j];
+            }
             if (!used) break;
             if (!out.rows(used, [&](size_t i) {
                 auto &coat = *level[i];

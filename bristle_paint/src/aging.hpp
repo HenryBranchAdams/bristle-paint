@@ -53,7 +53,7 @@ struct CoatOptics {
     }
     void over(CoatingResponse response,CoatOptics &&top) {
         if (response.oil_clock || response.finite()) {
-            // At the buried-coat limit the corresponding wet colors merge too.
+            // The corresponding mobile stores are combined in the same step.
             top.add(response,amount,film,last,false);
         } else {
             fold_last(response);
@@ -88,19 +88,6 @@ struct BuriedCoat {
     Tint color{};
     double wet=0, film=0;
 
-    // A stripped coat still screens wet paint, so its age and remaining
-    // thickness count when choosing the least costly neighbors to merge.
-    double mixing_loss(const BuriedCoat &other) const {
-        const double age=color.exposure-other.color.exposure;
-        double distance=age*age;
-        for (size_t i=0;i<color.parts.size();++i) {
-            double delta=double(color.parts[i])-other.color.parts[i];
-            distance+=delta*delta;
-        }
-        const double a=wet+fixed.amount, b=other.wet+other.fixed.amount;
-        return a+b>0 ? distance*a*b/(a+b) : 0;
-    }
-
     void add_on_top(CoatingResponse response,BuriedCoat &&top) {
         const double total=wet+top.wet;
         if (top.wet>0) color=wet>0 ? mix(color,top.color,float(top.wet/total)) : top.color;
@@ -112,29 +99,14 @@ struct BuriedCoat {
 
 struct CuringCell {
     FixedCoat strata[3]; // Buried, exposed, current pass, in deposition order.
-    static constexpr unsigned max_buried_coats=8;
+    static constexpr unsigned pooled_coats=8;
     std::unique_ptr<std::vector<BuriedCoat>> buried;
     double bound=0,donor=0,ground=0;
 
-    void make_room(CoatingResponse response,bool surface) {
-        auto &coats=*buried;
-        if (coats.size()<max_buried_coats) return;
-        auto lower=coats.begin();
-        if (surface) {
-            double loss=lower->mixing_loss(lower[1]);
-            for (auto c=lower+1;c+1!=coats.end() && loss>0;++c) {
-                double next=c->mixing_loss(c[1]);
-                if (next<loss) { lower=c; loss=next; }
-            }
-        }
-        lower->add_on_top(response,std::move(lower[1]));
-        coats.erase(lower+1);
-    }
-
     // Undo rounding when subtracting the very coats summed to get a
     // lift. Even a one-bit remainder would keep the layer stack alive.
-    static double draw(double available,double reach,double drawn) {
-        constexpr double error=(max_buried_coats+2)*std::numeric_limits<double>::epsilon();
+    static double draw(double available,double reach,double drawn,size_t count=3) {
+        const double error=count*std::numeric_limits<double>::epsilon();
         return available-reach <= error*(available+drawn) ? available : reach;
     }
 
@@ -147,7 +119,7 @@ struct CuringCell {
             auto &coat=*it;
             if (coat.wet<=0) continue;
             if (reach>0) {
-                const double q=draw(coat.wet,reach,above+touched.amount);
+                const double q=draw(coat.wet,reach,above+touched.amount,buried->size()+2);
                 const double thin=coat.film*(q/coat.wet);
                 touched.add_color(coat.color,q);
                 touched.film+=thin;

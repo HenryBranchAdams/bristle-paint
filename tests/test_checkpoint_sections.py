@@ -15,6 +15,36 @@ SECTION = struct.Struct("=IQ")
 
 
 class CheckpointSections(unittest.TestCase):
+    def test_deep_lift_recovers_the_original_color_after_restore(self):
+        # 32 alternating 4 µm coats. A clean roller lifts 31 of them.
+        def roller(thickness, fraction):
+            return dict(kind="brayer", width=24, capacity=56*24/16*thickness/40/fraction,
+                        rolling=dict(version=1, radius_px=56/tau, sectors=56, compliance_um=500))
+
+        doc = studio_document(dict(canvas=dict(width=64, height=40, smooth_ground=True),
+                                   palette="winton-v1", brushes=dict(flat=8),
+                                   tools=dict(base=roller(4, .82), lift=roller(124, .9))))
+        line = [[0, 4, 20, 1, 90], [2, 60, 20, 1, 90]]
+        crop = (8, 15, 48, 10)
+        with Engine(doc) as panel:
+            for i in range(32):
+                color = "yellow" if i % 2 else "blue"
+                panel.apply(dict(op="load", tool="base", color={color: 1}, tracer=i % 2))
+                panel.apply(dict(op="stroke", tool="base", points=line))
+                if i == 0:
+                    blue = panel.pixels(crop, albedo=True)
+            self.assertNotEqual(panel.pixels(crop, albedo=True), blue)
+            for packed in (False, True):
+                with Engine(doc) as restored:
+                    data = BytesIO()
+                    tag = capture_paint_state(panel, data, packed=packed)
+                    data.seek(0)
+                    restore_paint_state(restored, data, tag)
+                    restored.apply(dict(op="stroke", tool="lift", points=line))
+                    self.assertEqual(restored.pixels(crop, albedo=True), blue)
+                    self.assertLess(max(restored.surface("tracer", crop)), 1.e-6)
+                    self.assertLess(max(abs(q - .1) for q in restored.surface("amount", crop)), 1.e-6)
+
     def test_picked_up_color_turns_with_the_tool_after_restore(self):
         # The top stripe carries a tracer. A quarter turn puts it on the right.
         roller = dict(kind="brayer", width=26, capacity=145,
