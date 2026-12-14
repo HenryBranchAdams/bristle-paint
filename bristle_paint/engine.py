@@ -46,7 +46,7 @@ BRUSH_PROFILES = {
 }
 # Persisted head versions map in order to the native BrushHead enum after flat.
 BRUSH_HEADS = ("round-v1", "filbert-v1", "rake-v1", "fan-v1", "liner-v1", "oil-flat-v1", "oil-flat-v2", "oil-flat-v3",
-               "round-v2", "mop-v1", "round-v3")
+               "round-v2", "mop-v1", "round-v3", "oil-flat-v4")
 BRUSH_TINT_MODEL = "pressure-release-v1"
 BRUSH_BLEND_VERSION = 1
 BRUSH_BLEND_FRACTIONAL_VERSION = 2

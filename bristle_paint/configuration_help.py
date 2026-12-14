@@ -167,8 +167,8 @@ def brush_heads_schema():
                                       "mop-v1 softens touching wet colors when clean and paints like round-v2 when loaded. "
                                       "rake-v1 groups the bristles into a row of tufts. fan-v1 spreads the tips into a fan. "
                                       "liner-v1 tapers to a point for narrow oil lines that thin as pressure falls. "
-                                      "Oil-flat heads turn with the barrel. oil-flat-v1 seats more of its working edge "
-                                      "under pressure. Versions 2 and 3 open on sideways pulls. Version 3 has a shorter face and seats gradually as pressure rises."),
+                                      "Use oil-flat-v4 for a beveled edge that widens with pressure. "
+                                      "Versions 2 and 3 also spread on sideways pulls. All flats turn with the barrel."),
                      maxProperties=64, default={}, examples=[{"flat": "round-v3"}])
 
 

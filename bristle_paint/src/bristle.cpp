@@ -359,7 +359,7 @@ struct Hair {
 };
 enum class BrushHead { flat = 0, round = 1, filbert = 2, rake = 3, fan = 4, liner = 5,
                        oil_flat = 6, oil_flat_turn = 7, settling_flat = 8, metered_round = 9, mop = 10,
-                       detail_round = 11 };
+                       detail_round = 11, progressive_flat = 12 };
 
 bool metered(BrushHead head) {
     return head == BrushHead::metered_round || head == BrushHead::mop || head == BrushHead::detail_round;
@@ -369,8 +369,12 @@ bool is_round(BrushHead head) {
     return head == BrushHead::round || metered(head);
 }
 
+bool has_seating_lag(BrushHead head) {
+    return head == BrushHead::settling_flat || head == BrushHead::progressive_flat;
+}
+
 bool is_turning_flat(BrushHead head) {
-    return head == BrushHead::oil_flat_turn || head == BrushHead::settling_flat;
+    return head == BrushHead::oil_flat_turn || has_seating_lag(head);
 }
 
 bool is_oil_flat(BrushHead head) {
@@ -1044,7 +1048,11 @@ struct Engine {
                 a.reach = .025f + .23f * rnd(5) + .21f * rim;
             }
             a.recess = a.reach;
-            if (is_oil_flat(head)) {
+            if (head == BrushHead::progressive_flat) {
+                // A shallow bevel brings each pair of toes into contact in
+                // turn, instead of dropping the whole shoulder at one pressure.
+                a.recess = blend(SettlingFlat::toe, 1.f, std::abs(a.u));
+            } else if (is_oil_flat(head)) {
                 // The long, almost level central toes seat first. Shorter
                 // shoulders enter smoothly as the ferrule presses the tuft.
                 const bool turning = is_turning_flat(head);
@@ -1056,6 +1064,8 @@ struct Engine {
                 const float setback = settling ? SettlingFlat::setback : OilFlatToe::setback;
                 const float stagger = settling ? SettlingFlat::stagger : OilFlatToe::stagger;
                 a.recess = std::max(0.f, toe + setback * shoulder + stagger * (a.reach - .15f));
+            }
+            if (is_oil_flat(head)) {
                 a.radius *= OilFlatToe::radius;
                 a.v *= OilFlatToe::depth;
             }
@@ -2272,7 +2282,7 @@ struct Engine {
             // A bent wet bristle seats part of its coated shaft in the ferrule's
             // longitudinal direction. The integrated deposit draws from the same stocks.
             tip_across *= FlatTurn::face_breadth;
-            const float face = brush.head == BrushHead::settling_flat ? SettlingFlat::face_length : FlatTurn::face_length;
+            const float face = has_seating_lag(brush.head) ? SettlingFlat::face_length : FlatTurn::face_length;
             tip_along += width * face * contact;
             tip_axis_x = ferrule_y;
             tip_axis_y = -ferrule_x;
@@ -3505,7 +3515,7 @@ struct Engine {
               uy = swept > 0.0001f ? dy / swept : 0;
 
         float edge_lag = 0.f;
-        if (b.head == BrushHead::settling_flat) {
+        if (has_seating_lag(b.head)) {
             if (history.flat_command < 0 || pressure <= 0 || !history.down) {
                 history.flat_seated = pressure;
             } else {
@@ -3540,8 +3550,10 @@ struct Engine {
             local_print = b.feed.local_light_contact;
             if (local_print) sample_light_charge(b,pressure_factor);
         }
-        float splay = .56f + (.51f * b.splay_response) * std::sqrt(pressure);
-        if (is_oil_flat(b.head))
+        const bool progressive = b.head == BrushHead::progressive_flat;
+        const float spread = (progressive ? .40f : .51f) * b.splay_response;
+        float splay = .56f + spread * std::sqrt(pressure);
+        if (is_oil_flat(b.head) && !progressive)
             splay *= OilFlatToe::splay;
         else if (b.head == BrushHead::liner)
             splay = LinerOil::face * (1.f + (b.splay_response - 1.f) * pressure);
@@ -3551,7 +3563,7 @@ struct Engine {
             splay = .80f + (.02f * b.splay_response) * pressure;
         else if (b.head == BrushHead::fan)
             splay = .52f + (.26f * b.splay_response) * std::sqrt(pressure);
-        if (is_turning_flat(b.head)) {
+        if (is_turning_flat(b.head) && !progressive) {
             // Sliding along the width of a flat rolls its wet edge open.
             // Residual compression holds some of the opening as the ferrule lifts.
             const float side = std::abs(ux * cs + uy * sn);
@@ -3648,8 +3660,7 @@ struct Engine {
                 ? std::tanh(round_bend * a.u) / round_bend_limit : a.u;
             float local_splay = splay;
             if (seated_pressure != pressure) {
-                const float slope = .51f * b.splay_response;
-                local_splay *= (.56f + slope * std::sqrt(seated_pressure)) / (.56f + slope * std::sqrt(pressure));
+                local_splay *= (.56f + spread * std::sqrt(seated_pressure)) / (.56f + spread * std::sqrt(pressure));
             }
             float cross = across * b.width * .5f * local_splay + a.compression + a.deflection;
             float wander =
@@ -3663,7 +3674,7 @@ struct Engine {
                 depth += a.v * b.width * FlatTurn::face_depth * std::sqrt(pressure);
             float target_x = float(p.x) + cs * cross - sn * depth,
                   target_y = float(p.y) + sn * cross + cs * depth;
-            if (is_oil_flat(b.head) && OilFlatToe::seat_offset > 0.f) {
+            if (is_oil_flat(b.head) && !progressive) {
                 // A laid-over flat initially presents its wet end behind the ferrule.
                 // After touchdown, its material-length offset relaxes with travel.
                 const float seating = b.head == BrushHead::settling_flat ? SettlingFlat::seat
@@ -4312,7 +4323,7 @@ int bp_add_profile_brush(Engine *e, float width, uint32_t seed, float compliance
 }
 int bp_add_shaped_brush(Engine *e, float width, uint32_t seed, float compliance,
                        float splay_response, float density, int head) {
-    if (head < int(BrushHead::round) || head > int(BrushHead::detail_round))
+    if (head < int(BrushHead::round) || head > int(BrushHead::progressive_flat))
         return -1;
     try {
         return e->add_brush(width, seed, compliance, splay_response, density, BrushHead(head));
