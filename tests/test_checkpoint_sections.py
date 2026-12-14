@@ -90,6 +90,7 @@ class CheckpointSections(unittest.TestCase):
                 engine.apply({"op": "load", "brush": "flat", "color": "#2876c5"})
                 engine.apply({"op": "stroke", "brush": "flat",
                               "points": [[0, 8, y, .8, 0], [200, 56, y, .8, 0]]})
+                engine.apply({"op": "wait", "seconds": 86400})  # let some pigment bind
 
             stripe(50)
             saved = BytesIO()
