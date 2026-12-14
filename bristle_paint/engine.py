@@ -212,7 +212,7 @@ def binding():
         "bp_set_peak_slump_um": (integer, [ptr, number]),
         "bp_set_optical_depth": (integer, [ptr, number]),
         "bp_deposition_clock": (None, [ptr]),
-        "bp_oil_clock": (None, [ptr]),
+        "bp_oil_clock": (None, [ptr, ct.c_double]),
         "bp_legacy_aging": (None, [ptr]),
         "bp_set_retained_bend": (None, [ptr, integer, number, number]),
         "bp_set_tip_profile": (None, [ptr, integer, ct.POINTER(ct.c_double), integer]),
@@ -932,7 +932,7 @@ class Engine:
             if "contact_boundary" in c["wet_rework"]:
                 self.lib.bp_split_at_lift(self.handle, 1)
             if oil_clock(c):
-                self.lib.bp_oil_clock(self.handle)
+                self.lib.bp_oil_clock(self.handle, 1000 * c["canvas"]["ground_map"]["mm_per_unit"])
             elif "drying_clock" in c["wet_rework"]:
                 self.lib.bp_deposition_clock(self.handle)
             if "pickup_layers" in c["wet_rework"]:

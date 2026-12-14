@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from base64 import b64encode
+from math import tau
 from pathlib import Path
 import subprocess
 import tempfile
@@ -20,6 +21,8 @@ from bristle_paint.diagnostics import (
 )
 from bristle_paint import mix
 from bristle_paint.engine import Engine
+from bristle_paint.material_grid import regrid
+from bristle_paint.painting import studio_document
 from bristle_paint.oil_mixture import STEPS, calibration, color_table
 from bristle_paint.oil_optics import GGXPanelRelighter, shade_oil_ggx, studio_lens_frame
 
@@ -69,6 +72,37 @@ class MaterialToolsTest(unittest.TestCase):
             eng.apply(dict(op="load", brush="mop", color="#b71e0a"))
             across("mop", 48)
             self.assertGreater(np.count_nonzero(_rgb(eng) != dry), 500)
+
+    def test_oil_mop_follows_wet_depth_across_passes_and_resolutions(self):
+        # Same pair of 20 µm stripes. Label the top stripe and measure
+        # the volume crossing the join under a soft brush.
+        def crossing(scale, coats):
+            roller = dict(kind="brayer", width=24, capacity=102/coats,
+                          rolling=dict(version=1, sectors=112, radius_px=112/tau, compliance_um=500))
+            panel = studio_document(dict(canvas=dict(width=128, height=64, smooth_ground=True),
+                                         tools=dict(roller=roller), brushes=dict(soft=48),
+                                         brush_heads=dict(soft="mop-v1")))
+            for y, color in [(20, "#623632"), (44, "#efb14b")]:
+                for _ in range(coats):
+                    panel["actions"].append(dict(op="load", tool="roller", color=color, tracer=int(y == 20)))
+                    panel["actions"].append(dict(op="stroke", tool="roller", points=[[0,8,y,1,90], [20,120,y,1,90]]))
+            panel["actions"].append(dict(op="stroke", brush="soft", points=[[0,8,32,.75,0], [210,120,32,.75,0]]))
+            study = regrid(panel, scale)
+            with Engine(study) as engine:
+                for action in study["actions"][:-1]:
+                    engine.apply(action)
+                height = np.array(engine.surface("amount"))
+                initial = sum(engine.surface("tracer"))
+                engine.apply(study["actions"][-1])
+                np.testing.assert_allclose(engine.surface("amount"), height, atol=1.e-6)
+                tag = np.array(engine.surface("tracer"), dtype=float)
+                self.assertAlmostEqual(tag.sum(), initial, delta=initial*1.e-6)
+                return tag[tag.size//2:].sum() / scale**2
+
+        volume = crossing(4, 1)
+        self.assertGreater(volume, 0.)
+        self.assertAlmostEqual(crossing(4, 8), volume, delta=.0001)
+        self.assertAlmostEqual(crossing(8, 1), volume, delta=.02*volume)
 
     def test_mop_cannot_carry_color_over_a_bare_strip(self):
         doc = make_studio_doc(96, 72, brushes={"flat": 18, "soft": 60},
