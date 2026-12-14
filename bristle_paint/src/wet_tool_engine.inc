@@ -10,10 +10,12 @@
         return 3;
     }
 
-    double tool_available(int x, int y, double now) {
+    static constexpr double unlimited=std::numeric_limits<double>::infinity();
+    double tool_available(int x, int y, double now, double request=unlimited) {
         const size_t index = size_t(y)*w+x;
         Cell &c = canvas[index];
         settle_workable(c,float(now));
+        if (oil_clock) return cell_area*contact_depth(c,request/cell_area);
         const int strata = tool_workable_strata(index);
         const auto depth = [](const Paint &paint, double roundoff) {
             return std::max(0., double(paint.amount) + roundoff);
@@ -21,18 +23,18 @@
         double available = depth(c.pass,c.pass_roundoff);
         if (strata >= 2) available += depth(c.exposed,c.exposed_roundoff);
         if (strata >= 3) available += depth(c.buried,c.buried_roundoff);
-        return available * cell_area;
+        return std::min(request,available * cell_area);
     }
 
     // Tool parcels use volume. Canvas strata and the pressure solver use cell depth.
-    RidgeFlow::Mixture tool_take(int x, int y, double volume, double now) {
+    RidgeFlow::Mixture tool_take(int x, int y, double volume, double now, double room=unlimited) {
         RidgeFlow::Mixture parcel, result;
-        if (!tool_site(x,y) || volume <= 0) return result;
+        if (!tool_site(x,y) || volume <= 0 || room <= 0) return result;
         size_t index = size_t(y)*w+x;
         Cell &c = canvas[index];
         settle_workable(c,float(now));
         const int strata = tool_workable_strata(index);
-        double budget = volume/cell_area;
+        double budget = std::min(contact_depth(c,volume/cell_area),room/cell_area);
         const double height = RidgeFlow::height(c);
         lift_wet(c.pass,c.pass_roundoff,c.pass_film,budget,parcel);
         if (strata >= 2)
@@ -53,8 +55,8 @@
         paper_paint += parcel.amount;
     }
 
-    double tool_collect(WetTool &tool, int x, int y, double volume, double now) {
-        auto parcel = tool_take(x,y,std::min(volume,tool.capacity-tool.retained.amount),now);
+    double tool_collect(WetTool &tool, int x, int y, double volume, double now, double limit=unlimited) {
+        auto parcel = tool_take(x,y,volume,now,std::min(limit,tool.capacity-tool.retained.amount));
         tool.retained.add_fraction(parcel,1.);
         transferred_in += parcel.amount;
         picked_tracer += parcel.tag;
