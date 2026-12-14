@@ -273,6 +273,7 @@ def binding():
                                       ct.c_double, ct.c_double, ct.c_double, ct.c_double, integer]),
         "bp_render_surface": (None, [ptr, ct.POINTER(number), ct.c_double, ct.c_double]),
         "bp_surface": (None, [ptr, ct.POINTER(number), integer, integer, integer, integer, integer]),
+        "bp_oil_roughness": (None, [ptr, ct.POINTER(ct.c_uint8), integer, integer, integer, integer]),
         "bp_cast_shadow": (integer, [ct.POINTER(number), integer, integer, ct.POINTER(ct.c_uint8),
                                      integer, integer, integer, integer, *([ct.c_double] * 7)]),
         "bp_contact": (None, [ptr, integer, ct.POINTER(ct.c_double)]),
@@ -1492,6 +1493,15 @@ class Engine:
         if self.lib.bp_read_layers(self.handle,*rect,*pointers,count) != count:
             raise RuntimeError("layer history changed during export")
         return dict(zip(("layer_offsets","layer_amount","layer_donor","layer_kind"),arrays))
+
+    def oil_roughness(self, crop=None):
+        """Perceptual roughness for relief playback, or None for depth-only lighting."""
+        if self.config["canvas"].get("light", {}).get("model") != OIL_SHEEN_MODEL:
+            return None
+        x, y, w, h = self.rectangle(crop)
+        values = bytearray(w * h)
+        self.lib.bp_oil_roughness(self.handle, (ct.c_uint8 * len(values)).from_buffer(values), x, y, w, h)
+        return values
 
     def surface(self, name, crop=None):
         """Return a row-major float32 plane, in the same pixel coordinates as pixels()."""

@@ -846,6 +846,7 @@ fn run(command: Command, scratch: &Path) -> Result<()> {
                     "minimum_extra_frames": extra_frames,
                     "appearance": projection.profile, "appearance_catalog_sha256": catalog_sha256(),
                     "finish": projection.finish, "ground_f32le_sha256": replay.finish_ground_sha256(),
+                    "recorded_roughness": replay.uses_recorded_roughness(),
                     "restored_ground_f32le_sha256": replay.restored_ground_sha256(),
                     "light_directions": projection.directions, "metering": projection.metering,
                     "environment_model": projection.profile.environment.as_ref().map(|_| PANEL_MODEL),
@@ -879,6 +880,7 @@ fn run(command: Command, scratch: &Path) -> Result<()> {
                     "requested_revision": at, "flat": view.flat,
                     "appearance": projection.profile, "appearance_catalog_sha256": catalog_sha256(),
                     "finish": projection.finish, "ground_f32le_sha256": replay.finish_ground_sha256(),
+                    "recorded_roughness": replay.uses_recorded_roughness(),
                     "restored_ground_f32le_sha256": replay.restored_ground_sha256(),
                     "light_directions": projection.directions, "metering": projection.metering,
                     "environment_model": projection.profile.environment.as_ref().map(|_| PANEL_MODEL),
@@ -901,7 +903,7 @@ fn main() -> Result<()> {
     }
     if scratch == "--replay-features" {
         println!(
-            "fresh-oil-restoration-v1\nfresh-oil-ground-v2\nzstd-shuffle-v1\npainting-timing-v2\npainting-timing-v3\nstudio-meter-v1"
+            "fresh-oil-restoration-v1\nfresh-oil-ground-v2\nzstd-shuffle-v1\npainting-timing-v2\npainting-timing-v3\nstudio-meter-v1\noil-roughness-v1"
         );
         return Ok(());
     }

@@ -321,6 +321,21 @@ int bp_cast_shadow(const float *height, int width, int height_px, uint8_t *rgb,
     } catch (const std::bad_alloc &) { return 0; }
 }
 // Same cells, layers and material units used by the solver. Observation is read-only.
+// FFrames uses perceptual roughness (sqrt of the GGX alpha). Quantize
+// before crossing the native boundary, including on frames with no brush.
+void bp_oil_roughness(const Engine *e, uint8_t *out, int x, int y, int w, int h) {
+    const float t=observation_time(*e);
+    render_rows(y,h,w,[&](int row) {
+        auto *pixel=out+size_t(row-y)*w;
+        for (int col=x;col<x+w;++col) {
+            const Cell &c=e->canvas[size_t(row)*e->w+col];
+            const double depth=RidgeFlow::height(c)*e->paint_unit_um;
+            const float alpha=float(OilSurface(*e,c,t,depth).roughness(depth+c.glaze_um));
+            *pixel++=uint8_t(std::lround(255*std::sqrt(double(alpha))));
+        }
+    });
+}
+
 void bp_surface(const Engine *e, float *out, int plane, int x, int y, int w, int h) {
     const float t=observation_time(*e);
     render_rows(y, h, w, [&](int row) {

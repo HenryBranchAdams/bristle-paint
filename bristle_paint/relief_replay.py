@@ -73,17 +73,24 @@ class TileWriter:
         self.stream.write(packed)
         return field
 
-    def frame(self, rgb, heights, metadata, *, changed_only=False, changed=None):
-        if changed is not None and not changed[2]:
-            if not changed_only:
-                self.frames.append(dict(self.frames[-1], **metadata))
-            return
-        albedo_hash = sha256(rgb).hexdigest()
-        surface_hash = sha256(heights).hexdigest()
-        if changed_only and (albedo_hash, surface_hash) == (
-                self.frames[-1]["albedo_sha256"], self.frames[-1]["surface_sha256"]):
-            return
-        rgb, heights = memoryview(rgb), memoryview(heights)
+    def store(self, color, depth, w, h):
+        raw = color + depth
+        digest = sha256(raw).hexdigest()
+        key = (digest, w, h, bool(depth))
+        if key not in self.ids:
+            if depth:
+                bounds = height_range(depth)
+                if bounds is None:
+                    raise ValueError("Bristle produced nonfinite surface heights")
+                self.low = min(self.low, bounds[0])
+                self.high = max(self.high, bounds[1])
+            packed = self.pack(raw, len(color))
+            self.ids[key] = len(self.fields)
+            self.fields.append(dict(offset=self.stream.tell(), size=len(packed), sha256=digest))
+            self.stream.write(packed)
+        return self.ids[key]
+
+    def paint_tiles(self, rgb, heights, changed):
         tiles = []
         for index, region in enumerate(self.regions):
             x, y, w, h = region["samples"]
@@ -96,24 +103,33 @@ class TileWriter:
             offset = y * self.width + x
             color = block(rgb, self.width * 3, offset * 3, w * 3, h)
             depth = block(heights, self.width * 4, offset * 4, w * 4, h)
-            raw = color + depth
-            digest = sha256(raw).hexdigest()
-            key = digest if self.codec == "zlib" else (digest, w, h)
-            if key not in self.ids:
-                bounds = height_range(depth)
-                if bounds is None:
-                    raise ValueError("Bristle produced nonfinite surface heights")
-                self.low = min(self.low, bounds[0])
-                self.high = max(self.high, bounds[1])
-                packed = self.pack(raw, len(color))
-                self.ids[key] = len(self.fields)
-                self.fields.append(dict(offset=self.stream.tell(), size=len(packed), sha256=digest))
-                self.stream.write(packed)
-            tiles.append(self.ids[key])
-        self.frames.append(dict(metadata, tiles=tiles, albedo_sha256=albedo_hash, surface_sha256=surface_hash))
+            tiles.append(self.store(color, depth, w, h))
+        return tiles
+
+    def frame(self, rgb, heights, metadata, *, roughness=None, changed_only=False, changed=None):
+        previous = self.frames[-1] if self.frames else {}
+        frame = dict(previous, **metadata)
+        if changed is None or changed[2]:
+            frame.update(albedo_sha256=sha256(rgb).hexdigest(), surface_sha256=sha256(heights).hexdigest())
+            if any(frame[key] != previous.get(key) for key in ("albedo_sha256", "surface_sha256")):
+                frame["tiles"] = self.paint_tiles(memoryview(rgb), memoryview(heights), changed)
+        # Time alone can dull a ridge, even on the far side of the canvas.
+        if roughness is not None:
+            frame["roughness_sha256"] = sha256(roughness).hexdigest()
+            if frame["roughness_sha256"] != previous.get("roughness_sha256"):
+                plane = memoryview(roughness)
+                frame["roughness_tiles"] = [
+                    self.store(block(plane, self.width, y*self.width+x, w, h), b"", w, h)
+                    for x, y, w, h in (reg["samples"] for reg in self.regions)]
+        if not changed_only or any(frame.get(key) != previous.get(key) for key in ("tiles", "roughness_tiles")):
+            self.frames.append(frame)
 
     def manifest(self, **metadata):
-        return dict(format="bristle-native-tile-replay/1" if self.codec == "zlib" else "bristle-native-tile-replay/2", canvas_wh=[self.width, self.height],
+        version = 1 if self.codec == "zlib" else 2
+        header = dict(format=f"bristle-native-tile-replay/{version}")
+        if "roughness_tiles" in self.frames[0]:
+            header = dict(format="bristle-native-tile-replay/3", codec=self.codec)
+        return dict(**header, canvas_wh=[self.width, self.height],
                     min_um=self.low, max_um=self.high, regions=self.regions, fields=self.fields,
                     frames=self.frames, strokes=sum(f["phase"] == "stroke-end" for f in self.frames),
                     **metadata)
@@ -205,7 +221,8 @@ def capture(document, history, destination, crop, interval, *, current=None, cod
                     paste(rgb, width, changed, 3, brush.pixels(patch, albedo=True)[2])
                     paste(heights, width, changed, 4, f32le(brush.surface("free_surface_um", patch)))
                 metadata = dict(revision=revision, phase=phase, native_ms=round(time_ms, 9), local_ms=round(local_ms, 9))
-                writer.frame(rgb, heights, metadata, changed_only=changed_only, changed=changed)
+                writer.frame(rgb, heights, metadata, roughness=brush.oil_roughness(halo),
+                             changed_only=changed_only, changed=changed)
                 report(revision)
 
             observe_actions(brush, timed, after, interval, sample)
@@ -401,13 +418,15 @@ def add_cli(sub):
                                 help="tag a relit sRGB still (default), preserve the legacy PNG, or write the unlit grid")
 
 
-def renderer_command(cpu, finish, *, zstd_archive=False, painting=False, meter=False):
+def renderer_command(cpu, finish, *, zstd_archive=False, painting=False, meter=False, roughness=False):
     """Return the command and its working directory. Only Cargo needs the pinned checkout."""
     required = {"studio-meter-v1"} if meter else set()
     if finish != "profile":
         required.add("fresh-oil-ground-v2" if finish == "fresh-oil-v2" else "fresh-oil-restoration-v1")
     if zstd_archive:
         required.add("zstd-shuffle-v1")
+    if roughness:
+        required.add("oil-roughness-v1")
     if painting:
         required.add("painting-timing-v3")
     installed = shutil.which("bristle-relief")
@@ -450,6 +469,7 @@ def render(args):
             prefix = manifest.read(256)
         driver, cwd = renderer_command(
             args.cpu, options["finish"], meter=meter, zstd_archive=b'bristle-native-tile-replay/2' in prefix,
+            roughness=b'bristle-native-tile-replay/3' in prefix,
             painting=options.get("timing") == "painting")
         options["source"] = str(archive)
         run = subprocess.run([*driver, temp], cwd=cwd, input=json.dumps(options), text=True)
