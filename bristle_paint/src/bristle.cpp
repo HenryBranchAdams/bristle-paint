@@ -1612,7 +1612,7 @@ struct Engine {
                 withdraw(c.buried,c.buried_roundoff,c.buried_film,lower);
                 scale_buried_optics(c,before);
             }
-            color=mix(color,under,deep/depth);
+            color=oil_clock && deep==depth ? under : mix(color,under,deep/depth);
         }
         withdraw(c.exposed,c.exposed_roundoff,c.exposed_film,drawn-lower);
         return color;
@@ -1633,10 +1633,10 @@ struct Engine {
                               bool fresh,float t,float distance,float width,bool ordered_contact=false) {
         if (parcel.amount==0) return;
         Cell &c=canvas[size_t(y)*w+x];
-        if (fresh) expose(c,t,distance,width,ordered_contact);
+        if (fresh || oil_clock) expose(c,t,distance,width,ordered_contact);
         else settle_workable(c,t);
-        // A transported deposit from this pass is still this brush's new paint.
-        // An older parcel joins the upper available undercoat, even at an untouched site.
+        // Displaced oil travels under this brush's fresh paint. Older
+        // clocks can still add it to an untouched site's previous pass.
         bool top=fresh || (c.contact!=stroke_number && c.pass.amount>0);
         Paint &store=top ? c.pass : c.exposed;
         double &correction=top ? c.pass_roundoff : c.exposed_roundoff;
@@ -2214,7 +2214,7 @@ struct Engine {
         if (new_contact) {
             size_t i=size_t(&c-canvas.data());
             const auto &fixed=curing[i];
-            if (c.pass.amount > 0 || (fixed && fixed->strata[2].amount>0)) {
+            auto lower_pass=[&] {
                 if (layered && ordered_buried_optics) {
                     preserve_buried_order(c,i);
                 } else if (fixed) {
@@ -2240,7 +2240,12 @@ struct Engine {
                 c.exposed_at = c.pass_at;
                 c.pass.amount = 0;
                 c.pass_film = 0;
-            }
+            };
+            if (c.pass.amount>0 || (fixed && fixed->strata[2].amount>0)) lower_pass();
+            // In oil both working slots belong to this contact. Make room
+            // for the displaced ridge above the old paint. Mixing it into a
+            // setting coat would trap the ridge and recolor it as it dries.
+            if (oil_clock && (c.exposed.amount>0 || (fixed && fixed->strata[1].amount>0))) lower_pass();
             c.contact = stroke_number;
         }
         c.last_touch = distance;
