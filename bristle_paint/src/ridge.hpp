@@ -95,7 +95,8 @@ struct RidgeFlow {
     static double mobile(double q, double at, double now, double lifetime) {
         if (q <= 0)
             return 0;
-        double age = std::max(0., (now - at) / lifetime);
+        if (now<=at) return q;
+        double age = (now - at) / lifetime;
         return age >= 12. ? 0. : q * std::exp(-age);
     }
     static double available(const Paint &paint, double q, double at, double now, double lifetime) {
@@ -105,7 +106,7 @@ struct RidgeFlow {
     static float timestamp(double q, double available, double now, double lifetime) {
         if (available <= 0)
             return float(now - 13. * lifetime);
-        return float(now + lifetime * std::log(std::min(1., available / q)));
+        return available>=q ? float(now) : float(now + lifetime * std::log(available / q));
     }
     size_t index(int x, int y) const { return size_t(y) * w + x; }
     static double lower(const Cell &c) { return double(c.exposed.amount) + c.exposed_roundoff; }
