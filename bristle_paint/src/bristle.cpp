@@ -1554,12 +1554,12 @@ struct Engine {
     static void lift_wet(Paint &p,double &roundoff,float &film,double &budget,RidgeFlow::Mixture &parcel) {
         double total=double(p.amount)+roundoff;
         if (budget<=0 || total<=0) return;
-        double take=std::min(total,budget);
+        double take=CuringCell::draw(total,budget,parcel.amount);
         parcel.add(p,film,take,take);
         film*=float((total-take)/total);
         p.amount=float(total-take);
         roundoff=(total-take)-p.amount;
-        budget-=take;
+        budget=std::max(0.,budget-take);
     }
     void scale_buried_optics(Cell &c,double before) {
         if (!ordered_buried_optics || before<=0) return;
@@ -1618,7 +1618,7 @@ struct Engine {
         const double before=RidgeFlow::undercoat(c);
         if (budget<=0 || before<=0) return;
         if (auto *stack=wet_stack(c)) {
-            auto lifted=stack->contact(c,budget,1.);
+            auto lifted=stack->contact(c,budget,1.,parcel.amount);
             parcel.add_fraction(lifted,1.);
             budget=std::max(0.,budget-lifted.amount);
             return;
