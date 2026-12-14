@@ -3,22 +3,39 @@
 // Older RGB finishes instead fold changes of color into an affine prefix.
 struct CoatOptics {
     struct Slice { double amount; float donor; };
-    Color additive{}, transmission{1,1,1};
+    struct Timing {
+        double last_wet=-1;
+        float last_at=0, expires=0;
+    };
+    // Only older clocks and explicitly recorded cross sections need a
+    // history beyond the fixed recipe, thickness and diluted portion.
+    struct Record {
+        Color additive{}, transmission{1,1,1};
+        Timing timing;
+        std::vector<Slice> slices;
+    };
     Recipe last{};
     double amount=0, film=0;
-    std::unique_ptr<std::vector<Slice>> history;
+    std::unique_ptr<Record> history;
 
     const std::vector<Slice> &recorded_slices() const {
         static const std::vector<Slice> empty;
-        return history ? *history : empty;
+        return history ? history->slices : empty;
     }
 
+    Record &extend() {
+        if (!history) history=std::make_unique<Record>();
+        return *history;
+    }
     bool present() const {
-        return amount>0 || transmission.r!=1 || transmission.g!=1 || transmission.b!=1;
+        if (!history) return amount>0;
+        auto t=history->transmission;
+        return amount>0 || t.r!=1 || t.g!=1 || t.b!=1;
     }
     Color prefix(Color ground) const {
-        return {additive.r+ground.r*transmission.r,additive.g+ground.g*transmission.g,
-                additive.b+ground.b*transmission.b};
+        if (!history) return ground;
+        auto a=history->additive,t=history->transmission;
+        return {a.r+ground.r*t.r,a.g+ground.g*t.g,a.b+ground.b*t.b};
     }
     Color render(CoatingResponse response,Color ground,const Paint &wet={},float wet_film=0) const {
         Color under=prefix(ground);
@@ -31,9 +48,10 @@ struct CoatOptics {
         auto coat=optics.layer(last,float(amount),float(film),response);
         auto white=coat.over({1,1,1});
         auto black=coat.over({});
-        additive=coat.over(additive);
-        transmission={transmission.r*(white.r-black.r),transmission.g*(white.g-black.g),
-                      transmission.b*(white.b-black.b)};
+        auto &record=extend();
+        record.additive=coat.over(record.additive);
+        auto &t=record.transmission;
+        t={t.r*(white.r-black.r),t.g*(white.g-black.g),t.b*(white.b-black.b)};
         amount=film=0;
     }
     void add(CoatingResponse response,double q,double thin,Tint color,bool record) {
@@ -46,9 +64,9 @@ struct CoatOptics {
         amount+=q;
         film+=thin;
         if (record) {
-            if (!history) history=std::make_unique<std::vector<Slice>>();
-            if (!history->empty() && history->back().donor==color.tracer) history->back().amount+=q;
-            else history->push_back({q,color.tracer});
+            auto &slices=extend().slices;
+            if (!slices.empty() && slices.back().donor==color.tracer) slices.back().amount+=q;
+            else slices.push_back({q,color.tracer});
         }
     }
     void over(CoatingResponse response,CoatOptics &&top) {
@@ -57,27 +75,22 @@ struct CoatOptics {
             top.add(response,amount,film,last,false);
         } else {
             fold_last(response);
-            top.additive=top.prefix(additive);
-            top.transmission={transmission.r*top.transmission.r,transmission.g*top.transmission.g,
-                              transmission.b*top.transmission.b};
+            if (history) {
+                auto &record=top.extend();
+                record.additive=top.prefix(history->additive);
+                auto &t=record.transmission;
+                auto lower=history->transmission;
+                t={lower.r*t.r,lower.g*t.g,lower.b*t.b};
+            }
         }
-        if (history) {
-            if (top.history) history->insert(history->end(),top.history->begin(),top.history->end());
-            top.history=std::move(history);
+        if (!recorded_slices().empty()) {
+            auto &lower=history->slices;
+            auto &upper=top.extend().slices;
+            lower.insert(lower.end(),upper.begin(),upper.end());
+            upper=std::move(lower);
         }
         *this=std::move(top);
-    }
-};
-
-struct FixedCoat : CoatOptics {
-    double last_wet=-1;
-    float last_at=0, expires=0;
-
-    void over(CoatingResponse response,FixedCoat &&top) {
-        last_at=top.last_at;
-        expires=top.expires;
-        CoatOptics::over(response,std::move(top));
-        last_wet=-1; // The transport kernel will also mix the mobile stores.
+        if (history) history->timing.last_wet=-1;
     }
 };
 
@@ -98,7 +111,7 @@ struct BuriedCoat {
 };
 
 struct CuringCell {
-    FixedCoat strata[3]; // Buried, exposed, current pass, in deposition order.
+    CoatOptics strata[3]; // Buried, exposed, current pass, in deposition order.
     static constexpr unsigned pooled_coats=8;
     std::unique_ptr<std::vector<BuriedCoat>> buried;
     double bound=0,donor=0,ground=0;
