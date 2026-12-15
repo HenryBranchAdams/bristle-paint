@@ -208,15 +208,25 @@ python3 paint.py render work/first.sqlite work/first.mp4
 
 Add `--light-turn 180` to see the ridges from the other side. A PNG shows
 the new light. An MP4 sweeps the lamp over the finished painting at 90°
-per second and ends on that print. For a moving camera, use [3D replay](.agents/skills/bristle-replay/SKILL.md).
-
-When capturing relief, use `--every-ms 90 --detail 80 88 6` to record at
-6 ms intervals after revision 80 through 88 and 90 ms elsewhere. Repeat
-`--detail` in order for other passages. This changes the recording only.
+per second and ends on that print.
 
 Each stroke finishes on screen. Drying advances the paint without a long
 pause. MP4 needs FFmpeg with libx264 and a new filename. Try `--speed 3`
 to slow down the default 10× playback.
+
+### Direct a film
+
+The [eight-second example](.agents/skills/bristle-replay/SKILL.md) uses one
+recording and [four shots](examples/swifts.shots.json). Use the optional
+[3D renderer](#checks) to see brush contact, follow a gesture and relight
+the ridges. Keep the brush clock in the journal.
+
+1. `relief-replay capture` records motion. Add `--every-ms 90 --detail 80 88 6`
+   for 6 ms samples after revision 80 through 88 and 90 ms elsewhere.
+2. `relief-replay board` makes a contact sheet labeled by revision.
+3. `relief-replay edit` checks the shot list. Supply an MP4 path to export.
+   Each shot fits its screen time, skipping stroke endings if necessary.
+   Use `--shot 2` to preview just the second shot.
 
 For close-ups, replay the strokes on a finer grid. This doubles the pixel
 dimensions of the example above while keeping the same physical brush size.

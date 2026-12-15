@@ -56,6 +56,64 @@ def fields(stream, manifest, frame):
 
 
 class ReliefReplay(unittest.TestCase):
+    @unittest.skipUnless((shutil.which("bristle-relief") or shutil.which("fframes-cargo"))
+                         and shutil.which("ffprobe"), "needs the optional renderer and FFprobe")
+    def test_board_plan_and_cut_use_the_same_read_only_recording(self):
+        from bristle_paint.painting import studio_document
+
+        doc = studio_document(dict(canvas=dict(width=100, height=64), brushes=dict(fine=12)))
+        doc["actions"] = [
+            dict(op="load", brush="fine", color="#af7830", amount=.94),
+            dict(op="stroke", brush="fine", points=[[0, 14, 19, .52, 67], [80, 85, 22, .86, 73]]),
+            dict(op="wait", seconds=86400),
+            dict(op="stroke", brush="fine", points=[[0, 14, 27, .52, 67], [80, 85, 35, .86, 73]]),
+        ]
+        with TemporaryDirectory() as temp:
+            folder = Path(temp)
+            study, take = folder / "oil.json", folder / "take"
+            shots, video = folder / "shots.json", folder / "film.mp4"
+            study.write_text(json.dumps(doc))
+            cli("relief-replay", "capture", study, take, "--every-ms", 80, "--detail", 1, 2, 10)
+            original = {file: file.read_bytes() for file in [study, *take.iterdir()]}
+            sheet = folder / "board.png"
+            board = json.loads(cli("relief-replay", "board", take, sheet, "--count", 8).stdout)
+            self.assertEqual(board["revisions"], [0, 2, 3, 4])
+            self.assertIn(b"sRGB", sheet.read_bytes())
+            cuts = [dict(name="Lift", after=1, at=4, seconds=1.5, hold=.5, softbox=True,
+                         crop=[10, 10, 50, 32], crop_to=[0, 0, 100, 64], light_to=[135, 30]),
+                    dict(after=2, at=2, seconds=.5, tilt=10, tilt_to=0, groove_shadows=True)]
+            shots.write_text(json.dumps(cuts))
+            command = ["relief-replay", "edit", take, shots]
+            settings = ["--cpu", "--cues", "--fps", 20, "--long-edge", 100]
+            plan = json.loads(cli(*command, *settings).stdout)
+            self.assertIsNone(plan["video"])
+            self.assertEqual((plan["frames"], plan["size"]), (40, [100, 64]))
+            first, last = plan["shots"]
+            self.assertEqual((first["strokes"], first["without_motion"], first["skipped_endings"]), (2, 1, 0))
+            self.assertEqual((last["frame"], last["frames"]), (30, 10))
+            self.assertEqual(first["cues"][-1]["frames"], 10)
+            self.assertEqual(last["cues"][0]["frame"], 30)
+            self.assertEqual(last["cues"][0]["revision"], 2)
+            preview = json.loads(cli(*command, *settings, "--shot", 2).stdout)
+            self.assertEqual((preview["frames"], preview["size"]), (10, plan["size"]))
+            self.assertEqual(preview["shots"][0]["cues"][0]["frame"], 0)
+            film = json.loads(cli(*command, video, *settings).stdout)
+            self.assertEqual(plan["shots"], film["shots"])
+            decoded = subprocess.check_output([
+                "ffprobe", "-v", "error", "-select_streams", "v:0", "-count_frames", "-show_entries",
+                "stream=nb_read_frames", "-of", "csv=p=0", video,
+            ])
+            self.assertEqual(int(decoded), 40)
+            self.assertNotEqual(cli(*command, video, *settings, check=False).returncode, 0)
+            for bad in ([], [dict(seconds=0)], [dict(seconds=1, ligth=[1, 2])],
+                        [dict(seconds=2, after=4, at=2)], [dict(seconds=1, hold=1)], [dict(seconds=1, at=80)]):
+                shots.write_text(json.dumps(bad))
+                other = folder / "bad.mp4"
+                self.assertNotEqual(cli(*command, other, *settings, check=False).returncode, 0)
+                self.assertFalse(other.exists())
+            self.assertEqual(original, {file: file.read_bytes() for file in [study, *take.iterdir()]})
+
+
     def test_detail_only_changes_sampling_within_selected_passages(self):
         from bristle_paint.painting import studio_document
 

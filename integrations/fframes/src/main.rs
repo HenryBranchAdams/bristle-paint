@@ -19,10 +19,12 @@ use std::{
     time::Instant,
 };
 
-#[derive(Deserialize)]
+mod cut;
+
+#[derive(Default, Deserialize)]
 struct ViewOptions {
-    source: PathBuf,
-    output: PathBuf,
+    #[serde(skip)]
+    output_size: Option<[u32; 2]>,
     crop: Option<Rect>,
     long_edge: Option<u32>,
     light: Option<[f32; 2]>,
@@ -95,7 +97,11 @@ impl StillOutput {
 #[derive(Deserialize)]
 #[serde(tag = "relief_op", rename_all = "lowercase")]
 enum Command {
+    Board(cut::Board),
+    Edit(cut::Edit),
     Render {
+        source: PathBuf,
+        output: PathBuf,
         #[serde(flatten)]
         view: ViewOptions,
         #[serde(flatten)]
@@ -113,6 +119,8 @@ enum Command {
         hold: f64,
     },
     Still {
+        source: PathBuf,
+        output: PathBuf,
         #[serde(flatten)]
         view: ViewOptions,
         sample: Option<usize>,
@@ -328,6 +336,7 @@ struct View {
     light_bounds: Aabb,
     gpu: bool,
     flat: bool,
+    groove_shadows: bool,
     footprint: f32,
 }
 
@@ -356,7 +365,7 @@ impl View {
         let scaled = |n| {
             ((n as f64 * f64::from(longer) / f64::from(native * step)).round() as u32).max(1) * step
         };
-        let size = [scaled(cw), scaled(ch)];
+        let size = options.output_size.unwrap_or([scaled(cw), scaled(ch)]);
         let mut footprint = crops
             .into_iter()
             .map(|[_, _, w, h]| (w as f32 / size[0] as f32).max(h as f32 / size[1] as f32))
@@ -389,7 +398,6 @@ impl View {
         if options.groove_shadows && (profile.unlit || options.flat) {
             return Err("--groove-shadows needs lit relief".into());
         }
-        replay.set_groove_shadows(options.groove_shadows);
         let mut bounds = replay.bounds(false);
         bounds.min.y = bounds.min.y.min(0.);
         bounds.max.y = bounds.max.y.max(0.);
@@ -521,6 +529,7 @@ impl View {
             environment,
             light_bounds,
             flat: options.flat,
+            groove_shadows: options.groove_shadows,
         })
     }
 
@@ -529,6 +538,7 @@ impl View {
     }
 
     fn scene(&self, replay: &mut Replay, sample: usize) -> Result<Scene> {
+        replay.set_groove_shadows(self.groove_shadows);
         let mut scene = replay.scene_for_footprint(sample, self.flat, self.footprint)?;
         if self.metering.is_some()
             || self.profile.unlit
@@ -617,18 +627,13 @@ struct ExposurePlan {
     shortened_waits: usize,
 }
 
-/// Fit a fully sampled pull between the opening state and release. When there
-/// are too many samples, pick the nearest real paint state at each display tick.
-fn fit_pull(samples: &[Sample], dwell: &mut [f64], fps: usize, speed: f64) {
-    let end = dwell.len();
+/// Choose a real paint state for each available frame, leaving the release
+/// for the next span. The opening always gets the first tick.
+fn thin_pull(samples: &[Sample], ticks: usize, mut show: impl FnMut(usize)) {
+    let end = samples.len() - 1;
     let t0 = samples[0].native_ms;
     let ms = samples[end].native_ms - t0;
-    let ticks = (ms * fps as f64 / (1000. * speed)).round().max(1.) as usize;
-    if ticks >= end {
-        return;
-    }
-    dwell.fill(0.);
-    dwell[0] = 1.;
+    show(0);
     let mut cursor = 1;
     for tick in 1..ticks {
         let target = t0 + ms * tick as f64 / ticks as f64;
@@ -638,7 +643,7 @@ fn fit_pull(samples: &[Sample], dwell: &mut [f64], fps: usize, speed: f64) {
         {
             cursor += 1;
         }
-        dwell[cursor] = 1.;
+        show(cursor);
         cursor += 1;
     }
 }
@@ -699,12 +704,13 @@ fn exposures(
                 anchor = index;
             }
             if after.phase == "stroke-end" && before.phase == "stroke" {
-                fit_pull(
-                    &samples[anchor..=index + 1],
-                    &mut dwell[anchor..],
-                    fps,
-                    speed,
-                );
+                let ms = after.native_ms - samples[anchor].native_ms;
+                let budget = (ms * fps as f64 / (1000. * speed)).round().max(1.) as usize;
+                let pull = &mut dwell[anchor..];
+                if budget < pull.len() {
+                    pull.fill(0.);
+                    thin_pull(&samples[anchor..=index + 1], budget, |i| pull[i] = 1.);
+                }
             }
         }
         previous_frame = frame;
@@ -733,8 +739,7 @@ struct Timeline {
 impl Timeline {
     /// Report actual display frames, including the final hold. A skipped
     /// contact has no cue. Both video frames and archive samples start at zero.
-    fn cues(&self, replay: &Replay) -> Vec<serde_json::Value> {
-        let mut frame = 0;
+    fn cues(&self, replay: &Replay, mut frame: usize) -> Vec<serde_json::Value> {
         let mut cues = Vec::new();
         for (sample, &frames) in self.samples.clone().zip(&self.exposures) {
             if frames == 0 {
@@ -751,18 +756,16 @@ impl Timeline {
     }
 }
 
-fn film(
-    replay: &mut Replay,
-    view: &View,
-    timeline: &Timeline,
-    motion: &Motion,
-    scratch: &Path,
-    output: &Path,
-) -> Result<()> {
-    let [width, height] = view.size;
-    let total = timeline.exposures.iter().sum();
-    let fps = timeline.fps;
-    let progress = motion.progress(total, fps)?;
+struct Clip {
+    view: View,
+    timeline: Timeline,
+    motion: Motion,
+}
+
+fn film(replay: &mut Replay, clips: &[Clip], scratch: &Path, output: &Path) -> Result<()> {
+    let [width, height] = clips[0].view.size;
+    let fps = clips[0].timeline.fps;
+    let total = clips.iter().flat_map(|clip| &clip.timeline.exposures).sum();
     let logger = make_logger(FFramesLoggerVariant::Compact);
     let options = RenderOptions {
         video_encoder_options: EncoderOptions {
@@ -802,39 +805,50 @@ fn film(
         abort_signal: None,
     };
     let timer = Instant::now();
-    for (index, hold) in timeline.samples.clone().zip(&timeline.exposures) {
-        if *hold == 0 {
-            continue;
-        }
-        let scene = view.scene(replay, index)?;
-        let mut last_pixels: Option<(f32, Pixels)> = None;
-        for _ in 0..*hold {
-            let claim = scheduler
-                .claim(0)
-                .ok_or("FFrames scheduler ended before the replay")?;
-            let position = if view.moving() {
-                progress(claim.frame)
-            } else {
-                0.
-            };
-            if last_pixels
-                .as_ref()
-                .is_none_or(|(previous, _)| *previous != position)
-            {
-                last_pixels = Some((position, view.pixels(scene.clone(), position)?));
+    let mut start = 0;
+    for Clip {
+        view,
+        timeline,
+        motion,
+    } in clips
+    {
+        let frames = timeline.exposures.iter().sum();
+        let progress = motion.progress(frames, fps)?;
+        for (index, hold) in timeline.samples.clone().zip(&timeline.exposures) {
+            if *hold == 0 {
+                continue;
             }
-            writer
-                .submit(claim, &last_pixels.as_ref().unwrap().1.rgba)
-                .map_err(|e| format!("encoding frame {}: {e:?}", claim.frame))?;
-            if claim.frame > 0 && claim.frame % (fps * 10) == 0 {
-                eprintln!(
-                    "Frame {}/{} in {:.1}s",
-                    claim.frame,
-                    total,
-                    timer.elapsed().as_secs_f32()
-                );
+            let scene = view.scene(replay, index)?;
+            let mut last_pixels: Option<(f32, Pixels)> = None;
+            for _ in 0..*hold {
+                let claim = scheduler
+                    .claim(0)
+                    .ok_or("FFrames scheduler ended before the replay")?;
+                let position = if view.moving() {
+                    progress(claim.frame - start)
+                } else {
+                    0.
+                };
+                if last_pixels
+                    .as_ref()
+                    .is_none_or(|(previous, _)| *previous != position)
+                {
+                    last_pixels = Some((position, view.pixels(scene.clone(), position)?));
+                }
+                writer
+                    .submit(claim, &last_pixels.as_ref().unwrap().1.rgba)
+                    .map_err(|e| format!("encoding frame {}: {e:?}", claim.frame))?;
+                if claim.frame > 0 && claim.frame % (fps * 10) == 0 {
+                    eprintln!(
+                        "Frame {}/{} in {:.1}s",
+                        claim.frame,
+                        total,
+                        timer.elapsed().as_secs_f32()
+                    );
+                }
             }
         }
+        start += frames;
     }
     let segments = writer
         .finish()
@@ -880,7 +894,11 @@ fn select_sample(
 
 fn run(command: Command, scratch: &Path) -> Result<()> {
     match command {
+        Command::Board(board) => board.run(scratch)?,
+        Command::Edit(edit) => edit.run(scratch)?,
         Command::Render {
+            source,
+            output,
             view,
             motion,
             from_sample,
@@ -893,8 +911,8 @@ fn run(command: Command, scratch: &Path) -> Result<()> {
             speed,
             hold,
         } => {
-            destination(&view.output, "mp4")?;
-            let mut replay = Replay::open_with_finish(&view.source, Finish::Profile)?;
+            destination(&output, "mp4")?;
+            let mut replay = Replay::open_with_finish(&source, Finish::Profile)?;
             if after.zip(at).is_some_and(|(start, end)| start > end) {
                 return Err("the starting revision must not follow the ending revision".into());
             }
@@ -951,18 +969,23 @@ fn run(command: Command, scratch: &Path) -> Result<()> {
                     plan.skipped_wait_ms / 1000.
                 );
             }
-            film(
-                &mut replay,
-                &projection,
-                &timeline,
-                &motion,
-                scratch,
-                &view.output,
-            )?;
+            let clips = [Clip {
+                view: projection,
+                timeline,
+                motion,
+            }];
+            film(&mut replay, &clips, scratch, &output)?;
+            let [
+                Clip {
+                    view: projection,
+                    timeline,
+                    motion,
+                },
+            ] = clips;
             println!(
                 "{}",
                 json!({
-                    "renderer": backend, "video": view.output, "size": projection.size, "fps": fps,
+                    "renderer": backend, "video": output, "size": projection.size, "fps": fps,
                     "frames": frame_count, "from_sample": from_sample, "to_sample": end,
                     "samples": timeline.exposures.len(), "stroke_endings": strokes,
                     "coalesced_contacts": contacts,
@@ -980,16 +1003,22 @@ fn run(command: Command, scratch: &Path) -> Result<()> {
                     "environment_model": projection.profile.environment.as_ref().map(|_| PANEL_MODEL),
                     "registration": replay.registration(view.crop),
                     "end_registration": motion.crop_to.map(|r|replay.registration(Some(r))),
-                    "cues": cues.then(|| timeline.cues(&replay)),
+                    "cues": cues.then(|| timeline.cues(&replay, 0)),
                     "output_encoding": {"id": "h264-srgb-bt709-v2", "matrix": "bt709",
                                         "primaries": "bt709", "transfer": "iec61966-2-1",
                                         "pixel_format": "yuv420p", "range": "limited"},
                 })
             );
         }
-        Command::Still { view, sample, at } => {
-            destination(&view.output, "png")?;
-            let mut replay = Replay::open_with_finish(&view.source, Finish::Profile)?;
+        Command::Still {
+            source,
+            output,
+            view,
+            sample,
+            at,
+        } => {
+            destination(&output, "png")?;
+            let mut replay = Replay::open_with_finish(&source, Finish::Profile)?;
             let index = select_sample(&replay, sample, at, replay.samples().len() - 1)?;
             let projection = View::new(&mut replay, &view, &Motion::default(), false)?;
             let (pixels, backend) = if view.output_profile == StillOutput::NativeGridV1 {
@@ -1001,11 +1030,11 @@ fn run(command: Command, scratch: &Path) -> Result<()> {
             let staged = scratch.join("still.png");
             view.output_profile
                 .write(&staged, &pixels, projection.size)?;
-            fs::hard_link(staged, &view.output)?;
+            fs::hard_link(staged, &output)?;
             println!(
                 "{}",
                 json!({
-                    "renderer": backend, "image": view.output, "size": projection.size,
+                    "renderer": backend, "image": output, "size": projection.size,
                     "sample": index, "revision": replay.samples()[index].revision,
                     "requested_revision": at, "flat": view.flat,
                     "appearance": projection.profile, "appearance_catalog_sha256": catalog_sha256(),
@@ -1034,7 +1063,7 @@ fn main() -> Result<()> {
     }
     if scratch == "--replay-features" {
         println!(
-            "fresh-oil-restoration-v1\nfresh-oil-ground-v2\nzstd-shuffle-v1\npainting-timing-v2\npainting-timing-v3\nstudio-meter-v1\nstudio-softbox-v1\noil-roughness-v1\ncamera-travel-v1\nframe-cues-v1\ngroove-shadows-v1"
+            "fresh-oil-restoration-v1\nfresh-oil-ground-v2\nzstd-shuffle-v1\npainting-timing-v2\npainting-timing-v3\nstudio-meter-v1\nstudio-softbox-v1\noil-roughness-v1\ncamera-travel-v1\nframe-cues-v1\ngroove-shadows-v1\ndirected-cuts-v1"
         );
         return Ok(());
     }
@@ -1087,6 +1116,59 @@ mod tests {
             "revision": revision, "phase": phase, "native_ms": ms, "tiles": [],
         }))
         .unwrap()
+    }
+
+    #[test]
+    fn detail_never_changes_a_directed_release_or_the_length_of_a_cut() {
+        let coarse = [
+            sample(0, "start", 0),
+            sample(2, "stroke-end", 100),
+            sample(3, "wait-end", 999_000),
+            sample(5, "stroke-end", 999_100),
+        ];
+        let mut dense = vec![sample(0, "start", 0), sample(2, "stroke-start", 0)];
+        dense.extend((1..100).map(|t| sample(2, "stroke", t)));
+        dense.extend([
+            sample(2, "stroke-end", 100),
+            sample(3, "wait", 499_400),
+            sample(3, "wait-end", 999_000),
+            sample(5, "stroke", 999_024),
+            sample(5, "stroke-end", 999_100),
+        ]);
+        for frames in 5..=300 {
+            for hold in 0..=frames - 4 {
+                let mut expected = vec![];
+                for samples in [&coarse[..], &dense] {
+                    let exposure = cut::fit(samples, frames, hold).unwrap();
+                    assert_eq!(exposure.iter().sum::<usize>(), frames);
+                    assert_eq!(exposure.last(), Some(&hold.max(1)));
+                    let mut frame = 0;
+                    let mut ends = vec![];
+                    for (s, n) in samples.iter().zip(exposure) {
+                        if s.phase.ends_with("-end") {
+                            assert!(n > 0);
+                            ends.push(frame);
+                        }
+                        frame += n;
+                    }
+                    if expected.is_empty() {
+                        expected = ends;
+                    } else {
+                        assert_eq!(ends, expected);
+                    }
+                }
+            }
+        }
+        assert_eq!(
+            cut::fit(&dense, 2, 0)
+                .unwrap()
+                .into_iter()
+                .filter(|&n| n > 0)
+                .count(),
+            2
+        );
+        assert_eq!(cut::fit(&coarse, 2, 0).unwrap(), [1, 0, 0, 1]);
+        assert!(cut::fit(&coarse, 2, 2).is_err());
     }
 
     #[test]

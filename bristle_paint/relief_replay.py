@@ -380,8 +380,32 @@ def add_cli(sub):
     record.add_argument("--every-ms", type=float, default=100, help="native motion sampling interval (default: 100 ms)")
     record.add_argument("--detail", nargs=3, action="append", default=[], metavar=("AFTER", "AT", "MS"),
                         help="sample only this passage more finely, e.g. --detail 80 88 6. Repeat in journal order.")
-    for name, extension in (("render", "MP4"), ("still", "PNG")):
-        render = operations.add_parser(name, help=f"render a saved native replay to {extension}")
+    board = operations.add_parser("board", help="browse unlit thumbnails labeled by journal revision")
+    board.add_argument("source", type=Path)
+    board.add_argument("output", type=Path, help="new PNG contact sheet")
+    board.add_argument("--count", type=int, default=16, help="maximum thumbnails, from 2 to 64")
+    board.add_argument("--after", type=int)
+    board.add_argument("--at", type=int)
+    board.add_argument("--crop", type=int, nargs=4, metavar=("X", "Y", "W", "H"))
+    board.set_defaults(cpu=True)
+    edit = operations.add_parser("edit", help="plan or export a film from a JSON list of shots",
+        description='Example shot list: [{"after":80,"at":88,"seconds":3,"hold":1},'
+                    '{"after":88,"at":88,"seconds":2,"light_to":[240,28]}]. '
+                    'Seconds include the hold. Short shots skip endings to fit. '
+                    'The opening crop sets the film shape. Optional fields: name, crop, crop_to, '
+                    'tilt, tilt_to, camera_azimuth, light, light_to, move_last, softbox, groove_shadows.')
+    edit.add_argument("source", type=Path)
+    edit.add_argument("shots", type=Path, help="path to the JSON list")
+    edit.add_argument("output", type=Path, nargs="?", help="new MP4 (omit to check timing without rendering)")
+    edit.add_argument("--shot", type=int, help="preview one shot by number, starting at 1")
+    edit.add_argument("--long-edge", type=int, help="output long edge in pixels")
+    edit.add_argument("--cpu", action="store_true", help="use the software 3D renderer")
+    video = operations.add_parser("render", help="render a saved native replay to MP4")
+    for film in (edit, video):
+        film.add_argument("--fps", type=int, default=60)
+        film.add_argument("--cues", action="store_true",
+                          help="include the first video frame and duration of each displayed sample in the JSON")
+    for render in (video, operations.add_parser("still", help="render a saved native replay to PNG")):
         render.add_argument("source", type=Path)
         render.add_argument("output", type=Path)
         render.add_argument("--crop", type=int, nargs=4, metavar=("X", "Y", "W", "H"),
@@ -401,12 +425,9 @@ def add_cli(sub):
         render.add_argument("--camera-azimuth", type=float, default=55, help="direction of camera tilt in degrees")
         render.add_argument("--cpu", action="store_true", help="use the software 3D renderer")
         render.add_argument("--flat", action="store_true", help="use the same paint color and light at zero relief")
-        if name == "render":
-            render.add_argument("--fps", type=int, default=60)
+        if render is video:
             render.add_argument("--speed", type=float, default=5, help="native time multiplier (default: 5×)")
             render.add_argument("--hold", type=float, default=1, help="seconds to hold the last state (default: 1)")
-            render.add_argument("--cues", action="store_true",
-                                help="include the first video frame and duration of every displayed sample in the JSON")
             render.add_argument("--timing", choices=("painting", "native"), default="painting",
                                 help="painting fits motion to the frame rate, keeps every stroke ending "
                                      "and limits unsampled waits to one frame. "
@@ -458,20 +479,31 @@ def renderer_command(cpu: bool, finish: str, *, features: Collection[str] = ()):
 def render(args):
     options = dict(vars(args))
     options.pop("op")
-    options["output"] = str(args.output.resolve())
     source = args.source.resolve()
     if not source.exists():
         raise ValueError(f"native replay source does not exist: {source}")
-    if args.output.exists() or args.output.is_symlink():
-        raise FileExistsError(f"destination already exists: {args.output}")
+    parent = None
+    if args.output is not None:
+        if args.output.exists() or args.output.is_symlink():
+            raise FileExistsError(f"destination already exists: {args.output}")
+        parent = args.output.resolve().parent
+        parent.mkdir(parents=True, exist_ok=True)
+        options["output"] = str(args.output.resolve())
 
-    options["finish"] = args.finish or ("profile" if args.profile else "fresh-oil-v2")
     features = set()
-    if args.profile is None and options["finish"] != "profile":
-        options["studio_light"] = light_direction(default_surface_light())
-        features.add("studio-softbox-v1" if args.softbox else "studio-meter-v1")
-    elif args.softbox:
-        raise ValueError("--softbox needs the studio light. Omit --profile and --finish profile")
+    finish = "profile"
+    if options.get("relief_op") in ("board", "edit"):
+        features.add("directed-cuts-v1")
+        if args.relief_op == "edit":
+            options["shots"] = str(args.shots.resolve(strict=True))
+            options["studio_light"] = light_direction(default_surface_light())
+    else:
+        finish = options["finish"] = args.finish or ("profile" if args.profile else "fresh-oil-v2")
+        if args.profile is None and finish != "profile":
+            options["studio_light"] = light_direction(default_surface_light())
+            features.add("studio-softbox-v1" if args.softbox else "studio-meter-v1")
+        elif args.softbox:
+            raise ValueError("--softbox needs the studio light. Omit --profile and --finish profile")
     if options.get("groove_shadows"):
         features.add("groove-shadows-v1")
     if options.get("timing") == "painting":
@@ -480,8 +512,7 @@ def render(args):
         features.add("camera-travel-v1")
     if options.get("cues"):
         features.add("frame-cues-v1")
-    args.output.parent.mkdir(parents=True, exist_ok=True)
-    with TemporaryDirectory(dir=args.output.parent.resolve(), prefix=".bristle-relief-") as temp:
+    with TemporaryDirectory(dir=parent, prefix=".bristle-relief-") as temp:
         archive = prepare_source(source, Path(temp))
         # Only the binary opens and validates the full manifest. Bound the probe
         # to a small prefix, with fallback to its own format rejection.
@@ -491,7 +522,7 @@ def render(args):
             features.add("zstd-shuffle-v1")
         if b"bristle-native-tile-replay/3" in prefix:
             features.add("oil-roughness-v1")
-        driver, cwd = renderer_command(args.cpu, options["finish"], features=features)
+        driver, cwd = renderer_command(args.cpu, finish, features=features)
         options["source"] = str(archive)
         run = subprocess.run([*driver, temp], cwd=cwd, input=json.dumps(options), text=True)
         if run.returncode:

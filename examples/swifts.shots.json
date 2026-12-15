@@ -1,0 +1,9 @@
+[
+  {"name":"Sky", "after":0, "at":45, "seconds":2},
+  {"name":"Near wing", "after":45, "at":82, "seconds":2.5,
+   "crop":[0,42,232,145], "crop_to":[8,28,296,185]},
+  {"name":"Last light", "after":82, "at":88, "seconds":2.75, "hold":1.75,
+   "crop":[90,89,112,70], "crop_to":[0,0,384,240], "tilt":20, "tilt_to":0,
+   "softbox":true, "light":[142,26], "light_to":[255,42], "move_last":1.6},
+  {"name":"Both", "after":88, "at":88, "seconds":0.75, "softbox":true, "light":[255,42]}
+]
