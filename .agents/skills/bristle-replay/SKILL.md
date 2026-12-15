@@ -52,6 +52,10 @@ and `skipped_endings` for compressed passages. Spend more seconds on a
 passage or recapture its motion as appropriate. Preview at delivery fps
 (default 60). Each shot’s cues give global frame numbers, starting at zero.
 
+For a close-up, compare the tightest crop to the delivery size. If the
+paint looks soft, [record on a finer grid](../../../README.md#plan-a-close-up)
+or pull back. `--detail` only changes how often the brush is sampled.
+
 The first crop sets the film shape. Use `[left, top, width, height]` in
 captured pixels. Match its proportions for predictable framing. Ease from
 `crop`, `tilt` or `light` to their `_to` values. `move_last` confines motion

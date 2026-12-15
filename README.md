@@ -227,17 +227,34 @@ the ridges. Keep the brush clock in the journal.
    Each shot fits its screen time, skipping stroke endings if necessary.
    Use `--shot 2` to preview just the second shot.
 
-For close-ups, replay the strokes on a finer grid. This doubles the pixel
-dimensions of the example above while keeping the same physical brush size.
+### Plan a close-up
+
+Compare the smallest crop with the finished frame. A 216 × 189 crop
+filling 576 × 504 needs 2.67 times as many samples across each axis.
+In [Swifts](.agents/skills/bristle-replay/SKILL.md), going from 1 to 3
+pixels per unit covers that shot. Scale all four crop values too.
+The wing at `0 24 216 189` becomes `0 72 648 567`.
+
+If you haven’t made `work/swifts.sqlite` yet, run `python3 -m examples.swifts` once.
 
 ```sh
-python3 paint.py regrid work/first.sqlite work/fine.json.gz --pixels-per-unit 2
-python3 paint.py render work/fine.json.gz work/fine.png
+python3 paint.py regrid work/swifts.sqlite work/fine.json.gz --pixels-per-unit 3
+python3 paint.py relief-replay capture work/fine.json.gz work/wing \
+  --after 48 --at 54 --crop 0 72 648 567 --every-ms 6
+printf '%s\n' '[{"seconds":3.6,"hold":0.65,"light":[225,38]}]' > work/wing.json
+python3 paint.py relief-replay edit work/wing work/wing.json work/wing.mp4 --long-edge 576
 ```
 
-Paint can settle differently on the finer grid. Try a few strokes first.
-Python `create` starts at 1 pixel per unit. A blank `paint.py serve` panel starts at 4.
-The limit is 4,096 pixels per side and 8,388,608 pixels total.
+`regrid` stores the same timed gestures at a new density. The physical
+brush size stays fixed, but deposits can change when you render. Keep the
+original. For a fixed recording, widen the shot or reduce the export size.
+
+A capture crop saves space. The full panel still has to fit within
+4,096 pixels per side, 8,388,608 pixels total and 8 pixels per unit.
+Python `create` starts at 1 pixel per unit. A blank `paint.py serve` panel
+starts at 4.
+
+### Keep working
 
 - Inspect gestures with `python3 paint.py capabilities work/first.sqlite`. For
   interactive edits, `python3 paint.py serve work/first.sqlite --context`
