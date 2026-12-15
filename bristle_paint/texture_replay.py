@@ -37,7 +37,7 @@ def height_halo(rect, width, height):
     return left, top, min(width, x + w + 1) - left, min(height, y + h + 1) - top
 
 
-def observe_actions(brush, timed, after, interval, capture):
+def observe_actions(brush, timed, after, interval, capture, *, detail=()):
     """Read both during native motion and after each visible action is finalized."""
     elapsed = 0.
     capture(after, 0., 0., "start")
@@ -51,7 +51,8 @@ def observe_actions(brush, timed, after, interval, capture):
                 capture(revision, elapsed + ms, ms, operation)
 
         interior = span > 0 and (operation == "stroke" or "leveling" in brush.config)
-        brush.apply(action, observer=observe if interior else None, interval_ms=interval)
+        step = next((ms for start, end, ms in detail if start < revision <= end), interval)
+        brush.apply(action, observer=observe if interior else None, interval_ms=step)
         elapsed += span
         if visible(action, span):
             capture(revision, elapsed, span, operation + "-end")

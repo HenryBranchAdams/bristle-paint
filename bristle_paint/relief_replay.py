@@ -162,8 +162,14 @@ def light_direction(lamp):
             max(1, number(lamp.get("elevation_deg"), "elevation", 0, 90))]
 
 
-def capture(document, history, destination, crop, interval, *, current=None, codec="zlib"):
+def capture(document, history, destination, crop, interval, *, current=None, codec="zlib", detail=()):
     number(interval, "capture interval in ms", .1, 3600000)
+    after, end = history["start_revision"], history["end_revision"]
+    previous = after
+    for start, stop, step in detail:
+        number(start, "detail start (ordered, non-overlapping passages)", previous, end - 1, True)
+        previous = number(stop, "detail end", start + 1, end, True)
+        number(step, "detail interval in ms", .1, 3600000)
     if current is not None and history["start_revision"] != history["end_revision"]:
         raise ValueError("a live relief capture needs a single committed revision")
     with (Engine(document) if current is None else nullcontext(current)) as brush:
@@ -176,12 +182,10 @@ def capture(document, history, destination, crop, interval, *, current=None, cod
         canvas = [brush.width, brush.height]
         halo = height_halo(rect, *canvas)
         view = [rect[0] - halo[0], rect[1] - halo[1], *rect[2:]]
-        after = history["start_revision"]
         actions = document.get("actions", []) if current is None else []
         timed = [(action, action_duration(action)) for action in actions[after:]]
 
         def record(writer):
-            end = history["end_revision"]
             prepared_ground = writer.ground(f32le(brush.surface("ground_um", halo)))
             restored = restored_ground(brush, halo)
             display = {"restored_ground_f32le": writer.ground(restored)} if restored is not None else {}
@@ -226,13 +230,13 @@ def capture(document, history, destination, crop, interval, *, current=None, cod
                              changed_only=changed_only, changed=changed)
                 report(revision)
 
-            observe_actions(brush, timed, after, interval, sample)
+            observe_actions(brush, timed, after, interval, sample, detail=detail)
             report(end, done=True)
             return dict(source=dict(engine=ENGINE_ID, kernel=NATIVE_ID, history=history), source_canvas_wh=canvas,
                         capture_xywh=list(halo), view_xywh=view, revision=history["end_revision"],
                         light_direction=light_direction(brush.current_light()), ground_f32le=prepared_ground, **display,
                         datum_um=ground["datum_um"], pitch_um=1000 * ground["mm_per_unit"] / brush.pixels_per_unit,
-                        start_time_ms=start_ms, interval_ms=interval)
+                        start_time_ms=start_ms, interval_ms=interval, **({"detail": detail} if detail else {}))
 
         return write_archive(destination, halo[2:], record, codec=codec)
 
@@ -374,6 +378,8 @@ def add_cli(sub):
     record.add_argument("--codec", choices=("zlib", "zstd-shuffle"), default="zlib",
                         help="archive codec (default: zlib; zstd-shuffle requires optional zstandard)")
     record.add_argument("--every-ms", type=float, default=100, help="native motion sampling interval (default: 100 ms)")
+    record.add_argument("--detail", nargs=3, action="append", default=[], metavar=("AFTER", "AT", "MS"),
+                        help="sample only this passage more finely, e.g. --detail 80 88 6. Repeat in journal order.")
     for name, extension in (("render", "MP4"), ("still", "PNG")):
         render = operations.add_parser(name, help=f"render a saved native replay to {extension}")
         render.add_argument("source", type=Path)

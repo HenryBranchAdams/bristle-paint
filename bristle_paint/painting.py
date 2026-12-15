@@ -2223,8 +2223,9 @@ def dispatch():
     elif a.op == "relief-replay":
         if a.relief_op == "capture":
             painting = open_painting(a.source, a.at, require_journal=a.journal)
+            detail = [(int(start), int(end), float(ms)) for start, end, ms in a.detail]
             print(encode(relief_replay.capture(painting.document, painting.passage(a.after), a.output,
-                                               a.crop, a.every_ms, codec=a.codec)))
+                                               a.crop, a.every_ms, codec=a.codec, detail=detail)))
         else:
             relief_replay.render(a)
     elif a.op == "measure":

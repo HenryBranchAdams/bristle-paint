@@ -56,6 +56,38 @@ def fields(stream, manifest, frame):
 
 
 class ReliefReplay(unittest.TestCase):
+    def test_detail_only_changes_sampling_within_selected_passages(self):
+        from bristle_paint.painting import studio_document
+
+        doc = studio_document(dict(canvas=dict(width=100, height=64), brushes=dict(fine=12),
+                                   wet_rework=dict(pickup_layers="surface", drying_clock="oil")))
+        doc["actions"] = [dict(op="load", brush="fine", color="#af7830", amount=.94)]
+        for y in (19, 26, 30):
+            doc["actions"].append(dict(op="stroke", brush="fine",
+                                       points=[[0, 14, y, .56, 67], [80, 85, y + 2, .86, 73]]))
+        with TemporaryDirectory() as temp:
+            folder = Path(temp)
+            study = folder / "oil.json"
+            study.write_text(json.dumps(doc))
+
+            def record(name, interval, *options):
+                cli("relief-replay", "capture", study, folder / name, "--every-ms", interval, *options)
+                manifest = json.loads((folder / name / "manifest.json").read_text())
+                return [(frame["revision"], frame["phase"], frame["native_ms"],
+                         [manifest["fields"][i]["sha256"] for i in frame["tiles"] + frame["roughness_tiles"]])
+                        for frame in manifest["frames"]]
+
+            coarse = record("normal", 80)
+            fine = record("fine", 10)
+            mix = record("directed", 80, "--detail", 1, 2, 10, "--detail", 3, 4, 10)
+            self.assertEqual([f for f in mix if f[1] != "stroke"], coarse)
+            self.assertEqual(mix, [f for f in fine if f[0] != 3 or f[1] != "stroke"])
+            self.assertEqual(sum(f[1] == "stroke" for f in mix), 14)
+            for bad in [(2, 2, 5), (3, 5, 5), (2, 3, "nan"), (1, 4, 10, "--detail", 2, 3, 5)]:
+                result = cli("relief-replay", "capture", study, folder / "bad", "--detail", *bad, check=False)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertFalse((folder / "bad").exists())
+
     def test_oil_capture_records_age_even_when_geometry_is_unchanged(self):
         from math import sqrt
         from bristle_paint.engine import Engine

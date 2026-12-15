@@ -210,6 +210,10 @@ Add `--light-turn 180` to see the ridges from the other side. A PNG shows
 the new light. An MP4 sweeps the lamp over the finished painting at 90°
 per second and ends on that print. For a moving camera, use [3D replay](.agents/skills/bristle-replay/SKILL.md).
 
+When capturing relief, use `--every-ms 90 --detail 80 88 6` to record at
+6 ms intervals after revision 80 through 88 and 90 ms elsewhere. Repeat
+`--detail` in order for other passages. This changes the recording only.
+
 Each stroke finishes on screen. Drying advances the paint without a long
 pause. MP4 needs FFmpeg with libx264 and a new filename. Try `--speed 3`
 to slow down the default 10× playback.
