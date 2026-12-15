@@ -14,6 +14,31 @@ from paint import create, resume
 
 
 class StudioTest(unittest.TestCase):
+    def test_unnamed_fork_preserves_load_and_clock_and_discards_its_own_journal(self):
+        with TemporaryDirectory() as folder:
+            path = Path(folder) / "original.sqlite"
+            with create(path, 176, 64, brushes={"flat": 24}) as p:
+                start = p.stroke((12, 18), (74, 28), color="#455a92")
+                p.render(path.with_name("before.png"))
+                with p.fork() as study:
+                    scratch = study._session.path
+                    self.assertTrue(scratch.exists())
+                    study.stroke((83, 28), (151, 25))
+                    study.render(path.with_name("continued.png"))
+                    study.dry()
+                self.assertFalse(scratch.exists())
+                self.assertEqual(p.revision, start)
+                p.stroke((83, 28), (151, 25))
+                p.render(path.with_name("actual.png"))
+                self.assertEqual(path.with_name("actual.png").read_bytes(), path.with_name("continued.png").read_bytes())
+                with self.assertRaisesRegex(RuntimeError, "abandon"):
+                    with p.fork(at=start) as study:
+                        scratch = study._session.path
+                        study.render(path.with_name("again.png"))
+                        raise RuntimeError("abandon")
+                self.assertFalse(scratch.exists())
+                self.assertEqual(path.with_name("before.png").read_bytes(), path.with_name("again.png").read_bytes())
+
     def test_one_pull_can_roll_from_face_to_edge(self):
         from bristle_paint.painting import open_painting
 

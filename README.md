@@ -49,19 +49,17 @@ in the middle. The journal saves a wipe, two loads and one stroke together.
 
 ## Mix wet paint
 
-Watch a blue brush pick up yellow and carry green across a gap.
+Look at the second mark. The brush travels through the air between strokes.
+Only the wet stripe leaves yellow on it.
 
-```python
-from bristle_paint import create
+| Across fresh yellow | Across dry yellow |
+| --- | --- |
+| ![Yellow carried across a gap on the loaded brush](examples/wet.png) | ![Only the remaining blue reaches the second mark](examples/dry.png) |
 
-kit = {"flat": (30, "filbert-v1"), "tip": (18, "round-v3")}
-with create("work/wet.sqlite", 180, 44, palette="winton-v1", brushes=kit) as p:
-    p.stroke((8, 20), (86, 20), color={"yellow": 1}, pressure=.84)
-    p.stroke((89, 20), (8, 20), color={"yellow": 1}, pressure=.84)
-    p.stroke((36, 20), (101, 20), brush="tip", color={"blue": 1}, amount=.2, pressure=.78)
-    p.stroke((119, 20), (167, 20), brush="tip", pressure=.75)
-    p.render("work/wet.png")
-```
+Run `python3 -m examples.paintbox`. The [same two pulls](examples/paintbox.py)
+produce both prints. The first loads the brush with `color={"blue": 1}`
+and `amount=.22`. The second leaves out `color` to carry the mixture.
+Look at `work/side.png` to see the wet ridges under a turned lamp.
 
 Use parts by weight of [five measured oils](https://www.aic-publishing.org/ojs/index.php/JAIC/article/view/277)
 for every load on this panel. Try `color={"yellow": 3, "blue": 1}`,
@@ -137,8 +135,10 @@ Call `p.wipe("tip")` to empty it between cuts.
 
 ## Come back to a painting
 
-Each stroke saves immediately. `create` refuses to replace a file. To try
-something at the current revision, paint on a copy.
+Each stroke saves immediately. `create` refuses to replace a file.
+For a quick experiment, use `with p.fork() as study:`. The study starts
+with the same clock, layers and loaded brushes. Only the prints you save
+survive the block. To keep an editable copy, give it a path.
 
 ```python
 from bristle_paint import resume
@@ -150,8 +150,7 @@ with resume("work/first.sqlite") as p:
         study.render("work/second.png")
 ```
 
-The copy can start with the paint already in memory. Calling `p.fork(path)`
-alone saves it for later. Keep `mark = p.revision` to return to a particular
+Calling `p.fork(path)` alone saves it for later. Keep `mark = p.revision` to return to a particular
 moment with `p.fork(path, at=mark)`. Revisions count actions. A single-color
 load and a stroke count as two. A stroke using leftover paint counts as one.
 
@@ -265,6 +264,8 @@ make check-artifacts check-engine
 With `ruff` and `ty` installed, run `make check-static` for Python lint and type checks.
 Run `npm ci` in `integrations/web-viewer` before `make check-browser`.
 For the native replay renderer and its checks, use `make check-fframes`.
+For smaller archives, install `zstandard` and pass `--codec zstd-shuffle`
+to `relief-replay capture`. Both codecs preserve the recorded fields.
 To use it outside the checkout, run `cargo install --path integrations/fframes --locked`
 here and put `bristle-relief` on your `PATH`.
 

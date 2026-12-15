@@ -5,6 +5,7 @@ from collections.abc import Generator, Mapping, Sequence
 from contextlib import AbstractContextManager, closing, contextmanager
 from math import dist
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 from .brush_path import MAX_PATH_POSES
 from .engine import (BRUSH_HEADS as BRUSH_HEADS, atomic_write, check_position, check_tool_load, check_wait,
@@ -149,10 +150,16 @@ class Panel:
         check_wait(self._session.engine.config, seconds, True)
         return self._session.append(dict(op="wait", seconds=seconds, set_glaze=True))
 
-    def fork(self, path: str | Path, *, at: int | None = None) -> AbstractContextManager[Panel]:
-        """Save a copy now. Use 'with panel.fork(path) as study' to paint on it."""
+    def fork(self, path: str | Path | None = None, *, at: int | None = None) -> AbstractContextManager[Panel]:
+        """Try a change in 'with panel.fork() as study'. Render proofs before leaving.
+
+        Pass a path to save a permanent copy, even without entering the block.
+        """
+        revision = self.revision if at is None else at
+        if path is None:
+            return _study(self._session, revision)
         journal = Path(path).absolute()
-        fork(self._session.path, self.revision if at is None else at, journal)
+        fork(self._session.path, revision, journal)
         return _open(journal, self._session)
 
     def render(
@@ -174,10 +181,19 @@ def resume(path: str | Path) -> AbstractContextManager[Panel]:
 
 
 @contextmanager
-def _open(journal: Path, source: Session | None = None) -> Generator[Panel, None, None]:
+def _study(source: Session, revision: int) -> Generator[Panel, None, None]:
+    with TemporaryDirectory(prefix="bristle-study-") as folder:
+        journal = Path(folder) / "panel.sqlite"
+        fork(source.path, revision, journal)
+        with _open(journal, source, checkpoint=False) as study:
+            yield study
+
+
+@contextmanager
+def _open(journal: Path, source: Session | None = None, *, checkpoint: bool = True) -> Generator[Panel, None, None]:
     if not journal.is_file():
         raise FileNotFoundError(journal)
-    with closing(Session(journal, auto_checkpoint=True, checkpoint_budget=AUTO_CHECKPOINT_MIB * MIB)) as session:
+    with closing(Session(journal, auto_checkpoint=checkpoint, checkpoint_budget=AUTO_CHECKPOINT_MIB * MIB)) as session:
         session.sync(source=source)
         yield Panel(session)
         session.finish()
