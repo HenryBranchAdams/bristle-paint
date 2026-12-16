@@ -1,0 +1,4 @@
+interface:
+  display_name: "Bristle Figure"
+  short_description: "Construct and check people in Bristle paintings"
+  default_prompt: "Use $bristle-figure to sketch the pose and check human proportions before painting."
