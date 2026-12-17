@@ -7,7 +7,8 @@ description: Paint and revise a Bristle oil journal, try brushwork or test an im
 
 What should someone see across the room? What will they find up close?
 Make a small color study, look at it at thumbnail size and change what
-isn’t working. Use references for structure and light. Invent your marks.
+isn’t working. Invent your marks. For people, use [Bristle Figure](../bristle-figure/SKILL.md)
+from the first study through the final paint check.
 
 Start with the [Python panel](../../../README.md#make-a-mark).
 `python3 -m examples.paintbox` shows what survives the trip from one

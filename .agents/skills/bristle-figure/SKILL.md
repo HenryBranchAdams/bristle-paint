@@ -1,51 +1,55 @@
 ---
 name: bristle-figure
-description: Construct and check proportions whenever sketching, painting, revising or reviewing people in Bristle Paint, including portraits, partial figures and crowds.
+description: Construct and check people in Bristle Paint at sketch and paint stages, including portraits, partial figures, groups and stylized work.
 ---
 
-# Draw the person before the likeness
+# Draw the gesture first
 
-Sketch the bare structure small. For distant people, gesture, scale and
-support may suffice. Keep individual proportions and deliberate stylization.
+When the brief leaves room, choose the person, viewpoint and marks
+before consulting anatomy aids. Keep a small unaided study for comparison.
+For distant figures, scale, gesture and believable contact may suffice.
 
-**Work back from contact.** Plant the foot or seat, then balance pelvis,
-rib cage and shoulder line above it. Mark shared contact on both forms
-before connecting joints. Trace each limb through overlaps to fingers
-or toes. Check where weight actually lands, including the far side.
+**If you need a reference**, ask one specific spatial question. Respect
+requests for no references. For anatomy use a plain outline, joint map or
+rough construction sketch close to the same view. Omit shading, color,
+costume, hair and expressive linework. If given a finished image for
+anatomy, reduce it to landmarks or a few plain lines. Describe
+the relationship in words, put the aid away and redraw from your own
+study. Keep its character, lighting, palette and brushwork.
 
-For an upright adult try 7–8 bare head heights, shoulders about two across
-when square to us, crotch near halfway, relaxed elbow near waist and wrist
-near groin. Estimate cropped joints off panel. Shorten receding forms.
-Children have relatively larger heads and shorter lower faces.
+**When a user supplies a correction**, identify what they want matched.
+Compare those landmarks in the sketch and the painted result at the same
+scale. For a profile, try the drop from ear to chin and the forward reach
+of chin past throat, each in head heights. Move connected forms together.
+A plausible different pose can still miss the request. Leave unrelated
+choices free.
 
-**Turn one solid head.** Wrap centerline and brow around a skull ball with
-flattened sides. On a level adult, try eyes halfway from crown to chin,
-ears spanning brow to nose base. Compress far eye and cheek together.
-Looking up reveals the jaw underside, lowers ears relative to brows and
-stretches the throat. Reverse for looking down.
-Anchor the pit between the collarbones before placing the ear. Compare
-chin-to-pit distance with the whole head. If the gap rivals the lower
-face in a slight tilt, try raising the shoulders or lowering the skull.
-Lift the chin by rotating the head. Sketch the near shoulder cap first.
-Keep the slope from nape to shoulder distinct. Compare the empty shape
-under the chin in both sketches. Watch for a hook or a long tube.
+**Find the support.** Plant feet or seat. Balance pelvis, ribs and shoulders
+over them. Mark each contact on both forms. Trace limbs through overlaps
+to fingers or toes, including the far side. Shorten receding forms.
+For a level standing adult, try 7–8 head heights, crotch near halfway,
+relaxed elbows near waist and wrists near groin. Adjust for age and build.
 
-**Place the chin before the lips.** Mark brow, nose attachment, lip seam
-and chin bottom along the face axis. Measure the gaps in sketch units.
-Start near **3 : 1 : 2** for a relaxed adult. Allow for angle and expression.
-Pursing projects lips over the teeth. Opening the mouth moves the chin
-down with the lower teeth. Preserve the chin pad below the lower lip.
+**Turn the whole head.** Draw the bare skull behind the face. Wrap brow
+and centerline around it. Turn the ears, eyes and jaw with the same tilt.
+On a level adult try eyes halfway from crown to chin and ears roughly
+between brow and nose base. Children have relatively larger crania.
+Place the chin before the lips. The gaps from brow to nose base to lip
+seam to chin can start near 3 : 1 : 2 at rest. Pursing projects the lips.
+An opening jaw takes the chin with it. Allow for angle and individuality.
 
-**Test the rendered sketch before detail.** At thumbnail size, hide hair
-and costume mentally. Can the neck carry the head between those shoulders?
-Enlarge and cover the upper face. Follow two separate paths.
+**Check the connection in two directions.** Find the shoulder cap and
+hollow between the collarbones. From there work up to the underside of
+the chin. Separately follow the chin back to the jaw corner and hinge
+ahead of the ear. Check the cranium behind the ear and nape into shoulder.
+Look at the space under the chin. Does it fit this head turn and build?
 
-- Lower lip → hollow → chin pad → underside → throat → breastbone.
-- Chin → jaw corner → hinge just ahead of ear. From behind the ear lead
-  the neck into the collarbones. Leave space for the throat between edges.
+**Test the painting on its own.** At thumbnail size, read the silhouette
+and weight. At full size, trace those connections again across the actual
+paint. Shadows, collars and hair can move an apparent edge. For an uncertain
+connection, sketch a second solution. Compare both at the same size.
+Follow the new edge to the next joint or overlap. Reject a fix that
+moves the problem there. If neither works, rebuild the pose. Can you
+still read the action without a caption? Preserve deliberate exaggeration.
 
-Name the least convincing connection. Sketch a second solution changing
-the adjoining masses together. Compare both silhouettes at the same size,
-keep the stronger one and check again in paint.
-
-[Drawing sources](sources.md)
+[Sources for the drawing estimates](sources.md)

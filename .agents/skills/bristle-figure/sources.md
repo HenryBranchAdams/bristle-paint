@@ -1,6 +1,7 @@
-# Drawing references
+# Sources for proportion estimates
 
-These are studio conventions for finding a first mark. A ruler cannot
+These links document the estimates. Some show finished art. Keep them
+out of the painting brief. A ruler cannot
 decide whether the expression, perspective or individual looks right.
 
 - [Paul Leveille, drawing the human head](https://www.artistsnetwork.com/art-mediums/drawing-human-head/) gives level adult landmarks and connects the planes of cheek and jaw to light.
