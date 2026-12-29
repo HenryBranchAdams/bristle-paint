@@ -220,12 +220,14 @@ recording and [four shots](examples/swifts.shots.json). Use the optional
 [3D renderer](#checks) to see brush contact, follow a gesture and relight
 the ridges. Keep the brush clock in the journal.
 
-1. `relief-replay capture` records motion. Add `--every-ms 90 --detail 80 88 6`
-   for 6 ms samples after revision 80 through 88 and 90 ms elsewhere.
+1. `relief-replay capture` records motion. In Swifts, use `--every-ms 90`
+   with `--detail 41 82 20 --detail 82 88 6` for short strokes in the
+   wing and finer timing on the last three marks.
 2. `relief-replay board` makes a contact sheet labeled by revision.
 3. `relief-replay edit` checks the shot list. Supply an MP4 path to export.
    Each shot fits its screen time, skipping stroke endings if necessary.
-   Use `--shot 2` to preview just the second shot.
+   Use `--cues` to inspect which samples reach the screen and `--shot 2`
+   to preview just the second shot.
 
 ### Plan a close-up
 
@@ -262,6 +264,15 @@ starts at 4.
 - Export the gestures with `python3 paint.py export work/first.sqlite work/first.json.gz`.
   For exact replay keep the journal and its engine build.
 
+### Studio MCP
+
+Local painting and replay work offline. If a user asks to save a project
+through a connected Bristle Paint Studio MCP, `bristle_studio_create`
+saves a draft brief. To save actual paint, `bristle_studio_publish_surface`
+needs a complete, committed [BRSL v1 snapshot](bristle_paint/native_surface.py)
+with paired color and physical height. A PNG can serve as a preview after
+the surface is saved. Keep the editable journal and its engine build.
+
 ## Install
 
 Run `python3 -m pip install .` to import `bristle_paint` or use the
@@ -270,6 +281,14 @@ needs a compiler. Use the checkout for the browser or FFrames.
 
 `make build-native` prebuilds the kernel under `bristle_paint/bin`.
 Set `CXX` to choose the compiler.
+
+### Standalone video
+
+For a separate FFrames production, `make setup-fframes-video` fetches
+the pinned submodule and installs `cargo-fframes`. Read the upstream guide
+at `integrations/fframes-upstream/skills/fframes-video/SKILL.md` after setup.
+Both journal playback and the [native relief renderer](#checks) work
+without that setup.
 
 ## Checks
 
