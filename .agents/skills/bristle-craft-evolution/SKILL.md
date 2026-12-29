@@ -11,21 +11,34 @@ isn’t working. Invent your marks. For people, use [Bristle Figure](../bristle-
 from the first study through the final paint check.
 
 Start with the [Python panel](../../../README.md#make-a-mark).
-`python3 -m examples.paintbox` shows what survives the trip from one
-stroke to the next. In [that example](../../../examples/paintbox.py),
-try a different head, pressure or loading.
+Run `python3 -m examples.paintbox` once. Compare the second blue mark in
+`work/wet.png` and `work/dry.png`. What traveled across the gap?
 
 - Leave out `color` on the next stroke to carry paint. Call `p.wipe("tip")`
   for a clean brush. A pair of colors loads opposite sides of a brush.
 - Vary pressure and turn along a flat. Try a knife for a plane, a wiped
   mop for a soft edge or a glaze to tint without leveling the ridges.
-- Use `with p.fork() as study:` to try a passage or `study.dry()` on a
-  temporary copy. Render before leaving. Give the fork a path to keep it.
-  `p.dry()` sets the panel and leaves paint on the tools.
 - Turn the light on a print with `p.render("side.png", light_turn=120)`.
   Note `p.revision` before and after a promising gesture for
   [the film](../bristle-replay/SKILL.md).
 
-Keep the journal and engine revision. When testing the simulator, change
+To repeat [the crossing](../../../examples/paintbox.py), fork just after
+the yellow strokes. Drying sets the panel and leaves paint on the tools.
+Render inside the fork to keep the image and leave the wet journal alone.
+
+```python
+from bristle_paint import resume
+from examples.paintbox import crossing
+
+with resume("work/paintbox.sqlite") as p:
+    with p.fork(at=4) as study:
+        study.dry()
+        crossing(study)
+        study.render("work/dry-check.png")
+```
+
+Use `p.fork()` for the current revision. Give the fork a path to keep it.
+
+Save the journal and engine revision. When testing the simulator, change
 one thing on the same gestures and check a second painting. Use measured
 oil references to judge physical accuracy.

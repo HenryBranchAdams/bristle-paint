@@ -7,6 +7,7 @@ description: Construct and check people in Bristle Paint at sketch and paint sta
 
 When the brief leaves room, choose the person, viewpoint and marks
 before consulting anatomy aids. Keep a small unaided study for comparison.
+Check the sketch and the painted result at the intended viewing size.
 For distant figures, scale, gesture and believable contact may suffice.
 
 **If you need a reference**, ask one specific spatial question. Respect
