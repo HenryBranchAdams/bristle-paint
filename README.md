@@ -89,6 +89,22 @@ paint still moves. This follows the trend in [measured paint reflections](https:
 The timescale, surface depth and finish are estimates. A saved lamp
 retains its original lighting.
 
+For a broader reflection, try Window light (`oil-relief-v3`). It brings out
+the cotton in thin passages and lets thicker paint cover the weave. Short
+ridges scatter the highlight along the brush marks. It uses the oil clock
+and a mapped ground, both included on new panels.
+
+```sh
+python3 -m examples.window_light
+python3 paint.py render work/amber.sqlite work/side.png --window-light --light-turn 135
+```
+
+Compare `work/amber-studio.png` and `work/amber-window.png` from the same
+[six gestures](examples/window_light.py). For a single print, use
+`p.render("work/window.png", window_light=True)`. To keep the window as
+the lamp on a new panel, pass `window_light=True` to `create`. The light
+changes the print while leaving the pigment and brushwork intact.
+
 The [Winton drying groups](https://www.winsornewton.com/en-ca/blogs/guides/understanding-drying-times-for-oil-colour)
 guide the thin-film estimates. Umber takes two days, blue and white five.
 The model uses seven days for the slower red and yellow, five for hex colors.
@@ -155,8 +171,10 @@ moment with `p.fork(path, at=mark)`. Revisions count actions. A single-color
 load and a stroke count as two. A stroke using leftover paint counts as one.
 
 After ten seconds of painting, closing a panel can save a local shortcut
-(a checkpoint, up to 512 MiB). Reopening the panel and rendering a still
-can both use it after checking the journal. You can discard the checkpoint.
+(a checkpoint, up to 512 MiB). Reopening the panel, rendering a still and
+capturing a later passage can use it after checking the journal. Replay
+only uses a checkpoint at or before the start of the passage, made by the
+same native build. You can discard the checkpoint.
 Editing a copy of a slow painting can give it its own shortcut.
 The SQLite journal alone holds the painting.
 
@@ -205,7 +223,8 @@ python3 paint.py render work/first.sqlite work/arc.png --at 2
 python3 paint.py render work/first.sqlite work/first.mp4
 ```
 
-Add `--light-turn 180` to see the ridges from the other side. A PNG shows
+Add `--window-light` to relight an oil panel for a PNG or MP4 without
+editing its journal. Add `--light-turn 180` to see the ridges from the other side. A PNG shows
 the new light. An MP4 sweeps the lamp over the finished painting at 90°
 per second and ends on that print.
 
@@ -229,6 +248,92 @@ the ridges. Keep the brush clock in the journal.
    Use `--cues` to inspect which samples reach the screen and `--shot 2`
    to preview just the second shot.
 
+### Paint from the artist’s viewpoint
+
+With the [3D renderer](#checks), try the whole journal or a single passage.
+If you haven’t made `work/swifts.sqlite` yet, run `python3 -m examples.swifts`
+once. Use a new output name for each export.
+
+```sh
+python3 paint.py relief-replay render work/swifts.sqlite work/easel.mp4 \
+  --artist-view --long-edge 1280 --fps 60
+python3 paint.py relief-replay still work/swifts.sqlite work/tip.png \
+  --artist-view --at 52 --long-edge 1280
+```
+
+The brush rolls with the stroke. Watch the hairs spread against the
+raised paint and carry streaks of color into the next mark. The native
+engine records contact positions and pigment on up to 96 individual hairs
+when the tool supplies them. The renderer builds the rest of the tuft
+around those guides. It also models the handle, shadows, easel, camera
+and lifts between strokes. The canvas holds its last recorded state
+during a lift. Knives and other tools leave their marks without a brush
+standing in for them.
+
+Close shots with the default finish show the weave through thin paint and
+catch the light on wet ridges. At high magnification the renderer can
+subdivide the visible surface once. It smooths the shape between recorded
+heights and models fine threads in the exposed ground. Pigment stays on
+the original grid. For finer paint detail, [regrid a copy](#plan-a-close-up)
+before recording. This can change how much paint the hairs pick up.
+
+Use `--left-handed` with `--artist-view` to bring the brush in from the
+left and move the eye to that side of the easel. The marks and the
+colors across the tip stay in place. In a shot list, set
+`"left_handed": true` on an artist shot. An explicit `--camera-azimuth`
+or `camera_azimuth` keeps the same camera angle for either hand. At angles
+where the handle would hide the tip, the grip moves to the side.
+
+Artist view starts at 1× speed. Use `--after 48 --at 54` to watch just the
+near wing, or `--crop 0 42 232 145` to frame it yourself and turn off the
+subtle camera follow. The default timing keeps every stroke ending, gives
+quick accents up to a fifth of a second at 1× when samples allow, and
+shortens drying waits. Use `--timing native` to keep the waits and omit
+extra travel and accent time. Check the journal for long waits first.
+
+For a softer swing between strokes, add `--motion-blur` to an artist
+`render` or set `"motion_blur": true` in an artist shot. FFrames samples
+fast lifts at up to seven instants per frame on the GPU or three on the
+CPU. The extra samples cost render time. Contact frames stay sharp and
+the paint, frame count and stroke cues are unchanged. Leave this off for
+the fastest previews or to inspect the brush in the air.
+
+An export from a journal or JSON study records the motion in a temporary
+folder beside the output. For a long painting, start with a short passage.
+For several edits, record the brush once with `--record-brush`. It samples
+every 12 ms by default and more often for short strokes. Set `--every-ms`
+for a fixed interval. Add `"artist_view": true` to individual shots, or
+use `--artist-view` with `render` or `still` on that recording.
+
+During a large capture the engine can paint the next sample while a
+single writer compresses the previous one. The recording keeps the same
+order and fields. Reuse it to change the camera, lighting, hand or frame
+rate without painting the earlier strokes again.
+
+Takes with an earlier brush track still play. Where individual positions
+or colors are missing, the renderer uses the recorded bundles. Takes
+without a brush track still play in the usual view. To show the brush or
+recover more detail, capture again from the journal or study.
+
+Look for `artist-studio-v2` in `environment_model` in the export receipt
+or in each artist shot. The `brush_recording` counts describe the selected
+samples before fitting them to the frame rate. `guided_poses` have
+individual positions and `individual_paint_poses` also have per-hair
+paint. Use `--cues` to see which samples made it into the film.
+
+For a short [wet paint study](examples/paintbox.artist.shots.json),
+start with the journal from [Paintbox](examples/paintbox.py). Follow the
+blue filbert through yellow, across the gap and onto bare ground. The
+second stroke uses only the paint still on the brush.
+
+```sh
+python3 -m examples.paintbox  # skip if work/paintbox.sqlite already exists
+python3 paint.py relief-replay capture work/paintbox.sqlite work/transfer \
+  --record-brush --every-ms 12 --detail 4 7 1.6
+python3 paint.py relief-replay edit work/transfer examples/paintbox.artist.shots.json \
+  work/transfer.mp4 --long-edge 1920 --fps 60 --cues
+```
+
 ### Plan a close-up
 
 Compare the smallest crop with the finished frame. A 216 × 189 crop
@@ -236,8 +341,6 @@ filling 576 × 504 needs 2.67 times as many samples across each axis.
 In [Swifts](.agents/skills/bristle-replay/SKILL.md), going from 1 to 3
 pixels per unit covers that shot. Scale all four crop values too.
 The wing at `0 24 216 189` becomes `0 72 648 567`.
-
-If you haven’t made `work/swifts.sqlite` yet, run `python3 -m examples.swifts` once.
 
 ```sh
 python3 paint.py regrid work/swifts.sqlite work/fine.json.gz --pixels-per-unit 3
@@ -250,6 +353,17 @@ python3 paint.py relief-replay edit work/wing work/wing.json work/wing.mp4 --lon
 `regrid` stores the same timed gestures at a new density. The physical
 brush size stays fixed, but deposits can change when you render. Keep the
 original. For a fixed recording, widen the shot or reduce the export size.
+
+For the [16-second artist’s view](examples/swifts.artist.shots.json), use
+the same 3× study and keep the full canvas in the recording. The camera
+moves in for the wing and pulls back to show both birds.
+
+```sh
+python3 paint.py relief-replay capture work/fine.json.gz work/artist \
+  --record-brush --every-ms 10 --detail 10 14 4 --detail 48 54 1.2 --detail 84 88 1.5
+python3 paint.py relief-replay edit work/artist examples/swifts.artist.shots.json \
+  work/artist.mp4 --long-edge 1920 --fps 60 --cues
+```
 
 A capture crop saves space. The full panel still has to fit within
 4,096 pixels per side, 8,388,608 pixels total and 8 pixels per unit.
@@ -300,10 +414,20 @@ make check-artifacts check-engine
 With `ruff` and `ty` installed, run `make check-static` for Python lint and type checks.
 Run `npm ci` in `integrations/web-viewer` before `make check-browser`.
 For the native replay renderer and its checks, use `make check-fframes`.
-For smaller archives, install `zstandard` and pass `--codec zstd-shuffle`
-to `relief-replay capture`. Both codecs preserve the recorded fields.
+For smaller archives, pass `--codec zstd-shuffle` to `relief-replay capture`.
+It uses Python’s `compression.zstd` when available or the optional
+`zstandard` package. Temporary artist exports choose it automatically
+when available. Both codecs preserve the recorded fields.
 To use it outside the checkout, run `cargo install --path integrations/fframes --locked`
 here and put `bristle-relief` on your `PATH`.
+
+Run `python3 scripts/benchmark_paint.py` to time 240 fine marks on a
+1920 × 1080 panel. Use `python3 scripts/benchmark_paint.py --case dense`
+for six broad bands of wet Winton oil crossed by six filbert strokes,
+or pass a study or journal path to time its gestures. The benchmark
+reports median setup, painting and lit rendering times after a warm-up.
+When comparing builds on the same machine, check both the image and
+material digests. They include the paint left on the brushes.
 
 The [source for studies 85–97](https://github.com/HenryBranchAdams/bristle-paint/tree/f8d35ee628a18737e69e9151006a114a3375b8e8)
 includes their reference planner, portrait film tools and original tests.

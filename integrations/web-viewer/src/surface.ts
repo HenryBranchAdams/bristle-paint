@@ -17,6 +17,7 @@ export const standardSites = 4_194_304
 export const uhdSites = 3840 * 2160
 export const frameByteLimit = (sites: number) => 12 + 262_144 + 15 * sites
 export const maxFrameBytes = frameByteLimit(standardSites)
+const littleEndian = new Uint8Array(new Uint16Array([1]).buffer)[0] === 1
 
 export class ResyncRequired extends Error {
   override name = 'ResyncRequired'
@@ -52,6 +53,12 @@ function metadata(bytes: Uint8Array) {
     return token
   }))
   return { value, tokens }
+}
+
+function validateHeights(wire: DataView, start: number, end: number, message: string) {
+  for (let i = start; i < end; i += 4) {
+    if ((wire.getUint32(i, true) & 0x7f800000) === 0x7f800000) throw new Error(message)
+  }
 }
 
 /** Validate a complete frame before copying either field into owned storage. */
@@ -122,20 +129,21 @@ export function decodeFrame(input: BinaryFrame, limits?: { maxSites: number; max
   const groundStart = rects.reduce((sum, [, , w, h]) => sum + 7 * w * h, start)
   const groundBytes = version === 2 ? cw * ch * 4 : 0
   requireWire(groundStart + groundBytes * (restored ? 2 : 1) === bytes.length, 'Incorrect payload length')
-  let offset = start
+  let scan = start
   for (const [, , w, h] of rects) {
     const sites = w * h
-    offset += 3 * sites
-    const end = offset + 4 * sites
-    for (; offset < end; offset += 4) {
-      requireWire((wire.getUint32(offset, true) & 0x7f800000) !== 0x7f800000, 'Nonfinite height')
-    }
+    validateHeights(wire, scan + 3 * sites, scan + 7 * sites, 'Nonfinite height')
+    scan += 7 * sites
   }
-  for (; offset < bytes.length; offset += 4) {
-    requireWire((wire.getUint32(offset, true) & 0x7f800000) !== 0x7f800000, 'Nonfinite ground')
-  }
-  offset = start
+  validateHeights(wire, groundStart, bytes.length, 'Nonfinite ground')
+  let offset = start
   function readHeights(sites: number) {
+    // A wire plane may start on any byte. A copy both aligns and owns it.
+    if (littleEndian) {
+      const start = offset
+      offset += sites * 4
+      return new Float32Array(bytes.slice(start, offset).buffer)
+    }
     const data = new Float32Array(sites)
     for (let i = 0; i < sites; i++, offset += 4) data[i] = wire.getFloat32(offset, true)
     return data

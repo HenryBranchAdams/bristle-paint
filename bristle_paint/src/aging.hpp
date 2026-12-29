@@ -196,6 +196,15 @@ struct OilClock {
         const double fraction=(1.-x)*(1.-x)*(1.+2.*x);
         return float(fraction)==1.f ? 1. : fraction;
     }
+    // Strict lower bound on when a fresh coat can start to stiffen. For
+    // x <= 0.00009 the loss 3x² - 2x³ is below half a float step below 1.
+    // Use the thin-film rate. A thicker stack can only delay this change.
+    static constexpr double fresh = 0.00009;
+    static_assert(3*fresh*fresh < .25*std::numeric_limits<float>::epsilon());
+    float fully_open_until(const Tint &color, float at) const {
+        if (color.exposure < 0 || color.exposure >= fresh) return 0;
+        return float(at + (fresh - color.exposure) / (rate * daily_rate(color.parts)));
+    }
     // Return this coat's mobility and update the limit for the coat below.
     // A trace thinner than a pigment grain only screens part of the cell.
     // Add the covered fractions so splitting a film leaves the same limit.
@@ -277,6 +286,12 @@ struct OilClock {
         if (after<=0) return 0.;
         const double x=color.exposure;
         if (at<now) color.exposure=std::min(1.,x+(now-at)*rate*daily_rate(color.parts));
+        // Exposure only increases. While both ages still round to full
+        // mobility, the same shielding above leaves this coat unchanged.
+        if (x>=0 && x<=color.exposure && color.exposure<=fresh && before==after) {
+            open=after;
+            return 1.;
+        }
         const double prev=screen(before,x,um);
         open=screen(after,color.exposure,um);
         return open>0 ? std::min(1.,open/prev) : 0.;

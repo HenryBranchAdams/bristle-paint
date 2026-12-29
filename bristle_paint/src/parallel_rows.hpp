@@ -12,7 +12,10 @@ void render_rows(int first, int rows, int columns, const Row &row, unsigned min_
     const char *override = std::getenv("BRISTLE_RENDER_THREADS");
     const unsigned limit = override && override[0] >= '1' && override[0] <= '8' && !override[1]
         ? unsigned(override[0] - '0') : std::max(1u, capacity);
-    const unsigned count = std::min({max_workers, limit, std::max(1u, sites / 65536u), unsigned(rows)});
+    // More costly observations can opt into smaller batches. At the
+    // crossover there must be enough work to give at least two workers.
+    const unsigned batch = std::clamp(min_sites / 2, 1u, 65536u);
+    const unsigned count = std::min({max_workers, limit, std::max(1u, sites / batch), unsigned(rows)});
     if (count <= 1) {
         for (int i = first; i < first + rows; ++i) row(i);
         return;

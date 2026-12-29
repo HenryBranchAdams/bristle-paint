@@ -3,10 +3,12 @@ from __future__ import annotations
 
 from base64 import b64encode
 from math import tau
+import os
 from pathlib import Path
 import subprocess
 import tempfile
 import unittest
+from unittest.mock import patch
 
 import numpy as np
 
@@ -238,6 +240,21 @@ class MaterialToolsTest(unittest.TestCase):
         self.assertTrue(np.array_equal(out2, rel.render(130.0, 32.0)))
         self.assertFalse(np.array_equal(out2, rel.render(310.0, 32.0)))
         self.assertGreater(np.ptp(out1), 0)
+
+    def test_parallel_ggx_matches_serial_across_glazed_ridges(self):
+        # Uneven row partitions with both relief and glaze crossing each seam.
+        y, x = np.ogrid[:691, :769]
+        depth = ((3 * x + y) % 173).astype(np.float32)
+        glaze = np.where((x + 2 * y) % 65 < 24, 27, 0).astype(np.float32)
+        rgb = np.full((*depth.shape, 3), [140, 110, 85], dtype=np.uint8)
+
+        def view(threads):
+            with patch.dict(os.environ, BRISTLE_RENDER_THREADS=threads):
+                return shade_oil_ggx(rgb, depth, 0.0, 50.0, glaze_um=glaze)
+
+        serial = view("1")
+        self.assertGreater(np.ptp(serial[..., 0]), 0)
+        np.testing.assert_array_equal(view("8"), serial)
 
     def test_clear_glaze_has_local_support_and_zero_is_invisible(self):
         y, x = np.mgrid[:82, :142]

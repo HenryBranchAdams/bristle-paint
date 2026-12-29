@@ -69,11 +69,19 @@ struct OilSpectrum {
     // limit is pure scattering. Depth is relative to the white calibration.
     void coat(Film &light, const Recipe &p, double depth) const {
         if (depth<=0 || p[4]>=1) return;
-        mixture(p,[&](int i, double k, double s) {
-            const double g=light[i], b=std::sqrt(k*(k+2*s));
-            const double path=b>0 ? std::tanh(b*depth)/b : depth;
-            const double scatter=(1.-g)*s*path;
-            light[i]=unit(float((g*(1.-k*path)+scatter)/(1.+k*path+scatter)));
+        // Isolate the scalar tanh calls so the compiler can vectorize the
+        // mixture and backing calculations without reordering a band's math.
+        Curve k, s, b, path;
+        mixture(p,[&](int i, double ki, double si) {
+            k[i]=ki;
+            s[i]=si;
+            b[i]=std::sqrt(ki*(ki+2*si));
         });
+        for (int i=0; i<bands; ++i)
+            path[i]=b[i]>0 ? std::tanh(b[i]*depth)/b[i] : depth;
+        for (int i=0; i<bands; ++i) {
+            const double g=light[i], scatter=(1.-g)*s[i]*path[i], loss=k[i]*path[i];
+            light[i]=unit(float((g*(1.-loss)+scatter)/(1.+loss+scatter)));
+        }
     }
 };

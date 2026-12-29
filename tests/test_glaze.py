@@ -25,6 +25,22 @@ def rgb(engine):
 
 
 class GlazeTest(unittest.TestCase):
+    def test_clipped_path_matches_the_same_wash_on_a_larger_panel(self):
+        # Translate the small canvas into the larger one. Include repeated
+        # points, a turn just outside the edge and a second, capped pass.
+        path = [(57.25, 42), (57.25, 42), (80, 68), (61, 69), (63, 53)]
+        large = studio_document({"canvas": {"width": 120, "height": 104}})
+        with Engine(ground()) as small, Engine(large) as big:
+            self.assertEqual(small.glaze_stroke([(-20, 6), (-15, 10)], width_px=12), 0)
+            self.assertFalse(any(small.surface("glaze_um")))
+            for _ in range(2):
+                options = dict(width_px=11.5, color_hex="#458f8e", opacity=.4, cap_um=19)
+                count = small.glaze_stroke(path, **options)
+                big.glaze_stroke([(x+12, y+8) for x, y in path], **options)
+                self.assertGreater(count, 0)
+                for field in ("glaze_um", "glaze_abs_r", "glaze_abs_g", "glaze_abs_b"):
+                    self.assertEqual(small.surface(field), big.surface(field, (12, 8, 74, 68)))
+
     def test_oil_glazes_set_locally_after_the_paint_beneath_can_no_longer_move(self):
         doc = ground()
         doc.update(open_seconds=DAY, palette="winton-v1", brushes={"flat": 18})

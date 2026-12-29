@@ -123,7 +123,7 @@ export function createViewer(host: HTMLElement, options: ViewerOptions = {}): Su
   const lit = new MeshPhysicalMaterial(appearanceCatalog.material)
   const textureRelief = options.reliefGeometry === 'texture' ? installTextureRelief(lit) : undefined
   // Receipt hooks can retain a surface across updates and need stable planes.
-  const reuseOwnedPlanes = uhd && import.meta.env?.MODE !== 'receipt'
+  const reuseOwnedPlanes = import.meta.env?.MODE !== 'receipt'
   const uploads = uhd ? new TextureUploads() : undefined
   let heightMap: DataTexture | undefined
   const shadowDepth = new MeshDepthMaterial()

@@ -1,11 +1,15 @@
 //! Load evolving Bristle Paint relief as FFrames scenes, one native state at a time.
 mod albedo;
 pub mod appearance;
+mod surface;
+
+pub use surface::CloseUp;
+use surface::{Primer, geometry};
 
 use albedo::RegisteredMap;
 use fframes::{
     rayon::prelude::*,
-    three_d::{Aabb, Background, Geometry, Material, Node, Rgb, Scene, Texture, vec2, vec3},
+    three_d::{Aabb, Background, Geometry, Material, Node, Rgb, Scene, Texture, vec3},
 };
 use flate2::read::ZlibDecoder;
 use serde::{Deserialize, Serialize};
@@ -40,9 +44,99 @@ pub struct Sample {
     pub revision: usize,
     pub phase: String,
     pub native_ms: f64,
+    pub brush: Option<Box<BrushPose>>,
     tiles: Vec<usize>,
     #[serde(default)]
     roughness_tiles: Vec<usize>,
+}
+
+/// Recorded in native pixels from the top left of the stored raster, halo included.
+#[derive(Deserialize)]
+pub struct BrushPose {
+    pub name: String,
+    pub head: String,
+    pub width: f32,
+    pub center: [f32; 2],
+    pub axis: [f32; 2],
+    pub pressure: f32,
+    pub lean: f32,
+    pub tips: Vec<Bundle>,
+    #[serde(default)]
+    pub hairs: Vec<Hair>,
+    #[serde(default)]
+    pub hair_paint: Vec<Coat>,
+}
+
+/// Measured at the same ordinal as the hair. A separate, optional track
+/// lets readers of earlier recordings keep using the bundle colours.
+#[derive(Deserialize)]
+pub struct Coat {
+    pub load: f32,
+    pub red: u8,
+    pub green: u8,
+    pub blue: u8,
+}
+
+/// One group of neighboring hairs, with the color of the oil they carry.
+#[derive(Deserialize, Clone, Copy)]
+pub struct Bundle {
+    pub across: f32,
+    pub x: f32,
+    pub y: f32,
+    pub contact: f32,
+    pub load: f32,
+    pub red: u8,
+    pub green: u8,
+    pub blue: u8,
+}
+
+/// A sampled native filament in ferrule order. Root coordinates are
+/// dimensionless. The position and radius of the tip are in raster sites.
+#[derive(Deserialize)]
+pub struct Hair {
+    pub across: f32,
+    pub front: f32,
+    pub x: f32,
+    pub y: f32,
+    /// 0 free, 1 pressing, 2 bridging a gap, 3 immersed in paint.
+    pub contact: u8,
+    pub radius: f32,
+}
+
+impl BrushPose {
+    fn valid(&self) -> bool {
+        let unit = 0.0..=1.;
+        let [x, y] = self.axis;
+        let coordinate = |v: f32| v.abs() <= 65536.;
+        !self.name.is_empty()
+            && self.name.len() <= 64
+            && !self.head.is_empty()
+            && self.head.len() <= 64
+            && (0.25..=2048.).contains(&self.width)
+            && self.center.into_iter().all(coordinate)
+            && (x.hypot(y) - 1.).abs() < 0.001
+            && unit.contains(&self.pressure)
+            && self.lean.abs() <= 1.
+            && self.hairs.len() <= 96
+            && (self.hair_paint.is_empty() || self.hair_paint.len() == self.hairs.len())
+            && self.hair_paint.iter().all(|coat| unit.contains(&coat.load))
+            && self.hairs.iter().all(|h| {
+                h.across.abs() <= 1.
+                    && h.front.abs() <= 4.
+                    && coordinate(h.x)
+                    && coordinate(h.y)
+                    && h.contact <= 3
+                    && (0.0..=2048.).contains(&h.radius)
+            })
+            && (1..=24).contains(&self.tips.len())
+            && self.tips.iter().all(|t| {
+                coordinate(t.x)
+                    && coordinate(t.y)
+                    && t.across.abs() <= 1.
+                    && unit.contains(&t.contact)
+                    && unit.contains(&t.load)
+            })
+    }
 }
 
 #[derive(Deserialize, PartialEq)]
@@ -73,6 +167,8 @@ struct Manifest {
     min_um: f32,
     max_um: f32,
     strokes: usize,
+    #[serde(default)]
+    brush_track: bool,
     frames: Vec<Sample>,
     regions: Vec<Region>,
     fields: Vec<Field>,
@@ -178,11 +274,12 @@ struct Archive {
     zstd: bool,
     fields: File,
     tiles: Mutex<TileCache>,
+    planned_reads: Vec<u8>,
 }
 
 impl Archive {
     fn open(folder: &Path) -> Result<Self> {
-        let manifest: Manifest =
+        let mut manifest: Manifest =
             serde_json::from_reader(BufReader::new(File::open(folder.join("manifest.json"))?))?;
         let fields = File::open(folder.join("fields.bin"))?;
         let length = fields.metadata()?.len();
@@ -228,6 +325,27 @@ impl Archive {
         {
             return Err("invalid native tile archive".into());
         }
+        let mut brushes = HashMap::new();
+        for f in &mut manifest.frames {
+            let Some(b) = f.brush.as_mut() else { continue };
+            if !matches!(f.phase.as_str(), "stroke-start" | "stroke" | "stroke-end") || !b.valid() {
+                return Err("invalid recorded brush pose".into());
+            }
+            b.tips.sort_by(|a, b| a.across.total_cmp(&b.across));
+            let spec = (&b.head, b.width);
+            if brushes.insert(&b.name, spec).is_some_and(|old| old != spec) || brushes.len() > 64 {
+                return Err("inconsistent brushes in recording".into());
+            }
+        }
+        manifest.brush_track |= !brushes.is_empty();
+        if manifest.brush_track
+            && manifest.source_canvas_wh.is_some_and(|size| {
+                size.into_iter().any(|n| n > 4096)
+                    || !contains(size, manifest.capture_xywh.unwrap_or([0, 0, w, h]))
+            })
+        {
+            return Err("brush recording does not fit its source canvas".into());
+        }
         let frames = &manifest.frames;
         if !matches!(frames[0].phase.as_str(), "blank" | "start")
             || manifest
@@ -272,13 +390,17 @@ impl Archive {
             zstd,
             fields,
             tiles: Mutex::default(),
+            planned_reads: Vec::new(),
         })
     }
 
     fn read_field(&self, entry: &Field, len: usize, rgb_bytes: usize) -> Result<Vec<u8>> {
-        let mut compressed = vec![0; entry.size];
+        let scratch = if self.zstd { len - rgb_bytes } else { 0 };
+        let mut compressed = Vec::with_capacity(entry.size.max(scratch));
+        compressed.resize(entry.size, 0);
         read_at(&self.fields, &mut compressed, entry.offset)?;
-        let mut data = Vec::with_capacity(len);
+        // Leave one extra byte so oversized output fails the size check.
+        let mut data = Vec::with_capacity(len + 1);
         if self.zstd {
             if zstd::zstd_safe::find_frame_compressed_size(&compressed)
                 .map_err(|_| "invalid Zstandard frame")?
@@ -286,18 +408,35 @@ impl Archive {
             {
                 return Err("expected one Zstandard frame per native field".into());
             }
-            let mut decoder = zstd::stream::read::Decoder::new(compressed.as_slice())?;
+            // The positional read is already buffered and contains one frame.
+            let mut decoder =
+                zstd::stream::read::Decoder::with_buffer(compressed.as_slice())?.single_frame();
             decoder.window_log_max(26)?;
-            decoder.take(len as u64 + 1).read_to_end(&mut data)?;
-            if data.len() == len && rgb_bytes != len {
-                let (rgb, shuffled) = data.split_at(rgb_bytes);
-                let samples = shuffled.len() / 4;
-                let mut canonical = Vec::with_capacity(len);
-                canonical.extend_from_slice(rgb);
-                for i in 0..samples {
-                    canonical.extend((0..4).map(|lane| shuffled[lane * samples + i]));
+            data.resize(len + 1, 0);
+            let mut filled = 0;
+            while filled < data.len() {
+                let n = decoder.read(&mut data[filled..])?;
+                if n == 0 {
+                    break;
                 }
-                data = canonical;
+                filled += n;
+            }
+            data.truncate(filled);
+            if data.len() == len && rgb_bytes != len {
+                // Reuse the compressed input as scratch. Leave RGB in place
+                // and interleave the four byte planes of each height in place.
+                let heights = &mut data[rgb_bytes..];
+                compressed.clear();
+                compressed.extend_from_slice(heights);
+                let (sites, tail) = heights.as_chunks_mut::<4>();
+                debug_assert!(tail.is_empty());
+                let n = sites.len();
+                let (a, rest) = compressed.split_at(n);
+                let (b, rest) = rest.split_at(n);
+                let (c, d) = rest.split_at(n);
+                for i in 0..n {
+                    sites[i] = [a[i], b[i], c[i], d[i]];
+                }
             }
         } else {
             ZlibDecoder::new(compressed.as_slice())
@@ -316,6 +455,11 @@ impl Archive {
     }
 
     fn cached(&self, field: usize, len: usize, prefix: usize) -> Result<DecodedTile> {
+        if self.planned_reads.get(field) == Some(&1) {
+            return Ok(self
+                .read_field(&self.manifest.fields[field], len, prefix)?
+                .into());
+        }
         if let Some(bytes) = self
             .tiles
             .lock()
@@ -386,6 +530,7 @@ impl Archive {
             self.manifest.pitch_um,
             &heights,
             flat,
+            oil.filter(|_| !flat).and_then(|p| p.primer.as_ref()),
         );
         Ok(PaintTile {
             geometry: Arc::new(mesh),
@@ -444,54 +589,6 @@ fn restored_height(surface: f32, original: f32, replacement: f64) -> f32 {
     (f64::from(surface) - f64::from(original) + replacement) as f32
 }
 
-fn geometry(
-    region: &Region,
-    [cw, ch]: [usize; 2],
-    pitch_um: f32,
-    heights: &[f32],
-    flat: bool,
-) -> Geometry {
-    let [x, y, w, h] = region.vertices;
-    let [sx, sy, sw, sh] = region.samples;
-    let left_pad = usize::from(x == 0);
-    let top_pad = usize::from(y == 0);
-    let columns = w + left_pad + usize::from(x + w == cw);
-    let rows = h + top_pad + usize::from(y + h == ch);
-    let pitch = pitch_um * 1e-6;
-    let elevation = |u, v| if flat { 0. } else { heights[v * sw + u] };
-    let mut positions = Vec::with_capacity(columns * rows);
-    let mut normals = Vec::with_capacity(columns * rows);
-    let mut uvs = Vec::with_capacity(columns * rows);
-    for j in 0..rows {
-        for i in 0..columns {
-            // Native pixels are samples at cell centers. Extend the outside edge by half a cell.
-            let (col, row) = (i as f32 - left_pad as f32, j as f32 - top_pad as f32);
-            let (cx, cy) = (col.clamp(0., (w - 1) as f32), row.clamp(0., (h - 1) as f32));
-            let (u, v) = (x + cx as usize - sx, y + cy as usize - sy);
-            let (a, b) = (u.saturating_sub(1), (u + 1).min(sw - 1));
-            let (c, d) = (v.saturating_sub(1), (v + 1).min(sh - 1));
-            let dx = (elevation(b, v) - elevation(a, v)) / (pitch_um * (b - a) as f32);
-            let dz = (elevation(u, d) - elevation(u, c)) / (pitch_um * (d - c) as f32);
-            positions.push(vec3(
-                (x as f32 + (cx + col) * 0.5 - (cw - 1) as f32 * 0.5) * pitch,
-                elevation(u, v) * 1e-6,
-                (y as f32 + (cy + row) * 0.5 - (ch - 1) as f32 * 0.5) * pitch,
-            ));
-            normals.push(vec3(-dx, 1., -dz).normalize());
-            uvs.push(vec2(x as f32 + cx + 0.5, y as f32 + cy + 0.5));
-        }
-    }
-    let mut indices = Vec::with_capacity((columns - 1) * (rows - 1) * 6);
-    for j in 0..rows - 1 {
-        for i in 0..columns - 1 {
-            let a = (j * columns + i) as u32;
-            let b = a + columns as u32;
-            indices.extend_from_slice(&[a, b, a + 1, a + 1, b, b + 1]);
-        }
-    }
-    Geometry::new(positions, normals, uvs, indices)
-}
-
 /// Reusable adapter for FFrames projects. Its cache keeps the tiles of the current sample.
 pub struct Replay {
     archive: Archive,
@@ -510,6 +607,7 @@ struct PreparedOil {
     map: RegisteredMap,
     roughness_tiles: Vec<usize>,
     delta_range: [f32; 2],
+    primer: Option<Primer>,
 }
 
 impl PreparedOil {
@@ -584,6 +682,31 @@ impl Replay {
         &self.archive.manifest.frames
     }
 
+    /// For a known cut, reserve the decoded cache for fields that will
+    /// be loaded again. An unchanged tile can span hundreds of samples
+    /// while its prepared mesh and maps need only a single decode.
+    /// The plan is a hint. Seeking elsewhere still reads and checks the
+    /// requested fields, and an unplanned replay retains the ordinary LRU.
+    pub fn plan_playback(&mut self, order: impl IntoIterator<Item = usize>) -> Result<()> {
+        let m = &self.archive.manifest;
+        let mut reads = vec![0u8; m.fields.len()];
+        let mut loaded = vec![usize::MAX; 2 * m.regions.len()];
+        for index in order {
+            let frame = m.frames.get(index).ok_or("sample is outside the capture")?;
+            for (slot, &id) in loaded
+                .iter_mut()
+                .zip(frame.tiles.iter().chain(&frame.roughness_tiles))
+            {
+                if *slot != id {
+                    *slot = id;
+                    reads[id] = reads[id].saturating_add(1);
+                }
+            }
+        }
+        self.archive.planned_reads = reads;
+        Ok(())
+    }
+
     /// Shade narrow grooves using the rendered paint heights. Flat views stay flat.
     pub fn set_groove_shadows(&mut self, enabled: bool) {
         if enabled == self.visibility.is_some() {
@@ -629,6 +752,7 @@ impl Replay {
                 original,
                 restored,
                 finish,
+                primer: None,
                 roughness_tiles: if finish == Finish::FreshOilV2 {
                     vec![usize::MAX; manifest.frames[0].roughness_tiles.len()]
                 } else {
@@ -696,6 +820,47 @@ impl Replay {
 
     pub fn canvas_wh(&self) -> [usize; 2] {
         self.archive.manifest.canvas_wh
+    }
+
+    pub fn source_wh(&self) -> [usize; 2] {
+        self.archive
+            .manifest
+            .source_canvas_wh
+            .unwrap_or(self.canvas_wh())
+    }
+
+    /// Top left of the stored raster in the original panel, including its halo.
+    pub fn source_origin(&self) -> [usize; 2] {
+        let m = &self.archive.manifest;
+        match (m.source_canvas_wh, m.capture_xywh) {
+            (Some(_), Some([x, y, _, _])) => [x, y],
+            _ => [0, 0],
+        }
+    }
+
+    /// A recorded passage can have no brush contacts, e.g. a hold or a wait.
+    pub fn has_brush_track(&self) -> bool {
+        self.archive.manifest.brush_track
+    }
+
+    /// Number of root paint meshes in a scene before adding any other objects.
+    pub fn tile_count(&self) -> usize {
+        self.meshes.len()
+    }
+
+    /// Full-resolution sRGB pigment for local reflections, after loading a
+    /// scene. Like surface_at, this refers to the last prepared sample only.
+    pub fn pigment(&self) -> &[[u8; 4]] {
+        self.albedo.pixels()
+    }
+
+    /// Ambient visibility at each site of that sample, when enabled. A
+    /// material several tiles wide can use the same underlying measurements.
+    pub fn groove_map(&self) -> Option<&[[u8; 4]]> {
+        self.visibility
+            .as_ref()
+            .filter(|_| !self.flat)
+            .map(RegisteredMap::pixels)
     }
 
     /// Direction of the painter's lamp in degrees, when the capture records it.
@@ -1035,6 +1200,7 @@ mod tests {
     fn subdued_ground_preserves_each_recorded_paint_depth() {
         let mut oil = PreparedOil {
             original: vec![-100., -10., 10., 300.],
+            primer: None,
             roughness_tiles: Vec::new(),
             restored: None,
             finish: Finish::FreshOilV2,
@@ -1079,6 +1245,7 @@ mod tests {
                     pitch_um,
                     &vec![0.; w * h],
                     true,
+                    None,
                 )));
             }
             let mut tiled = Scene::new();

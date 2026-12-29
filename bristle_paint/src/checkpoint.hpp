@@ -110,25 +110,68 @@ struct RestartStream {
             std::apply([&](auto &...v) { fields(v...); }, row(0));
             return ok;
         }
-        block.resize(n * stride);
+        // Flatten sparse layer fields without including object pointers or padding.
+        const size_t size = n * stride;
+        if (block.size() < 2 * size) block.resize(2 * size);
+        auto *raw = block.data() + size;
         if (!writing) {
-            bytes(block.data(), block.size());
+            bytes(block.data(), size);
             if (!ok) return false;
+            transpose(block.data(), raw, n, stride);
         }
-        for (size_t i = 0; i < n; ++i) {
-            size_t pos = i;
-            auto transfer = [&](auto &value) {
-                static_assert(std::is_trivially_copyable_v<std::remove_reference_t<decltype(value)>>);
-                auto *raw = reinterpret_cast<unsigned char *>(&value);
-                for (size_t j = 0; j < sizeof(value); ++j, pos += n) {
-                    if (writing) block[pos] = raw[j];
-                    else raw[j] = block[pos];
-                }
-            };
+        auto *p = raw;
+        auto transfer = [&](auto &value) {
+            static_assert(std::is_trivially_copyable_v<std::remove_reference_t<decltype(value)>>);
+            if (writing) std::memcpy(p, &value, sizeof(value));
+            else std::memcpy(&value, p, sizeof(value));
+            p += sizeof(value);
+        };
+        for (size_t i = 0; i < n; ++i)
             std::apply([&](auto &...v) { (transfer(v), ...); }, row(i));
+        if (writing) {
+            transpose(raw, block.data(), stride, n);
+            bytes(block.data(), size);
         }
-        if (writing) bytes(block.data(), block.size());
         return ok;
+    }
+
+    // Group matching bytes in columns for gzip, or undo that transpose.
+    // Specialize full plane blocks for their fixed strides. Sparse layers
+    // use runtime dimensions. memcpy handles unaligned records in both.
+    template<size_t Width = 0, size_t Height = 0>
+    static void transpose(const unsigned char *source, unsigned char *target,
+                          size_t width = Width, size_t height = Height) {
+        // The word operations below number bytes from low to high.
+        const uint16_t one = 1;
+        const bool little_endian = *reinterpret_cast<const unsigned char *>(&one) == 1;
+        const size_t full_width = little_endian ? width / 8 * 8 : 0;
+        const size_t full_height = height / 8 * 8;
+        for (size_t y = 0; y < full_height; y += 8) {
+            for (size_t x = 0; x < full_width; x += 8) {
+                uint64_t tile[8];
+                for (size_t i = 0; i < 8; ++i)
+                    std::memcpy(tile + i, source + (y + i) * width + x, 8);
+                // Exchange off-diagonal groups of 1, 2, then 4 bytes.
+                // The masks select alternating groups (00ff, 0000ffff, ...).
+                for (unsigned step = 1; step <= 4; step *= 2) {
+                    const unsigned shift = step * 8;
+                    const uint64_t mask = UINT64_MAX / ((uint64_t(1) << shift) + 1);
+                    for (unsigned i = 0; i < 8; ++i) {
+                        if (i & step) continue;
+                        const uint64_t diff = ((tile[i] >> shift) ^ tile[i + step]) & mask;
+                        tile[i] ^= diff << shift;
+                        tile[i + step] ^= diff;
+                    }
+                }
+                for (size_t i = 0; i < 8; ++i)
+                    std::memcpy(target + (x + i) * height + y, tile + i, 8);
+            }
+        }
+        // Partial tiles, or the entire batch on big-endian machines.
+        if (full_width != width || full_height != height)
+            for (size_t y = 0; y < height; ++y)
+                for (size_t x = y < full_height ? full_width : 0; x < width; ++x)
+                    target[x * height + y] = source[y * width + x];
     }
 
     template<class T> bool plane(std::vector<T> &values) {
@@ -136,10 +179,18 @@ struct RestartStream {
             array(values.data(), values.size());
             return ok;
         }
-        for (size_t i = 0; i < values.size(); i += batch)
-            if (!rows(std::min(batch, values.size() - i),
-                      [&](size_t j) { return std::tie(values[i+j]); })) return false;
-        return ok;
+        size_t i = 0;
+        if (values.size() >= batch) {
+            block.resize(batch * sizeof(T));
+            for (; i + batch <= values.size(); i += batch) {
+                auto *raw = reinterpret_cast<unsigned char *>(values.data() + i);
+                if (writing) transpose<sizeof(T), batch>(raw, block.data());
+                bytes(block.data(), block.size());
+                if (!ok) return false;
+                if (!writing) transpose<batch, sizeof(T)>(block.data(), raw);
+            }
+        }
+        return rows(values.size() - i, [&](size_t j) { return std::tie(values[i + j]); });
     }
 
     bool finish() {
@@ -247,6 +298,7 @@ bool restart_payload(Engine &e, RestartStream &out, uint64_t *sections) {
         !std::isfinite(e.last_sample_time) || !std::isfinite(e.current_pose_ms))
         return false;
     if (!out.plane(e.canvas)) return false;
+    if (!out.writing) r.restore_windows(e.canvas);
     if (e.coating().finite()) {
         if (!out.plane(e.palette->backing)) return false;
         if (!out.writing)
@@ -438,7 +490,10 @@ extern "C" int bp_checkpoint(Engine *engine, RestartIO io, int mode, uint64_t *s
     if (!engine || !io || mode < 0 || mode > 2)
         return 0;
     try {
-        if (!mode) engine->surface_tiles.invalidate_ground();
+        if (!mode) {
+            engine->surface_tiles.invalidate_ground();
+            engine->firm_bed = {};
+        }
         RestartStream stream{io, mode != 0};
         stream.packed = mode == 2;
         std::array<uint64_t, 3> sizes;

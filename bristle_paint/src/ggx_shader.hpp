@@ -7,10 +7,6 @@
 #include <cstdint>
 #include <vector>
 
-#ifdef _OPENMP
-#include <omp.h>
-#endif
-
 namespace bp_ggx {
 
 static constexpr float kPi = 3.14159265358979323846f;
@@ -94,10 +90,10 @@ inline float snell_cos(float cos_i) {
     return std::sqrt(std::max(1.0f - sin2_t, 1e-4f));
 }
 
-inline void gaussian_blur_f32(const float *src, float *dst, int w, int h, float sigma) {
+inline void gaussian_blur_f32(const float *src, float *dst, int w, int h, float sigma, float *tmp) {
     const int n = w * h;
     if (sigma <= 1e-4f) {
-        std::copy(src, src + n, dst);
+        if (src != dst) std::copy(src, src + n, dst);
         return;
     }
     int rad = std::max(1, int(std::ceil(3.5f * sigma)));
@@ -111,68 +107,53 @@ inline void gaussian_blur_f32(const float *src, float *dst, int w, int h, float 
     }
     for (float &v : kern) v /= sum;
 
-    std::vector<float> tmp(n);
-    #pragma omp parallel for schedule(static) if(n >= 32768)
-    for (int y = 0; y < h; ++y) {
+    // Accumulate each tap across a contiguous row. The additions for any
+    // one pixel keep their original order, including clamped edge samples.
+    render_rows(0, h, w, [&](int y) {
         const float *row = src + y * w;
-        float *out = tmp.data() + y * w;
-        for (int x = 0; x < w; ++x) {
-            float acc = 0.0f;
-            for (int k = -rad; k <= rad; ++k) {
-                int xx = std::clamp(x + k, 0, w - 1);
-                acc += row[xx] * kern[k + rad];
-            }
-            out[x] = acc;
+        float *out = tmp + y * w;
+        std::fill_n(out, w, 0.0f);
+        for (int k = -rad; k <= rad; ++k) {
+            const float weight = kern[k + rad];
+            const int left = std::clamp(-k, 0, w);
+            const int right = std::clamp(w - k, 0, w);
+            for (int x = 0; x < left; ++x) out[x] += row[0] * weight;
+            for (int x = left; x < right; ++x) out[x] += row[x + k] * weight;
+            for (int x = right; x < w; ++x) out[x] += row[w - 1] * weight;
         }
-    }
-    #pragma omp parallel for schedule(static) if(n >= 32768)
-    for (int y = 0; y < h; ++y) {
+    });
+    render_rows(0, h, w, [&](int y) {
         float *out = dst + y * w;
-        for (int x = 0; x < w; ++x) {
-            float acc = 0.0f;
-            for (int k = -rad; k <= rad; ++k) {
-                int yy = std::clamp(y + k, 0, h - 1);
-                acc += tmp[yy * w + x] * kern[k + rad];
-            }
-            out[x] = acc;
+        std::fill_n(out, w, 0.0f);
+        for (int k = -rad; k <= rad; ++k) {
+            const float *row = tmp + std::clamp(y + k, 0, h - 1) * w;
+            const float weight = kern[k + rad];
+            for (int x = 0; x < w; ++x) out[x] += row[x] * weight;
         }
-    }
+    });
 }
 
-inline void compute_normals(const float *h_map, int w, int h, float pitch_um,
-                            float relief_gain, const float *gain_scale_map,
-                            float *nx_out, float *ny_out, float *nz_out) {
-    const float inv_pitch = 1.0f / std::max(1.0f, pitch_um);
-    const int n = w * h;
-    #pragma omp parallel for schedule(static) if(n >= 32768)
-    for (int y = 0; y < h; ++y) {
-        int ym = (y > 0) ? (y - 1) : 0;
-        int yp = (y + 1 < h) ? (y + 1) : (h - 1);
-        float dy_div = (y > 0 && y + 1 < h) ? 0.5f : 1.0f;
-        for (int x = 0; x < w; ++x) {
-            int xm = (x > 0) ? (x - 1) : 0;
-            int xp = (x + 1 < w) ? (x + 1) : (w - 1);
-            float dx_div = (x > 0 && x + 1 < w) ? 0.5f : 1.0f;
-            int idx = y * w + x;
-            float gx = (h_map[y * w + xp] - h_map[y * w + xm]) * dx_div;
-            float gy = (h_map[yp * w + x] - h_map[ym * w + x]) * dy_div;
-            float sc = (gain_scale_map ? gain_scale_map[idx] : relief_gain) * inv_pitch;
-            float nx = -gx * sc;
-            float ny = -gy * sc;
-            float nz = 1.0f;
-            float inv = 1.0f / std::sqrt(nx * nx + ny * ny + nz * nz + 1e-12f);
-            nx_out[idx] = nx * inv;
-            ny_out[idx] = ny * inv;
-            nz_out[idx] = nz * inv;
-        }
-    }
+// Evaluate both interfaces at the point of use instead of storing six
+// full-size component planes. Edge differences are one-sided.
+struct Normal { float x, y, z; };
+
+inline Normal normal_at(const float *height, int w, int h, int x, int y, float scale) {
+    const int xm = std::max(x - 1, 0), xp = std::min(x + 1, w - 1);
+    const int ym = std::max(y - 1, 0), yp = std::min(y + 1, h - 1);
+    const float dx_div = (x > 0 && x + 1 < w) ? 0.5f : 1.0f;
+    const float dy_div = (y > 0 && y + 1 < h) ? 0.5f : 1.0f;
+    const float gx = (height[y * w + xp] - height[y * w + xm]) * dx_div;
+    const float gy = (height[yp * w + x] - height[ym * w + x]) * dy_div;
+    const float nx = -gx * scale, ny = -gy * scale;
+    const float inv = 1.0f / std::sqrt(nx * nx + ny * ny + 1.0f + 1e-12f);
+    return {nx * inv, ny * inv, inv};
 }
 
 } // namespace bp_ggx
 
 extern "C" {
 
-// Full two-layer Callewaert GGX oil shader in native C++ with OpenMP + directional impasto self-shadowing.
+// Full two-layer Callewaert GGX oil shader with directional impasto self-shadowing.
 // Optional pointers (roughness, glaze_um, glaze_abs_rgb) may be nullptr.
 void bp_shade_oil_ggx(
     int w, int h,
@@ -195,57 +176,57 @@ void bp_shade_oil_ggx(
     const ColorLuts& luts = color_luts();
 
     // 1. Dual-interface smoothed height fields & normals
-    std::vector<float> h_sub(n), h_top(n), h_macro(n);
-    gaussian_blur_f32(depth_um, h_sub.data(), w, h, sub_sigma);
+    // All blurs share one scratch plane. The horizontal pass finishes
+    // before the vertical pass writes dst, so an in-place blur is safe.
+    std::vector<float> h_sub(n), h_top(n), scratch(n);
+    const auto blur = [&](const float *src, float *dst, float sigma) {
+        gaussian_blur_f32(src, dst, w, h, sigma, scratch.data());
+    };
+    blur(depth_um, h_sub.data(), sub_sigma);
 
-    std::vector<float> nx_s(n), ny_s(n), nz_s(n);
-    compute_normals(h_sub.data(), w, h, pitch_um, relief_gain, nullptr,
-                    nx_s.data(), ny_s.data(), nz_s.data());
-
-    std::vector<float> nx_t(n), ny_t(n), nz_t(n);
+    std::vector<float> top_gain;
     const float bare_gain = relief_gain * 0.85f;
     if (glaze_um && std::none_of(glaze_um, glaze_um + n, [](float g) { return g > 0; }))
         glaze_um = nullptr;
     if (glaze_um) {
-        std::vector<float> h_top_raw(n), h_strong(n), top_gain(n);
-        #pragma omp parallel for schedule(static) if(n >= 32768)
-        for (int i = 0; i < n; ++i) {
-            float g = std::max(0.0f, glaze_um[i]);
-            h_top_raw[i] = h_sub[i] + g;
-        }
-        gaussian_blur_f32(h_top_raw.data(), h_top.data(), w, h, std::max(top_sigma, sub_sigma + 0.8f));
-        gaussian_blur_f32(h_top_raw.data(), h_strong.data(), w, h, std::max(top_sigma * 2.5f, 4.0f));
-        #pragma omp parallel for schedule(static) if(n >= 32768)
-        for (int i = 0; i < n; ++i) {
-            float g = std::max(0.0f, glaze_um[i]);
-            float gl = 1.0f - std::exp(-g / 18.0f);
-            h_top[i] = h_top[i] * (1.0f - gl) + h_strong[i] * gl;
-            top_gain[i] = bare_gain * (1.0f - gl) + relief_gain * 0.45f * gl;
-        }
-        compute_normals(h_top.data(), w, h, pitch_um, relief_gain, top_gain.data(),
-                        nx_t.data(), ny_t.data(), nz_t.data());
+        std::vector<float> h_strong(n);
+        top_gain.resize(n);
+        render_rows(0, h, w, [&](int y) {
+            for (int i = y * w; i < (y + 1) * w; ++i) {
+                float g = std::max(0.0f, glaze_um[i]);
+                h_top[i] = h_sub[i] + g;
+            }
+        }, 262144u);
+        blur(h_top.data(), h_strong.data(), std::max(top_sigma * 2.5f, 4.0f));
+        blur(h_top.data(), h_top.data(), std::max(top_sigma, sub_sigma + 0.8f));
+        render_rows(0, h, w, [&](int y) {
+            for (int i = y * w; i < (y + 1) * w; ++i) {
+                float g = std::max(0.0f, glaze_um[i]);
+                float gl = 1.0f - std::exp(-g / 18.0f);
+                h_top[i] = h_top[i] * (1.0f - gl) + h_strong[i] * gl;
+                top_gain[i] = bare_gain * (1.0f - gl) + relief_gain * 0.45f * gl;
+            }
+        }, 65536u);
     } else {
-        gaussian_blur_f32(h_sub.data(), h_top.data(), w, h, std::max(top_sigma, sub_sigma + 0.8f));
-        compute_normals(h_top.data(), w, h, pitch_um, bare_gain, nullptr,
-                        nx_t.data(), ny_t.data(), nz_t.data());
+        blur(h_sub.data(), h_top.data(), std::max(top_sigma, sub_sigma + 0.8f));
     }
 
-    gaussian_blur_f32(h_sub.data(), h_macro.data(), w, h, ao_sigma);
+    std::vector<float> h_macro(n);
+    blur(h_sub.data(), h_macro.data(), ao_sigma);
 
     std::vector<float> paint_mask(n);
-    #pragma omp parallel for schedule(static) if(n >= 32768)
-    for (int i = 0; i < n; ++i) {
-        float pm = std::clamp(depth_um[i] / cov_scale_um, 0.0f, 1.0f);
-        if (glaze_um) {
-            float g = std::max(0.0f, glaze_um[i]);
-            pm = std::max(pm, 1.0f - std::exp(-g / 12.0f));
+    render_rows(0, h, w, [&](int y) {
+        for (int i = y * w; i < (y + 1) * w; ++i) {
+            float pm = std::clamp(depth_um[i] / cov_scale_um, 0.0f, 1.0f);
+            if (glaze_um) {
+                float g = std::max(0.0f, glaze_um[i]);
+                pm = std::max(pm, 1.0f - std::exp(-g / 12.0f));
+            }
+            paint_mask[i] = pm;
         }
-        paint_mask[i] = pm;
-    }
+    });
     if (sub_sigma >= 0.8f) {
-        std::vector<float> pm_blur(n);
-        gaussian_blur_f32(paint_mask.data(), pm_blur.data(), w, h, 1.0f);
-        paint_mask.swap(pm_blur);
+        blur(paint_mask.data(), paint_mask.data(), 1.0f);
     }
 
     // 2. Light & view vectors
@@ -281,14 +262,15 @@ void bp_shade_oil_ggx(
     static constexpr float kFillR = 0.94f, kFillG = 0.97f, kFillB = 1.03f;
 
     // 3. Per-pixel GGX + Fresnel + Beer-Lambert + directional impasto self-shadowing
+    const float inv_pitch = 1.0f / safe_pitch;
     const float* __restrict h_sub_ptr = h_sub.data();
-    #pragma omp parallel for schedule(static) if(n >= 16384)
-    for (int y = 0; y < h; ++y) {
+    render_rows(0, h, w, [&](int y) {
         const int row_base = y * w;
         for (int x = 0; x < w; ++x) {
             const int i = row_base + x;
-            float nxs = nx_s[i], nys = ny_s[i], nzs = nz_s[i];
-            float nxt = nx_t[i], nyt = ny_t[i], nzt = nz_t[i];
+            const auto [nxs, nys, nzs] = normal_at(h_sub_ptr, w, h, x, y, relief_gain * inv_pitch);
+            const float gain = glaze_um ? top_gain[i] : bare_gain;
+            const auto [nxt, nyt, nzt] = normal_at(h_top.data(), w, h, x, y, gain * inv_pitch);
 
             float ndotl_key_s = std::clamp(nxs * kx + nys * ky + nzs * kz, 0.0f, 1.0f);
             float ndotl_fill_s = std::clamp(nxs * fx + nys * fy + nzs * fz, 0.0f, 1.0f);
@@ -389,7 +371,7 @@ void bp_shade_oil_ggx(
             out_rgb_u8[3 * i + 1] = fast_lin_to_srgb_u8(lg, luts);
             out_rgb_u8[3 * i + 2] = fast_lin_to_srgb_u8(lb, luts);
         }
-    }
+    }, 16384u);
 }
 
 } // extern "C"

@@ -11,7 +11,7 @@ import { createGeometry, refreshRelief } from '../src/mesh'
 import { heightTexture, reliefQuad, writeReliefTexture } from '../src/texture-relief'
 
 import { oilRoughnessByte } from '../src/appearance'
-import { decodeFrame, reconstruct, ResyncRequired } from '../src/surface'
+import { decodeFrame, reconstruct, reconstructSurface, ResyncRequired } from '../src/surface'
 
 const folder = mkdtempSync(join(tmpdir(), 'bristle-surface-'))
 test.after(() => rmSync(folder, { recursive: true, force: true }))
@@ -74,6 +74,40 @@ test('decoded inputs and retained reconstruction reads stay independent across e
   assert.notDeepEqual(painted.rgb, rgb)
   assert.notDeepEqual(painted.heights, heights)
   assert.equal(createHash('sha256').update(painted.rgb).digest('hex'), native[2].rgb_sha256)
+})
+
+test('all three height planes own exact floats at every input alignment', () => {
+  const raw = fixture('ground-prepared')
+  const meta = JSON.parse(raw.toString('ascii', 12, 12 + raw.readUInt32LE(8)))
+  const json = Buffer.from(JSON.stringify({ ...meta, canvas: [2, 1], view: [0, 0, 2, 1], restored_ground: true }))
+  const header = raw.subarray(0, 12)
+  header.writeUInt32LE(json.length, 8)
+  const planes = Buffer.alloc(24)
+  const values = [-0, 2 ** -149, -14.25, 250.5, 2 ** 127, -1]
+  values.forEach((value, i) => planes.writeFloatLE(value, i * 4))
+  for (let prefix = 0; prefix < 4; prefix++) {
+    const bytes = Buffer.concat([Buffer.alloc(prefix), header, json, Buffer.alloc(6), planes]).subarray(prefix)
+    const surface = reconstruct(undefined, decodeFrame(bytes))
+    bytes.writeFloatLE(-Infinity, bytes.length - 4)
+    assert.throws(() => decodeFrame(bytes), /Nonfinite ground/)
+    bytes.fill(0)
+    assert.deepEqual([...surface.heights, ...surface.ground!, ...surface.restoredGround!], values)
+  }
+})
+
+test('private planes are reused only after the exact patch base is confirmed', () => {
+  const state = reconstruct(undefined, decodeFrame(fixture('ground-prepared')))
+  const [load, brush] = messages.slice(1)
+  const before = { rgb: state.rgb.slice(), heights: state.heights.slice() }
+  assert.throws(() => reconstructSurface(state, brush, false, true), ResyncRequired)
+  assert.deepEqual(state.rgb, before.rgb)
+  assert.deepEqual(state.heights, before.heights)
+  const loaded = reconstructSurface(state, load, false, true)
+  const expected = reconstruct(loaded, brush)
+  const painted = reconstructSurface(loaded, brush, false, true)
+  assert.equal(painted.rgb, state.rgb)
+  assert.equal(painted.heights, state.heights)
+  assert.deepEqual(painted, expected)
 })
 
 test('Fresh Oil scales only registered ground and keeps the entire painted deposit at every update', () => {
@@ -182,6 +216,40 @@ test('incremental displacement and normals exactly match each complete mesh rebu
     assert.deepEqual(geometry.getAttribute('position').array, rebuilt.getAttribute('position').array)
     assert.deepEqual(geometry.getAttribute('normal').array, rebuilt.getAttribute('normal').array)
   }
+})
+
+test('mesh upload ranges cover batched edits, normal halos and a pending full refresh', () => {
+  const state = reconstruct(undefined, decodeFrame(fixture('ground')))
+  const [, , w, h] = state.layout.capture
+  const geometry = createGeometry(state, false)
+  const buffers = ['position', 'normal'].map(key => {
+    const attribute = geometry.getAttribute(key)
+    assert.ok('updateRanges' in attribute)
+    return { attribute, uploaded: attribute.array.slice() }
+  })
+  function flush(full: boolean) {
+    for (const { attribute, uploaded } of buffers) {
+      assert.equal(attribute.updateRanges.length, 1)
+      const [{ start, count }] = attribute.updateRanges
+      assert.equal(count === uploaded.length, full)
+      uploaded.set(attribute.array.subarray(start, start + count), start)
+      assert.deepEqual(uploaded, attribute.array)
+      attribute.clearUpdateRanges()
+    }
+  }
+  function touch(x: number, y: number) {
+    state.heights[y * w + x] += 100
+    refreshRelief(geometry, state, false, [x, y, 1, 1])
+  }
+  touch(52, 24)
+  touch(0, 10)
+  touch(92, 26)
+  flush(false)
+  touch(w - 1, h - 2)
+  flush(false)
+  touch(52, 24)
+  refreshRelief(geometry, state, true, [0, 0, w, h])
+  flush(true)
 })
 
 test('normals use a one-sided slope at a canvas edge and zero on a one-site axis', () => {

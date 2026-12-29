@@ -19,6 +19,10 @@
         settle_workable(c,float(now));
         if (oil_clock) {
             const double fresh = printing && c.contact == stroke_number ? RidgeFlow::upper(c) : 0.;
+            // Bare canvas and a print resting directly on it have no older
+            // mobile layer to lift. Settling above still advances the paint.
+            if (!curing[index] && RidgeFlow::upper(c) <= fresh &&
+                RidgeFlow::lower(c) <= 0. && RidgeFlow::undercoat(c) <= 0.) return 0.;
             return cell_area*std::max(0.,contact_depth(c,request/cell_area)-fresh);
         }
         const int strata = tool_workable_strata(index);

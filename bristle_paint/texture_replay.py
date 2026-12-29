@@ -1,4 +1,6 @@
 """Export contemporaneous native RGB, surface and light over a replay interval."""
+from concurrent.futures import ThreadPoolExecutor
+from contextlib import nullcontext
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -37,7 +39,7 @@ def height_halo(rect, width, height):
     return left, top, min(width, x + w + 1) - left, min(height, y + h + 1) - top
 
 
-def observe_actions(brush, timed, after, interval, capture, *, detail=()):
+def observe_actions(brush, timed, after, interval, capture, *, detail=(), brush_samples=0):
     """Read both during native motion and after each visible action is finalized."""
     elapsed = 0.
     capture(after, 0., 0., "start")
@@ -51,7 +53,12 @@ def observe_actions(brush, timed, after, interval, capture, *, detail=()):
                 capture(revision, elapsed + ms, ms, operation)
 
         interior = span > 0 and (operation == "stroke" or "leveling" in brush.config)
-        step = next((ms for start, end, ms in detail if start < revision <= end), interval)
+        # Very short accents may otherwise be over in one observation.
+        # An explicit passage interval always takes precedence.
+        step = interval
+        if brush_samples and operation == "stroke" and "tool" not in action and span > 0:
+            step = min(step, max(.1, span / brush_samples))
+        step = next((ms for start, end, ms in detail if start < revision <= end), step)
         brush.apply(action, observer=observe if interior else None, interval_ms=step)
         elapsed += span
         if visible(action, span):
@@ -90,8 +97,18 @@ def write_replay(document, output, crop, interval, light, after, history):
         output.parent.mkdir(parents=True, exist_ok=True)
         with TemporaryDirectory(dir=output.parent, prefix=".texture-replay-") as temp:
             packed = Path(temp) / "replay.zip"
-            with ZipFile(packed, "w") as archive:
+            parallel = bool(timed) and rect[2] * rect[3] >= 16_384
+            writer = ThreadPoolExecutor(max_workers=1) if parallel else nullcontext()
+            with ZipFile(packed, "w") as archive, writer as worker:
+                pending = None
+
+                def save_frame(folder, color, heights, lit):
+                    archive.writestr(entry(folder + "/albedo.png"), png(color))
+                    write_plane(archive, folder + "/free_surface_um", "<f4", *halo[2:], heights)
+                    archive.writestr(entry(folder + "/directional.png"), png((*rect[2:], lit)))
+
                 def capture(revision, time_ms, local_ms, phase, *, changed_only=False):
+                    nonlocal pending
                     color = brush.pixels(rect, albedo=True)
                     heights = f32le(brush.surface("free_surface_um", halo))
                     albedo_hash, height_hash = sha256(color[2]).hexdigest(), sha256(heights).hexdigest()
@@ -107,9 +124,14 @@ def write_replay(document, output, crop, interval, light, after, history):
                     if len(frames) >= MAX_FRAMES:
                         raise ValueError("frame limit reached; use a shorter passage or increase --every-ms")
                     folder = f"frames/{len(frames):04d}"
-                    archive.writestr(entry(folder + "/albedo.png"), png(color))
-                    write_plane(archive, folder + "/free_surface_um", "<f4", *halo[2:], heights)
-                    archive.writestr(entry(folder + "/directional.png"), png((*rect[2:], lit)))
+                    # Overlap compression with the next observation. Wait for the
+                    # previous frame to bound memory and preserve entry order.
+                    if worker is None:
+                        save_frame(folder, color, heights, lit)
+                    else:
+                        if pending is not None:
+                            pending.result()
+                        pending = worker.submit(save_frame, folder, color, heights, lit)
                     frames.append(dict(folder=folder, revision=revision, phase=phase,
                                        time_ms=round(time_ms, 9), local_ms=round(local_ms, 9),
                                        albedo_rgb_sha256=albedo_hash, height_f32le_sha256=height_hash,
@@ -120,6 +142,8 @@ def write_replay(document, output, crop, interval, light, after, history):
                 if replacement is not None:
                     write_plane(archive, "restored_ground_um", "<f4", *halo[2:], replacement)
                 observe_actions(brush, timed, after, interval, capture)
+                if pending is not None:
+                    pending.result()
 
                 metadata = dict(format="bristle-texture-replay/1", engine=ENGINE_ID, kernel=NATIVE_ID,
                                 history=history, canvas_wh=[brush.width, brush.height], crop_xywh=list(rect),

@@ -13,7 +13,7 @@ import sys
 import tempfile
 import uuid
 import zlib
-from contextlib import closing, contextmanager, suppress
+from contextlib import ExitStack, closing, contextmanager, suppress
 from time import monotonic
 from typing import Iterable, Iterator, TypeVar
 
@@ -28,7 +28,7 @@ from .pose_clock import prepare_study
 from . import finite_film
 from . import journal_discovery as discovery
 from .journal import (Painting, connect, export_study, head, new_database, read_history, verified_prefix,
-                     revision_id, setup, verified_events)
+                     revision_id, setup, setup_config, verified_events)
 from . import charge_discovery
 from . import gesture_discovery
 from . import preview_discovery
@@ -113,7 +113,7 @@ def _render_state(document, through, *, still, progress):
 
 
 def render(document, destination, frames=None, through=None, motion=None, fps=None, film_palette=None, view_divisor=1,
-           *, progress=False, speed=None, light_turn=0.):
+           *, progress=False, speed=None, light_turn=0., window_light=False):
     movie = Path(destination).suffix.lower() == ".mp4"
     still = not (frames or motion or movie) and film_palette is None
     with _render_state(document, through, still=still, progress=progress) as (engine, actions, start):
@@ -121,7 +121,8 @@ def render(document, destination, frames=None, through=None, motion=None, fps=No
         view = FilmView(engine, film_palette, actions) if film_palette is not None else None
         number(view_divisor, "view divisor", 1, 4096, True)
         native_pixels = view.pixels if view is not None else engine.pixels
-        lamp = turned_light(engine.current_light(), light_turn)
+        override = runtime.window_light() if window_light else None
+        lamp = turned_light(override or engine.current_light(), light_turn)
         steps = replay_steps(actions[start:], "painting", stop if progress else None, start)
         if movie:
             if frames or motion:
@@ -129,7 +130,7 @@ def render(document, destination, frames=None, through=None, motion=None, fps=No
             if light_turn and lamp is None:
                 raise ValueError("light_turn requires a painting with surface lighting")
             result = write_movie(Path(destination), engine, steps, native_pixels, fps, speed,
-                                 view_divisor=view_divisor, light_turn=light_turn)
+                                 view_divisor=view_divisor, light_turn=light_turn, light=override)
             return dict(result, revision=stop, **engine.stats())
         if speed is not None:
             raise ValueError("--speed needs an MP4 destination")
@@ -148,10 +149,14 @@ def render(document, destination, frames=None, through=None, motion=None, fps=No
                 atomic_write(motion / name, png(pixels()))
                 timeline.append(dict(file=name, revision=revision, time_ms=round(time_ms, 3)))
             record(0, 0.)
+        frame = None
         if frames:
             frames.mkdir(parents=True, exist_ok=True)
-            atomic_write(frames/"00000.png", png(pixels()))
+            frame = png(pixels())
+            atomic_write(frames/"00000.png", frame)
         for i, action in enumerate(steps, start + 1):
+            # A wait or glaze after a stroke can alter its appearance.
+            frame = None
             if motion and (action.get("op")=="stroke" or action.get("op")=="wait" and "leveling" in engine.config):
                 def capture(ms, i=i, clock_ms=clock_ms):
                     record(i, clock_ms+ms)
@@ -161,7 +166,8 @@ def render(document, destination, frames=None, through=None, motion=None, fps=No
             if action["op"] == "stroke":
                 clock_ms += action["points"][-1][0]
                 if frames:
-                    atomic_write(frames/f"{i:05d}.png", png(pixels()))
+                    frame = png(pixels())
+                    atomic_write(frames/f"{i:05d}.png", frame)
             elif action["op"]=="wait":
                 clock_ms += action["seconds"]*1000
                 if motion and "leveling" not in engine.config and (
@@ -169,7 +175,7 @@ def render(document, destination, frames=None, through=None, motion=None, fps=No
                     record(i, clock_ms)
             elif motion and action["op"] == "glaze":
                 record(i, clock_ms)
-        data = png(pixels())
+        data = frame if frame is not None else png(pixels())
         atomic_write(destination, data)
         if motion:
             atomic_write(motion/"timeline.json",(json.dumps(timeline,indent=2)+"\n").encode())
@@ -269,8 +275,11 @@ OIL_HEAD_ENGINE = "eccea26129979e3cc881d3b767b6670d299483ad65d2a3c6a31b836782f2a
 COAT_EXTINCTION_ENGINE = "28e24c0514c7b84721c2e193e9bc240f9c57836ce03640a61ee80c90f40d5062"
 
 (_EARLY, _COAT, _BRAYER, _HEADS, _TINT, _FILM, _SHADOW, _FINISH,
- _ROUND, _MOP, _PALETTE, _DETAIL, _SURFACE, _OIL, _SLIDE, _FINITE, _SHEEN, _BEVEL) = range(18)
+ _ROUND, _MOP, _PALETTE, _DETAIL, _SURFACE, _OIL, _SLIDE, _FINITE, _SHEEN, _BEVEL, _WINDOW) = range(19)
 _SAVED_SETUP = {
+    "62741078cfa0b77d6054c9342dc834542f5816202675cf5a438b38687299e98a": _WINDOW,
+    "1071cff784fd157aed836c6ad1c343d4b9372419cb28a6eb5e1c3a31e26ffee0": _BEVEL,
+    "1e8b567af08a9a8b43373364063753534683e63f8545290520370e23dd5d8c6e": _BEVEL,
     "ed50a258f3a2ff6e579aa3fed56813df1214a9e1aa5e61ff6376f6f8c0031b65": _BEVEL,
     "f91c7cd5c54b207fe8d35921777e2e76d7ecf8450eb1d7a730eab7b7ff05bcf7": _BEVEL,
     "542ab75f99cb24eac164a60f34fdfbf7efec7e6fb87864afb9e5158464d5bc6a": _BEVEL,
@@ -415,6 +424,7 @@ def validate_saved_setup(config: dict, saved_engine: str) -> None:
     require(_SLIDE, "sliding_film", config.get("wet_exchange") == "sliding_film")
     require(_FINITE, "finite-oil-v1", config.get("coat_extinction") == "finite-oil-v1")
     require(_SHEEN, "oil-relief-v2", light.get("model") == runtime.OIL_SHEEN_MODEL)
+    require(_WINDOW, "oil-relief-v3", light.get("model") == runtime.OIL_WINDOW_MODEL)
     require(_BEVEL, "oil-flat-v4", "oil-flat-v4" in heads)
     require(_DETAIL, "round-v3", "round-v3" in heads)
     require(_PALETTE, "palette", "palette" in config)
@@ -774,23 +784,53 @@ AUTO_CHECKPOINT_MIB = 512
 AUTO_CHECKPOINT_SECONDS = 10.
 
 
+def capture_relief(source, output, after, through, crop, interval, *, require_journal=False, **options):
+    """Only restore the prefix before the first pose that needs to be observed."""
+    with ExitStack() as stack:
+        panel = None
+        if after != 0 and source.is_file() and runtime.is_sqlite(source):
+            panel = stack.enter_context(closing(Session(source, read_only=True,
+                                                        checkpoint_budget=AUTO_CHECKPOINT_MIB * MIB)))
+            painting = read_history(panel.db, through)
+        else:
+            painting = open_painting(source, through, require_journal=require_journal)
+        if after is None:
+            # A one-off artist still needs the last brush contact, even if
+            # the checkpoint already contains the finished painting.
+            after = next((i for i in reversed(range(painting.revision))
+                          if painting.actions[i]["op"] == "stroke" and "tool" not in painting.actions[i]), 0)
+        history = painting.passage(after)
+        if panel is not None and after:
+            panel._restore(painting.ids[1:after + 1])
+            if panel.revision:
+                print(f"Restored paint through revision {panel.revision}.", file=sys.stderr, flush=True)
+                options["resume"] = (panel.engine, panel.revision)
+        return relief_replay.capture(painting.document, history, output, crop, interval, **options)
+
+
 def new_session(path, document):
+    with ExitStack() as stack:
+        _write_session(path, document, stack)
+
+
+def _write_session(path, document, stack):
+    """Publish the journal only after its native setup and all actions succeed."""
     actions = document.get("actions", [])
     if not isinstance(actions, list):
         raise ValueError("study actions must be an array")
     with new_database(path) as db:
-        setup(db, document, ENGINE_ID)
-        with Engine(document) as engine:
-            digest=revision_id(ENGINE_ID,encode(engine.config))
-            for rev, action in enumerate(actions, 1):
-                try:
-                    engine.apply(action)
-                except (KeyError, TypeError, ValueError) as error:
-                    raise action_rejection(action, rev - 1, error, engine.config) from error
-                body=encode(action)
-                digest=revision_id(digest,body)
-                db.execute("INSERT INTO events VALUES (?,?,?,?,?)",
-                           (rev, f"initial/{rev}", body, encode(engine.stats()),digest))
+        engine = stack.enter_context(Engine(document))
+        digest = revision_id(ENGINE_ID, setup_config(db, engine.config, ENGINE_ID))
+        for rev, action in enumerate(actions, 1):
+            try:
+                engine.apply(action)
+            except (KeyError, TypeError, ValueError) as error:
+                raise action_rejection(action, rev - 1, error, engine.config) from error
+            body = encode(action)
+            digest = revision_id(digest, body)
+            db.execute("INSERT INTO events VALUES (?,?,?,?,?)",
+                       (rev, f"initial/{rev}", body, encode(engine.stats()), digest))
+    return engine, digest
 
 
 def fork(source, revision, destination):
@@ -810,25 +850,36 @@ def fork(source, revision, destination):
 
 def preview_rgb_change(before, after, crop, overlay=None):
     """Count changed RGB sites and optionally tint those sites in a copy of after."""
+    if before == after:
+        return dict(changed_sites=0, bounds_xyxy_exclusive=None)
     left, top, width, height = crop
     xmin, ymin, xmax, ymax = width, height, 0, 0
     sites = 0
     stride = 3 * width
     for y in range(height):
         start = y * stride
-        if before[start:start + stride] == after[start:start + stride]:
+        old, new = before[start:start + stride], after[start:start + stride]
+        if old == new:
             continue
-        for x in range(width):
-            pos = start + 3 * x
-            if before[pos:pos + 3] != after[pos:pos + 3]:
-                sites += 1
-                xmin, ymin = min(xmin, x), min(ymin, y)
-                xmax, ymax = max(xmax, x + 1), max(ymax, y + 1)
-                if overlay is not None:
-                    # Keep the tint visible even on paint close to the highlight color.
-                    highlight = (255, 54, 184) if after[pos + 1] >= 128 else (255, 224, 58)
-                    for channel, tint in enumerate(highlight):
-                        overlay[pos + channel] = (after[pos + channel] + 3 * tint) // 4
+        # Fold channel differences into each pixel's first byte in parallel.
+        # Only those bytes are sampled, so adjacent pixels never overlap.
+        delta = int.from_bytes(old, "little") ^ int.from_bytes(new, "little")
+        changed = (delta | delta >> 8 | delta >> 16).to_bytes(stride, "little")[::3]
+        sites += width - changed.count(0)
+        first = width - len(changed.lstrip(b"\0"))
+        end = len(changed.rstrip(b"\0"))
+        xmin, ymin = min(xmin, first), min(ymin, y)
+        xmax, ymax = max(xmax, end), y + 1
+        if overlay is not None:
+            for x in range(first, end):
+                if not changed[x]:
+                    continue
+                pos = start + 3 * x
+                # Keep the tint visible even on paint close to the highlight color.
+                green, blue = (54, 184) if after[pos + 1] >= 128 else (224, 58)
+                overlay[pos] = (after[pos] + 3 * 255) // 4
+                overlay[pos + 1] = (after[pos + 1] + 3 * green) // 4
+                overlay[pos + 2] = (after[pos + 2] + 3 * blue) // 4
     bounds = [left + xmin, top + ymin, left + xmax, top + ymax] if sites else None
     return dict(changed_sites=sites, bounds_xyxy_exclusive=bounds)
 
@@ -895,6 +946,21 @@ def prepare_preview_variants(message, config):
 
 
 class Session:
+    @classmethod
+    def create_blank(cls, path, document, **options):
+        """Keep the validated blank canvas for the first gesture."""
+        if document.get("actions"):
+            raise ValueError("a blank journal cannot contain saved actions")
+        with ExitStack() as stack:
+            engine, root = _write_session(path, document, stack)
+            session = cls(path, **options)
+            # The new file is visible to other writers. Use the prepared ground
+            # only for its own setup, then sync any actions committed since.
+            if session.root_digest == root and not session.checkpoint_path.exists():
+                session._engine = engine
+                stack.pop_all()
+            return session
+
     def __init__(self, path, *, read_only=False, checkpoint_budget=None, auto_checkpoint=False, progress=False):
         self.path = path.resolve()
         self.db = connect(self.path, read_only=read_only)
@@ -1761,7 +1827,7 @@ def revise_strokes(source_path, destination, edits, crop, expected_head=None, *,
                             for n in range(0,len(left[2]),row_bytes))
             for kind, pixels in (("original",left),("revised",right),("comparison",(2*width+8,height,pair))):
                 (stage/names[kind]).write_bytes(png(pixels))
-            changed = 0 if left==right else sum(left[2][i:i+3] != right[2][i:i+3] for i in range(0,len(left[2]),3))
+            changed = preview_rgb_change(left[2], right[2], crop)["changed_sites"]
             frames.append(dict(revision=revision, images={key: str(destination/name) for key,name in names.items()},
                                changed_pixels=changed, paint=revision_difference(original_material,revised_material)))
 
@@ -1874,9 +1940,16 @@ def serve(path, initial, oil=False, oil_fast=False, context=False, checkpoint_mi
     studio = oil or oil_fast or studio_setup is not None or (initial is None and create)
     if create and studio:
         document = studio_document(studio_setup, leveling=oil, scumble=scumble_relief)
+    session = None
     if create:
         try:
-            new_session(path, document)
+            # A fresh studio's first response renders the blank panel. Context
+            # requests stay lazy, and manual checkpoint controls report status.
+            if studio and not context and automatic:
+                session = Session.create_blank(path, document, checkpoint_budget=budget,
+                                               auto_checkpoint=True, progress=progress)
+            else:
+                new_session(path, document)
         except ConfigurationError:
             raise
         except (KeyError, TypeError, ValueError) as error:
@@ -1885,7 +1958,8 @@ def serve(path, initial, oil=False, oil_fast=False, context=False, checkpoint_mi
             raise
         except FileExistsError:
             pass
-    session = Session(path, checkpoint_budget=budget, auto_checkpoint=automatic, progress=progress)
+    if session is None:
+        session = Session(path, checkpoint_budget=budget, auto_checkpoint=automatic, progress=progress)
     bridge = None
     try:
         if studio and not create:
@@ -2017,6 +2091,7 @@ def dispatch():
     r.add_argument("--motion",type=Path,help="record the actual mark within each stroke")
     r.add_argument("--fps", type=int, help="frames per second (60 for MP4, 24 for --motion)")
     r.add_argument("--speed", type=float, help="MP4 brush speed multiplier (default 10)")
+    r.add_argument("--window-light", action="store_true", help="light an oil panel from a broad studio window for this render")
     r.add_argument("--light-turn", type=float, default=0, metavar="DEGREES",
                    help="rotate the lamp for a print or sweep it over the finished painting in an MP4 (-360 to 360)")
     r.add_argument("--view-divisor", type=int, default=1, help="resolve each block of material pixels to one output pixel")
@@ -2215,17 +2290,22 @@ def dispatch():
         if a.study.resolve()==a.output.resolve() or (a.film_palette and a.film_palette.resolve()==a.output.resolve()):
             raise ValueError("use a separate destination for the rendered image or video")
         print(encode(render(a.study, a.output, a.frames, a.at, a.motion, a.fps, a.film_palette, a.view_divisor,
-                            speed=a.speed, light_turn=a.light_turn,
+                            speed=a.speed, light_turn=a.light_turn, window_light=a.window_light,
                             progress=sys.stderr.isatty() or a.output.suffix.lower() == ".mp4")))
     elif a.op == "texture-replay":
         lamp = dict(zip(("azimuth_deg", "elevation_deg", "ambient"), a.light)) if a.light is not None else None
         print(encode(replay_texture(a.source, a.bundle, a.journal, a.after, a.at, a.crop, a.every_ms, lamp)))
     elif a.op == "relief-replay":
         if a.relief_op == "capture":
-            painting = open_painting(a.source, a.at, require_journal=a.journal)
             detail = [(int(start), int(end), float(ms)) for start, end, ms in a.detail]
-            print(encode(relief_replay.capture(painting.document, painting.passage(a.after), a.output,
-                                               a.crop, a.every_ms, codec=a.codec, detail=detail)))
+            interval = a.every_ms if a.every_ms is not None else (12 if a.record_brush else 100)
+            print(encode(capture_relief(a.source, a.output, a.after, a.at, a.crop, interval,
+                                        require_journal=a.journal, codec=a.codec, detail=detail,
+                                        record_brush=a.record_brush,
+                                        brush_samples=12 if a.record_brush and a.every_ms is None else 0)))
+        elif (a.relief_op in ("render", "still") and a.artist_view and a.source.is_file()
+              and (runtime.is_sqlite(a.source) or a.source.name.lower().endswith((".json", ".json.gz")))):
+            relief_replay.render(a, record=capture_relief)
         else:
             relief_replay.render(a)
     elif a.op == "measure":
