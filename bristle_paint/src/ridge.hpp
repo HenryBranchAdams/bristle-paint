@@ -66,6 +66,29 @@ struct RidgeFlow {
     bool face_mobility_step = false;
     uint64_t steps = 0, limited_donors = 0;
     std::vector<Node> nodes;
+    // Faces require wet paint on both sides. A flow step cannot extend a
+    // mark, so each scanline can use its own conservative contact window.
+    struct Span {
+        int left, right;
+        void include(Span s) {
+            left = std::min(left, s.left);
+            right = std::max(right, s.right);
+        }
+    };
+    bool use_row_windows = true;
+    std::vector<Span> touched;
+    Span window(int y, int halo = 0) const {
+        Span s{x0, x1};
+        if (use_row_windows) {
+            s = touched[y];
+            for (int d = 1; d <= halo; ++d) {
+                if (y >= d) s.include(touched[y - d]);
+                if (y + d < h) s.include(touched[y + d]);
+            }
+            if (s.left > s.right) return s;
+        }
+        return {std::max(0, s.left - halo), std::min(w - 1, s.right + halo)};
+    }
     std::vector<Cell> rows[2];
     // Cells incident to a nonzero flux, in the original row-major reduction order.
     std::vector<int> flowing_columns;
@@ -83,12 +106,14 @@ struct RidgeFlow {
         x0 = w;
         y0 = h;
         nodes.resize(size_t(w) * h);
+        touched.assign(h, {w, -1});
         row_start.resize(size_t(h) + 1);
         for (auto &row : rows)
             row.resize(w);
     }
     void mark(int x, int y) {
         if (enabled()) {
+            touched[y].include({x, x});
             x0 = std::min(x0, x);
             x1 = std::max(x1, x);
             y0 = std::min(y0, y);
@@ -117,6 +142,19 @@ struct RidgeFlow {
     static double undercoat(const Cell &c) { return double(c.buried.amount) + c.buried_roundoff; }
     static double height(const Cell &c) { return double(c.bound) + lower(c) + upper(c) + undercoat(c); }
     double free_surface(const Cell &c) const { return height(c) + c.ground_um * ground_to_depth; }
+
+    // Checkpoints retain only the outer rectangle. Recover conservative
+    // row windows from the inventories, including sub-float remainders.
+    void restore_windows(const std::vector<Cell> &canvas) {
+        if (!enabled() || !use_row_windows) return;
+        touched.assign(h, {w, -1});
+        for (int y = y0; y <= y1; ++y)
+            for (int x = x0; x <= x1; ++x) {
+                const Cell &c = canvas[index(x, y)];
+                if (lower(c) > 0 || upper(c) > 0 || undercoat(c) > 0)
+                    touched[y].include({x, x});
+            }
+    }
 
     // Slope is measured in physical units. Components are returned in model depth
     // units so the existing capillary rate and yield threshold keep their units.
@@ -154,43 +192,53 @@ struct RidgeFlow {
         const double north = y > 0 ? graph_south(z, x, y - 1) : 0;
         return (west - graph_east(z, x, y) + north - graph_south(z, x, y)) / (dx * dx);
     }
-    void prepare_graph(const std::vector<Cell> &canvas, int left, int top, int right, int bottom) {
-        // Reuse the pressure/flux workspace. First it holds heights and shared
-        // face normals, then their divergence, then the actual paint fluxes.
-        const int x_first = std::max(0, left - 1), y_first = std::max(0, top - 1);
-        for (int y = y_first; y <= std::min(h - 1, bottom + 1); ++y)
-            for (int x = x_first; x <= std::min(w - 1, right + 1); ++x) {
+    void prepare_graph(const std::vector<Cell> &canvas, int top, int bottom) {
+        // Pressure needs one cell beyond a wet face, and its curvature
+        // needs another. Reuse the pressure/flux workspace for both.
+        for (int y = std::max(0, top - 1); y <= std::min(h - 1, bottom + 1); ++y) {
+            const auto extent = window(y, 2);
+            for (int x = extent.left; x <= extent.right; ++x) {
                 const size_t i = index(x,y);
                 nodes[i].pressure = free_surface(canvas[i]);
             }
+        }
         auto z = [&](size_t i) { return nodes[i].pressure; };
-        for (int y = top; y <= bottom; ++y)
-            for (int x = x_first; x <= right; ++x)
+        for (int y = top; y <= bottom; ++y) {
+            const auto extent = window(y, 1);
+            for (int x = std::max(0, extent.left - 1); x <= extent.right; ++x)
                 nodes[index(x,y)].east = graph_east(z, x, y);
-        for (int y = y_first; y <= bottom; ++y)
-            for (int x = left; x <= right; ++x)
+        }
+        for (int y = std::max(0, top - 1); y <= bottom; ++y) {
+            auto extent = window(y, 1);
+            if (y < bottom) extent.include(window(y + 1, 1));
+            for (int x = extent.left; x <= extent.right; ++x)
                 nodes[index(x,y)].south = graph_south(z, x, y);
-        for (int y = top; y <= bottom; ++y)
-            for (int x = left; x <= right; ++x) {
+        }
+        for (int y = top; y <= bottom; ++y) {
+            const auto extent = window(y, 1);
+            for (int x = extent.left; x <= extent.right; ++x) {
                 const size_t i = index(x,y);
                 Node &n = nodes[i];
                 const double west = x > 0 ? nodes[i-1].east : 0;
                 const double north = y > 0 ? nodes[i-w].south : 0;
                 n.pressure = (west - n.east + north - n.south) / (dx * dx);
             }
+        }
     }
     double prepare(const std::vector<Cell> &canvas, double lifetime) {
         double peak = 0;
         // One extra pressure cell is needed for the transverse stress at a face.
-        const int left = std::max(0, x0 - 1), top = std::max(0, y0 - 1);
-        const int right = std::min(w - 1, x1 + 1), bottom = std::min(h - 1, y1 + 1);
-        if (depth_to_length > 0) prepare_graph(canvas, left, top, right, bottom);
+        const int top = std::max(0, y0 - 1), bottom = std::min(h - 1, y1 + 1);
+        if (depth_to_length > 0) prepare_graph(canvas, top, bottom);
         for (int y = top; y <= bottom; ++y) {
-            for (int x = left; x <= right; ++x) {
+            const auto extent = window(y, 1);
+            for (int x = extent.left; x <= extent.right; ++x) {
                 size_t i = index(x, y);
                 const Cell &c = canvas[i];
                 Node &n = nodes[i];
                 if (depth_to_length == 0) n.pressure = small_slope_pressure(canvas, x, y);
+                // Clear the halo too. It may hold normals from the graph pass.
+                n.east = n.south = 0;
                 if (face_mobility_step) n.outflow_scale = 0;
                 n.lower = available(c.exposed, lower(c), c.exposed_at, time, lifetime);
                 n.upper = available(c.pass, upper(c), c.pass_at, time, lifetime);
@@ -223,10 +271,10 @@ struct RidgeFlow {
         bool any = false;
         maximum_face_sum = 0;
         for (int y = y0; y <= y1; ++y) {
-            for (int x = x0; x <= x1; ++x) {
+            const auto extent = window(y);
+            for (int x = extent.left; x <= extent.right; ++x) {
                 size_t i = index(x, y);
                 Node &n = nodes[i];
-                n.east = n.south = 0;
                 if (n.wet() <= 0)
                     continue;
                 auto gx = [&](size_t j) {
@@ -256,7 +304,8 @@ struct RidgeFlow {
         // Apply its common factor on the shared faces before either side is updated.
         bool any = false;
         for (int y = y0; y <= y1; ++y) {
-            for (int x = x0; x <= x1; ++x) {
+            const auto extent = window(y);
+            for (int x = extent.left; x <= extent.right; ++x) {
                 size_t i = index(x, y);
                 Node &n = nodes[i];
                 n.outflow_scale = 1;
@@ -273,7 +322,8 @@ struct RidgeFlow {
         if (!any)
             return;
         for (int y = y0; y <= y1; ++y) {
-            for (int x = x0; x <= x1; ++x) {
+            const auto extent = window(y);
+            for (int x = extent.left; x <= extent.right; ++x) {
                 size_t i = index(x, y);
                 Node &n = nodes[i];
                 if (n.east != 0)
@@ -290,7 +340,8 @@ struct RidgeFlow {
         flowing_columns.clear();
         for (int y = y0; y <= y1; ++y) {
             row_start[y] = flowing_columns.size();
-            for (int x = x0; x <= x1; ++x) {
+            const auto extent = window(y);
+            for (int x = extent.left; x <= extent.right; ++x) {
                 size_t i = index(x, y);
                 if (nodes[i].east || nodes[i].south || (x>x0 && nodes[i-1].east) ||
                     (y>y0 && nodes[i-w].south)) {

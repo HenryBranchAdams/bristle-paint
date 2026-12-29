@@ -1,0 +1,10 @@
+[
+  {"name":"Sunset", "after":10, "at":14, "seconds":4.4, "hold":0.65,
+   "artist_view":true},
+  {"name":"The wing", "after":48, "at":54, "seconds":5.7, "hold":0.65,
+   "artist_view":true, "crop":[5,55,810,506], "tilt":19,
+   "camera_azimuth":243, "light":[170,45]},
+  {"name":"Light on the head", "after":84, "at":88, "seconds":4.3, "hold":2.2,
+   "artist_view":true, "crop":[128,110,560,350], "crop_to":[0,0,1152,720], "move_last":1.85},
+  {"name":"Two swifts", "after":88, "at":88, "seconds":1.6, "artist_view":true}
+]

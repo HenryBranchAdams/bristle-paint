@@ -8,6 +8,19 @@ static void close_to(double actual,double expected,double tolerance=1e-6) {
     assert(std::abs(actual-expected)<=tolerance);
 }
 
+static void srgb_rounding() {
+    for (int i=0;i<256;++i) assert(srgb.encode(srgb.decoded[i])==i);
+    for (int i=0;i<255;++i) {
+        double threshold=srgb.boundaries[i];
+        assert(srgb.encode(std::nextafter(threshold,0.))==i);
+        assert(srgb.encode(threshold)==i+1);
+        assert(srgb.encode(std::nextafter(threshold,1.))==i+1);
+    }
+    assert(srgb.encode(-std::numeric_limits<double>::infinity())==0);
+    assert(srgb.encode(std::numeric_limits<double>::infinity())==255);
+    assert(srgb.encode(std::numeric_limits<double>::quiet_NaN())==255);
+}
+
 // A uniform strip ejects into open film on its right. The continuum pressure
 // decays as cosh((end-x)/length) with zero slope at the closed outer wall.
 static void strip_pressure(int scale) {
@@ -193,6 +206,35 @@ static void disconnected_pressure() {
             });
             close_to(residual,0,1e-8);
             if (i%width>width/2) close_to(field.pressure[i],0);
+        }
+    }
+}
+
+// Each iteration can move the influence of a source by one site. With the
+// walls still out of reach, padding the window must preserve every bit.
+static void spreading_pressure() {
+    auto pulse = [](int r, int steps) {
+        const int n = 2*r+1;
+        RimPressure field(n,n);
+        field.max_iterations=steps;
+        for (int i=0;i<n*n;++i) {
+            const int x=i%n-r, y=i/n-r;
+            field.release[i]=.18+.01*(x*x+y*y);
+        }
+        field.source[n*r+r]=.75;
+        field.solve();
+        return field.pressure;
+    };
+    for (int steps : {1,2,4,7}) {
+        const int r=steps, large=steps+8;
+        auto center=pulse(r,steps), padded=pulse(large,steps);
+        for (int y=-large;y<=large;++y) for (int x=-large;x<=large;++x) {
+            const double p=padded[(y+large)*(2*large+1)+x+large];
+            if (std::abs(x)+std::abs(y)>=steps) assert(p==0.);
+            else {
+                assert(p>0.);
+                assert(p==center[(y+r)*(2*r+1)+x+r]);
+            }
         }
     }
 }
@@ -623,6 +665,19 @@ static void independent_optical_depths() {
 static void sliding_footprint_control() {
     auto tip = EllipticFootprint::oriented(.68,.39,.8,.6);
     auto swept = EllipticFootprint::oriented(.68,.39,.8,.6,.18,.24);
+    // Sample just inside and outside the last quadrature footprint.
+    // A narrow corner can be reachable even when the cell center isn't.
+    const auto narrow=EllipticFootprint::oriented(.71,.07,1,0);
+    const auto moving=EllipticFootprint::oriented(.71,.07,1,0,0,.63);
+    for (double pitch : {1.,.25,.125}) for (double side : {-1.,1.}) {
+        for (double offset : {-.0001,.0001}) {
+            const double y=side*(.07+.5*pitch+.63*EllipticFootprint::outer_node+offset);
+            const double dy=y-side*.63*EllipticFootprint::outer_node;
+            const float expected=float(.1739274225687269*narrow.stationary_mean<true>(0,dy,pitch));
+            assert((expected>0)==(offset<0));
+            assert(moving.mean<true>(0,y,pitch)==expected);
+        }
+    }
     for (double x : {-.35,.05,.24}) {
         for (double y : {-.19,.07,.31}) {
             double expected=0, thick_expected=0;
@@ -678,6 +733,106 @@ static void firm_bed_control(int scale) {
             }
             close_to(e.canvas[x].bed, expected/(2*reach+1), 2e-6);
         }
+    }
+}
+
+// Compare every cell, including the far side of each sliding sum. Moving
+// windows can carry a rounding difference well past the last touched cell.
+static void updated_bed_control(int scale, bool oil) {
+    const bool large = oil && scale == 3;
+    const int w = large ? 537 : 73, h = large ? 257 : 39;
+    Engine e(w,h,11,0xffffff,60,false,scale);
+    e.full_indent_um = 500;
+    e.paint_unit_um = 40;
+    e.full_rework_depth = 1;
+    e.relative_release = oil;
+    e.oil_clock = oil;
+    if (large) e.palette = std::make_unique<OilSpectrum>();
+    for (size_t i=0; i<e.canvas.size(); ++i)
+        e.canvas[i].ground_um = float(std::sin(i*0.08)*42.);
+    auto check = [&] {
+        e.refresh_bed();
+        std::vector<float> cached;
+        for (const auto &cell:e.canvas) cached.push_back(cell.bed);
+        e.average_bed(1.f,true);
+        for (size_t i=0; i<cached.size(); ++i)
+            assert(cached[i]==e.canvas[i].bed);
+    };
+    check();
+    for (int i : {0, w-1, w, 18*w+17, w*h-1}) {
+        Cell &cell = e.canvas[i];
+        e.before_surface_write(cell);
+        cell.bound = 0.12345f;
+        cell.pass.amount = 3.25f;
+        cell.pass_roundoff = 1.e-8;
+        cell.pass_at = float(e.time);
+        if (oil) {
+            // A faster pigment beneath a fresh top coat must wake the block.
+            cell.buried.amount = .42f;
+            cell.buried_at = cell.pass_at;
+            cell.buried.color.parts[3] = 1.f;
+            cell.buried.color.exposure = .00004;
+        }
+        check();
+        if (oil) {
+            const OilClock clock(0.,e.open_seconds,0.,large);
+            float next = clock.fully_open_until(cell.buried.color,cell.buried_at);
+            e.time = std::nextafter(next,0.f);
+            check();
+            e.time = next;
+            check();
+            e.time += .035;
+            check();
+        }
+        e.time += 23.;  // Remaining wet regions age even without a write.
+        check();
+        check();  // A second dab at the same clock value can reuse the bed.
+        e.before_surface_write(cell);
+        cell.bound += 0.5f;
+        check();
+        e.time = std::nextafter(float(e.time), std::numeric_limits<float>::infinity());
+        check();
+    }
+    e.finish_wait(e.time+1200.,true);
+    check();
+    check();
+    e.before_surface_write(e.canvas[w+7]);
+    e.canvas[w+7].bound = 1.5f;
+    check();
+}
+
+static void mapped_bed_control(int w, int h, int scale, int nx, int ny, bool relative) {
+    Engine e(w,h,11,0xffffff,60,false,scale,true);
+    Engine plain(w,h,11,0xffffff,60,false,scale,true);
+    if (relative) {
+        bp_relative_release(&e, scale);
+        bp_relative_release(&plain, scale);
+    }
+    std::vector<float> scan(size_t(nx)*ny);
+    for (size_t i=0; i<scan.size(); ++i) scan[i]=float(std::sin(i*0.08)*421.);
+    bp_firm_tuft_bed(&e,1);
+    for (auto *candidate : {&e,&plain}) {
+        assert(bp_set_ground(candidate,scan.data(),nx,ny,23.17,500.,40.,0xeafbca,2));
+    }
+    assert(e.bed_reference_um==plain.bed_reference_um);
+    assert(e.contact_ground.limits==plain.contact_ground.limits);
+    assert(!e.firm_bed.revisit.empty());
+    for (size_t i=0; i<e.canvas.size(); ++i) {
+        const Cell &cell=e.canvas[i];
+        assert(cell.ground_um==plain.canvas[i].ground_um);
+        assert(cell.tooth==plain.canvas[i].tooth);
+        assert(cell.bed==plain.canvas[i].bed);
+        assert(e.firm_bed.heights[i]==e.bed_height(e.free_surface_um(cell)));
+    }
+    for (size_t i: {size_t(0), e.canvas.size()-1, e.canvas.size()/2}) {
+        e.before_surface_write(e.canvas[i]);
+        e.canvas[i].bound=plain.canvas[i].bound=.5f;
+        e.canvas[i].pass.amount=plain.canvas[i].pass.amount=.2f;
+        e.time=plain.time=e.time+.001;
+        e.refresh_bed();
+        plain.average_bed(1.f,true);
+        for (size_t j=0; j<e.canvas.size(); ++j)
+            assert(e.canvas[j].bed==plain.canvas[j].bed);
     }
 }
 
@@ -1724,6 +1879,7 @@ static void coated_lift(int steps) {
 }
 
 int main() {
+    srgb_rounding();
     for (int steps : {1,2,30}) coated_lift(steps);
     overlapping_receding_tips(false);
     overlapping_receding_tips(true);
@@ -1754,6 +1910,13 @@ int main() {
     for (int steps : {1,60}) for (bool buried : {false,true}) traveling_age(buried,steps);
     for (int scale : {1,2,4}) surface_light_control(scale);
     for (int scale : {1,2,4}) firm_bed_control(scale);
+    for (int scale : {1,3,8})
+        for (bool oil : {false,true}) updated_bed_control(scale,oil);
+    for (bool relative : {false,true}) {
+        mapped_bed_control(7,3,8,13,17,relative);
+        mapped_bed_control(33,17,3,9,7,relative);
+        mapped_bed_control(537,257,2,1037,337,relative);
+    }
     for (int scale : {1,2,4}) relative_bed_control(scale);
     sliding_footprint_control();
     independent_optical_depths();
@@ -1773,6 +1936,7 @@ int main() {
                 for (float t : {300.f,780.f}) aging_order(reversed,deep,updates,t);
     pressure_order();
     disconnected_pressure();
+    spreading_pressure();
     double reference = empty_brush_pickup(false, true);
     assert(reference > 0);
     close_to(empty_brush_pickup(true, true), reference);

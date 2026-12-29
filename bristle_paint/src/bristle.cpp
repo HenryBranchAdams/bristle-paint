@@ -18,6 +18,10 @@
 namespace {
 struct TransferCurve {
     double decoded[256], boundaries[255];
+    // Even in the linear toe, adjacent rounding thresholds are more than
+    // 1/4096 apart. Each bin therefore needs at most one exact comparison.
+    static constexpr int bins = 4096;
+    uint8_t lower[bins + 1];
     static double linear(double encoded) {
         return encoded <= .04045 ? encoded / 12.92 : std::pow((encoded + .055) / 1.055, 2.4);
     }
@@ -30,9 +34,18 @@ struct TransferCurve {
     TransferCurve() {
         for (int i = 0; i < 256; ++i) decoded[i] = linear(i / 255.);
         for (int i = 0; i < 255; ++i) boundaries[i] = linear((i + .5) / 255.);
+        int code = 0;
+        for (int i = 0; i <= bins; ++i) {
+            // Keep the final threshold for encode, even in all-white bins.
+            while (code < 254 && boundaries[code] <= double(i) / bins) ++code;
+            lower[i] = uint8_t(code);
+        }
     }
     uint8_t encode(double value) const {
-        return uint8_t(std::upper_bound(boundaries, boundaries + 255, value) - boundaries);
+        // As with upper_bound, ties round up and NaN falls through to white.
+        const double light = value < 1. ? std::max(0., value) : 1.;
+        const int code = lower[int(light * bins)];
+        return uint8_t(code + (light >= boundaries[code]));
     }
 };
 const TransferCurve srgb;
@@ -688,6 +701,11 @@ struct Engine {
     float last_sample_time = 0;
     ReleaseTiming moving_film, pinned_foot;
     double current_pose_ms=0;
+    // Observation only. The last pose also describes the release after the
+    // stroke has cleared its contact flags. No journal or checkpoint state.
+    Pose current_pose{};
+    float brush_axis_x=1, brush_axis_y=0;
+    bool individual_tips=false;
     std::array<double,3> peeling_supply{}; // Exterior coat, tip and belly, in ledger volume units.
     double lift_film = 0, interhair_print = 0, edge_bead = 0, pickup_film = 0;
     std::vector<Cell> canvas;
@@ -744,11 +762,14 @@ struct Engine {
     bool tracking_origin = false;  // Only enabled on an independent measurement replay.
     StrokeTrace *trace = nullptr;
     double supplied_tracer = 0, wiped_tracer = 0, deposited_tracer = 0, picked_tracer = 0;
-    Engine(int width, int height, uint32_t s, uint32_t ground, float drying, bool woven, int scale)
+    Engine(int width, int height, uint32_t s, uint32_t ground, float drying, bool woven, int scale,
+           bool mapped=false)
         : w(width), h(height), pixels_per_unit(scale), pitch(1.f / scale), cell_area(pitch * pitch),
           seed(s), open_seconds(drying), canvas(size_t(w) * h), curing(canvas.size()) {
+        // set_ground supplies the paper, tooth and tuft bed from the scan.
+        if (mapped) return;
         Color paper = rgb(ground);
-        for (int row = 0; row < h; ++row)
+        render_rows(0, h, w, [&](int row) {
             for (int col = 0; col < w; ++col) {
                 Cell &c = canvas[size_t(row) * w + col];
                 float x = (col + .5f) * pitch - .5f, y = (row + .5f) * pitch - .5f;
@@ -774,60 +795,183 @@ struct Engine {
                 float shade = (c.tooth - .50f) * (woven ? .052f : .024f);
                 c.base = {unit(paper.r + shade), unit(paper.g + shade), unit(paper.b + shade)};
             }
+        }, 32768u);
         average_bed(woven ? 1.7f : 1.f);
     }
-    // A tuft rides over several fibers. Average the contact relief for lateral drag.
-    void average_bed(float relief_scale, bool from_firm = false) {
+    // A tuft rides over several fibers. Always start the sliding sums at
+    // the left and top edges. Restarting nearer a mark changes float rounding
+    // and can move later contacts, even outside the nominal filter radius.
+    template<class Tooth>
+    void average_row(float *out, Tooth tooth) const {
+        int reach = 4 * pixels_per_unit;
+        float taps = float(2 * reach + 1), sum = 0;
+        for (int k = -reach; k <= reach; ++k)
+            sum += tooth(std::clamp(k, 0, w - 1));
+        for (int x = 0; x < w; ++x) {
+            out[x] = sum / taps;
+            sum += tooth(std::min(x + reach + 1, w - 1)) - tooth(std::max(x - reach, 0));
+        }
+    }
+    template<class Row>
+    void average_columns(Row row, int left, int right, float relief_scale, float *columns) {
         int reach = 4 * pixels_per_unit;
         float taps = float(2 * reach + 1);
-        int retained_rows = std::min(h, 2 * reach + 2);
-        std::vector<float> bed_rows(size_t(w) * retained_rows);
-        std::vector<float> columns(w);
-        const bool from_height = from_firm || relative_release;
-        std::vector<float> height_row(from_height ? w : 0);
-        int newest_row = -1;
-        auto horizontal = [&](int y) {
-            float *row_average = bed_rows.data() + size_t(y % retained_rows) * w;
-            if (y <= newest_row) return row_average;
-            newest_row = y;
-            const Cell *cells = &canvas[size_t(y) * w];
-            if (relative_release) {
-                // Tuft drag responds to the difference between two averages.
-                // Retain the signed height until after taking that difference.
-                for (int x = 0; x < w; ++x) {
-                    double height = from_firm ? firm_surface_um(cells[x], float(time)) : cells[x].ground_um;
-                    height_row[x] = float((height - bed_reference_um) / full_indent_um);
-                }
-            } else if (from_firm) {
-                for (int x = 0; x < w; ++x)
-                    height_row[x] = unit(float(.5 + firm_surface_um(cells[x], float(time)) / full_indent_um));
-            }
-            auto tooth = [&](int x) { return from_height ? height_row[x] : cells[x].tooth; };
-            float row = 0;
-            for (int k = -reach; k <= reach; ++k)
-                row += tooth(std::clamp(k, 0, w - 1));
-            for (int x = 0; x < w; ++x) {
-                row_average[x] = row / taps;
-                row += tooth(std::min(x + reach + 1, w - 1)) - tooth(std::max(x - reach, 0));
-            }
-            return row_average;
-        };
         for (int k = -reach; k <= reach; ++k) {
-            const float *row_average = horizontal(std::clamp(k, 0, h - 1));
-            for (int x = 0; x < w; ++x) columns[x] += row_average[x];
+            const float *values = row(std::clamp(k, 0, h - 1));
+            for (int x = left; x < right; ++x) columns[x] += values[x];
         }
         for (int y = 0; y < h; ++y) {
-            // Keep one extra row so fetching the next average cannot overwrite the departing one.
-            const float *incoming = horizontal(std::min(y + reach + 1, h - 1));
-            const float *departing = horizontal(std::max(y - reach, 0));
+            const float *incoming = row(std::min(y + reach + 1, h - 1));
+            const float *departing = row(std::max(y - reach, 0));
             Cell *cells = &canvas[size_t(y) * w];
-            for (int x = 0; x < w; ++x) {
-                // Contact heights are normalized on each support. Yarn crowns stand
-                // farther above the primed valleys than fibers on the paper setting.
+            for (int x = left; x < right; ++x) {
                 cells[x].bed = (columns[x] / taps) * relief_scale;
                 columns[x] += incoming[x] - departing[x];
             }
         }
+    }
+    float bed_height(double height) const {
+        // Keep signed heights until after subtraction for relative drag.
+        if (relative_release) return float((height - bed_reference_um) / full_indent_um);
+        return unit(float(.5 + height / full_indent_um));
+    }
+    void average_bed(float relief_scale, bool from_firm = false) {
+        // Keep an extra row so incoming cannot overwrite departing.
+        int retained = std::min(h, 8 * pixels_per_unit + 2);
+        std::vector<float> rows(size_t(w) * retained);
+        std::vector<float> columns(w);
+        const bool from_height = from_firm || relative_release;
+        std::vector<float> heights(from_height ? w : 0);
+        int newest = -1;
+        average_columns([&](int y) {
+            float *row = rows.data() + size_t(y % retained) * w;
+            if (y <= newest) return row;
+            newest = y;
+            const Cell *cells = &canvas[size_t(y) * w];
+            if (from_height)
+                for (int x = 0; x < w; ++x)
+                    heights[x] = bed_height(from_firm ? firm_surface_um(cells[x], float(time))
+                                                       : cells[x].ground_um);
+            average_row(row, [&](int x) { return from_height ? heights[x] : cells[x].tooth; });
+            return row;
+        }, 0, w, relief_scale, columns.data());
+    }
+
+    // Only the brush bed is cached. It is rebuilt after restoring a checkpoint,
+    // and never stands in for the current free surface or a material inventory.
+    struct FirmBed {
+        static constexpr size_t block = 16;
+        std::vector<float> heights, rows, revisit, group_revisit;
+        void initialize(size_t count, size_t width, float next_visit) {
+            heights.resize(count);
+            rows.resize(count);
+            revisit.assign((count+block-1)/block, next_visit);
+            group_revisit.assign((revisit.size()+width-1)/width, next_visit);
+        }
+        void mark(size_t i, size_t width) {
+            if (revisit.empty() || revisit[i / block] == 0) return;
+            revisit[i / block] = 0;
+            group_revisit[(i / block) / width] = 0;
+        }
+    } firm_bed;
+
+    void refresh_bed() {
+        // Leveling and peak slump can move paint without a contact.
+        if (ridge.enabled() || peak_slump_um > 0) {
+            firm_bed = {};
+            average_bed(1.f, true);
+            return;
+        }
+        auto &bed = firm_bed;
+        constexpr size_t block = FirmBed::block;
+        const bool first = bed.revisit.empty();
+        if (first) bed.initialize(canvas.size(), w, 0.f);
+        const float now = float(time);
+        // Each group stores the earliest next visit of its blocks, so a
+        // small dab need not scan the rest of a high-resolution panel.
+        const int groups = int(bed.group_revisit.size());
+        size_t due = first ? bed.revisit.size() : 0;
+        if (!first) for (int group = 0; group < groups; ++group) {
+            if (bed.group_revisit[group] > now) continue;
+            const size_t end = std::min(size_t(group+1)*w, bed.revisit.size());
+            due += std::count_if(bed.revisit.begin()+size_t(group)*w, bed.revisit.begin()+end,
+                                 [now](float t) { return t <= now; });
+        }
+        if (!due) return;
+        // Even curing layers cannot age between two poses at the same
+        // native clock value. A write still marks the block immediately.
+        const float next_tick = std::nextafter(now, std::numeric_limits<float>::infinity());
+        const OilClock fastest(now, open_seconds, 0, bool(palette));
+        std::vector<uint8_t> changed(h, first);
+        // Each group owns 'block' complete rows, hence exactly w blocks.
+        // No two workers write the same row flag, even for an odd width.
+        render_rows(0, groups, int(due*block/groups), [&](int group) {
+            if (bed.group_revisit[group] > now) return;
+            float earliest = std::numeric_limits<float>::infinity();
+            const size_t end = std::min(size_t(group+1)*w, bed.revisit.size());
+            for (size_t j = size_t(group)*w; j < end; ++j) {
+                if (bed.revisit[j] > now) {
+                    earliest = std::min(earliest, bed.revisit[j]);
+                    continue;
+                }
+                float next = std::numeric_limits<float>::infinity();
+                const size_t stop = std::min(canvas.size(), (j+1)*block);
+                for (size_t i = j*block; i < stop; ++i) {
+                    const Cell &c = canvas[i];
+                    // Include residuals and buried layers. Once a coat is
+                    // setting, continue checking it on every contact.
+                    const bool upper = RidgeFlow::upper(c) != 0, lower = RidgeFlow::lower(c) != 0;
+                    const bool buried = RidgeFlow::undercoat(c) != 0;
+                    const bool wet = upper || lower || buried || curing[i];
+                    if (wet && next > now) {
+                        if (!oil_clock || curing[i]) next = 0;
+                        else {
+                            if (upper) next = std::min(next, fastest.fully_open_until(c.pass.color, c.pass_at));
+                            if (lower) next = std::min(next, fastest.fully_open_until(c.exposed.color, c.exposed_at));
+                            if (buried) next = std::min(next, fastest.fully_open_until(c.buried.color, c.buried_at));
+                        }
+                    }
+                    const float value = bed_height(wet ? firm_surface_um(c, now) : free_surface_um(c));
+                    if (bed.heights[i] != value) {
+                        bed.heights[i] = value;
+                        changed[i / w] = 1;
+                    }
+                }
+                bed.revisit[j] = std::max(next_tick, next);
+                earliest = std::min(earliest, bed.revisit[j]);
+            }
+            bed.group_revisit[group] = earliest;
+        }, 49152u);
+        int left = w, right = 0;
+        std::vector<float> scratch(w);
+        auto row = [&](int y) { return bed.rows.data() + size_t(y) * w; };
+        for (int y = 0; y < h; ++y) {
+            if (!changed[y]) continue;
+            const float *z = bed.heights.data() + size_t(y) * w;
+            float *values = row(y);
+            average_row(scratch.data(), [&](int x) { return z[x]; });
+            int x0 = 0, x1 = w;
+            if (!first) {
+                while (x0 < w && scratch[x0] == values[x0]) ++x0;
+                if (x0 == w) continue;
+                while (scratch[x1-1] == values[x1-1]) --x1;
+            }
+            std::copy(scratch.begin()+x0, scratch.begin()+x1, values+x0);
+            left = std::min(left, x0);
+            right = std::max(right, x1);
+        }
+        if (left == w) return;
+        std::fill(scratch.begin(), scratch.end(), 0.f);
+        refresh_bed_columns(left, right, scratch.data());
+    }
+    void refresh_bed_columns(int left, int right, float *columns) {
+        auto row = [&](int y) { return firm_bed.rows.data() + size_t(y) * w; };
+        constexpr int chunk = 256;
+        const int chunks = (right-left+chunk-1)/chunk;
+        render_rows(0, chunks, (right-left)*h/chunks, [&](int part) {
+            const int x = left + chunk*part;
+            average_columns(row, x, std::min(right,x+chunk), 1.f, columns);
+        });
     }
     // Mass- and tracer-conserving local lateral yield-stress slump for wet paint exceeding peak_slump_um.
     void slump_region(int rx0, int ry0, int rx1, int ry1, float t) {
@@ -933,15 +1077,19 @@ struct Engine {
     }
     void set_ground(const float *source, int nx, int ny, double datum, double indentation,
                     double thickness, uint32_t paper, int contact_sampling=0) {
+        firm_bed = {};
         full_indent_um = indentation;
         paint_unit_um = thickness;
         ridge.ground_to_depth = 1. / thickness;
         const Color background = rgb(paper);
         contact_ground.initialize(source,nx,ny,w,h,pitch,datum,contact_sampling);
+        const bool cache = firm_tuft_bed && !ridge.enabled() && peak_slump_um <= 0;
+        auto &bed = firm_bed;
+        if (cache) bed.initialize(canvas.size(), w, std::numeric_limits<float>::infinity());
         double total_height = 0.;
         // Samples are averages over rectangular cells. Integer overlap lengths give
         // the same integral on any native grid, even for non-integer scale ratios.
-        for (int y = 0; y < h; ++y) {
+        auto sample = [&](int y) {
             int top = y * ny, bottom = (y + 1) * ny;
             for (int x = 0; x < w; ++x) {
                 int left = x * nx, right = (x + 1) * nx;
@@ -963,15 +1111,33 @@ struct Engine {
                 if (!contact_ground.limits.empty())
                     contact_ground.limits[size_t(y)*w+x] = {low,high};
                 cell.ground_um = float(total / (double(nx) * ny));
-                if (relative_release)
-                    total_height += cell.ground_um;
+                if (cache) bed.heights[size_t(y) * w + x] = cell.ground_um;
+                else if (relative_release) total_height += cell.ground_um;
                 cell.tooth = unit(float(.5 + cell.ground_um / indentation));
                 cell.base = background;
                 if (!film_backings.empty()) film_backings[size_t(y)*w+x].reset(background);
             }
+        };
+        if (!cache) {
+            for (int y = 0; y < h; ++y) sample(y);
+            bed_reference_um = total_height / canvas.size();
+            average_bed(1.f);
+            return;
         }
+        render_rows(0, h, w, sample);
+        // Preserve the exact row-major sum even with parallel resampling.
+        if (relative_release)
+            for (float z : bed.heights) total_height += z;
         bed_reference_um = total_height / canvas.size();
-        average_bed(1.f);
+        // Cache the clean mapped bed now, while the ground heights are
+        // contiguous. Contacts mark changed blocks before adding paint.
+        render_rows(0, h, w, [&](int y) {
+            float *z = bed.heights.data() + size_t(y) * w;
+            for (int x = 0; x < w; ++x) z[x] = bed_height(z[x]);
+            average_row(bed.rows.data() + size_t(y) * w, [&](int x) { return z[x]; });
+        });
+        std::vector<float> columns(w);
+        refresh_bed_columns(0, w, columns.data());
     }
     int add_brush(float width, uint32_t id, float compliance = 1.f,
                   float splay_response = 1.f, float density = 1.f, BrushHead head = BrushHead::flat) {
@@ -2226,6 +2392,8 @@ struct Engine {
         if (c.exposed.amount>0 || bands[1].present()) {
             if (!cell.buried && (c.buried.amount>0 || bands[0].present())) {
                 cell.buried=std::make_unique<std::vector<BuriedCoat>>();
+                // A wet undercoat survives the erase below and the exposed coat follows it.
+                if (RidgeFlow::undercoat(c)>0) cell.buried->reserve(2);
                 cell.buried->push_back({std::move(bands[0]),c.buried.color,RidgeFlow::undercoat(c),c.buried_film});
                 bands[0]={};
             }
@@ -2522,6 +2690,29 @@ struct Engine {
                 sheet_area = EllipticFootprint::oriented(sheet_x, sheet_y, ux, uy, half_dx, half_dy);
             if (flank_flux > 0)
                 flank_area = EllipticFootprint::oriented(flank_length, flank_width, ux, uy, half_dx, half_dy);
+        }
+        if (integrate) {
+            // A tilted, narrow print can visit many empty corners of its
+            // enclosing square. Keep the union of all participating faces,
+            // including the wider pickup area even on a nearly empty tip.
+            double ex = tip_area.reach_x, ey = tip_area.reach_y;
+            auto include = [&](const EllipticFootprint &area) {
+                ex = std::max(area.reach_x, ex);
+                ey = std::max(area.reach_y, ey);
+            };
+            if (stripe != 0 || separate_pickup || tint_contact) include(pickup_area);
+            if (sheet_flux > 0) include(sheet_area);
+            if (flank_flux > 0) include(flank_area);
+            // The integrator uses float cell centers. Leave more than the
+            // coordinate roundoff at the largest supported canvas size.
+            auto trim = [&](int &low, int &high, float center, double reach, float half_step) {
+                if (reach > 0 && reach < extent + std::abs(half_step) + .5*pitch) {
+                    low = std::max(low, int(std::floor((center-reach)*pixels_per_unit-.02)));
+                    high = std::min(high, int(std::floor((center+reach)*pixels_per_unit+.02)));
+                }
+            };
+            trim(x0,x1,x,ex,half_dx);
+            trim(y0,y1,y,ey,half_dy);
         }
         const float fill_focus = fill_relief && a.mechanical_contact ?
             ease((fullness-.32f)/.36f)*contact*(1.f-peel) : 0.f;
@@ -3234,14 +3425,19 @@ struct Engine {
         oil.add(hair.tip.remove(hair.tip.amount*fraction),hair.tip.color);
         deposit_foot(hair,oil,accepted,begin,end,width,distance,t,!hair.down);
     }
+    // Keep scratch capacity across contact steps, without retaining pointers into the tuft.
+    struct PendingBead { size_t opening, end; };
+    std::vector<PendingBead> pending_beads;
+    std::vector<FilmPixel> bead_taps;
     void split_receding_beads(const std::vector<Opening> &openings, float width, float distance, float t,
                              float dt, float handle_slide) {
         if (openings.empty()) return;
-        struct PendingBead { const Opening *opening; size_t end; };
-        std::vector<PendingBead> beads;
-        std::vector<FilmPixel> taps;
+        pending_beads.clear();
+        auto &taps = bead_taps;
+        taps.clear();
         std::unordered_map<size_t, double> demand;
-        for (const Opening &opening : openings) {
+        for (size_t i = 0; i < openings.size(); ++i) {
+            const Opening &opening = openings[i];
             float accepted = prepare_receding_bead(opening, width, t, dt, handle_slide);
             if (accepted <= 0) continue;
             if (!share_receiving_film) { // Saved studies with independent tip release.
@@ -3254,7 +3450,7 @@ struct Engine {
                 demand[tap.index] += tap.weight;
                 taps.push_back(tap);
             }
-            beads.push_back({&opening, taps.size()});
+            pending_beads.push_back({i, taps.size()});
         }
         // All opening tips see the same receiving film. Allocate it before any
         // bridge deposits fresh paint that a neighboring tip could count again.
@@ -3264,11 +3460,12 @@ struct Engine {
             if (requested > wet_volume) tap.weight *= wet_volume / requested;
         }
         size_t begin = 0;
-        for (const PendingBead &bead : beads) {
+        for (const PendingBead &bead : pending_beads) {
             float accepted = 0;
             for (size_t i = begin; i < bead.end; ++i) accepted += taps[i].weight;
             if (accepted > 0)
-                deposit_receding_bead(*bead.opening, accepted, taps.data()+begin, taps.data()+bead.end, width, distance, t);
+                deposit_receding_bead(openings[bead.opening], accepted, taps.data()+begin, taps.data()+bead.end,
+                                      width, distance, t);
             begin = bead.end;
         }
     }
@@ -3764,13 +3961,29 @@ struct Engine {
         }
     }
 
+    struct Sweep {
+        Hair *hair;
+        float old_x,old_y,travel,fed,force,peel,dir_x,dir_y;
+        int hops;
+    };
+    std::vector<Sweep> sweeps;
+    std::vector<Opening> openings;
+    std::vector<SqueezePatch::Tip> solids;
     void sample(Brush &b, ContactHistory &history, const Pose &p, float distance, float delta, float dx,
                 float dy, float t, double start_ms, bool airborne) {
         current_pose_ms = start_ms + p.ms;
+        current_pose = p;
+        individual_tips = !b.blend.enabled() && !history.clean_mop;
         last_sample_time = t;
         b.firm_approach = 0;
         if (trace)
             trace->ms = current_pose_ms;
+        if (!individual_tips) {
+            // The mop and blend operate on a continuous patch. Orient that
+            // patch across the gesture, even though no individual hair moves.
+            brush_axis_x = history.has_path_normal() ? history.path_normal_x : std::cos(float(p.angle*pi/180.));
+            brush_axis_y = history.has_path_normal() ? history.path_normal_y : std::sin(float(p.angle*pi/180.));
+        }
         if (b.blend.enabled()) {
             blend_surface(b, p, dx, dy, distance, t);
             return;
@@ -3811,6 +4024,8 @@ struct Engine {
             cs = history.path_normal_x;
             sn = history.path_normal_y;
         }
+        brush_axis_x=cs;
+        brush_axis_y=sn;
         float spring = 1.f - std::exp(-std::max(.32f, delta) / 1.55f);
         // The load shared across the tuft distinguishes a depleted brush from a fresh one
         // touching the sheet with the same light pressure.
@@ -3885,14 +4100,9 @@ struct Engine {
         // Rolling a cleanly loaded flat onto its edge presents little wetted
         // flank. A soaked tuft retains a connected film across its retreat.
         float sheet_contact = std::max(surface_wet, .58f * broad_face * broad_face);
-        struct Sweep {
-            Hair *hair;
-            float old_x,old_y,travel,fed,force,peel,dir_x,dir_y;
-            int hops;
-        };
-        std::vector<Sweep> sweeps;
-        std::vector<Opening> openings;
-        std::vector<SqueezePatch::Tip> solids;
+        sweeps.clear();
+        openings.clear();
+        solids.clear();
         bool swept_pressure=swept_pressure_px>0 && squeeze_depth>0 && pressure_rim && gap_pixel_um==0;
         if (swept_pressure) next_solids.assign(b.hairs.size(),{});
         auto stamp=[&](const Sweep &s,int i) {
@@ -4143,6 +4353,7 @@ struct Engine {
         receiving_tile_heights.clear();
     }
     void before_surface_write(const Cell &c) {
+        firm_bed.mark(size_t(&c - canvas.data()), w);
         // Brush and tool receivers, including later inter-hair deposits,
         // expose or settle their destination first. Both BRSL planes are
         // site-local. Lit RGB and mobile depth would need different tracking.
@@ -4220,10 +4431,10 @@ struct Engine {
         // overlap and wet paint exchange still follow each contact within the stroke.
         const bool air_only = split_at_lift && count <= 2 &&
                               poses[0].pressure == 0 && poses[count - 1].pressure == 0;
-        if (firm_tuft_bed && !air_only && (stroke_number > 0 || paper_paint > 0))
-            average_bed(1.f, true);
+        if (firm_tuft_bed && full_indent_um > 0 && !air_only && (stroke_number > 0 || paper_paint > 0))
+            refresh_bed();
         ++stroke_number;
-        previous_patch = {};
+        previous_patch.clear();
         previous_solids.clear();
         for (Hair &a : b.hairs) {
             a.down = false;
@@ -4410,11 +4621,12 @@ int bp_set_ground(Engine *e, const float *z, int nx, int ny, double datum, doubl
         return 0;
     }
 }
-void *bp_create(int w, int h, uint32_t seed, uint32_t paper, float open_seconds, int woven, int scale) {
+void *bp_create(int w, int h, uint32_t seed, uint32_t paper, float open_seconds, int support, int scale) {
     if (scale < 1 || scale > 8)
         return nullptr;
     try {
-        return new Engine(w, h, seed, paper, open_seconds, woven != 0, scale);
+        // 0 and 1 build procedural paper and canvas. 2 is followed by bp_set_ground.
+        return new Engine(w, h, seed, paper, open_seconds, support != 0, scale, support == 2);
     } catch (...) {
         return nullptr;
     }
@@ -4440,7 +4652,8 @@ int bp_enable_leveling(Engine *e, double rate, double threshold) {
     }
 }
 void bp_firm_tuft_bed(Engine *e, int enabled) {
-    e->firm_tuft_bed = enabled && e->full_indent_um > 0;
+    // May precede the ground scan. Contact still requires a calibrated bed.
+    e->firm_tuft_bed = enabled != 0;
 }
 void bp_split_wet_film(Engine *e, int enabled) {
     e->split_wet_film = enabled != 0;
@@ -4498,6 +4711,7 @@ int bp_finite_oil(Engine *e) {
 int bp_set_peak_slump_um(Engine *e, float limit_um) {
     if (!e || e->stroke_number || !std::isfinite(limit_um) || limit_um <= 0.f) return 0;
     e->peak_slump_um = limit_um;
+    e->ridge.use_row_windows = false; // Slump can deposit beyond the brush marks.
     return 1;
 }
 void bp_deposition_clock(Engine *e) { e->deposition_clock=true; }
@@ -4779,7 +4993,23 @@ int bp_glaze_stroke(Engine *e, const float *points, int count, float width, floa
     if (!e || !points || count < 2 || width <= 0 || thickness <= 0) return 0;
     const double radius = width * .5;
     const double r2 = radius * radius;
-    std::vector<float> coverage(e->canvas.size());
+    // A path can double back, so accumulate the strongest contribution
+    // before applying the cap. Only the expanded path bounds need storage.
+    double xmin = points[0], xmax = xmin, ymin = points[1], ymax = ymin;
+    for (int i = 1; i < count; ++i) {
+        const double x = points[2*i], y = points[2*i+1];
+        xmin = std::min(xmin, x);
+        xmax = std::max(xmax, x);
+        ymin = std::min(ymin, y);
+        ymax = std::max(ymax, y);
+    }
+    const int left = std::max(0, int(std::ceil(xmin-radius)));
+    const int top = std::max(0, int(std::ceil(ymin-radius)));
+    const int right = std::min(e->w-1, int(std::floor(xmax+radius)));
+    const int bottom = std::min(e->h-1, int(std::floor(ymax+radius)));
+    if (left > right || top > bottom) return 0;
+    const size_t stride = right-left+1;
+    std::vector<float> coverage(stride * (bottom-top+1));
     for (int i = 1; i < count; ++i) {
         const double ax = points[2*i-2], ay = points[2*i-1];
         const double bx = points[2*i], by = points[2*i+1];
@@ -4789,26 +5019,38 @@ int bp_glaze_stroke(Engine *e, const float *points, int count, float width, floa
         const int x1 = std::min(e->w-1, int(std::floor(std::max(ax, bx)+radius)));
         const int y0 = std::max(0, int(std::ceil(std::min(ay, by)-radius)));
         const int y1 = std::min(e->h-1, int(std::floor(std::max(ay, by)+radius)));
+        // For a long diagonal, restrict each row to the line's neighborhood.
+        // A covered point is within radius on both axes of some point on
+        // the segment. Round outwards to keep the exact distance test below.
+        const bool diagonal = std::abs(dy) > width && std::abs(dx) > width;
+        const double slope = diagonal ? dx/dy : 0.;
+        const double reach = radius * (1 + std::abs(slope));
         for (int y = y0; y <= y1; ++y) {
-            for (int x = x0; x <= x1; ++x) {
+            const double center = ax + (y-ay)*slope;
+            const int begin = diagonal ? std::max(x0, int(std::floor(center-reach))) : x0;
+            const int end = diagonal ? std::min(x1, int(std::ceil(center+reach))) : x1;
+            for (int x = begin; x <= end; ++x) {
                 const double t = std::clamp(((x-ax)*dx + (y-ay)*dy) / length2, 0., 1.);
                 const double u = x-ax-t*dx, v = y-ay-t*dy;
                 const double weight = 1 - (u*u + v*v) / r2;
                 if (weight <= 0) continue;
-                float &coat = coverage[size_t(y)*e->w+x];
+                float &coat = coverage[(y-top)*stride + (x-left)];
                 coat = std::max(coat, float(weight*weight));
             }
         }
     }
     int touched = 0;
-    for (size_t i = 0; i < coverage.size(); ++i) {
-        float fraction = coverage[i];
-        if (!fraction) continue;
-        Cell &cell = e->canvas[i];
-        if (cap > 0) fraction = std::min(fraction, (cap-cell.glaze_um)/thickness);
-        if (fraction <= 0) continue;
-        cell.glaze(float(e->time),thickness*fraction,red*fraction,green*fraction,blue*fraction);
-        ++touched;
+    for (int y = top; y <= bottom; ++y) {
+        const float *row = coverage.data() + (y-top)*stride;
+        for (int x = left; x <= right; ++x) {
+            float fraction = row[x-left];
+            if (!fraction) continue;
+            Cell &cell = e->canvas[size_t(y)*e->w+x];
+            if (cap > 0) fraction = std::min(fraction, (cap-cell.glaze_um)/thickness);
+            if (fraction <= 0) continue;
+            cell.glaze(float(e->time),thickness*fraction,red*fraction,green*fraction,blue*fraction);
+            ++touched;
+        }
     }
     if (touched) e->surface_tiles.invalidate();
     return touched;
@@ -4853,6 +5095,48 @@ int bp_trace_stroke(Engine *e, int tool, const Pose *points, int count, Transfer
         return 0;
     }
 }
+// A bounded set of bundles in ferrule order for the 3D replay. Positions
+// are native pixels, including the deflection of the actual wet tips.
+int bp_brush_pose(const Engine *e, int tool, float *out, int capacity) {
+    if (!e || !out || capacity<1 || tool<0 || size_t(tool)>=e->brushes.size()) return 0;
+    const auto &b=e->brushes[tool];
+    const auto &p=e->current_pose;
+    const int hairs=int(b.hairs.size()), count=std::min(hairs,capacity);
+    const float scale=float(e->pixels_per_unit);
+    const float x=float(p.x)*scale, y=float(p.y)*scale;
+    const float cs=e->brush_axis_x, sn=e->brush_axis_y;
+    *out++=x; *out++=y; *out++=cs; *out++=sn;
+    *out++=float(p.pressure); *out++=float(p.lean);
+    for (int i=0;i<count;++i) {
+        int start=i*hairs/count, end=(i+1)*hairs/count;
+        float u=0,px=0,py=0,pressed=0,volume=0;
+        Paint load;
+        for (int j=start;j<end;++j) {
+            const auto &a=b.hairs[j];
+            u+=a.u;
+            px+=a.x; py+=a.y;
+            if (p.pressure>0 && (a.down || a.mechanical_contact || a.immersed_only)) ++pressed;
+            load.add(a.tip.amount,a.tip.color);
+            load.add(a.skin.amount,a.skin.color);
+            load.add(a.pocket.amount,a.pocket.color);
+            volume+=a.tip_capacity+a.skin_capacity;
+        }
+        const float n=float(end-start);
+        u/=n;
+        *out++=u;
+        // A clean mop and the blend model use one continuous contact patch.
+        *out++=e->individual_tips ? px*scale/n : x+cs*u*b.width*scale*.5f;
+        *out++=e->individual_tips ? py*scale/n : y+sn*u*b.width*scale*.5f;
+        *out++=e->individual_tips ? pressed/n : float(p.pressure>0);
+        *out++=volume>0 ? unit(load.amount/volume) : 0.f;
+        const auto color=optics.appearance(load.color.parts,e->palette.get());
+        *out++=std::round(255*color.r);
+        *out++=std::round(255*color.g);
+        *out++=std::round(255*color.b);
+    }
+    return count;
+}
+
 int bp_hair_states(const Engine *e, int tool, float *out, int capacity) {
     const Brush &b = e->brushes[tool];
     int n = int(b.hairs.size());

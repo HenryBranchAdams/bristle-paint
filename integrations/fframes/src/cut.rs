@@ -141,8 +141,13 @@ struct Shot {
     hold: f64,
     crop: Option<Rect>,
     crop_to: Option<Rect>,
+    tilt: Option<f32>,
     #[serde(default)]
-    tilt: f32,
+    artist_view: bool,
+    #[serde(default)]
+    left_handed: bool,
+    #[serde(default)]
+    motion_blur: bool,
     tilt_to: Option<f32>,
     camera_azimuth: Option<f32>,
     light: Option<[f32; 2]>,
@@ -248,6 +253,7 @@ impl Edit {
             return Err(format!("choose a shot from 1 to {}", shots.len()).into());
         }
         let mut replay = Replay::open_with_finish(&self.source, Finish::Profile)?;
+        let workshop = super::artist::Workshop::default();
         let mut clips = Vec::new();
         let mut summary = Vec::new();
         let mut size = None;
@@ -269,7 +275,26 @@ impl Edit {
             let range =
                 passage(&replay, shot.after, shot.at).map_err(|e| format!("{name}: {e}"))?;
             let samples = &replay.samples()[range.clone()];
-            let exposures = fit(samples, frames, hold).map_err(|e| format!("{name}: {e}"))?;
+            let mut air_frames = 0;
+            let exposures = if shot.artist_view {
+                let gestures = samples
+                    .iter()
+                    .skip(1)
+                    .filter(|s| s.phase.ends_with("-end"))
+                    .count();
+                let ticks = frames.saturating_sub(hold.max(1));
+                let budget = (ticks / 4).min(ticks.saturating_sub(gestures * 2));
+                let moves = super::artist::air_times(samples, fps, 1., budget);
+                air_frames = moves.iter().sum();
+                let mut dwell =
+                    fit(samples, frames - air_frames, hold).map_err(|e| format!("{name}: {e}"))?;
+                for (f, extra) in dwell.iter_mut().zip(moves) {
+                    *f += extra;
+                }
+                dwell
+            } else {
+                fit(samples, frames, hold).map_err(|e| format!("{name}: {e}"))?
+            };
             let mut strokes = 0;
             let mut skipped = 0;
             let mut missing = 0;
@@ -298,8 +323,11 @@ impl Edit {
                     output_size: size,
                     long_edge: self.long_edge,
                     crop: shot.crop,
+                    artist_view: shot.artist_view,
+                    left_handed: shot.left_handed,
+                    motion_blur: shot.motion_blur,
                     tilt: shot.tilt,
-                    camera_azimuth: shot.camera_azimuth.unwrap_or(55.),
+                    camera_azimuth: shot.camera_azimuth,
                     studio_light: Some(self.studio_light),
                     light: shot.light,
                     softbox: shot.softbox,
@@ -309,6 +337,7 @@ impl Edit {
                 },
                 &motion,
                 true,
+                workshop.clone(),
             )
             .map_err(|e| format!("{name}: {e}"))?;
             size = Some(view.size);
@@ -318,10 +347,13 @@ impl Edit {
             eprintln!(
                 "{name}: {frame} + {frames} frames. {strokes} strokes, {missing} without recorded motion, {skipped} endings skipped."
             );
-            summary.push(json!({"name":name, "frame":frame, "frames":frames, "strokes":strokes,
-                "without_motion":missing, "skipped_endings":skipped, "light_directions":view.directions,
+            let mut receipt = json!({"name":name, "frame":frame, "frames":frames, "strokes":strokes,
+                "artist_view":shot.artist_view,"left_handed":shot.left_handed,
+                "brush_travel_frames":air_frames,"without_motion":missing, "skipped_endings":skipped, "light_directions":view.directions,
                 "from_sample":timeline.samples.start(), "to_sample":timeline.samples.end(),
-                "cues":self.cues.then(||timeline.cues(&replay,frame))}));
+                "cues":self.cues.then(||timeline.cues(&replay,frame))});
+            view.artist_receipt(&mut receipt, &replay.samples()[timeline.samples.clone()]);
+            summary.push(receipt);
             frame += frames;
             clips.push(Clip {
                 view,

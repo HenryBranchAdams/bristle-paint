@@ -65,6 +65,28 @@ class SurfaceSheen(unittest.TestCase):
 
 
 class OilReliefLighting(unittest.TestCase):
+    def test_sparse_one_step_shadow_matches_direct_rays_at_tile_boundary(self):
+        width, height = 83, 71
+        # At a 45° lamp and 1 µm pitch the mask loses 0.7 µm per step.
+        # A single 1.35 µm point can darken its immediate neighbors only.
+        z = (ct.c_float * (width * height))(*([-10.] * (width * height)))
+        z[16 * width + 16] += 1.35
+        with Engine(coupon()) as engine:
+            def shade(angle, x, y, w, h):
+                rgb = (ct.c_uint8 * (w * h * 3))()
+                ct.memset(rgb, 200, len(rgb))
+                self.assertEqual(engine.lib.bp_cast_shadow(
+                    z, width, height, rgb, x, y, w, h, 1., angle, 0., 45., 55., .7, 0.), 1)
+                return bytes(rgb)
+
+            for angle, x, y in ((0, 15, 16), (90, 16, 15), (180, 17, 16), (270, 16, 17)):
+                direct = shade(angle, x, y, 1, 1)
+                self.assertLess(direct[0], 200)
+                full = shade(angle, 0, 0, width, height)
+                pixel = 3 * (y * width + x)
+                self.assertEqual(full[pixel:pixel + 3], direct)
+                self.assertEqual(full.count(200), len(full) - 3)
+
     def test_restored_history_preserves_material_backing_and_trace_archives(self):
         doc = coupon(scale=1)
         crop = [16, 13, 17, 15]
@@ -227,6 +249,30 @@ class OilReliefLighting(unittest.TestCase):
                 self.assertLess(min(reference), 200)
                 self.assertEqual(max(reference), 200)
                 self.assertEqual(shade(angle, spread, 0, height), reference, (angle, spread))
+
+    def test_shadow_bands_include_casters_across_both_boundaries(self):
+        width, height = 401, 317
+        # Ridges on both sides of each row boundary, with a negative datum
+        # and a partial tile at each edge of the panel.
+        z = (ct.c_float * (width * height))(*[
+            42 - x % 7 if y in (94, 97, 190, 193) else -19
+            for y in range(height) for x in range(width)
+        ])
+        with Engine(coupon()) as engine:
+            def shade(angle, start, rows):
+                rgb = (ct.c_uint8 * (width * rows * 3))()
+                ct.memset(rgb, 200, len(rgb))
+                self.assertEqual(engine.lib.bp_cast_shadow(
+                    z, width, height, rgb, 0, start, width, rows, 8., angle, 15., 32., 58., .7, .3), 1)
+                return bytes(rgb)
+
+            for angle in (90, 225, 270):
+                full = shade(angle, 0, height)
+                for y in (93, 188):
+                    # The small crop uses direct rays instead of the parallel sweep.
+                    expected = shade(angle, y, 7)
+                    self.assertLess(min(expected), 200)
+                    self.assertEqual(full[y*width*3:(y+7)*width*3], expected, (angle, y))
 
     def test_raised_edge_blocks_the_expected_fraction_of_the_source_beyond_the_crop(self):
         # The receiver looks 100 pixels across a level surface to a 20 µm step.

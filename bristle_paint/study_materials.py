@@ -72,7 +72,7 @@ def light_schema(description):
                                   "degrees", 0, 90),
         "ambient": quantity("Ambient fraction for local slope lighting. At 1, that lighting is uniform.",
                             "fraction", 0, 1),
-        "model": choice("Use oil-relief-v2 on the oil drying clock to see fresh reflections soften. "
+        "model": choice("Use oil-relief-v3 for a broad window or oil-relief-v2 for sheen. Both need the oil drying clock. "
                         "Use oil-relief-v1 to light ridges by depth. Omit to use the standard raking light.", OIL_LIGHTS),
         "ground_gain": quantity("Fraction of the ground height used to light the surface. The full paint "
                                 "thickness still forms its own ridges. An explicit oil lamp uses 1 when omitted.",

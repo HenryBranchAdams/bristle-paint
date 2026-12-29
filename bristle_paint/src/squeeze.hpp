@@ -15,6 +15,11 @@ struct SqueezePatch {
     }
     std::vector<Site> sites;
     std::vector<uint16_t> occupied;
+    void clear() {
+        left=top=right=bottom=0;
+        sites.clear();
+        occupied.clear();
+    }
     double open_fraction(int x,int y) const {
         if (!contains(x,y)) return 1.;
         uint16_t mask=occupied[index(x,y)];
@@ -75,10 +80,13 @@ struct SqueezePatch {
             for (int y=y0;y<y1;++y) for (int x=x0;x<x1;++x) {
                 auto cell=index(x,y);
                 if (sample_area && occupied[cell] != 0xFFFFu) {
-                    for (int j=0;j<4;++j) for (int i=0;i<4;++i) {
-                        double dx=x+(i+.5)/4.-a.x, dy=y+(j+.5)/4.-a.y;
-                        if (dx*dx+dy*dy<a.r*a.r) occupied[cell]|=1u<<(4*j+i);
+                    // Combine the 4x4 sample bits before updating the cell.
+                    unsigned mask=0;
+                    for (int k=0;k<16;++k) {
+                        double dx=x+(k%4+.5)/4.-a.x, dy=y+(k/4+.5)/4.-a.y;
+                        mask|=unsigned(dx*dx+dy*dy<a.r*a.r)<<k;
                     }
+                    occupied[cell]|=uint16_t(mask);
                 }
                 auto &value=sites[cell].depth;
                 if (float(a.depth) > value)

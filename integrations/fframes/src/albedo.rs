@@ -216,6 +216,10 @@ impl RegisteredMap {
         }
     }
 
+    pub fn pixels(&self) -> &[[u8; 4]] {
+        &self.raster.pixels
+    }
+
     pub fn textures(&mut self, footprint: f32) -> Vec<Arc<Texture>> {
         if let Some(stride) = shared_stride(footprint) {
             if self

@@ -46,8 +46,10 @@ def restored_ground(brush, rect):
     if scan is None or not registered(scan, registration()["legacy_scan"]):
         return None
     # Only sample the replacement substrate. No brush actions execute on this canvas.
-    replacement = dict(scan, height_um_f32le=studio_scan())
-    with Engine(dict(format=brush.config["format"], canvas=dict(canvas, ground_map=replacement))) as bare:
+    replacement = dict(canvas, ground_map=dict(scan, height_um_f32le=studio_scan()))
+    # The ground-only engine has no paint or drying clock. Its lamp is irrelevant.
+    replacement.pop("light", None)
+    with Engine(dict(format=brush.config["format"], canvas=replacement)) as bare:
         return f32le(bare.surface("ground_um", rect))
 
 

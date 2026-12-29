@@ -135,10 +135,15 @@ void knife_contact(WetTool &tool, const WetToolStep &step) {
                                        : std::max(0., weight - .5 * (u + v));
         return {weight, front};
     };
+    // A rotated blade can occupy a narrow strip of its bounding box.
+    // Neither sweep sample nor the integrated core reaches beyond the
+    // depth ramp plus travel. Keep a half-pixel guard for roundoff.
+    const double depth_limit = half_depth + pitch + std::abs(sweep_b);
     for (int y = top; y < bottom; ++y) {
         for (int x = left; x < right; ++x) {
             const double px = (x + .5) * pitch - cx, py = (y + .5) * pitch - cy;
             const double a = px * ux + py * uy, b = px * vx + py * vy;
+            if (std::abs(b) > depth_limit) continue;
             const auto [weight, front] = sweep(a, b);
             if (weight <= 0.)
                 continue;

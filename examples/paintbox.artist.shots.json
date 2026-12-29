@@ -1,0 +1,10 @@
+[
+  {
+    "name": "Wet into wet",
+    "after": 4, "at": 7, "seconds": 7.75, "hold": 0.82,
+    "artist_view": true,
+    "crop": [0, 24, 252, 157], "crop_to": [244, 12, 252, 157],
+    "tilt": 21, "tilt_to": 16, "camera_azimuth": 255,
+    "light": [214, 42]
+  }
+]

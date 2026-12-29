@@ -19,6 +19,7 @@ use std::{
     time::Instant,
 };
 
+mod artist;
 mod cut;
 
 #[derive(Default, Deserialize)]
@@ -30,8 +31,8 @@ struct ViewOptions {
     light: Option<[f32; 2]>,
     profile: Option<String>,
     finish: Option<Finish>,
-    tilt: f32,
-    camera_azimuth: f32,
+    tilt: Option<f32>,
+    camera_azimuth: Option<f32>,
     cpu: bool,
     flat: bool,
     studio_light: Option<[f32; 2]>,
@@ -39,6 +40,12 @@ struct ViewOptions {
     softbox: bool,
     #[serde(default)]
     groove_shadows: bool,
+    #[serde(default)]
+    artist_view: bool,
+    #[serde(default)]
+    left_handed: bool,
+    #[serde(default)]
+    motion_blur: bool,
     #[serde(default)]
     output_profile: StillOutput,
 }
@@ -160,6 +167,7 @@ struct Framing {
     distances: [f32; 2],
     far: f32,
     tilts: [f32; 2],
+    fov: f32,
     direction: Vec3,
 }
 
@@ -179,14 +187,39 @@ impl Framing {
         } else {
             let tilt = self.tilts[0] + (self.tilts[1] - self.tilts[0]) * progress;
             let arm = Vec3::Y * tilt.cos() + self.direction * tilt.sin();
-            Camera::perspective(catalog().camera.perspective_fov_degrees)
-                .position(target + arm * distance)
+            Camera::perspective(self.fov).position(target + arm * distance)
         }
         .look_at(target);
         camera.up = vec3(0., 0., -1.);
         camera.near = distance * 0.005;
         camera.far = self.far;
         camera
+    }
+
+    /// Back the eye away just enough for even the near corners of a tilted
+    /// canvas to clear the frame. Explicit details retain their own framing.
+    fn fit_easel(&mut self, aspect: f32, edge: Aabb, whole: [bool; 2]) {
+        let slope = (self.fov * 0.5).to_radians().tan();
+        for (i, fit) in whole.into_iter().enumerate() {
+            if !fit {
+                continue;
+            }
+            let camera = self.camera(i as f32);
+            let arm = (camera.position - camera.target).normalize();
+            let right = camera.up.cross(arm).normalize();
+            let up = arm.cross(right);
+            for x in [edge.min.x, edge.max.x] {
+                for z in [edge.min.z, edge.max.z] {
+                    let q = vec3(x, edge.max.y, z) - camera.target;
+                    let radius = (q.dot(right).abs() / aspect).max(q.dot(up).abs());
+                    let distance = q.dot(arm) + 1.075 * radius / slope;
+                    if distance > self.distances[i] {
+                        self.far += distance - self.distances[i];
+                        self.distances[i] = distance;
+                    }
+                }
+            }
+        }
     }
 
     fn fit_motion(&mut self, aspect: f32, bounds: Aabb) -> Result<()> {
@@ -269,6 +302,8 @@ enum Studio {
     Gallery,
     #[serde(rename = "studio-softbox-v1")]
     Softbox,
+    #[serde(rename = "artist-view-v1")]
+    Artist,
 }
 
 impl Studio {
@@ -278,12 +313,13 @@ impl Studio {
         match self {
             Self::Gallery => 1. / 8.,
             Self::Softbox => 0.75,
+            Self::Artist => 1.,
         }
     }
 
     fn tint(self) -> f32 {
         let diffuse = match self {
-            Self::Gallery => 1.,
+            Self::Gallery | Self::Artist => 1.,
             Self::Softbox => 0.98,
         };
         diffuse / self.exposure()
@@ -311,6 +347,8 @@ impl Studio {
             env.softboxes
                 .push(SoftBox::new(light, w, h, Rgb::linear(power, power, power)));
             0.08
+        } else if self == Self::Artist {
+            0.765
         } else {
             1.
         };
@@ -338,6 +376,10 @@ struct View {
     flat: bool,
     groove_shadows: bool,
     footprint: f32,
+    artist: Option<artist::Artist>,
+    close_up: Option<bristle_relief::CloseUp>,
+    motion_blur: bool,
+    follow: bool,
 }
 
 impl View {
@@ -346,6 +388,7 @@ impl View {
         options: &ViewOptions,
         motion: &Motion,
         video: bool,
+        workshop: artist::Workshop,
     ) -> Result<Self> {
         let [x, y, w, h] = replay.view();
         let crop = options.crop.unwrap_or([0, 0, w, h]);
@@ -402,18 +445,49 @@ impl View {
         bounds.min.y = bounds.min.y.min(0.);
         bounds.max.y = bounds.max.y.max(0.);
         let aspect = size[0] as f32 / size[1] as f32;
-        let heights = crops.map(|[_, _, w, h]| (h as f32).min(w as f32 / aspect) * pitch);
-        let [a, b] = [options.tilt, motion.tilt_to.unwrap_or(options.tilt)];
+        if options.artist_view && (options.flat || profile.unlit) {
+            return Err("artist view needs a lit, raised painting".into());
+        }
+        if options.left_handed && !options.artist_view {
+            return Err("left_handed needs artist_view".into());
+        }
+        if options.motion_blur && !(video && options.artist_view) {
+            return Err("motion_blur needs an artist view film".into());
+        }
+        let panel = options.artist_view && replay.source_wh() == replay.canvas_wh();
+        let heights = crops.map(|[_, _, cw, ch]| {
+            if panel && [cw, ch] == [w, h] {
+                (ch as f32).max(cw as f32 / aspect) * pitch * 1.18
+            } else {
+                (ch as f32).min(cw as f32 / aspect) * pitch
+            }
+        });
+        let a = options
+            .tilt
+            .unwrap_or(if options.artist_view { 14. } else { 0. });
+        let b = motion.tilt_to.unwrap_or(a);
+        let azimuth = options.camera_azimuth.unwrap_or(if !options.artist_view {
+            55.
+        } else if options.left_handed {
+            245.
+        } else {
+            295.
+        });
         if ![a, b]
             .into_iter()
             .all(|angle| (-45.0..=45.0).contains(&angle))
-            || !options.camera_azimuth.is_finite()
+            || !azimuth.is_finite()
         {
             return Err(
                 "camera tilt must be between -45 and 45 degrees with a finite azimuth".into(),
             );
         }
-        let angle = options.camera_azimuth.rem_euclid(360.).to_radians();
+        let angle = azimuth.rem_euclid(360.).to_radians();
+        let direction = vec3(angle.cos(), 0., angle.sin());
+        let artist = options
+            .artist_view
+            .then(|| artist::Artist::new(replay, options.left_handed, direction, size[1], workshop))
+            .transpose()?;
         let targets = crops.map(|[cx, cy, cw, ch]| {
             vec3(
                 center(x + cx, cw, raster_w),
@@ -423,15 +497,17 @@ impl View {
         });
         let margin = (raster_w.max(raster_h) as f32 * pitch).max(1e-5);
         let depth = bounds.max.y - bounds.min.y;
+        let fov = if options.artist_view {
+            // A comfortable working distance, even on a wide panel.
+            36_f32.min(2. * (0.62 / aspect).atan().to_degrees())
+        } else {
+            catalog().camera.perspective_fov_degrees
+        };
         let distances = heights.map(|height| {
             if a == 0. && b == 0. {
                 margin + depth
             } else {
-                height
-                    / (2.
-                        * (catalog().camera.perspective_fov_degrees * 0.5)
-                            .to_radians()
-                            .tan())
+                height / (2. * (fov * 0.5).to_radians().tan())
             }
         });
         let mut framing = Framing {
@@ -440,7 +516,8 @@ impl View {
             distances,
             far: distances[0].max(distances[1]) + 2. * margin + depth,
             tilts: [a.to_radians(), b.to_radians()],
-            direction: vec3(angle.cos(), 0., angle.sin()),
+            fov,
+            direction,
         };
         if a != 0. || b != 0. {
             // Allow for perspective and foreshortening along the tilt.
@@ -450,7 +527,11 @@ impl View {
             edge.min.z += (y as f32 + 0.25) * pitch;
             edge.max.x = edge.min.x + (w as f32 - 0.5) * pitch;
             edge.max.z = edge.min.z + (h as f32 - 0.5) * pitch;
-            framing.fit_motion(aspect, edge)?;
+            if panel {
+                framing.fit_easel(aspect, edge, crops.map(|crop| crop == [0, 0, w, h]));
+            } else {
+                framing.fit_motion(aspect, edge)?;
+            }
         }
 
         let (metering, lamp, exposure) = if let Some(default) = options.studio_light {
@@ -459,12 +540,18 @@ impl View {
             }
             let studio = if options.softbox {
                 Studio::Softbox
+            } else if options.artist_view {
+                Studio::Artist
             } else {
                 Studio::Gallery
             };
             (
                 Some(studio),
-                replay.light_direction().unwrap_or(default),
+                if options.artist_view {
+                    [275., 46.]
+                } else {
+                    replay.light_direction().unwrap_or(default)
+                },
                 studio.exposure(),
             )
         } else {
@@ -480,6 +567,7 @@ impl View {
             light_direction(directions[1])?,
         ];
         let environment = match &profile.environment {
+            _ if options.artist_view => artist::daylight(),
             Some(name) => catalog()
                 .environments
                 .get(name)
@@ -504,6 +592,21 @@ impl View {
         }
         let mut light_bounds = bounds;
         light_bounds.max.y = light_bounds.max.y.max(light_bounds.min.y + pitch * 0.1);
+        if options.artist_view {
+            // Keep the shadow camera registered to the whole easel, even if
+            // the archive stores only the region under a single stroke.
+            let [sw, sh] = replay.source_wh();
+            let [ox, oy] = replay.source_origin();
+            let span = sw.min(sh) as f32 * pitch;
+            light_bounds.min.x -= ox as f32 * pitch;
+            light_bounds.max.x += (sw - raster_w - ox) as f32 * pitch;
+            light_bounds.min.z -= oy as f32 * pitch;
+            light_bounds.max.z += (sh - raster_h - oy) as f32 * pitch;
+            light_bounds.min.y -= 0.12 * span;
+            light_bounds.max.y += 0.60 * span;
+            light_bounds.min.z -= 0.1 * span;
+            light_bounds.max.z += 0.1 * span;
+        }
         let tone_mapping = match profile.fframes.tone_mapping.as_str() {
             "linear" => ToneMapping::Linear,
             _ => return Err("unsupported FFrames tone mapping in the appearance catalog".into()),
@@ -515,12 +618,35 @@ impl View {
         if !gpu {
             renderer = renderer.cpu();
         }
+        // Subdivide only if a native interval spans at least four screen
+        // pixels throughout the shot. Include a collar around the frustum
+        // for the small, damped movement of the eye.
+        let close_up = if artist.is_some()
+            && framing
+                .heights
+                .into_iter()
+                .all(|h| 4. * h <= pitch * size[1] as f32)
+        {
+            let views =
+                [0., 0.25, 0.5, 0.75, 1.].map(|t| framing.camera(t).view_projection(aspect));
+            replay.close_up(|tile| views.iter().any(|&vp| artist::in_view(vp, tile, 1.12)))
+        } else {
+            None
+        };
         Ok(Self {
             renderer,
             size,
             framing,
+            close_up,
             gpu,
             footprint,
+            artist,
+            motion_blur: options.motion_blur,
+            follow: panel
+                && a != 0.
+                && options.crop.is_none()
+                && motion.crop_to.is_none()
+                && motion.tilt_to.is_none(),
             light,
             directions,
             metering,
@@ -537,8 +663,58 @@ impl View {
         if self.gpu { "wgpu" } else { "cpu" }
     }
 
+    /// The selected range can mix measured filaments with poses recorded
+    /// as colour bundles only. Report the source data before timing skips.
+    fn artist_receipt(&self, output: &mut serde_json::Value, samples: &[Sample]) {
+        if self.artist.is_none() {
+            return;
+        }
+        let (mut poses, mut guided, mut coloured, mut peak) = (0, 0, 0, 0);
+        for pose in samples.iter().filter_map(|s| s.brush.as_deref()) {
+            poses += 1;
+            guided += usize::from(!pose.hairs.is_empty());
+            coloured += usize::from(!pose.hair_paint.is_empty());
+            peak = peak.max(pose.hairs.len());
+        }
+        output["environment_model"] = json!("artist-studio-v2");
+        output["motion_blur"] = json!(self.motion_blur);
+        output["brush_recording"] = json!({
+            "poses": poses, "guided_poses": guided, "individual_paint_poses": coloured,
+            "max_guides": peak
+        });
+        output["max_surface_subdivision"] = json!(if self.close_up.is_some() { 2 } else { 1 });
+    }
+
+    fn receipt(
+        &self,
+        replay: &Replay,
+        options: &ViewOptions,
+        samples: &[Sample],
+        mut output: serde_json::Value,
+    ) -> serde_json::Value {
+        let environment = self.profile.environment.as_ref().map(|_| PANEL_MODEL);
+        output["appearance"] = json!(self.profile);
+        output["appearance_catalog_sha256"] = json!(catalog_sha256());
+        output["finish"] = json!(self.finish);
+        output["ground_f32le_sha256"] = json!(replay.finish_ground_sha256());
+        output["restored_ground_f32le_sha256"] = json!(replay.restored_ground_sha256());
+        output["recorded_roughness"] = json!(replay.uses_recorded_roughness());
+        output["light_directions"] = json!(self.directions);
+        output["metering"] = json!(self.metering);
+        output["environment_model"] = json!(environment);
+        output["groove_shadows"] = json!(options.groove_shadows);
+        output["registration"] = json!(replay.registration(options.crop));
+        if options.artist_view {
+            output["artist_view"] = json!(true);
+            output["left_handed"] = json!(options.left_handed);
+            self.artist_receipt(&mut output, samples);
+        }
+        output
+    }
+
     fn scene(&self, replay: &mut Replay, sample: usize) -> Result<Scene> {
         replay.set_groove_shadows(self.groove_shadows);
+        replay.set_artist_surface(self.artist.is_some(), self.close_up);
         let mut scene = replay.scene_for_footprint(sample, self.flat, self.footprint)?;
         if self.metering.is_some()
             || self.profile.unlit
@@ -559,6 +735,9 @@ impl View {
                 }
             }
         }
+        if let Some(artist) = &self.artist {
+            artist.decorate(&mut scene, replay);
+        }
         Ok(scene)
     }
 
@@ -567,12 +746,35 @@ impl View {
         frame.travels() || frame.tilts[0] != frame.tilts[1] || self.light[0] != self.light[1]
     }
 
-    fn pixels(&self, mut scene: Scene, progress: f32) -> Result<Pixels> {
-        let camera = self.framing.camera(progress);
+    fn light_at(&self, progress: f32) -> Vec3 {
+        self.light[0].lerp(self.light[1], progress).normalize()
+    }
+
+    fn camera_at(&self, progress: f32, gaze: Vec3) -> Camera {
+        let mut camera = self.framing.camera(progress);
+        camera.position += 1.45 * gaze;
+        camera.target += gaze;
+        if self.artist.is_some() && camera.ortho_height.is_none() {
+            // Use the panel distance directly: even a whole miniature can be
+            // inside the five-centimetre minimum of Camera::focus_on.
+            camera = camera.focus(camera.position.distance(camera.target), 8.5);
+        }
+        camera
+    }
+
+    fn illuminate(&self, scene: &mut Scene, camera: Camera, light: Vec3) {
         let settings = &self.profile.fframes;
         if !self.profile.unlit {
             scene.environment = self.environment.clone();
-            let light = self.light[0].lerp(self.light[1], progress).normalize();
+            if let Some(artist) = &self.artist {
+                artist.frame(
+                    scene,
+                    &camera,
+                    self.size[0] as f32 / self.size[1] as f32,
+                    light,
+                    self.light_bounds,
+                );
+            }
             let (key, fill) = if let Some(studio) = self.metering {
                 studio.meter(&camera, light, &mut scene.environment)
             } else {
@@ -580,12 +782,16 @@ impl View {
             };
             scene.add(Node::light(Light::ambient(Rgb::WHITE, fill)));
             let key = Light::sun(Rgb::WHITE, key, light);
-            let key = if settings.shadow > 0. {
+            let key = if settings.shadow > 0. || self.artist.is_some() {
                 key.with_shadow(Shadow {
                     map_size: 1024,
-                    softness: 2.,
-                    strength: settings.shadow,
-                    bias: 2.1,
+                    softness: if self.artist.is_some() { 4.2 } else { 2. },
+                    strength: if self.artist.is_some() {
+                        0.70 - 0.39 * artist::window_fraction(light)
+                    } else {
+                        settings.shadow
+                    },
+                    bias: if self.artist.is_some() { 1.70 } else { 2.1 },
                     bounds: Some(self.light_bounds),
                 })
             } else {
@@ -593,7 +799,50 @@ impl View {
             };
             scene.add(Node::light(key));
         }
-        let mut pixels = self.renderer.render_pixels(&scene, &camera);
+    }
+
+    fn rasterize(
+        &self,
+        mut scene: Scene,
+        camera: Camera,
+        light: Vec3,
+        mut air: Vec<(Scene, Camera)>,
+        first: bool,
+    ) -> Result<Rendered> {
+        self.illuminate(&mut scene, camera, light);
+        let pigment = self
+            .artist
+            .as_ref()
+            .filter(|_| self.gpu)
+            .map(|a| a.pigment(&scene));
+        // The first Metal resolve on a fresh target can differ from the
+        // following draws of a stationary canvas. Prime each worker once
+        // with its actual lit scene, without advancing the painting clock.
+        if first && self.gpu && self.artist.is_some() {
+            self.renderer.render_pixels(&scene, &camera);
+        }
+        let mut pixels = if air.is_empty() {
+            self.renderer.render_pixels(&scene, &camera)
+        } else {
+            for (s, c) in &mut air {
+                self.illuminate(s, *c, light);
+            }
+            // All moments share one recorded painting. FFrames integrates
+            // the moving geometry in HDR before tone mapping or encoding.
+            air.insert(air.len() / 2, (scene, camera));
+            let mut moments = air.into_iter();
+            self.renderer
+                .render_motion_blur_pixels(moments.len(), |_| moments.next().unwrap())
+        };
+        // With an opaque studio wall the hardware resolve always covers
+        // the whole target. Keep the edge checks for bare relief exports.
+        if self.artist.is_some() && self.gpu {
+            return Ok(Rendered {
+                pixels,
+                camera,
+                pigment,
+            });
+        }
         for pixel in pixels.rgba.as_chunks_mut::<4>().0 {
             let alpha = u16::from(pixel[3]);
             if alpha == 255 {
@@ -609,7 +858,11 @@ impl View {
             }
             pixel[3] = 255;
         }
-        Ok(pixels)
+        Ok(Rendered {
+            pixels,
+            camera,
+            pigment,
+        })
     }
 }
 
@@ -762,7 +1015,203 @@ struct Clip {
     motion: Motion,
 }
 
+/// Prepared on one native canvas state. Meshes and maps are held by Arc,
+/// so advancing the replay cannot change a frame already being rendered.
+struct Exposure<'a> {
+    view: &'a View,
+    scene: Scene,
+    camera: Camera,
+    light: Vec3,
+    air: Vec<(Scene, Camera)>,
+}
+
+impl Exposure<'_> {
+    fn render(self, first: bool) -> Result<Rendered> {
+        self.view
+            .rasterize(self.scene, self.camera, self.light, self.air, first)
+    }
+}
+
+// Release the scene before handing the pixels to the encoder. Only the
+// pigment maps need to outlive the GPU draw for the last visibility test.
+struct Rendered {
+    pixels: Pixels,
+    camera: Camera,
+    pigment: Option<artist::Pigment>,
+}
+
+impl Rendered {
+    fn finish(mut self) -> Pixels {
+        if let Some(pigment) = self.pigment {
+            pigment.resolve(&self.camera, &mut self.pixels);
+        }
+        self.pixels
+    }
+}
+
+/// None holds the previous exposure. Each clip starts with a real image.
+fn prepare<'a>(
+    replay: &mut Replay,
+    clips: &'a [Clip],
+    mut emit: impl FnMut(Option<Exposure<'a>>) -> Result<()>,
+) -> Result<()> {
+    for Clip {
+        view,
+        timeline,
+        motion,
+    } in clips
+    {
+        let fps = timeline.fps;
+        let progress = motion.progress(timeline.exposures.iter().sum(), fps)?;
+        let mut gaze = artist::Gaze::default();
+        let mut elapsed = 0;
+        for (index, &hold) in timeline.samples.clone().zip(&timeline.exposures) {
+            if hold == 0 {
+                continue;
+            }
+
+            let mut scene = Some(view.scene(replay, index)?);
+            let flight = view.artist.as_ref().map(|_| {
+                artist::Flight::at(
+                    &replay.samples()[timeline.samples.clone()],
+                    index - timeline.samples.start(),
+                )
+            });
+            let ticks = flight.as_ref().map_or(0, |f| f.duration(hold, fps));
+            let mut previous = None;
+            for frame in 0..hold {
+                let position = if view.moving() { progress(elapsed) } else { 0. };
+                elapsed += 1;
+                let at = flight
+                    .as_ref()
+                    .and_then(|f| f.position(replay, frame, ticks, hold));
+                let eye = if view.follow {
+                    gaze.follow(replay, at.as_ref(), fps)
+                } else {
+                    Vec3::ZERO
+                };
+                if frame > ticks
+                    && previous == Some((position, eye))
+                    && !flight.as_ref().is_some_and(artist::Flight::flexes)
+                {
+                    emit(None)?;
+                    continue;
+                }
+                let mut current = if frame + 1 == hold {
+                    scene.take().unwrap()
+                } else {
+                    scene.as_ref().unwrap().clone()
+                };
+                let mut camera = view.camera_at(position, eye);
+                let light = view.light_at(position);
+                let mut air = Vec::new();
+                if let (Some(artist), Some(at)) = (&view.artist, at) {
+                    if view.motion_blur
+                        && frame > 0
+                        && frame < ticks
+                        && let Some(f) = &flight
+                    {
+                        for p in f.shutter(replay, artist, &camera, frame, ticks, view.gpu) {
+                            let mut moment = current.clone();
+                            let mut eye = camera;
+                            artist.draw(&mut moment, replay, p, &mut eye, light);
+                            air.push((moment, eye));
+                        }
+                    }
+                    artist.draw(&mut current, replay, at, &mut camera, light);
+                }
+                emit(Some(Exposure {
+                    view,
+                    scene: current,
+                    camera,
+                    light,
+                    air,
+                }))?;
+                previous = Some((position, eye));
+            }
+        }
+    }
+    Ok(())
+}
+
+fn project(
+    replay: &mut Replay,
+    clips: &[Clip],
+    mut submit: impl FnMut(Option<Pixels>) -> Result<()>,
+) -> Result<()> {
+    if !clips[0].view.gpu {
+        return prepare(replay, clips, |frame| {
+            submit(
+                frame
+                    .map(|e| e.render(false))
+                    .transpose()?
+                    .map(Rendered::finish),
+            )
+        });
+    }
+    // Feed bounded GPU contexts in turn and retire them in exactly the
+    // same order. An exposure can be on its way back from the GPU while
+    // the next one uploads. A held frame still advances the queue.
+    use std::sync::mpsc::sync_channel;
+    let [width, height] = clips[0].view.size;
+    // Each GPU context keeps full-size HDR, depth, and defocus buffers.
+    // Two fit a 1920 × 1200 artist film comfortably. Keep one for larger
+    // frames and for gallery exports, which have no animated brush.
+    let artist = clips.iter().any(|clip| clip.view.artist.is_some());
+    let lanes = if artist && u64::from(width) * u64::from(height) <= 2_400_000 {
+        2
+    } else {
+        1
+    };
+    std::thread::scope(|scope| {
+        let mut inputs = Vec::new();
+        let mut outputs = Vec::new();
+        for _ in 0..lanes {
+            let (send, scenes) = sync_channel::<Option<Exposure<'_>>>(0);
+            let (finish, images) = sync_channel(0);
+            inputs.push(send);
+            outputs.push(images);
+            scope.spawn(move || {
+                let mut cold = true;
+                for frame in scenes {
+                    let result = frame
+                        .map(|e| e.render(std::mem::take(&mut cold)))
+                        .transpose();
+                    if finish.send(result).is_err() {
+                        break;
+                    }
+                }
+            });
+        }
+        let producer = scope.spawn(move || {
+            let mut lane = inputs.iter().cycle();
+            prepare(replay, clips, |frame| {
+                lane.next()
+                    .unwrap()
+                    .send(frame)
+                    .map_err(|_| "renderer stopped".into())
+            })
+        });
+        for channel in outputs.iter().cycle() {
+            let Ok(image) = channel.recv() else {
+                break;
+            };
+            submit(image?.map(Rendered::finish))?;
+        }
+        drop(outputs);
+        producer.join().map_err(|_| "scene preparation panicked")?
+    })
+}
+
 fn film(replay: &mut Replay, clips: &[Clip], scratch: &Path, output: &Path) -> Result<()> {
+    replay.plan_playback(clips.iter().flat_map(|clip| {
+        let timeline = &clip.timeline;
+        timeline
+            .samples
+            .clone()
+            .zip(&timeline.exposures)
+            .filter_map(|(sample, &ticks)| (ticks != 0).then_some(sample))
+    }))?;
     let [width, height] = clips[0].view.size;
     let fps = clips[0].timeline.fps;
     let total = clips.iter().flat_map(|clip| &clip.timeline.exposures).sum();
@@ -805,51 +1254,28 @@ fn film(replay: &mut Replay, clips: &[Clip], scratch: &Path, output: &Path) -> R
         abort_signal: None,
     };
     let timer = Instant::now();
-    let mut start = 0;
-    for Clip {
-        view,
-        timeline,
-        motion,
-    } in clips
-    {
-        let frames = timeline.exposures.iter().sum();
-        let progress = motion.progress(frames, fps)?;
-        for (index, hold) in timeline.samples.clone().zip(&timeline.exposures) {
-            if *hold == 0 {
-                continue;
-            }
-            let scene = view.scene(replay, index)?;
-            let mut last_pixels: Option<(f32, Pixels)> = None;
-            for _ in 0..*hold {
-                let claim = scheduler
-                    .claim(0)
-                    .ok_or("FFrames scheduler ended before the replay")?;
-                let position = if view.moving() {
-                    progress(claim.frame - start)
-                } else {
-                    0.
-                };
-                if last_pixels
-                    .as_ref()
-                    .is_none_or(|(previous, _)| *previous != position)
-                {
-                    last_pixels = Some((position, view.pixels(scene.clone(), position)?));
-                }
-                writer
-                    .submit(claim, &last_pixels.as_ref().unwrap().1.rgba)
-                    .map_err(|e| format!("encoding frame {}: {e:?}", claim.frame))?;
-                if claim.frame > 0 && claim.frame % (fps * 10) == 0 {
-                    eprintln!(
-                        "Frame {}/{} in {:.1}s",
-                        claim.frame,
-                        total,
-                        timer.elapsed().as_secs_f32()
-                    );
-                }
-            }
+    let mut last = None;
+    project(replay, clips, |image| {
+        if image.is_some() {
+            last = image;
         }
-        start += frames;
-    }
+        let pixels = last.as_ref().ok_or("no first exposure")?;
+        let claim = scheduler
+            .claim(0)
+            .ok_or("FFrames scheduler ended before the replay")?;
+        writer
+            .submit(claim, &pixels.rgba)
+            .map_err(|e| format!("encoding frame {}: {e:?}", claim.frame))?;
+        if claim.frame > 0 && claim.frame % (fps * 10) == 0 {
+            eprintln!(
+                "Frame {}/{} in {:.1}s",
+                claim.frame,
+                total,
+                timer.elapsed().as_secs_f32()
+            );
+        }
+        Ok(())
+    })?;
     let segments = writer
         .finish()
         .map_err(|e| format!("finishing the encoder: {e:?}"))?;
@@ -924,7 +1350,19 @@ fn run(command: Command, scratch: &Path) -> Result<()> {
                 );
             }
             let samples = &replay.samples()[from_sample..=end];
-            let plan = exposures(samples, fps, speed, hold, timing)?;
+            let mut plan = exposures(samples, fps, speed, hold, timing)?;
+            let mut air_frames = 0usize;
+            if view.artist_view && timing == Timing::Painting {
+                artist::reveal_accents(samples, &mut plan.frames, fps, speed);
+                let moves = artist::air_times(samples, fps, speed, i32::MAX as usize);
+                air_frames = moves.iter().sum();
+                if air_frames + plan.frames.iter().sum::<usize>() > i32::MAX as usize {
+                    return Err("the selected replay is too long with brush travel".into());
+                }
+                for (f, add) in plan.frames.iter_mut().zip(moves) {
+                    *f += add;
+                }
+            }
             let timeline = Timeline {
                 samples: from_sample..=end,
                 exposures: plan.frames,
@@ -951,8 +1389,8 @@ fn run(command: Command, scratch: &Path) -> Result<()> {
             let play_seconds = (native_seconds - plan.skipped_wait_ms / 1000.) / speed;
             let rounded = (play_seconds * fps as f64).round() + (hold * fps as f64).round();
             let revision_range = [samples[0].revision, samples.last().unwrap().revision];
-            let extra_frames = frame_count.saturating_sub(rounded as usize);
-            let projection = View::new(&mut replay, &view, &motion, true)?;
+            let extra_frames = (frame_count - air_frames).saturating_sub(rounded as usize);
+            let projection = View::new(&mut replay, &view, &motion, true, Default::default())?;
             let backend = projection.backend();
             eprintln!(
                 "FFrames {backend}: {native_seconds:.2}s native over {} samples. \
@@ -984,7 +1422,7 @@ fn run(command: Command, scratch: &Path) -> Result<()> {
             ] = clips;
             println!(
                 "{}",
-                json!({
+                projection.receipt(&replay, &view, &replay.samples()[timeline.samples.clone()], json!({
                     "renderer": backend, "video": output, "size": projection.size, "fps": fps,
                     "frames": frame_count, "from_sample": from_sample, "to_sample": end,
                     "samples": timeline.exposures.len(), "stroke_endings": strokes,
@@ -993,21 +1431,13 @@ fn run(command: Command, scratch: &Path) -> Result<()> {
                     "sample_revision_range": revision_range, "timing": timing,
                     "shortened_waits": plan.shortened_waits, "skipped_wait_seconds": plan.skipped_wait_ms / 1000.,
                     "native_seconds": native_seconds, "duration_seconds": duration_seconds,
-                    "minimum_extra_frames": extra_frames,
-                    "appearance": projection.profile, "appearance_catalog_sha256": catalog_sha256(),
-                    "finish": projection.finish, "ground_f32le_sha256": replay.finish_ground_sha256(),
-                    "recorded_roughness": replay.uses_recorded_roughness(),
-                    "groove_shadows": view.groove_shadows,
-                    "restored_ground_f32le_sha256": replay.restored_ground_sha256(),
-                    "light_directions": projection.directions, "metering": projection.metering,
-                    "environment_model": projection.profile.environment.as_ref().map(|_| PANEL_MODEL),
-                    "registration": replay.registration(view.crop),
+                    "minimum_extra_frames": extra_frames,"brush_travel_frames":air_frames,
                     "end_registration": motion.crop_to.map(|r|replay.registration(Some(r))),
                     "cues": cues.then(|| timeline.cues(&replay, 0)),
                     "output_encoding": {"id": "h264-srgb-bt709-v2", "matrix": "bt709",
                                         "primaries": "bt709", "transfer": "iec61966-2-1",
                                         "pixel_format": "yuv420p", "range": "limited"},
-                })
+                }))
             );
         }
         Command::Still {
@@ -1020,11 +1450,36 @@ fn run(command: Command, scratch: &Path) -> Result<()> {
             destination(&output, "png")?;
             let mut replay = Replay::open_with_finish(&source, Finish::Profile)?;
             let index = select_sample(&replay, sample, at, replay.samples().len() - 1)?;
-            let projection = View::new(&mut replay, &view, &Motion::default(), false)?;
+            let projection = View::new(
+                &mut replay,
+                &view,
+                &Motion::default(),
+                false,
+                Default::default(),
+            )?;
             let (pixels, backend) = if view.output_profile == StillOutput::NativeGridV1 {
                 (replay.native_rgb(index, view.crop)?, "native-tiles")
             } else {
-                let pixels = projection.pixels(projection.scene(&mut replay, index)?, 0.)?;
+                let mut scene = projection.scene(&mut replay, index)?;
+                let mut camera = projection.camera_at(0., Vec3::ZERO);
+                let light = projection.light_at(0.);
+                if let Some(artist) = &projection.artist {
+                    artist.paint(
+                        &mut scene,
+                        &replay,
+                        &replay.samples()[index],
+                        &mut camera,
+                        light,
+                    );
+                }
+                let frame = Exposure {
+                    view: &projection,
+                    scene,
+                    camera,
+                    light,
+                    air: Vec::new(),
+                };
+                let pixels = frame.render(true)?.finish();
                 (pixels.to_straight_rgba(), projection.backend())
             };
             let staged = scratch.join("still.png");
@@ -1033,20 +1488,17 @@ fn run(command: Command, scratch: &Path) -> Result<()> {
             fs::hard_link(staged, &output)?;
             println!(
                 "{}",
-                json!({
-                    "renderer": backend, "image": output, "size": projection.size,
-                    "sample": index, "revision": replay.samples()[index].revision,
-                    "requested_revision": at, "flat": view.flat,
-                    "appearance": projection.profile, "appearance_catalog_sha256": catalog_sha256(),
-                    "finish": projection.finish, "ground_f32le_sha256": replay.finish_ground_sha256(),
-                    "recorded_roughness": replay.uses_recorded_roughness(),
-                    "groove_shadows": view.groove_shadows,
-                    "restored_ground_f32le_sha256": replay.restored_ground_sha256(),
-                    "light_directions": projection.directions, "metering": projection.metering,
-                    "environment_model": projection.profile.environment.as_ref().map(|_| PANEL_MODEL),
-                    "registration": replay.registration(view.crop),
-                    "output_profile": view.output_profile.receipt(),
-                })
+                projection.receipt(
+                    &replay,
+                    &view,
+                    &replay.samples()[index..=index],
+                    json!({
+                        "renderer": backend, "image": output, "size": projection.size,
+                        "sample": index, "revision": replay.samples()[index].revision,
+                        "requested_revision": at, "flat": view.flat,
+                        "output_profile": view.output_profile.receipt(),
+                    })
+                )
             );
         }
     }
@@ -1063,7 +1515,7 @@ fn main() -> Result<()> {
     }
     if scratch == "--replay-features" {
         println!(
-            "fresh-oil-restoration-v1\nfresh-oil-ground-v2\nzstd-shuffle-v1\npainting-timing-v2\npainting-timing-v3\nstudio-meter-v1\nstudio-softbox-v1\noil-roughness-v1\ncamera-travel-v1\nframe-cues-v1\ngroove-shadows-v1\ndirected-cuts-v1"
+            "fresh-oil-restoration-v1\nfresh-oil-ground-v2\nzstd-shuffle-v1\npainting-timing-v2\npainting-timing-v3\nstudio-meter-v1\nstudio-softbox-v1\noil-roughness-v1\ncamera-travel-v1\nframe-cues-v1\ngroove-shadows-v1\ndirected-cuts-v1\nartist-view-v1\nartist-studio-v2\nbrush-motion-blur-v1"
         );
         return Ok(());
     }
@@ -1102,6 +1554,7 @@ mod tests {
             distances,
             far: 0.54,
             tilts: [42f32.to_radians(), 0.],
+            fov: catalog().camera.perspective_fov_degrees,
             direction: Vec3::Z,
         };
         let aspect = 9. / 16.;

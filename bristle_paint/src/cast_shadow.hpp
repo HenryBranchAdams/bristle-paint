@@ -2,6 +2,7 @@
 // edge of the canvas. A crop restricts receivers but never clips occluders.
 struct ShadowOffset {
     int x, y;
+    std::ptrdiff_t offset;
     double fx, fy, distance_um;
 };
 
@@ -51,17 +52,31 @@ struct ShadowField {
 
     ShadowField(const float *z, int w, int h) : height(z), width(w), height_px(h),
         tiles_x((w + tile - 1) / tile),
-        peaks(size_t(tiles_x) * ((h + tile - 1) / tile), -std::numeric_limits<float>::infinity()),
-        lowest(z[0]), highest(z[0]) {
-        for (int y = 0; y < h; ++y) {
-            for (int x = 0; x < w; ++x) {
-                const float value = z[size_t(y) * w + x];
-                float &peak = peaks[size_t(y / tile) * tiles_x + x / tile];
-                peak = std::max(peak, value);
-                lowest = std::min(lowest, value);
-                highest = std::max(highest, value);
+        peaks(size_t(tiles_x) * ((h + tile - 1) / tile)) {
+        const int rows = (h + tile - 1) / tile;
+        std::vector<float> minima(rows);
+        render_rows(0, rows, tile * w, [&](int j) {
+            float low = std::numeric_limits<float>::infinity();
+            for (int i = 0; i < tiles_x; ++i) {
+                // Independent column reductions let the compiler process
+                // a whole row of a tile without a dependency per pixel.
+                float lows[tile], highs[tile];
+                std::fill_n(lows, tile, std::numeric_limits<float>::infinity());
+                std::fill_n(highs, tile, -std::numeric_limits<float>::infinity());
+                for (int y = j * tile; y < std::min(h, (j+1) * tile); ++y) {
+                    const auto *row = z + size_t(y) * w + i * tile;
+                    for (int x = 0; x < std::min(tile, w - i * tile); ++x) {
+                        lows[x] = std::min(lows[x], row[x]);
+                        highs[x] = std::max(highs[x], row[x]);
+                    }
+                }
+                low = std::min(low, *std::min_element(lows, lows + tile));
+                peaks[size_t(j) * tiles_x + i] = *std::max_element(highs, highs + tile);
             }
-        }
+            minima[j] = low;
+        });
+        lowest = *std::min_element(minima.begin(), minima.end());
+        highest = *std::max_element(peaks.begin(), peaks.end());
     }
 
     // Upper bound on how high any occluder can appear from this cell.
@@ -74,40 +89,77 @@ struct ShadowField {
         if (rise <= std::numeric_limits<float>::epsilon() * std::max(std::abs(lowest), std::abs(highest)))
             return {};
         const double drop = .7 * rise;
-        // Retain just the preceding row and a byte per receiver. A lamp
-        // straddling the horizontal needs one sweep from each side.
         std::vector<uint8_t> mask(size_t(width) * height_px);
-        std::vector<double> row(width);
-        auto sweep = [&](int start, int step) {
-            for (int y = start; y >= 0 && y < height_px; y += step) {
-                size_t base = size_t(y) * width;
-                if (y == start || !(north || south))
-                    std::copy_n(height + base, width, row.begin());
-                else
-                    for (int x = 0; x < width; ++x)
-                        row[x] = std::max(double(height[base + x]), row[x] - drop);
-                if (west) for (int x = 1; x < width; ++x)
-                    row[x] = std::max(row[x], row[x-1] - drop);
-                if (east) for (int x = width - 2; x >= 0; --x)
-                    row[x] = std::max(row[x], row[x+1] - drop);
-                for (int x = 0; x < width; ++x)
-                    mask[base + x] |= row[x] > double(height[base + x]) + bias;
+        // If even the highest peak falls below every receiver in two
+        // steps, the sweeps can only mark immediate neighbors. Visit the
+        // casters instead when fewer than one tile in eight can contribute.
+        const auto active = [&](float peak) { return double(peak) - drop > double(lowest) + bias; };
+        if (double(highest) - drop - drop <= lowest &&
+            size_t(std::count_if(peaks.begin(), peaks.end(), active)) * 8 < peaks.size()) {
+            for (size_t t = 0; t < peaks.size(); ++t) {
+                if (!active(peaks[t])) continue;
+                const int x0 = int(t % tiles_x) * tile, y0 = int(t / tiles_x) * tile;
+                for (int y = y0; y < std::min(y0 + tile, height_px); ++y)
+                    for (int x = x0; x < std::min(x0 + tile, width); ++x) {
+                        const size_t i = size_t(y) * width + x;
+                        const double limit = double(height[i]) - drop;
+                        if (limit <= double(lowest) + bias) continue;
+                        auto mark = [&](size_t k) { mask[k] |= limit > double(height[k]) + bias; };
+                        if (west && x + 1 < width) mark(i + 1);
+                        if (east && x > 0) mark(i - 1);
+                        if (north && y + 1 < height_px) mark(i + width);
+                        if (south && y > 0) mark(i - width);
+                    }
             }
-        };
-        if (north || !south) sweep(0, 1);
-        if (south) sweep(height_px - 1, -1);
+            return mask;
+        }
+        // Beyond this many rows even the highest peak has dropped below
+        // the lowest receiver. Start each band that far upstream (plus a
+        // row for rounding), so long shadows cross worker boundaries.
+        const double distance = (double(highest) - lowest) / drop;
+        const int halo = std::min(height_px, 2 + int(std::min(distance, double(height_px))));
+        const int rows = std::max(96, halo * 3);
+        const int bands = (height_px + rows - 1) / rows;
+        std::vector<double> scratch(size_t(bands) * width);
+        render_rows(0, bands, (width * height_px) / bands, [&](int band) {
+            const int begin = band * rows, end = std::min(begin + rows, height_px);
+            double *row = scratch.data() + size_t(band) * width;
+            auto sweep = [&](int start, int limit, int step) {
+                for (int y = start; y != limit; y += step) {
+                    size_t base = size_t(y) * width;
+                    if (y == start || !(north || south))
+                        std::copy_n(height + base, width, row);
+                    else
+                        for (int x = 0; x < width; ++x)
+                            row[x] = std::max(double(height[base + x]), row[x] - drop);
+                    if (west) for (int x = 1; x < width; ++x)
+                        row[x] = std::max(row[x], row[x-1] - drop);
+                    if (east) for (int x = width - 2; x >= 0; --x)
+                        row[x] = std::max(row[x], row[x+1] - drop);
+                    if (y < begin || y >= end) continue;
+                    for (int x = 0; x < width; ++x)
+                        mask[base + x] |= row[x] > double(height[base + x]) + bias;
+                }
+            };
+            // A lamp straddling the horizontal needs one sweep from each side.
+            if (north || !south) sweep(std::max(0, begin - halo), end, 1);
+            if (south) sweep(std::min(height_px, end + halo) - 1, begin - 1, -1);
+        }, 65536u);
         return mask;
     }
 
     double horizon(int x, int y, const std::vector<ShadowOffset> &ray,
                    double bias, double low_slope, double high_slope) const {
-        const double base = height[size_t(y) * width + x] + bias;
+        const float *receiver = height + size_t(y) * width + x;
+        const double base = *receiver + bias;
+        constexpr size_t segment = 12;
+        static_assert(segment < tile);
         double slope = low_slope;
-        for (size_t i = 0; i < ray.size(); i += 12) {
+        for (size_t i = 0; i < ray.size(); i += segment) {
             // Conservative bounds on a short, monotone segment and all four
             // bilinear neighbors. Flat tiles cost one comparison per segment.
             const auto &a = ray[i];
-            const size_t end = std::min(i + 12, ray.size());
+            const size_t end = std::min(i + segment, ray.size());
             const auto &b = ray[end - 1];
             const double cutoff = base + slope * a.distance_um;
             if (highest <= cutoff) break;
@@ -116,22 +168,30 @@ struct ShadowField {
             const int x1 = std::min(width - 1, x + std::max(a.x, b.x) + 1);
             const int y1 = std::min(height_px - 1, y + std::max(a.y, b.y) + 1);
             if (x0 > x1 || y0 > y1) break;
-            float peak = -std::numeric_limits<float>::infinity();
-            for (int ty = y0 / tile; ty <= y1 / tile; ++ty)
-                for (int tx = x0 / tile; tx <= x1 / tile; ++tx)
-                    peak = std::max(peak, peaks[size_t(ty) * tiles_x + tx]);
+            // Each sample advances at most one pixel per axis. A segment
+            // including the bilinear neighbors can touch at most 2×2 tiles.
+            const auto *first = peaks.data() + size_t(y0 / tile) * tiles_x;
+            const auto *last = peaks.data() + size_t(y1 / tile) * tiles_x;
+            const float peak = std::max({first[x0 / tile], first[x1 / tile],
+                                         last[x0 / tile], last[x1 / tile]});
             if (peak <= cutoff) continue;
+            // Only a segment touching a canvas boundary needs to
+            // validate each bilinear neighborhood against that boundary.
+            const bool interior = x0 > 0 && x1 < width - 1 && y0 > 0 && y1 < height_px - 1;
             for (size_t j = i; j < end; ++j) {
                 const auto &p = ray[j];
-                const int left = x + p.x, top = y + p.y;
-                if (left < 0 || top < 0 || left + p.fx > width - 1 || top + p.fy > height_px - 1)
-                    break;
-                const int right = std::min(left + 1, width - 1);
-                const int bottom = std::min(top + 1, height_px - 1);
-                const float *upper = height + size_t(top) * width;
-                const float *lower = height + size_t(bottom) * width;
-                const double h0 = (1 - p.fx) * upper[left] + p.fx * upper[right];
-                const double h1 = (1 - p.fx) * lower[left] + p.fx * lower[right];
+                int right = 1, below = width;
+                if (!interior) {
+                    const int left = x + p.x, top = y + p.y;
+                    if (left < 0 || top < 0 || left + p.fx > width - 1 || top + p.fy > height_px - 1)
+                        return slope;
+                    if (left == width - 1) right = 0;
+                    if (top == height_px - 1) below = 0;
+                }
+                const float *upper = receiver + p.offset;
+                const float *lower = upper + below;
+                const double h0 = (1 - p.fx) * upper[0] + p.fx * upper[right];
+                const double h1 = (1 - p.fx) * lower[0] + p.fx * lower[right];
                 slope = std::max(slope, ((1 - p.fy) * h0 + p.fy * h1 - base) / p.distance_um);
                 if (slope >= high_slope && slope > low_slope) return slope;
             }
@@ -165,7 +225,8 @@ inline void cast_oil_shadow(const float *height, int width, int height_px, uint8
         north |= dy < 0; south |= dy > 0;
         for (double d = .5; d <= reach; d += d < 8 ? .5 : 1.) {
             const int ix = int(std::floor(dx * d)), iy = int(std::floor(dy * d));
-            ray.offsets.push_back({ix, iy, dx * d - ix, dy * d - iy, d * pitch});
+            ray.offsets.push_back({ix, iy, std::ptrdiff_t(iy) * width + ix,
+                                   dx * d - ix, dy * d - iy, d * pitch});
         }
     }
     // A tight crop can trace its few rays directly using the full height field.
@@ -173,9 +234,15 @@ inline void cast_oil_shadow(const float *height, int width, int height_px, uint8
     if (size_t(w) * h * 16 >= size_t(width) * height_px)
         mask = field.candidates(pitch * low_slope, bias, west, east, north, south);
     render_rows(y, h, w, [&](int row) {
-        auto *pixel = rgb + 3 * size_t(row - y) * w;
-        for (int col = x; col < x + w; ++col, pixel += 3) {
-            if (!mask.empty() && !mask[size_t(row) * width + col]) continue;
+        const uint8_t *candidates = mask.empty() ? nullptr : mask.data() + size_t(row) * width;
+        for (int col = x; col < x + w; ++col) {
+            // Masks contain only 0 and 1. Skip a whole clear run at once.
+            if (candidates && !candidates[col]) {
+                const auto *next = static_cast<const uint8_t *>(std::memchr(candidates + col, 1, x + w - col));
+                if (!next) break;
+                col = int(next - candidates);
+            }
+            auto *pixel = rgb + 3 * (size_t(row - y) * w + col - x);
             double blocked = 0;
             for (const auto &ray : rays) {
                 const double s = field.horizon(col, row, ray.offsets, bias, low_slope, high_slope);
@@ -191,5 +258,5 @@ inline void cast_oil_shadow(const float *height, int width, int height_px, uint8
             const double gain = 1 - direct * blocked;
             for (int k = 0; k < 3; ++k) pixel[k] = srgb.encode(srgb.decoded[pixel[k]] * gain);
         }
-    });
+    }, 16384u);
 }

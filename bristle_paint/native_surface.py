@@ -4,6 +4,7 @@ import json
 from math import isfinite
 import re
 import struct
+import sys
 
 from .engine import height_range
 from .texture_replay import f32le, height_halo
@@ -161,11 +162,11 @@ def _region(layout, index):
     return x, y, min(TILE, w - x), min(TILE, h - y)
 
 
-def _rows(region, width, channels):
+def _tile(data, width, region, channels):
     x, y, w, h = region
-    for row in range(y, y + h):
-        start = channels * (row * width + x)
-        yield slice(start, start + channels * w)
+    start = (y * width + x) * channels
+    stride, size = width * channels, w * channels
+    return b"".join(data[i:i + size] for i in range(start, start + h * stride, stride))
 
 
 def changed_region(engine, capture, generation):
@@ -185,9 +186,18 @@ def changed_region(engine, capture, generation):
 
 
 def paste(dest, width, region, channels, data):
-    stride = region[2] * channels
-    for row, span in enumerate(_rows(region, width, channels)):
-        dest[span] = data[row * stride:(row + 1) * stride]
+    x, y, w, h = region
+    start = (y * width + x) * channels
+    stride, size = width * channels, w * channels
+    if not w or not h:
+        return
+    buffer = memoryview(dest)
+    if width == w:
+        buffer[start:start + h * stride] = data
+        return
+    for offset in range(0, h * size, size):
+        buffer[start:start + size] = data[offset:offset + size]
+        start += stride
 
 
 def read_tile_update(engine, base, stamp, indices):
@@ -205,10 +215,44 @@ def read_tile_update(engine, base, stamp, indices):
         native = (ox + x, oy + y, w, h)
         rgb = engine.pixels(native, albedo=True)[2]
         height = f32le(engine.surface("free_surface_um", native))
-        old_rgb = b"".join(base.rgb[row] for row in _rows(region, width, 3))
-        if rgb != old_rgb or height != b"".join(base.height[row] for row in _rows(region, width, 4)):
+        if rgb != _tile(base.rgb, width, region, 3) or height != _tile(base.height, width, region, 4):
             changed.append((index, rgb, height))
     return Update(layout, stamp, base.stamp.sequence, tuple(changed))
+
+
+def _mark_columns(old, new, start, end, tile_bytes, dirty):
+    # Check eight tiles together so a thin diagonal needs only a few
+    # comparisons per changed scanline, even on wide canvases.
+    strip = 8 * tile_bytes
+    for left in range(start, end, strip):
+        right = min(left + strip, end)
+        if old.startswith(new[left:right], left):
+            continue
+        for offset in range(left, right, tile_bytes):
+            col = (offset - start) // tile_bytes
+            if col not in dirty and not old.startswith(new[offset:min(offset + tile_bytes, right)], offset):
+                dirty.add(col)
+
+
+def _changed_tiles(base, target, width, height, cols):
+    # Compare bands and scanlines against views without copying. A tile
+    # is dirty as soon as either plane differs, including any halo site.
+    planes = ((base.rgb, memoryview(target.rgb), 3), (base.height, memoryview(target.height), 4))
+    indices = []
+    for row, y in enumerate(range(0, height, TILE)):
+        dirty = set()
+        for old, new, n in planes:
+            stride = width * n
+            start, end = y * stride, min(height, y + TILE) * stride
+            if old.startswith(new[start:end], start):
+                continue
+            for pos in range(start, end, stride):
+                if len(dirty) == cols:
+                    break
+                if not old.startswith(new[pos:pos + stride], pos):
+                    _mark_columns(old, new, pos, pos + stride, n * TILE, dirty)
+        indices.extend(row * cols + col for col in sorted(dirty))
+    return indices
 
 
 def make_update(base, target):
@@ -225,28 +269,18 @@ def make_update(base, target):
     cols, rows = _grid(target.layout)
     if cols * rows > MAX_TILES:
         return target
+    indices = _changed_tiles(base, target, width, height, cols)
+    # If all tiles changed a patch adds a tile list to the full payload.
+    # A restored ground also changes the full snapshot header size.
+    if len(indices) == rows * cols and target.restored_ground is None:
+        return target
     changed = []
     size = 0
-    planes = ((base.rgb, target.rgb, 3), (base.height, target.height, 4))
-    for row in range(rows):
-        y0, y1 = row * TILE, min(height, (row + 1) * TILE)
-        # Unchanged full-width bands are common when editing a local passage.
-        # Check those in a few contiguous byte comparisons instead of slicing
-        # every row of every tile. Dirty bands still use exact tile comparison.
-        if all(old[y0 * width * n:y1 * width * n] == new[y0 * width * n:y1 * width * n]
-               for old, new, n in planes):
-            continue
-        for index in range(row * cols, (row + 1) * cols):
-            region = _region(target.layout, index)
-            slices = [list(_rows(region, width, n)) for n in (3, 4)]
-            if all(old[span] == new[span]
-                   for (old, new, _), spans in zip(planes, slices)
-                   for span in spans):
-                continue
-            rgb, depth = (b"".join(new[span] for span in spans)
-                          for (_, new, _), spans in zip(planes, slices))
-            changed.append((index, rgb, depth))
-            size += len(rgb) + len(depth)
+    for index in indices:
+        region = _region(target.layout, index)
+        rgb, depth = _tile(target.rgb, width, region, 3), _tile(target.height, width, region, 4)
+        changed.append((index, rgb, depth))
+        size += len(rgb) + len(depth)
     delta = Update(target.layout, target.stamp, base.stamp.sequence, tuple(changed))
     if size + len(_header(delta)) >= 7 * width * height + len(_header(target)):
         return target
@@ -323,7 +357,12 @@ def wire_header(frame):
 
 
 def _height(data):
-    _require(height_range(data) is not None, "nonfinite height")
+    # Decoding validates a view before copying. Only finiteness is needed,
+    # so skip two passes for extrema on the portable path.
+    if isinstance(data, memoryview) and sys.byteorder == "little":
+        _require(all(map(isfinite, data.cast("f"))), "nonfinite height")
+    else:
+        _require(height_range(data) is not None, "nonfinite height")
 
 
 def encode(frame, *, uhd=False):

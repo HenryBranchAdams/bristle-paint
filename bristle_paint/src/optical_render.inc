@@ -10,6 +10,7 @@ float observation_time(const Engine &e) {
 // much longer. Read both from the same exposure the paint carries with it.
 struct OilSurface {
     static constexpr double skin_um=4.;
+    static constexpr double primer_roughness=.55;
     double wet=0, shine=0;
     OilSurface(const Engine &e,const Cell &c,float now,double depth_um) {
         // Only the outer few micrometres contribute. A new coat on a tall
@@ -44,9 +45,11 @@ struct OilSurface {
         const double broad=.42-.14*wet;
         const double peak=shine/(.06*.06)+(1.-shine)/(broad*broad);
         const double primer=std::exp(-thickness_um/skin_um);
-        return .55*primer+(1.-primer)/std::sqrt(peak);
+        return primer_roughness*primer+(1.-primer)/std::sqrt(peak);
     }
 };
+
+#include "window_light.hpp"
 
 // Average the normal seen by the reflection over the pixel footprint.
 // Unresolved slopes broaden a highlight instead of producing pinpricks.
@@ -136,12 +139,28 @@ void Engine::image(uint8_t *out, int x, int y, int width, int height, bool depth
         const Cell &c = canvas[size_t(std::clamp(iy, 0, h - 1)) * w + std::clamp(ix, 0, w - 1)];
         return 1.f - optics.exp_minus(.62f * (c.bound + c.exposed.amount + c.pass.amount + c.buried.amount));
     };
+    const bool finite = coating().finite();
     render_rows(y, height, width, [&](int row) {
         auto *pixel = out + 3 * size_t(row - y) * width;
+        const OilSpectrum::Film *previous = nullptr;
+        Color daylight;
         for (int col = x; col < x + width; ++col) {
-            const Cell &c = canvas[size_t(row) * w + col];
-            const size_t index=size_t(row)*w+col;
-            Color color=surface_color(c,index,c.base);
+            const size_t index = size_t(row) * w + col;
+            const Cell &c = canvas[index];
+            Color color = c.base;
+            if (curing[index] || c.exposed.amount > 0 || c.pass.amount > 0 ||
+                c.buried.amount > 0 || (finite && c.glaze_um > 0)) {
+                color = surface_color(c, index, c.base);
+            } else if (finite) {
+                // Bare paper often spans a row. Dry glazes can change the
+                // backing too, so reuse daylight only for identical spectra.
+                const auto &film = palette->backing[index];
+                if (!previous || std::memcmp(previous, &film, sizeof film) != 0) {
+                    previous = &film;
+                    daylight = palette->daylight(film);
+                }
+                color = daylight;
+            }
             if (!film_backings.empty() && RidgeFlow::height(c)>0.) {
                 const FilmBacking &backing=film_backings[index];
                 const Color paper=backing.paper;
@@ -176,12 +195,12 @@ void Engine::image(uint8_t *out, int x, int y, int width, int height, bool depth
             const float bands[] = {color.r, color.g, color.b};
             for (int k = 0; k < 3; ++k) {
                 uint8_t value = uint8_t(std::lround(255.f * unit(bands[k])));
-                if (c.glaze_abs[k] > 0 && !coating().finite())
+                if (c.glaze_abs[k] > 0 && !finite)
                     value = srgb.encode(srgb.decoded[value] * std::exp(-2. * c.glaze_abs[k]));
                 *pixel++ = value;
             }
         }
-    });
+    }, palette ? 8192u : 16384u);
 }
 } // namespace
 
@@ -203,7 +222,7 @@ int bp_height_range(const uint8_t *data, size_t count, float *bounds) {
 
 // Resolve an RGB8 view after all optical layers have been evaluated at material
 // resolution. A partial block at the edge has only its actual source samples.
-void bp_reduce_rgb(const uint8_t *src, int width, int height, int divisor, uint8_t *dst) {
+static void reduce_rgb_strip(const uint8_t *src, int width, int height, int divisor, uint8_t *dst) {
     for (int y = 0; y < height; y += divisor) {
         int bottom = std::min(y + divisor, height);
         for (int x = 0; x < width; x += divisor) {
@@ -219,6 +238,19 @@ void bp_reduce_rgb(const uint8_t *src, int width, int height, int divisor, uint8
             for (double channel : sum) *dst++ = srgb.encode(channel / count);
         }
     }
+}
+void bp_reduce_rgb(const uint8_t *src, int width, int height, int divisor, uint8_t *dst) {
+    if (width <= 0 || height <= 0 || divisor <= 0) return;
+    // In-place writes may overlap unread rows. For independent buffers
+    // assign each output row its full source strip, including a short tail.
+    if (src == dst) return reduce_rgb_strip(src, width, height, divisor, dst);
+    const int rows = (height - 1) / divisor + 1;
+    const int columns = (width - 1) / divisor + 1;
+    render_rows(0, rows, width, [=](int row) {
+        const int y = row * divisor;
+        reduce_rgb_strip(src + 3 * size_t(y) * width, width, std::min(divisor, height - y),
+                         divisor, dst + 3 * size_t(row) * columns);
+    }, 262144u);
 }
 void bp_image(const Engine *e, uint8_t *out, int x, int y, int w, int h) {
     e->image(out, x, y, w, h);
@@ -262,6 +294,51 @@ void bp_render_surface(const Engine *e, float *out, double paint_unit_um, double
             out[offset + col] = float(render_height_um(e->canvas[offset + col], paint_unit_um, ground_gain));
     }, 524288u); // Small height-only reads do not amortize worker startup.
 }
+int bp_window_light(const Engine *e, uint8_t *rgb, int x, int y, int w, int h,
+                    double pitch_um, double azimuth, double elevation, double ambient,
+                    double slope_gain, double wet_depth_um, double paint_unit_um, double ground_gain,
+                    double scan_x_um, double scan_y_um, float *height) {
+    std::vector<float> cotton;
+    try {
+        cotton.resize(size_t(e->w) * e->h);
+    } catch (const std::bad_alloc &) { return 0; }
+    const auto span = [&](double pitch) { return int(std::round(std::clamp(pitch / pitch_um, 1., 8.))); };
+    window_ground(*e, height, cotton.data(), span(scan_x_um), span(scan_y_um));
+    render_rows(0, e->h, e->w, [&](int row) {
+        for (int col = 0; col < e->w; ++col) {
+            const size_t i = size_t(row) * e->w + col;
+            height[i] = float(paint_unit_um * RidgeFlow::height(e->canvas[i]) + ground_gain * cotton[i]);
+        }
+    });
+    if (ambient == 1. || slope_gain == 0.) return 1;
+    const float now = observation_time(*e);
+    const WindowLight light(pitch_um, azimuth, elevation, ambient, slope_gain, wet_depth_um);
+    render_rows(y, h, w, [&](int row) {
+        auto *pixel = rgb + 3 * size_t(row - y) * w;
+        const int rows[] = {std::max(0, row - 1), row, std::min(e->h - 1, row + 1)};
+        for (int col = x; col < x + w; ++col, pixel += 3) {
+            const Cell &cell = e->canvas[size_t(row) * e->w + col];
+            const double paint = paint_unit_um * RidgeFlow::height(cell);
+            const double thickness = paint + cell.glaze_um;
+            const double alpha = thickness > 0. ? OilSurface(*e, cell, now, paint).roughness(thickness)
+                                                : OilSurface::primer_roughness;
+            // Let thick paint bridge the weave. Use one attenuation for
+            // the whole stencil so a constant ground offset adds no edge.
+            const double buried = ground_gain * .86 * paint / (paint + 13.);
+            double z[3][3];
+            for (int j = 0; j < 3; ++j) {
+                const size_t offset = size_t(rows[j]) * e->w;
+                for (int k = 0; k < 3; ++k) {
+                    const size_t i = offset + std::clamp(col + k - 1, 0, e->w - 1);
+                    z[j][k] = height[i] - buried * cotton[i];
+                }
+            }
+            light.shade(pixel, z, thickness, alpha);
+        }
+    }, 8192u);
+    return 1;
+}
+
 void bp_oil_relief_light(const Engine *e, uint8_t *rgb, int x, int y, int w, int h,
                          double pitch_um, double azimuth, double elevation, double ambient,
                          double slope_gain, double wet_depth_um, double paint_unit_um, double ground_gain,
@@ -281,14 +358,27 @@ void bp_oil_relief_light(const Engine *e, uint8_t *rgb, int x, int y, int w, int
     render_rows(y, h, w, [&](int row) {
         auto *pixel = rgb + 3 * size_t(row - y) * w;
         int top = std::max(0, row - 1), bottom = std::min(e->h - 1, row + 1);
+        // Adjacent reflections share four of their five columns. Keep the
+        // clamped heights in a row-local ring, leaving the sum order intact.
+        double window[5][8];
+        int next = x - 2; // First column not already loaded.
+        const auto sample = [&](int ix, int iy) {
+            return reflection ? window[iy - row + 2][unsigned(ix) & 7] : height(ix, iy);
+        };
         for (int col = x; col < x + w; ++col, pixel += 3) {
             const Cell &cell = e->canvas[size_t(row) * e->w + col];
             const double paint_um = paint_unit_um * RidgeFlow::height(cell);
             const double thickness=paint_um+(reflection ? cell.glaze_um : 0);
             if (thickness <= 0) continue;
+            if (reflection) {
+                for (int ix = std::max(next, col - 2); ix <= col + 2; ++ix)
+                    for (int j = -2; j <= 2; ++j)
+                        window[j + 2][unsigned(ix) & 7] = height(ix, row + j);
+                next = col + 3;
+            }
             int left = std::max(0, col - 1), right = std::min(e->w - 1, col + 1);
-            double dx = slope_gain * (height(right, row) - height(left, row)) / (pitch_um * std::max(1, right - left));
-            double dy = slope_gain * (height(col, bottom) - height(col, top)) / (pitch_um * std::max(1, bottom - top));
+            double dx = slope_gain * (sample(right, row) - sample(left, row)) / (pitch_um * std::max(1, right - left));
+            double dy = slope_gain * (sample(col, bottom) - sample(col, top)) / (pitch_um * std::max(1, bottom - top));
             const double length = std::sqrt(1 + dx * dx + dy * dy);
             const double incidence = (lz - lx * dx - ly * dy) / length;
             // Compare to the same paint under a level normal. Thin deposits
@@ -296,7 +386,7 @@ void bp_oil_relief_light(const Engine *e, uint8_t *rgb, int x, int y, int w, int
             const double oil = -std::expm1(-thickness / wet_depth_um);
             if (reflection) {
                 const double alpha=OilSurface(*e,cell,now,paint_um).roughness(thickness);
-                const double spec=reflected_light(height,col,row,slope_gain/pitch_um,dx,dy,lx,ly,lz,alpha);
+                const double spec=reflected_light(sample,col,row,slope_gain/pitch_um,dx,dy,lx,ly,lz,alpha);
                 const double key=oil*(1.-ambient);
                 const double diffuse=(std::max(0.,incidence)-lz)/std::max(.1,ambient+(1.-ambient)*lz);
                 // Illuminate in linear light. Roll highlights off as they
@@ -314,7 +404,7 @@ void bp_oil_relief_light(const Engine *e, uint8_t *rgb, int x, int y, int w, int
             for (int band = 0; band < 3; ++band)
                 pixel[band] = uint8_t(std::lround(std::clamp(pixel[band] + offset, 0., 255.)));
         }
-    });
+    }, reflection ? 8192u : 16384u);
 }
 int bp_cast_shadow(const float *height, int width, int height_px, uint8_t *rgb,
                    int x, int y, int w, int h, double pitch, double azimuth,
@@ -326,6 +416,9 @@ int bp_cast_shadow(const float *height, int width, int height_px, uint8_t *rgb,
     } catch (const std::bad_alloc &) { return 0; }
 }
 // Same cells, layers and material units used by the solver. Observation is read-only.
+// Match the exact exposure time used below, including mid-stroke reads.
+float bp_observation_time(const Engine *e) { return observation_time(*e); }
+
 // FFrames uses perceptual roughness (sqrt of the GGX alpha). Quantize
 // before crossing the native boundary, including on frames with no brush.
 void bp_oil_roughness(const Engine *e, uint8_t *out, int x, int y, int w, int h) {
@@ -335,10 +428,12 @@ void bp_oil_roughness(const Engine *e, uint8_t *out, int x, int y, int w, int h)
         for (int col=x;col<x+w;++col) {
             const Cell &c=e->canvas[size_t(row)*e->w+col];
             const double depth=RidgeFlow::height(c)*e->paint_unit_um;
-            const float alpha=float(OilSurface(*e,c,t,depth).roughness(depth+c.glaze_um));
+            const double thickness=depth+c.glaze_um;
+            const float alpha=float(thickness==0. ? OilSurface::primer_roughness
+                : OilSurface(*e,c,t,depth).roughness(thickness));
             *pixel++=uint8_t(std::lround(255*std::sqrt(double(alpha))));
         }
-    });
+    }, 16384u);
 }
 
 void bp_surface(const Engine *e, float *out, int plane, int x, int y, int w, int h) {

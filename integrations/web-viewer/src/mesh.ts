@@ -2,6 +2,20 @@ import { BufferAttribute, BufferGeometry, DynamicDrawUsage } from 'three'
 import { displayOilThickness, freshOil, type Finish } from './appearance'
 import type { Rect, Surface } from './surface'
 
+// Keep one contiguous range per attribute until the next draw. Three uploads
+// the whole array on creation, then clears ranges after each buffer update.
+function markUpdated(attribute: BufferAttribute, start: number, end: number) {
+  const pending = attribute.updateRanges[0]
+  if (pending) {
+    end = Math.max(end, pending.start + pending.count)
+    pending.start = Math.min(start, pending.start)
+    pending.count = end - pending.start
+  } else if (attribute.version > 0) {
+    attribute.addUpdateRange(start, end - start)
+  }
+  attribute.needsUpdate = true
+}
+
 export function refreshRelief(geometry: BufferGeometry, surface: Surface, flat: boolean, dirty: Rect,
   finish: Finish = 'profile', reliefFraction?: number) {
   const { view, capture, pitchUm } = surface.layout
@@ -43,8 +57,10 @@ export function refreshRelief(geometry: BufferGeometry, surface: Surface, flat: 
       normals.setXYZ(index, -gx / length, 1 / length, -gz / length)
     }
   }
-  positions.needsUpdate = true
-  normals.needsUpdate = true
+  const start = (top * columns + left) * 3
+  const end = (bottom * columns + right + 1) * 3
+  markUpdated(positions, start, end)
+  markUpdated(normals, start, end)
 }
 
 export function createGeometry(surface: Surface, flat: boolean, finish: Finish = 'profile', reliefFraction?: number) {

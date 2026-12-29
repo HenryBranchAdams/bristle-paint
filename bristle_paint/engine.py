@@ -31,7 +31,9 @@ MIN_BRUSH_WIDTH_UNITS = 0.25
 KNIFE_PROFILES = {"card": (1, 0.), "compliant_edge": (2, 45.)}
 OIL_RELIEF_LIGHT_MODEL = "oil-relief-v1"
 OIL_SHEEN_MODEL = "oil-relief-v2"
-OIL_LIGHTS = (OIL_RELIEF_LIGHT_MODEL, OIL_SHEEN_MODEL)
+OIL_WINDOW_MODEL = "oil-relief-v3"
+OIL_CLOCK_LIGHTS = (OIL_SHEEN_MODEL, OIL_WINDOW_MODEL)
+OIL_LIGHTS = (OIL_RELIEF_LIGHT_MODEL, *OIL_CLOCK_LIGHTS)
 OIL_RELIEF_LIGHT_LIMITS = {"slope_gain": (0, 32), "wet_depth_um": (.01, 1000)}
 CAST_SHADOW_LIMITS = {"azimuth_deg": (-360, 360), "azimuth_halfwidth_deg": (0, 180),
                       "elevation_low_deg": (0, 90), "elevation_high_deg": (0, 90),
@@ -62,7 +64,8 @@ _KERNEL = b"\x00".join(p.read_bytes() for p in (SOURCE, SOURCE.parent / "ridge.h
                                                 SOURCE.parent / "squeeze.hpp", SOURCE.parent / "pressure_rim.hpp", SOURCE.parent / "contact_gap.hpp",
                                                 SOURCE.parent / "sliding_contact.hpp", SOURCE.parent / "pickup_rate.hpp",
                                                 SOURCE.parent / "checkpoint.hpp", SOURCE.parent / "wet_tools.hpp",
-                                                SOURCE.parent / "wet_tool_engine.inc", SOURCE.parent / "optical_render.inc"))
+                                                SOURCE.parent / "wet_tool_engine.inc", SOURCE.parent / "optical_render.inc",
+                                                SOURCE.parent / "window_light.hpp"))
 for extra_source in ("knife_contact.inc", "pad_contact.inc", "sponge_contact.inc", "brayer_contact.inc", "cast_shadow.hpp", "parallel_rows.hpp", "ggx_shader.hpp", "studio_lens.hpp", "oil_spectrum.hpp"):
     path = SOURCE.parent / extra_source
     if path.is_file():
@@ -70,10 +73,11 @@ for extra_source in ("knife_contact.inc", "pad_contact.inc", "sponge_contact.inc
 NATIVE_ID = hashlib.sha256(_KERNEL).hexdigest()[:16]
 ENGINE_ID = hashlib.sha256(b"\x00".join((_KERNEL, Path(__file__).read_bytes(), (ROOT / "oil_mixture.py").read_bytes()))).hexdigest()
 _BINDING = None
+_ENCODER = json.JSONEncoder(sort_keys=True, separators=(",", ":"), allow_nan=False)
 
 
 def encode(value):
-    return json.dumps(value, sort_keys=True, separators=(",", ":"), allow_nan=False)
+    return _ENCODER.encode(value)
 
 
 def native_name():
@@ -271,6 +275,8 @@ def binding():
         "bp_oil_relief_light": (None, [ptr, ct.POINTER(ct.c_uint8), integer, integer, integer, integer,
                                       ct.c_double, ct.c_double, ct.c_double, ct.c_double,
                                       ct.c_double, ct.c_double, ct.c_double, ct.c_double, integer]),
+        "bp_window_light": (integer, [ptr, ct.POINTER(ct.c_uint8), integer, integer, integer, integer,
+                                      *([ct.c_double] * 10), ct.POINTER(number)]),
         "bp_render_surface": (None, [ptr, ct.POINTER(number), ct.c_double, ct.c_double]),
         "bp_surface": (None, [ptr, ct.POINTER(number), integer, integer, integer, integer, integer]),
         "bp_oil_roughness": (None, [ptr, ct.POINTER(ct.c_uint8), integer, integer, integer, integer]),
@@ -307,6 +313,12 @@ def binding():
     for key, (result, args) in declarations.items():
         function = getattr(lib, key)
         function.restype, function.argtypes = result, args
+    if hasattr(lib, "bp_brush_pose"):
+        lib.bp_brush_pose.restype = integer
+        lib.bp_brush_pose.argtypes = [ptr, integer, ct.POINTER(number), integer]
+    if hasattr(lib, "bp_observation_time"):
+        lib.bp_observation_time.restype = number
+        lib.bp_observation_time.argtypes = [ptr]
     if hasattr(lib, "bp_add_brayer"):
         lib.bp_add_brayer.restype = integer
         lib.bp_add_brayer.argtypes = [ptr, integer, integer, ct.c_double, ct.c_double, ct.c_double]
@@ -319,7 +331,10 @@ def binding():
 
 
 def number(v, name, lo, hi, integer=False):
-    if isinstance(v, bool) or not isinstance(v, (int, float)) or not lo <= v <= hi:
+    # Most calls validate a coordinate decoded from JSON. Keep the slower
+    # subclass checks for custom numerics, including the exclusion of bool.
+    numeric = type(v) is float or type(v) is int or (not isinstance(v, bool) and isinstance(v, (int, float)))
+    if not numeric or not lo <= v <= hi:
         raise ValueError(f"{name} must be between {lo} and {hi}")
     if integer and not isinstance(v, int):
         raise ValueError(f"{name} must be an integer")
@@ -414,15 +429,7 @@ def fields(value, allowed, where):
         raise ValueError(f"unknown {where} fields: {', '.join(sorted(extra))}")
 
 
-def ground_values(data):
-    values = array("f")
-    values.frombytes(base64.b64decode(data, validate=True))
-    if sys.byteorder != "little":
-        values.byteswap()
-    return values
-
-
-def ground_config(ground, canvas_width, canvas_height, scale):
+def ground_config(ground, canvas_width, canvas_height, scale, *, samples=None):
     fields(ground, ("sample_id", "width", "height", "pitch_mm", "mm_per_unit", "datum_um",
                     "full_indent_um", "paint_unit_um", "height_um_f32le", "contact_sampling", "tuft_surface",
                     "tip_transfer", "surface_response"), "ground_map")
@@ -458,11 +465,16 @@ def ground_config(ground, canvas_width, canvas_height, scale):
     if not isinstance(data, str) or len(data) != 4 * ((4 * count + 2) // 3):
         raise ValueError("ground_map must contain one little-endian float32 per sample")
     try:
-        heights = ground_values(data)
+        raw = base64.b64decode(data, validate=True)
     except (binascii.Error, ValueError) as exc:
         raise ValueError("invalid encoded ground heights") from exc
-    if len(heights) != count or any(not -1e7 <= z <= 1e7 for z in heights):
+    bounds = height_range(raw) if len(raw) == count * 4 else None
+    if bounds is None or bounds[0] < -1e7 or bounds[1] > 1e7:
         raise ValueError("ground_map requires finite, supported heights throughout the coupon")
+    if samples is not None:
+        samples.frombytes(raw)
+        if sys.byteorder != "little":
+            samples.byteswap()
     return dict(ground, pitch_mm=list(pitch))
 
 
@@ -518,6 +530,15 @@ def default_surface_light(*, oil=False):
                                  direct_fraction=.35, bias_um=0))
 
 
+def window_light():
+    """Broad, oblique light for an oil panel. Angles rotate with its cast shadows."""
+    return dict(model=OIL_WINDOW_MODEL, azimuth_deg=225, elevation_deg=42,
+                ambient=.36, slope_gain=1.31, wet_depth_um=8., ground_gain=.46,
+                cast_shadow=dict(azimuth_deg=225, azimuth_halfwidth_deg=24,
+                                 elevation_low_deg=31, elevation_high_deg=53,
+                                 direct_fraction=.23, bias_um=.5))
+
+
 def light_config(light, canvas):
     if "ground_map" not in canvas and isinstance(light, dict) and light.get("model") != OIL_RELIEF_LIGHT_MODEL:
         raise ValueError("surface lighting needs a ground_map with physical height and pitch")
@@ -527,7 +548,7 @@ def light_config(light, canvas):
                    ambient=number(light.get("ambient"), "ambient", 0, 1))
     if "model" in light:
         if light["model"] not in OIL_LIGHTS:
-            raise ValueError(f"model must be {OIL_RELIEF_LIGHT_MODEL} or {OIL_SHEEN_MODEL}")
+            raise ValueError(f"model must be {OIL_RELIEF_LIGHT_MODEL}, {OIL_SHEEN_MODEL} or {OIL_WINDOW_MODEL}")
         setting["model"] = light["model"]
         for key, (low, high) in OIL_RELIEF_LIGHT_LIMITS.items():
             setting[key] = number(light.get(key), key, low, high)
@@ -545,11 +566,11 @@ def light_config(light, canvas):
     else:
         for key in (*OIL_RELIEF_LIGHT_LIMITS, "ground_gain", "cast_shadow"):
             if key in light:
-                raise ValueError(f"{key} requires model {OIL_RELIEF_LIGHT_MODEL} or {OIL_SHEEN_MODEL}")
+                raise ValueError(f"{key} requires model {OIL_RELIEF_LIGHT_MODEL}, {OIL_SHEEN_MODEL} or {OIL_WINDOW_MODEL}")
     return setting
 
 
-def config_of(document):
+def config_of(document, *, _ground_samples=None):
     fields(document, ("format", "canvas", "palette", "seed", "open_seconds", "brushes", "brush_profiles", "brush_heads", "brush_blend", "brush_tint", "tools", "actions", "leveling", "footprint",
                       "charge_calibration", "wet_exchange", "brush_feed", "wet_rework", "tip_recession_um", "retained_bend_mm", "optical_depth_scale", "coat_extinction", "oil_film_response", "pose_sampling", "wet_tip_shape", "bundle_contact"), "study")
     if document.get("format") not in (FORMAT, LEGACY_FORMAT):
@@ -578,7 +599,7 @@ def config_of(document):
                MIN_BRUSH_WIDTH_UNITS * scale, 256 * scale)
     surface = dict(width=w, height=h, paper=paper.lower())
     if "ground_map" in canvas:
-        surface["ground_map"] = ground_config(canvas["ground_map"], w, h, scale)
+        surface["ground_map"] = ground_config(canvas["ground_map"], w, h, scale, samples=_ground_samples)
     if "light" in canvas:
         surface["light"] = light_config(canvas["light"], surface)
     if support == "primed_canvas":
@@ -877,8 +898,8 @@ def config_of(document):
         if fraction < 1:
             settings["timestep_fraction"] = fraction
         config["leveling"] = settings
-    if surface.get("light", {}).get("model") == OIL_SHEEN_MODEL and not oil_clock(config):
-        raise ValueError("oil-relief-v2 needs the oil drying clock")
+    if surface.get("light", {}).get("model") in OIL_CLOCK_LIGHTS and not oil_clock(config):
+        raise ValueError(f"{surface['light']['model']} needs the oil drying clock")
     if config.get("coat_extinction") == "finite-oil-v1":
         if config.get("palette") != WINTON or "ground_map" not in surface:
             raise ValueError("finite-oil-v1 requires winton-v1 and ground_map for physical layer thickness")
@@ -891,14 +912,16 @@ def config_of(document):
 
 class Engine:
     def __init__(self, document):
-        self.config = config_of(document)
+        # Keep the decoded scan just until the native ground has been set.
+        values = array("f")
+        self.config = config_of(document, _ground_samples=values)
         c = self.config
         self.width, self.height = c["canvas"]["width"], c["canvas"]["height"]
         self.lib = binding()
         self.pixels_per_unit = c["canvas"].get("pixels_per_unit", 1)
+        support = 2 if "ground_map" in c["canvas"] else int(c["canvas"].get("support") == "primed_canvas")
         self.handle = self.lib.bp_create(self.width, self.height, c["seed"], color(c["canvas"]["paper"]),
-                                         c["open_seconds"], c["canvas"].get("support") == "primed_canvas",
-                                         self.pixels_per_unit)
+                                         c["open_seconds"], support, self.pixels_per_unit)
         if not self.handle:
             raise MemoryError("could not allocate the canvas")
         if "palette" in c:
@@ -973,7 +996,6 @@ class Engine:
                 enable.restype = None
                 enable(self.handle, 1000 * g["mm_per_unit"])
             try:
-                values = ground_values(g["height_um_f32le"])
                 buffer = (ct.c_float * len(values)).from_buffer(values)
                 relative_surface = "surface_response" in g
                 if relative_surface:
@@ -981,6 +1003,10 @@ class Engine:
                     set_response.argtypes = [ct.c_void_p, ct.c_int]
                     set_response.restype = None
                     set_response(self.handle, max(1, round(.10 * self.pixels_per_unit / g["mm_per_unit"])))
+                # Prime the firm bed during ground sampling unless resting flow
+                # will require a full refresh. Older kernels need the later call.
+                if g.get("tuft_surface") == "firm_at_touchdown" and "leveling" not in c:
+                    self.lib.bp_firm_tuft_bed(self.handle, 1)
                 if not self.lib.bp_set_ground(self.handle, buffer, g["width"], g["height"], g["datum_um"],
                                               g["full_indent_um"], g["paint_unit_um"], color(c["canvas"]["paper"]),
                                               ("cell", "source_tip", "source_area").index(g.get("contact_sampling", "cell"))):
@@ -1268,7 +1294,7 @@ class Engine:
                 if not redundant_pose(a, b, c, ignore_angle=ignore_angle):
                     break
                 vertices.pop(-2)
-        return (Pose*len(vertices))(*(Pose(*row) for row in vertices))
+        return (Pose * len(vertices))(*vertices)
 
     def validate_brayer_poses(self, poses):
         if len(poses) < 2:
@@ -1380,6 +1406,27 @@ class Engine:
         if not ok:
             raise RuntimeError("could not record the stroke transfers")
 
+    def brush_pose(self, name, origin):
+        """Sample the active brush in pixels relative to the captured surface."""
+        if not hasattr(self.lib, "bp_brush_pose"):
+            raise ValueError("recording a brush needs a newer native paint engine")
+        count, stride = 24, 8
+        values = (ct.c_float * (6 + stride * count))()
+        size = self.lib.bp_brush_pose(self.handle, self.brushes[name], values, count)
+        if not 1 <= size <= count:
+            raise ValueError("could not sample the current brush")
+        x, y, cs, sn, pressure, lean = values[:6]
+        ox, oy = origin
+        tips = []
+        for i in range(6, 6 + stride * size, stride):
+            u, tx, ty, contact, load, red, green, blue = values[i:i + stride]
+            tips.append([round(u, 5), round(tx - ox, 4), round(ty - oy, 4),
+                         round(contact, 4), round(load, 5), int(red), int(green), int(blue)])
+        return dict(name=name, head=self.config.get("brush_heads", {}).get(name, "flat"),
+                    width=self.config["brushes"][name], center=[round(x - ox, 4), round(y - oy, 4)],
+                    axis=[round(cs, 6), round(sn, 6)], pressure=round(pressure, 5),
+                    lean=round(lean, 5), tips=tips)
+
     def hair_states(self, name):
         """One row in ferrule order per bristle, including its contact and four paint stores."""
         tool = self.brushes[name]
@@ -1411,12 +1458,16 @@ class Engine:
     def illuminate(self, albedo, light, crop=None):
         """Light native-resolution sRGB colors on the current free surface."""
         rect = self.rectangle(crop)
-        canvas = self.config["canvas"]
-        light = light_config(light, canvas)
+        light = light_config(light, self.config["canvas"])
         size = 3 * rect[2] * rect[3]
         if len(albedo) != size:
             raise ValueError("albedo size must match the RGB crop")
         buf = (ct.c_uint8 * size).from_buffer_copy(albedo)
+        return self._illuminate(buf, light, rect)
+
+    def _illuminate(self, buf, light, rect):
+        """Shade an owned RGB buffer in place, then freeze it for the caller."""
+        canvas = self.config["canvas"]
         # Unmapped studies still have deposited native paint. Borrow the studio's
         # display scale only when the study supplies no physical calibration.
         units = canvas.get("ground_map") or self.config.get("charge_calibration", {})
@@ -1426,19 +1477,29 @@ class Engine:
         if light.get("model") in OIL_LIGHTS:
             paint_unit = units.get("paint_unit_um", 40.)
             ground_gain = light.get("ground_gain", 1.)
-            reflect = light["model"] == OIL_SHEEN_MODEL
-            if reflect and not oil_clock(self.config):
-                raise ValueError("oil-relief-v2 needs the oil drying clock")
-            self.lib.bp_oil_relief_light(*settings, light["slope_gain"], light["wet_depth_um"], paint_unit, ground_gain, reflect)
+            model = light["model"]
+            if model in OIL_CLOCK_LIGHTS and not oil_clock(self.config):
+                raise ValueError(f"{model} needs the oil drying clock")
+            finish = (*settings, light["slope_gain"], light["wet_depth_um"], paint_unit, ground_gain)
+            plane = None
+            if model == OIL_WINDOW_MODEL:
+                scan_x, scan_y = units["pitch_mm"]
+                plane = (ct.c_float * (self.width * self.height))()
+                if not self.lib.bp_window_light(*finish, 1000 * scan_x, 1000 * scan_y, plane):
+                    raise MemoryError("unable to allocate window lighting buffers")
+            else:
+                self.lib.bp_oil_relief_light(*finish, model == OIL_SHEEN_MODEL)
             shadow = light.get("cast_shadow")
             if shadow and shadow["direct_fraction"] > 0 and shadow["elevation_low_deg"] < 90:
-                plane = (ct.c_float * (self.width * self.height))()
-                self.lib.bp_render_surface(self.handle, plane, paint_unit, ground_gain)
+                if plane is None:
+                    plane = (ct.c_float * (self.width * self.height))()
+                    self.lib.bp_render_surface(self.handle, plane, paint_unit, ground_gain)
                 if not self.lib.bp_cast_shadow(plane, self.width, self.height, buf, *rect, pitch_um,
                                                shadow["azimuth_deg"], shadow["azimuth_halfwidth_deg"],
                                                shadow["elevation_low_deg"], shadow["elevation_high_deg"],
                                                shadow["direct_fraction"], shadow["bias_um"]):
                     raise MemoryError("unable to allocate cast-shadow visibility buffers")
+                del plane  # Drop the canvas-sized scratch plane before making the RGB bytes.
         else:
             self.lib.bp_surface_light(*settings)
         return bytes(buf)
@@ -1480,7 +1541,7 @@ class Engine:
         if albedo or light is not None:
             self.lib.bp_albedo(self.handle, buf, *rect)
             if not albedo:
-                return w, h, self.illuminate(buf, light, rect)
+                return w, h, self._illuminate(buf, light_config(light, self.config["canvas"]), rect)
         else:
             self.lib.bp_image(self.handle, buf, *rect)
         return w, h, bytes(buf)
@@ -1505,9 +1566,15 @@ class Engine:
             raise RuntimeError("layer history changed during export")
         return dict(zip(("layer_offsets","layer_amount","layer_donor","layer_kind"),arrays))
 
+    def observation_time(self):
+        """Exact native clock for the surface finish, including mid-stroke reads."""
+        if hasattr(self.lib, "bp_observation_time"):
+            return self.lib.bp_observation_time(self.handle)
+        return None
+
     def oil_roughness(self, crop=None):
         """Perceptual roughness for relief playback, or None for depth-only lighting."""
-        if self.config["canvas"].get("light", {}).get("model") != OIL_SHEEN_MODEL:
+        if self.config["canvas"].get("light", {}).get("model") not in OIL_CLOCK_LIGHTS:
             return None
         x, y, w, h = self.rectangle(crop)
         values = bytearray(w * h)
@@ -1527,7 +1594,7 @@ class Engine:
             planes.update(buried=10,buried_tracer=11,mobile_tracer=12)
             if oil_clock(self.config):
                 planes["wetness"] = 19
-                if self.config["canvas"].get("light", {}).get("model") == OIL_SHEEN_MODEL:
+                if self.config["canvas"].get("light", {}).get("model") in OIL_CLOCK_LIGHTS:
                     planes["roughness"] = 20
         if name not in planes:
             raise ValueError("unknown surface plane")
@@ -1691,15 +1758,18 @@ class Engine:
         return result
 
 
-def redundant_pose(a,b,c, *, ignore_angle=False):
-    fraction=(b[0]-a[0])/(c[0]-a[0])
-    if not ignore_angle:
-        turn=math.remainder(c[4]-a[4],360)
-        first=math.remainder(b[4]-a[4],360)
-        second=math.remainder(c[4]-b[4],360)
-        if abs(first+second-turn)>1e-8 or abs(first-fraction*turn)>1e-8:
+def redundant_pose(a, b, c, *, ignore_angle=False):
+    fraction = (b[0] - a[0]) / (c[0] - a[0])
+    # Reject changes in position, pressure or lean before unwrapping the angle.
+    for i in (1, 2, 3, 5):
+        if not abs(b[i] - (a[i] + fraction * (c[i] - a[i]))) <= 1e-8:
             return False
-    return all(abs(b[i]-(a[i]+fraction*(c[i]-a[i])))<=1e-8 for i in (1,2,3,5))
+    if ignore_angle or a[4] == b[4] == c[4]:
+        return True
+    turn = math.remainder(c[4] - a[4], 360)
+    first = math.remainder(b[4] - a[4], 360)
+    second = math.remainder(c[4] - b[4], 360)
+    return abs(first + second - turn) <= 1e-8 and abs(first - fraction * turn) <= 1e-8
 
 
 def reduce_view(pixels, divisor):
@@ -1718,12 +1788,28 @@ def reduce_view(pixels, divisor):
 
 def png(pixels):
     w, h, raw = pixels
-    def chunk(kind, data):
-        return struct.pack(">I", len(data))+kind+data+struct.pack(">I", zlib.crc32(kind+data))
-    stride = w*3
-    scanlines = b"".join(b"\0"+raw[i:i+stride] for i in range(0, len(raw), stride))
-    return (b"\x89PNG\r\n\x1a\n"+chunk(b"IHDR", struct.pack(">2I5B", w,h,8,2,0,0,0))+
-            chunk(b"IDAT", zlib.compress(scanlines, 4))+chunk(b"IEND", b""))
+
+    def chunk(kind, *blocks):
+        crc = zlib.crc32(kind)
+        for block in blocks:
+            crc = zlib.crc32(block, crc)
+        return struct.pack(">I", sum(map(len, blocks))), kind, *blocks, struct.pack(">I", crc)
+
+    # Feed whole scanlines in bounded strips. Keep a single IDAT and the same
+    # deflate stream without assembling a second full image or copying its CRC input.
+    stride = w * 3
+    rows = 32
+    compressor = zlib.compressobj(4)
+    blocks = []
+    source = memoryview(raw)
+    for start in range(0, len(raw), stride * rows):
+        stop = min(start + stride * rows, len(raw))
+        strip = b"".join(b"\0" + source[i:i + stride] for i in range(start, stop, stride))
+        blocks.append(compressor.compress(strip))
+    blocks.append(compressor.flush())
+    header = struct.pack(">2I5B", w, h, 8, 2, 0, 0, 0)
+    return b"".join((b"\x89PNG\r\n\x1a\n", *chunk(b"IHDR", header),
+                     *chunk(b"IDAT", *blocks), *chunk(b"IEND")))
 
 
 def is_sqlite(path: Path) -> bool:

@@ -76,60 +76,78 @@ void sponge_contact(WetTool &tool, const WetToolStep &step) {
     const double print = 1.15 * dose * cell_area * pressure * fill;
     const double intake = 1.35 * dose * cell_area * pressure * (1. - fill);
     const double cut = oil_clock ? -std::expm1(-dose * (1. - fill)) : 0.;
-    const int samples = std::min(8, std::max(1,
-        int(std::ceil(5. / (std::min(half_width, half_depth) * pixels_per_unit)))));
+    constexpr int max_samples = 8;
     const double pitch = 1. / pixels_per_unit;
+    const double minor = std::min(half_width, half_depth) * pixels_per_unit;
+    const int samples = std::clamp(int(std::ceil(5. / minor)), 1, max_samples);
+    std::array<double, max_samples> offsets;
+    for (int i = 0; i < samples; ++i) offsets[i] = (i + .5) / samples;
+    // The farthest sample lies within a pixel's half diagonal. Stretch
+    // by the smaller radius for a conservative bound in sponge space.
+    const double limit = samples == 1 ? 1. : 1. + .75 / minor;
+    const auto contact_at = [&](double u, double v, double radius2, double relief) {
+        // Erode the perimeter into unequal lobes. Keep the same
+        // material outline as pressure expands the footprint.
+        const double silhouette = u*(u*u - 3.*v*v) + .6*v*(3.*u*u - v*v);
+        const double edge = 1. - radius2 - .13 * (1. + .8 * silhouette);
+        if (edge <= 0.)
+            return 0.;
+        double recess = 0.;
+        const auto &cell = candidates[bin(v)][bin(u)];
+        for (int i = 0; i < cell.count; ++i) {
+            const auto &pore = pores[cell.index[i]];
+            const double a = (u - pore.u) * pore.inverse_width;
+            const double b = (v - pore.v) * pore.inverse_depth;
+            recess = std::max(recess, pore.recess * (1. - a*a - b*b));
+        }
+        const double bearing = .23 + .48 * pressure + relief - recess;
+        // Test contact here. Averaging first would dilute a firm
+        // touch at a pixel corner into four touches too weak to print.
+        return std::clamp(bearing * 2., 0., 1.) * std::min(1., edge * 4.);
+    };
+    const auto offer = [print](double contact) {
+        return contact * print * std::clamp((contact - .26) / .5, 0., 1.);
+    };
     std::vector<ToolContact> sites;
     sites.reserve(size_t(right - left) * (bottom - top));
     for (int y = top; y < bottom; ++y) {
         for (int x = left; x < right; ++x) {
+            const double dx = (x+.5)*pitch - pose.x, dy = (y+.5)*pitch - pose.y;
+            const double u = (cs*dx+sn*dy)/half_width, v = (-sn*dx+cs*dy)/half_depth;
+            const double radius2 = u*u + v*v;
+            if (radius2 >= limit*limit) continue;
             const double height = free_surface_um(canvas[size_t(y)*w+x]);
             const double relief = std::clamp(height / 210., -.32, .42);
             double weight = 0., release = 0.;
-            for (int row = 0; row < samples; ++row) {
-                for (int col = 0; col < samples; ++col) {
-                    const double dx = (x + (col + .5) / samples) * pitch - pose.x;
-                    const double dy = (y + (row + .5) / samples) * pitch - pose.y;
-                    const double u = (cs * dx + sn * dy) / half_width;
-                    const double v = (-sn * dx + cs * dy) / half_depth;
-                    const double radius2 = u*u + v*v;
-                    if (radius2 >= 1.)
-                        continue;
-                    // Erode the perimeter into unequal lobes. Keep the same
-                    // material outline as pressure expands the footprint.
-                    const double silhouette = u*(u*u - 3.*v*v) + .6*v*(3.*u*u - v*v);
-                    const double edge = 1. - radius2 - .13 * (1. + .8 * silhouette);
-                    if (edge <= 0.)
-                        continue;
-                    double recess = 0.;
-                    const auto &cell = candidates[bin(v)][bin(u)];
-                    for (int i = 0; i < cell.count; ++i) {
-                        const auto &pore = pores[cell.index[i]];
-                        const double a = (u - pore.u) * pore.inverse_width;
-                        const double b = (v - pore.v) * pore.inverse_depth;
-                        recess = std::max(recess, pore.recess * (1. - a*a - b*b));
+            if (samples == 1) {
+                weight = contact_at(u, v, radius2, relief);
+                release = offer(weight);
+            } else {
+                for (int row = 0; row < samples; ++row) {
+                    for (int col = 0; col < samples; ++col) {
+                        const double sx = (x + offsets[col]) * pitch - pose.x;
+                        const double sy = (y + offsets[row]) * pitch - pose.y;
+                        const double a = (cs * sx + sn * sy) / half_width;
+                        const double b = (-sn * sx + cs * sy) / half_depth;
+                        const double r2 = a*a + b*b;
+                        if (r2 >= 1.) continue;
+                        const double contact = contact_at(a, b, r2, relief);
+                        weight += contact;
+                        release += offer(contact);
                     }
-                    const double bearing = .23 + .48 * pressure + relief - recess;
-                    // Test contact here. Averaging first would dilute a firm
-                    // touch at a pixel corner into four touches too weak to print.
-                    const double contact = std::clamp(bearing * 2., 0., 1.) * std::min(1., edge * 4.);
-                    weight += contact;
-                    release += contact * print * std::clamp((contact - .26) / .5, 0., 1.);
                 }
+                weight /= samples * samples;
+                release /= samples * samples;
             }
-            weight /= samples * samples;
-            if (weight <= 0.)
-                continue;
-            release /= samples * samples;
+            if (weight <= 0.) continue;
             // Compression sets the depth. Contact time determines how
             // much of the oil within that depth can enter the sponge.
             const double reach = 1.35 * cell_area * pressure * weight;
             double collect = release > 0. ? 0. : weight * intake;
             if (oil_clock)
                 collect = cut > 0. ? cut * tool_available(x,y,step.time,reach,true) : 0.;
-            const double dx = (x+.5)*pitch - pose.x, dy = (y+.5)*pitch - pose.y;
-            sites.push_back({x, y, release, collect, 0., 0.,
-                             (cs*dx+sn*dy)/half_width, (-sn*dx+cs*dy)/half_depth});
+            if (release <= 0. && collect <= 0.) continue;
+            sites.push_back({x, y, release, collect, 0., 0., u, v});
         }
     }
     tool_exchange(tool, sites, step.time);

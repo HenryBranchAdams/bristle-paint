@@ -7,11 +7,12 @@ from math import dist
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+from . import engine as runtime
 from .brush_path import MAX_PATH_POSES
 from .engine import (BRUSH_HEADS as BRUSH_HEADS, atomic_write, check_position, check_tool_load, check_wait,
                      dry_time, glaze_absorption, glaze_path, number, oil_clock, png, wait_seconds)
 from .film_view import turned_light
-from .painting import AUTO_CHECKPOINT_MIB, MIB, Session, fork, new_session, studio_document
+from .painting import AUTO_CHECKPOINT_MIB, MIB, Session, fork, studio_document
 from .stroke_edit import expand_stroke_path
 
 Point = tuple[float, float]
@@ -164,14 +165,16 @@ class Panel:
 
     def render(
         self, path: str | Path, *, crop: tuple[int, int, int, int] | None = None, light_turn: float = 0.,
+        window_light: bool = False,
     ) -> None:
         """Save a PNG. A crop is (left, top, width, height) in canvas pixels.
 
-        Turn the light from its painted direction by −360 to 360 degrees
+        Use window_light=True for a broad studio reflection. Turn the
+        selected light from its starting direction by −360 to 360 degrees
         for this print only. A half turn reveals the other side of each ridge.
         """
         engine = self._session.engine
-        lamp = turned_light(engine.current_light(), light_turn)
+        lamp = turned_light(runtime.window_light() if window_light else engine.current_light(), light_turn)
         atomic_write(Path(path), png(engine.pixels(crop, light=lamp)))
 
 
@@ -190,10 +193,16 @@ def _study(source: Session, revision: int) -> Generator[Panel, None, None]:
 
 
 @contextmanager
-def _open(journal: Path, source: Session | None = None, *, checkpoint: bool = True) -> Generator[Panel, None, None]:
-    if not journal.is_file():
-        raise FileNotFoundError(journal)
-    with closing(Session(journal, auto_checkpoint=checkpoint, checkpoint_budget=AUTO_CHECKPOINT_MIB * MIB)) as session:
+def _open(journal: Path, source: Session | None = None, *, checkpoint: bool = True,
+          blank: dict | None = None) -> Generator[Panel, None, None]:
+    budget = AUTO_CHECKPOINT_MIB * MIB
+    if blank is None:
+        if not journal.is_file():
+            raise FileNotFoundError(journal)
+        panel = Session(journal, auto_checkpoint=checkpoint, checkpoint_budget=budget)
+    else:
+        panel = Session.create_blank(journal, blank, auto_checkpoint=checkpoint, checkpoint_budget=budget)
+    with closing(panel) as session:
         session.sync(source=source)
         yield Panel(session)
         session.finish()
@@ -202,7 +211,7 @@ def _open(journal: Path, source: Session | None = None, *, checkpoint: bool = Tr
 @contextmanager
 def create(
     path: str | Path, width: int, height: int, *, paper: str = "#f1e9d9",
-    brushes: Mapping[str, Brush] | None = None, palette: str | None = None,
+    brushes: Mapping[str, Brush] | None = None, palette: str | None = None, window_light: bool = False,
 ) -> Generator[Panel, None, None]:
     """Start a new cotton panel. An existing painting is never replaced.
 
@@ -212,6 +221,7 @@ def create(
     or (width, "card") for a rigid edge. Try pressure=.9 to spread color.
     A "sponge" picks up and prints color. A "pad" only lifts wet paint.
 
+    Set window_light=True to save the broad window as the panel light.
     Set palette="winton-v1" to carry red, yellow, blue, umber and white
     through wet mixtures and translucent layers. Paper and glazes take
     #rrggbb colors. Use wait(86400) for a day or dry() for a set surface.
@@ -250,9 +260,10 @@ def create(
     # One brush unit per sample keeps fine hairs distinct on a small panel.
     # Keep the physical pitch of the cotton scan and every saved journal intact.
     canvas = document["canvas"]
+    if window_light:
+        canvas["light"] = runtime.window_light()
     canvas["pixels_per_unit"] = 1
     ground = canvas["ground_map"]
     ground["mm_per_unit"] = ground["pitch_mm"][0]
-    new_session(Path(path), document)
-    with resume(path) as panel:
+    with _open(Path(path), blank=document) as panel:
         yield panel
