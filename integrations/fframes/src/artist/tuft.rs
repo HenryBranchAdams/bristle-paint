@@ -671,8 +671,8 @@ impl Brush {
                 lock(i, end, radius, id, path.contact);
             }
         } else {
-            // The engine releases the individual flags at stroke-end. The
-            // colour bundles still specify how the very last mark was seated.
+            // Earlier takes recorded the last pose after releasing every hair.
+            // Use the colour bundles to seat those older stroke endings.
             let released =
                 p.hairs.iter().all(|h| h.contact == 0) && tips.iter().any(|b| b.contact > 0.);
             for (id, guide) in p.hairs.iter().enumerate() {

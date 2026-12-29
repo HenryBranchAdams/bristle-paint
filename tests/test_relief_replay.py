@@ -114,6 +114,133 @@ class ReliefReplay(unittest.TestCase):
             self.assertEqual(original, {file: file.read_bytes() for file in [study, *take.iterdir()]})
 
 
+    def test_brush_endings_keep_contact_without_repainting(self):
+        from bristle_paint.engine import Engine, HAIR_FIELDS
+        from bristle_paint.journal import Painting
+        from bristle_paint.painting import studio_document
+        from bristle_paint.relief_replay import capture
+
+        doc = studio_document(dict(canvas=dict(width=84, height=56), brushes=dict(tip=14)))
+        doc["actions"] = [
+            dict(op="load", brush="tip", color="#254965", amount=.9),
+            dict(op="stroke", brush="tip", points=[[0, 12, 32, .9, 75], [90, 68, 23, .9, 75]]),
+            dict(op="stroke", brush="tip", points=[[0, 40, 38, .12, 40]]),
+            dict(op="stroke", brush="tip", points=[[0, 12, 24, .8, 65], [70, 64, 25, 0, 65]]),
+            dict(op="wait", seconds=10),
+        ]
+        expected = []
+        with Engine(doc) as engine:
+            for action in doc["actions"]:
+                if action["op"] == "stroke":
+                    contacts = []
+
+                    def observe(_ms, contacts=contacts):
+                        contacts[:] = engine.hair_states("tip")[HAIR_FIELDS.index("contact")::len(HAIR_FIELDS)]
+
+                    engine.apply(action, observer=observe, interval_ms=30)
+                    expected.append(contacts)
+                else:
+                    engine.apply(action)
+        self.assertTrue(any(expected[0]))
+        self.assertTrue(any(expected[1]) and not all(expected[1]))
+        self.assertFalse(any(expected[2]))
+        with TemporaryDirectory() as temp:
+            folder = Path(temp)
+            state = Painting.from_study(doc).passage(0)
+            for name, enabled in [("plain", False), ("artist", True)]:
+                capture(doc, state, folder / name, None, 30, record_brush=enabled)
+            plain, artist = [json.loads((folder / n / "manifest.json").read_bytes())["frames"]
+                             for n in ("plain", "artist")]
+            self.assertNotIn("brush", artist[0])
+            self.assertNotIn("brush", artist[-1])
+            ends = [f for f in artist if f["phase"] == "stroke-end"]
+            self.assertEqual(len(ends), 3)
+            for final, contacts in zip(ends, expected, strict=True):
+                pose = final["brush"]
+                self.assertEqual([h[4] for h in pose["hairs"]], contacts)
+                self.assertEqual(len(pose["hair_paint"]), len(contacts))
+            self.assertEqual([{k: v for k, v in f.items() if k != "brush"} for f in ends],
+                             [f for f in plain if f["phase"] == "stroke-end"])
+
+    def test_restoring_legacy_ground_is_independent_of_the_oil_lamp(self):
+        from bristle_paint.engine import Engine, default_surface_light, window_light
+        from bristle_paint.painting import studio_document
+        from bristle_paint.replay_ground import legacy_scan, restored_ground
+        from bristle_paint.measurement import f32le
+
+        doc = studio_document(None)
+        rect = (4, 5, 12, 9)
+        with Engine(doc) as current:
+            expected = f32le(current.surface("ground_um", rect))
+        doc["canvas"]["ground_map"]["height_um_f32le"] = legacy_scan()
+        for lamp in (default_surface_light(oil=True), window_light()):
+            with self.subTest(lamp=lamp["model"]), Engine(doc | {"canvas": dict(doc["canvas"], light=lamp)}) as old:
+                self.assertEqual(restored_ground(old, rect), expected)
+                self.assertEqual(old.current_light()["model"], lamp["model"])
+
+    def test_edit_selects_a_renderer_that_understands_disabled_shot_options(self):
+        from argparse import Namespace
+        from bristle_paint import relief_replay
+
+        with TemporaryDirectory() as temp:
+            folder = Path(temp)
+            (folder / "fields.bin").touch()
+            (folder / "manifest.json").write_text("{}")
+            shots = folder / "shots.json"
+            args = Namespace(op="relief-replay", relief_op="edit", source=folder, output=None,
+                             shots=shots, cpu=True)
+            for name, feature in (("artist_view", "artist-studio-v2"), ("left_handed", "artist-studio-v2"),
+                                  ("motion_blur", "brush-motion-blur-v1")):
+                shots.write_text(json.dumps([{"seconds": 1, name: False}]))
+                with self.subTest(option=name), patch.object(relief_replay, "renderer_command",
+                                                             return_value=(["renderer"], None)) as command, \
+                        patch.object(subprocess, "run", return_value=subprocess.CompletedProcess([], 0)):
+                    relief_replay.render(args)
+                    self.assertIn(feature, command.call_args.kwargs["features"])
+
+
+
+    @unittest.skipUnless(shutil.which("bristle-relief"), "needs the optional renderer")
+    def test_artist_view_uses_saved_guides_and_preserves_the_journal(self):
+        from bristle_paint import create
+
+        with TemporaryDirectory() as temp:
+            folder = Path(temp)
+            journal, take = folder / "oil.sqlite", folder / "take"
+            with create(journal, 96, 64, brushes={"tip": (14, "filbert-v1")}) as panel:
+                panel.stroke((9, 39), (77, 13), color="#324771", pressure=.75, ms=80)
+                panel.stroke((83, 46), (46, 47), pressure=.24, ms=40)
+            original = journal.read_bytes()
+            command = ["relief-replay", "capture", journal, take, "--record-brush"]
+            cli(*command)
+            manifest = json.loads((take / "manifest.json").read_bytes())
+            self.assertTrue(manifest["brush_track"])
+            self.assertEqual((manifest["interval_ms"], manifest["brush_samples"]), (12, 12))
+            still = folder / "still.png"
+            options = ["--artist-view", "--left-handed", "--cpu", "--long-edge", 112]
+            one = json.loads(cli("relief-replay", "still", journal, still, *options).stdout)
+            self.assertEqual(one["environment_model"], "artist-studio-v2")
+            self.assertTrue(one["left_handed"])
+            self.assertEqual(one["brush_recording"]["individual_paint_poses"], 1)
+            self.assertEqual(still.read_bytes()[:8], b"\x89PNG\r\n\x1a\n")
+
+            def plan(blur):
+                shots = folder / "shots.json"
+                shots.write_text(json.dumps([dict(seconds=1.5, artist_view=True, left_handed=True, motion_blur=blur)]))
+                return json.loads(cli("relief-replay", "edit", take, shots, "--cpu", "--fps", 24,
+                                      "--cues", "--long-edge", 112).stdout)["shots"][0]
+
+            plain, blurred = plan(False), plan(True)
+            self.assertEqual(plain["frames"], 36)
+            self.assertEqual(plain["cues"], blurred["cues"])
+            self.assertFalse(plain["motion_blur"])
+            self.assertTrue(blurred["motion_blur"])
+            self.assertGreater(plain["brush_recording"]["guided_poses"], 2)
+            self.assertEqual(journal.read_bytes(), original)
+            self.assertFalse(list(folder.glob(".bristle-relief-*")))
+
+
+
     def test_detail_only_changes_sampling_within_selected_passages(self):
         from bristle_paint.painting import studio_document
 

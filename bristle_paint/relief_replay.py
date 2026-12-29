@@ -256,7 +256,7 @@ def light_direction(lamp):
             max(1, number(lamp.get("elevation_deg"), "elevation", 0, 90))]
 
 
-def observed_brush(brush, name, origin):
+def observed_brush(brush, name, origin, contacts=None):
     """Keep the original colour bundles plus individual, stable contact guides."""
     pose = brush.brush_pose(name, origin)
     states = brush.hair_states(name)
@@ -292,6 +292,8 @@ def observed_brush(brush, name, origin):
         ordinal = (2 * i + 1) * count // (2 * samples)
         j = ordinal * stride
         u, v, x, y, contact, radius = states[j:j + 6]
+        if contacts is not None:
+            contact = contacts[ordinal]
         hairs.append([round(u, 5), round(v, 5), round(x - ox, 4), round(y - oy, 4),
                       int(contact), round(radius, 5)])
         if paint is None:
@@ -378,7 +380,12 @@ def capture(document, history, destination, crop, interval, *, current=None, res
             roughness = rough_at = None
             pending = None
 
-            def sample(revision, time_ms, local_ms, phase, *, changed_only=False):
+            def before_lift(action):
+                name = action.get("brush", brush.default_brush)
+                states = brush.hair_states(name)
+                return {"contacts": states[HAIR_FIELDS.index("contact")::len(HAIR_FIELDS)]}
+
+            def sample(revision, time_ms, local_ms, phase, *, changed_only=False, contacts=None):
                 nonlocal generation, rgb, heights, roughness, rough_at, pending
                 # A live still borrows the owner's engine. Leave its subscription alone.
                 changed = (0, 0, width, height)
@@ -405,7 +412,7 @@ def capture(document, history, destination, crop, interval, *, current=None, res
                     action = actions[revision - 1]
                     if "tool" not in action:
                         name = action.get("brush", brush.default_brush)
-                        metadata["brush"] = observed_brush(brush, name, (ox, oy))
+                        metadata["brush"] = observed_brush(brush, name, (ox, oy), contacts)
                         # Even a dry touchdown that has yet to move paint is visible.
                         changed_only = False
                 # The writer hashes and packs the previous sample while we paint
@@ -434,7 +441,8 @@ def capture(document, history, destination, crop, interval, *, current=None, res
             # copies of full canvases. Keep small crops and single snapshots synchronous.
             parallel = bool(timed) and width * height >= 256 * 256
             with ThreadPoolExecutor(max_workers=1) if parallel else nullcontext() as worker:
-                observe_actions(brush, timed, after, interval, sample, detail=detail, brush_samples=brush_samples)
+                observe_actions(brush, timed, after, interval, sample, detail=detail, brush_samples=brush_samples,
+                                before_lift=before_lift if record_brush else None)
                 if pending is not None:
                     pending.result()
             report(end, done=True)
@@ -716,10 +724,13 @@ def render(args, *, record=None):
             options["shots"] = str(args.shots.resolve(strict=True))
             options["studio_light"] = light_direction(default_surface_light())
             shots = json.loads(args.shots.read_bytes())
-            if isinstance(shots, list) and any(isinstance(s, dict) and s.get("artist_view") for s in shots):
-                features.add("artist-studio-v2")
-            if isinstance(shots, list) and any(isinstance(s, dict) and s.get("motion_blur") for s in shots):
-                features.add("brush-motion-blur-v1")
+            # Shot schemas reject unknown keys even when their value is false.
+            if isinstance(shots, list):
+                keys = {key for shot in shots if isinstance(shot, dict) for key in shot}
+                if "artist_view" in keys or "left_handed" in keys:
+                    features.add("artist-studio-v2")
+                if "motion_blur" in keys:
+                    features.add("brush-motion-blur-v1")
     else:
         artist = options.get("artist_view")
         if options.get("left_handed") and not artist:

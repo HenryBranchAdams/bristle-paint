@@ -39,15 +39,23 @@ def height_halo(rect, width, height):
     return left, top, min(width, x + w + 1) - left, min(height, y + h + 1) - top
 
 
-def observe_actions(brush, timed, after, interval, capture, *, detail=(), brush_samples=0):
+def observe_actions(brush, timed, after, interval, capture, *, detail=(), brush_samples=0, before_lift=None):
     """Read both during native motion and after each visible action is finalized."""
     elapsed = 0.
     capture(after, 0., 0., "start")
     for revision, (action, span) in enumerate(timed, after + 1):
         operation = action["op"]
+        track_tip = before_lift if operation == "stroke" and "tool" not in action else None
+        end_data = {}
 
-        def observe(ms, operation=operation, revision=revision, elapsed=elapsed, span=span):
-            if ms == 0 and operation == "stroke":
+        def observe(ms, action=action, revision=revision, elapsed=elapsed, span=span,
+                    track_tip=track_tip, end_data=end_data):
+            operation = action["op"]
+            if track_tip is not None and ms >= span - 1e-8:
+                # A dab has only this callback. Save contact now, but wait for
+                # the engine to finish the stroke before reading paint fields.
+                end_data.update(track_tip(action))
+            elif ms == 0 and operation == "stroke":
                 capture(revision, elapsed, ms, "stroke-start", changed_only=True)
             elif 0 < ms < span - 1e-8:
                 capture(revision, elapsed + ms, ms, operation)
@@ -59,10 +67,10 @@ def observe_actions(brush, timed, after, interval, capture, *, detail=(), brush_
         if brush_samples and operation == "stroke" and "tool" not in action and span > 0:
             step = min(step, max(.1, span / brush_samples))
         step = next((ms for start, end, ms in detail if start < revision <= end), step)
-        brush.apply(action, observer=observe if interior else None, interval_ms=step)
+        brush.apply(action, observer=observe if interior or track_tip is not None else None, interval_ms=step)
         elapsed += span
         if visible(action, span):
-            capture(revision, elapsed, span, operation + "-end")
+            capture(revision, elapsed, span, operation + "-end", **end_data)
 
 
 def write_replay(document, output, crop, interval, light, after, history):
