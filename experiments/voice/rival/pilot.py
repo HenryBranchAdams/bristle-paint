@@ -39,8 +39,8 @@ def thirty(h):
     ], d=120)
     h.exhibit("thirty",save=True)
 
-def study():
-    with Hand(chroma='adc2be') as h:
+def study(engine=3):
+    with Hand(chroma='adc2be', engine=engine) as h:
         thirty(h)
 
 
@@ -2967,14 +2967,15 @@ def main():
     cli = ArgumentParser(description=__doc__)
     cli.add_argument('--scale', type=int, default=1)
     cli.add_argument('--pitch', type=float, default=66)
+    cli.add_argument('--engine', type=int, choices=(3, 4), default=3)
     cli.add_argument('--gaze', type=float, default=-9, help='near iris offset in drawing units')
     cli.add_argument('--study', action='store_true', help='replay the first 30-load block-in')
     cli.add_argument('--name', default='Half-a-Name')
     opts = cli.parse_args()
     if opts.study:
-        study()
+        study(opts.engine)
         return
-    with Hand(chroma='9da6a0', pitch=opts.pitch, scale=opts.scale, steps=2) as h:
+    with Hand(chroma='9da6a0', pitch=opts.pitch, scale=opts.scale, steps=2, engine=opts.engine) as h:
         sitting(h, opts.gaze)
         last_light(h)
         h.archive(OUT / (opts.name + '.json.gz'))
@@ -2985,4 +2986,3 @@ def main():
 
 if __name__ == '__main__':
     main()
-

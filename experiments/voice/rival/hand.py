@@ -1,4 +1,4 @@
-"""Loaded gesture notation for Half a Name. Lengths are in drawing units, measured at the panel pitch."""
+"""Gesture notation for Half a Name and The Other Earring. Lengths use the panel pitch."""
 from __future__ import annotations
 
 import gzip
@@ -42,13 +42,14 @@ def pairs(path):
 class Hand:
     w, h = 720, 900
 
-    def __init__(self, *, scale=1, pitch=62.5, tooth=.46, steps=3, seed=4579, chroma='9f9e8b', grind=3.6):
+    def __init__(self, *, scale=1, pitch=62.5, tooth=.46, steps=3, seed=4579, chroma='9f9e8b',
+                 grind=3.6, engine=3):
         OUT.mkdir(parents=True, exist_ok=True)
         self.seed = seed
         self.r = Random(seed)
         self.p = Impasto(self.w, self.h, pitch_um=pitch, scale=scale, paper='#'+chroma,
                          brushes={'h28':28}, steps=steps, lateral=0, tooth=tooth,
-                         grind_um=grind, seed=seed)
+                         grind_um=grind, seed=seed, _format=f'bristle-impasto-v{engine}')
         self.start = time.perf_counter()
         self.count = 0
         self.scale = scale
@@ -105,4 +106,3 @@ class Hand:
         data = self.p.journal()
         import json
         dest.write_bytes(gzip.compress(json.dumps(data,separators=(',',':'),allow_nan=False).encode(),mtime=0))
-
