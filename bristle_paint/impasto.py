@@ -409,8 +409,11 @@ class Impasto(_Resource):
             raise ValueError(f"unknown brush {name}")
         return name
 
-    def _changed(self, success):
-        self._release_view()
+    def _changed(self, success, *, observed=False):
+        # A final blade exposure is taken after release and settling.
+        # Keep that exact global plate for subsequent camera moves.
+        if not success or not observed or self._view_changed:
+            self._release_view()
         # An allocation in the middle of a flow solve can leave a
         # partially changed surface. Keep its last good journal only.
         if not success:
@@ -619,7 +622,8 @@ class Impasto(_Resource):
                 frames,
                 _Observer(progress) if frames else _Observer(),
                 ct.byref(volume),
-            )
+            ),
+            observed=bool(frames and not errors),
         )
         self._actions.append(record)
         if errors:

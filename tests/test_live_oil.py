@@ -48,12 +48,14 @@ class Edge(unittest.TestCase):
                             q.fork()
                         with self.assertRaises(RuntimeError), q.trial():
                             pass
-                        frames.append((held(q, "k", "white"), q.dirty_rect()))
+                        frames.append((held(q, "k", "white"), q.dirty_rect(), q._view))
                     options = dict(start=(51, y), end=(89, y + 2), brush="k", pressure=.86)
                     moved = getattr(q, op)(**options, frames=11, observe=witness)
                     self.assertEqual(moved, getattr(p, op)(**options))
                     self.assertEqual(len(frames), 11)
                     self.assertEqual(frames[-1][1], q.dirty_rect())
+                    self.assertIs(q._view, frames[-1][2])
+                    self.assertEqual(q.pixels(lateral=0, samples=1), p.pixels(lateral=0, samples=1))
                     self.assertNotEqual(frames[0][0], frames[-1][0])
                     stock = [f[0] for f in frames]
                     self.assertEqual(stock, sorted(stock, reverse=(op == "lay")))
@@ -65,6 +67,7 @@ class Edge(unittest.TestCase):
                 with self.assertRaises(ZeroDivisionError):
                     q.skim(**options, frames=5, observe=lambda i: 1 / (i - 2))
                 p.skim(**options)
+                self.assertIsNone(q._view)
                 self.assertEqual(q.field(), p.field())
                 self.assertEqual(q.journal(), p.journal())
 
