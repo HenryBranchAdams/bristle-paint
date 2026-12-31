@@ -163,6 +163,7 @@ class Impasto(_Resource):
     _other = None
     _tile = None
     _trying = False
+    _view = None
 
     def __init__(
         self,
@@ -258,6 +259,7 @@ class Impasto(_Resource):
     def close(self):
         if self._handle:
             with self._lock:
+                self._release_view()
                 if self._tile is not None:
                     self._tile.close()
                 if self._other is not None:
@@ -280,6 +282,7 @@ class Impasto(_Resource):
         other = self._other
         if other is None:
             raise ValueError("initialize with board=(width,height) first")
+        self._release_view()
         self._api.bp_body_exchange(self._handle, other._handle)
         self._handle, other._handle = other._handle, self._handle
         self._width, other._width = other._width, self._width
@@ -322,6 +325,7 @@ class Impasto(_Resource):
         return name
 
     def _changed(self, success):
+        self._release_view()
         # An allocation in the middle of a flow solve can leave a
         # partially changed surface. Keep its last good journal only.
         if not success:
@@ -710,6 +714,24 @@ class Impasto(_Resource):
         return stats
 
     @_locked
+    def storage(self):
+        """Native page counts and payload sizes on the selected surface.
+
+        Byte counts exclude allocator overhead, directories, optics cached
+        by pixels(), Python objects and rollback logs. Shared bytes are
+        included in the corresponding material totals.
+        """
+        keys = (
+            "page_cells", "wet_pages", "shared_wet_pages", "wet_bytes",
+            "layer_pages", "shared_layer_pages", "layer_bytes",
+            "fixed_pages", "shared_fixed_pages", "fixed_bytes", "linen_bytes",
+            "shared_bytes", "workspace_bytes", "tool_bytes",
+        )
+        data = (ct.c_uint64 * len(keys))()
+        self._api.bp_body_storage(self._handle, data)
+        return dict(zip(keys, data, strict=True))
+
+    @_locked
     def dirty_rect(self):
         """Bounds (x,y,w,h) touched by the last surface gesture, or None.
 
@@ -814,12 +836,47 @@ class Impasto(_Resource):
         ) as plate:
             plate.render(path, **kwargs)
 
+    def _release_view(self):
+        if self._view is not None:
+            self._view.close()
+            self._view = None
+
+    @_locked
+    def pixels(self, **lighting):
+        """Observe a continuous crop in material cells under global lighting.
+
+        Reuse one whole-panel Plate while the surface is unchanged. A
+        shadow cast from beyond the crop still participates. Arguments and
+        result match Plate.pixels().
+        """
+        spectral = lighting.get("illuminant") is not None or lighting.get("lights") is not None
+        if self._view is None or (spectral and not self._view.spectral):
+            self._release_view()
+            self._view = self.plate(spectral=spectral)
+        return self._view.pixels(**lighting)
+
+    @_locked
+    def window(self, crop):
+        """A live view at (left, top, width, height) in drawing units.
+
+        Gestures use coordinates relative to this origin. The crop clips
+        the observation only. Brush travel, pickup, flow and relighting
+        continue on the same panel in either direction across its edges.
+        """
+        x, y, w, h = crop
+        nx, ny = self.width / self.scale, self.height / self.scale
+        number(w, "width", 0.001 / self.scale, nx)
+        number(h, "height", 0.001 / self.scale, ny)
+        number(x, "left", 0, nx - w)
+        number(y, "top", 0, ny - h)
+        return _Window(self, x, y, w, h)
+
     @contextmanager
     def trial(self):
         """Try strokes on the live wet surface. Always restore on exit.
 
         Read colors, compare relief or freeze a plate inside the block.
-        The undo log grows with touched columns and brushes. Reversible
+        The undo log grows with touched pages and brushes. Reversible
         operations include skim, lay, dip, stroke, wipe and settle on one surface.
         """
         with self._lock:
@@ -834,6 +891,7 @@ class Impasto(_Resource):
                 yield self
             finally:
                 if self._handle:
+                    self._release_view()
                     self._api.bp_body_restore(self._handle)
                 self._trying = False
                 del self._actions[start:]
@@ -985,3 +1043,57 @@ class Impasto(_Resource):
             op = fields.pop("op")
             positions = fields.pop("points") if op == "stroke" else ()
             commands[op](*positions, **fields)
+
+
+class _Window:
+    """A borrowed view. Material reads cover all intersected cells."""
+
+    def __init__(self, panel, x, y, w, h):
+        self._p = panel
+        self._surface = panel.current
+        self._x, self._y = x, y
+        s = panel.scale
+        self._crop = x * s, y * s, w * s, h * s
+        left, top = int(x * s), int(y * s)
+        right = min(panel.width, ceil((x + w) * s))
+        bottom = min(panel.height, ceil((y + h) * s))
+        self._cells = left, top, right - left, bottom - top
+
+    @property
+    def cells(self):
+        """The covered material cells, (left, top, width, height)."""
+        return self._cells
+
+    def _call(self, operation, *args, **kwargs):
+        with self._p._lock:
+            if self._p.current != self._surface:
+                raise RuntimeError(f"select {self._surface} before using this window")
+            return operation(*args, **kwargs)
+
+    def _at(self, point):
+        x, y = point
+        return x + self._x, y + self._y
+
+    def pixels(self, **lighting):
+        return self._call(self._p.pixels, crop=self._crop, **lighting)
+
+    def field(self, *, lateral=0):
+        return self._call(self._p.field, self._cells, lateral=lateral)
+
+    def surface(self, name="free_surface_um"):
+        return self._call(self._p.surface, name, crop=self._cells)
+
+    def probe(self, *points):
+        return self._call(self._p.probe, *map(self._at, points))
+
+    def stroke(self, *points, **gesture):
+        return self._call(self._p.stroke, *map(self._at, points), **gesture)
+
+    def flick(self, x, y, **gesture):
+        return self._call(self._p.flick, *self._at((x, y)), **gesture)
+
+    def skim(self, start, end, **gesture):
+        return self._call(self._p.skim, self._at(start), self._at(end), **gesture)
+
+    def lay(self, start, end, **gesture):
+        return self._call(self._p.lay, self._at(start), self._at(end), **gesture)

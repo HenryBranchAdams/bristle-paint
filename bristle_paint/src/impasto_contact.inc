@@ -74,7 +74,7 @@ float swept_depth(int i, V2 centre, float weight, float strain, float existing, 
 // shorter residence time than the surface film carried on the hair.
 // A second flat pass puts the advected parcel *below* the fresh coat.
 float bearing_surface(int i) const {
-    auto &c = bed[i];
+    const auto &c = bed[i];
     if (c.mark != stroke)
         return c.height();
     return c.height() - c.top.h() + (map[i] < 0 ? 0.f : active[map[i]].excluded);

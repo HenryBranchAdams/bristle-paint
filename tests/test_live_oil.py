@@ -135,3 +135,111 @@ class Edge(unittest.TestCase):
             with self.assertRaises(ValueError):
                 p.lay(a, b, brush="k", pressure=2)
             self.assertEqual(before, p.field())
+
+
+class Windows(unittest.TestCase):
+    def test_dirty_passes_cross_both_ways(self):
+        tools = {"b": (9, "filbert"), "s": (4, "blade"), "cold": 18}
+        with Impasto(93, 57, pitch_um=111, scale=3, brushes=tools, steps=3, board=(21, 16)) as p:
+            p.stroke((18, 16), (66, 28), color={"blue": 1}, brush="cold", body=115)
+            p.stroke((9, 37), (47, 13), color={"yellow": 1}, brush="b", body=104)
+            a = p.window((20, 11, 25, 29))
+            b = p.window((38, 18, 34, 30))
+            p.select("board")
+            with self.assertRaises(RuntimeError):
+                a.skim((2, 6), (15, 16), brush="s")
+            p.select("canvas")
+            with p.fork() as ref:
+                # Begin outside one window. Cross a second with the same
+                # tuft and return from the opposite side without dipping.
+                a.stroke((-15, 9), (17, 7), (51, 13), brush="b", pressure=0.72, scoop=0.67)
+                ref.stroke((5, 20), (37, 18), (71, 24), brush="b", pressure=0.72, scoop=0.67)
+                self.assertEqual(p.filaments("b"), ref.filaments("b"))
+                self.assertGreater(held(p, "b", "blue"), 0)
+                self.assertEqual(a.probe((19, 10)), b.probe((1, 3)))
+                self.assertEqual(a.field(), ref.field(a.cells))
+                b.stroke((42, 7), (8, 4), (-18, 14), brush="b", pressure=0.78)
+                ref.stroke((80, 25), (46, 22), (20, 32), brush="b", pressure=0.78)
+                self.assertEqual(a.surface("blue"), ref.surface("blue", crop=a.cells))
+                self.assertGreater(a.skim((30, 14), (10, 8), brush="s", clearance_um=7), 0)
+                ref.skim((50, 25), (30, 19), brush="s", clearance_um=7)
+                self.assertGreater(b.lay((-3, 7), (18, 22), brush="s", lean=-0.24), 0)
+                ref.lay((35, 25), (56, 40), brush="s", lean=-0.24)
+                # The next stroke physically encounters the displaced film.
+                b.stroke((29, 7), (-5, 19), brush="b", feed=0, scoop=1, pressure=0.8)
+                ref.stroke((67, 25), (33, 37), brush="b", feed=0, scoop=1, pressure=0.8)
+                self.assertEqual(p.stats(), ref.stats())
+                self.assertEqual(p.journal(), ref.journal())
+                self.assertEqual(p.field(), ref.field())
+                self.assertEqual(p.filaments("b"), ref.filaments("b"))
+                for azimuth in (25, 205):
+                    light = dict(azimuth=azimuth, elevation=7, samples=2, size=(89, 71))
+                    self.assertEqual(a.pixels(**light), ref.pixels(crop=a.cells, **light))
+                self.assertEqual(p.stats(), ref.stats())
+                self.assertEqual(p.journal(), ref.journal())
+
+    def test_silhouette_beyond_crop_and_reversible_lighting(self):
+        with Impasto(
+            120, 60, pitch_um=35, brushes={"b": (9, "blade")}, tooth=0, grind_um=0, lateral=0
+        ) as p:
+            patch = p.window((52, 15, 26, 31))
+            lamp = dict(azimuth=180, elevation=4, radius=0, fill=0.08, samples=1)
+            blank = patch.pixels(**lamp)
+            with p.trial():
+                # The ridge is entirely to the left of this flat patch.
+                patch.stroke((-18, -10), (-18, 39), brush="b", color="#ffc377", pressure=0.8, body=500)
+                self.assertEqual(max(patch.surface()), 0)
+                self.assertNotEqual(blank, patch.pixels(**lamp))
+                with p.plate(patch.cells) as isolated:
+                    self.assertEqual(blank, isolated.pixels(**lamp))
+                with p.plate() as whole:
+                    for azimuth in (0, 180):
+                        lighting = dict(lamp, azimuth=azimuth)
+                        self.assertEqual(patch.pixels(**lighting), whole.pixels(crop=patch.cells, **lighting))
+                    zoom = p.window((44.125, 14.75, 17.125, 9.875))
+                    self.assertEqual(zoom.cells, (44, 14, 18, 11))
+                    self.assertEqual(
+                        zoom.pixels(size=(133, 78), **lamp),
+                        whole.pixels(size=(133, 78), crop=(44.125, 14.75, 17.125, 9.875), **lamp),
+                    )
+            self.assertEqual(blank, patch.pixels(**lamp))
+
+    def test_pages_and_recycled_strata(self):
+        with Impasto(
+            384, 256, pitch_um=72, scale=2, brushes={"b": 21, "k": (12, "blade")}, lateral=0
+        ) as p:
+            self.assertEqual(p.storage()["wet_pages"], 0)
+            p.stroke((11, 21), (42, 66), color="#e34d34")
+            p.dry()
+            cold = p.storage()
+            self.assertEqual(cold["wet_pages"], 0)
+            self.assertGreater(cold["fixed_pages"], 0)
+            for c in ("#ff414c", "#0c002a", "#1e8564"):
+                p.stroke((31, 14), (40, 53), color=c, body=173, pressure=0.81)
+            p.skim((27, 29), (39, 31), brush="k")
+            p.stroke((251, 207), (313, 199), color="#11a789")
+            before = p.storage()
+            self.assertGreater(before["layer_pages"], 0)
+            self.assertLess(before["wet_pages"] * before["page_cells"], p.width * p.height / 2)
+            original, stats = p.field(), p.stats()
+            with p.fork() as q:
+                shared = q.storage()
+                for group in ("fixed", "wet", "layer"):
+                    self.assertEqual(before[group + "_pages"], shared["shared_" + group + "_pages"])
+                with q.trial():
+                    q.skim((29, 27), (44, 41), brush="k")
+                    q.lay((29, 28), (44, 44), brush="k")
+                    q.stroke((31, 42), (33, 9), brush="b")
+                    self.assertNotEqual(q.field(), original)
+                self.assertEqual(q.stats(), stats)
+                self.assertEqual(q.field(), original)
+                self.assertEqual(q.storage()["shared_bytes"], shared["shared_bytes"])
+                q.skim((29, 27), (44, 41), brush="k")
+                self.assertLess(q.storage()["shared_wet_pages"], shared["shared_wet_pages"])
+                self.assertGreater(q.storage()["shared_wet_pages"], 0)
+                q.dry()
+                self.assertEqual(q.storage()["layer_pages"], 0)
+                self.assertEqual(q.storage()["wet_pages"], 0)
+                self.assertEqual(p.field(), original)
+            self.assertEqual(p.storage()["shared_bytes"], 0)
+            self.assertEqual(p.stats(), stats)

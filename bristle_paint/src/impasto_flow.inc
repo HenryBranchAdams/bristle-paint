@@ -15,13 +15,11 @@ struct Node {
 };
 std::vector<Node> active;
 std::vector<Oil> streaks;
-std::vector<int> map;
+ContactIndex map;
 float travel_clock = 0, revisit_distance = 0;
 void touch(int i) {
     if (map[i] < 0) {
-        if (undo.recording)
-            capture(i);
-        map[i] = int(active.size());
+        map.put(i, int(active.size()));
         active.push_back({i, 0, {}, {}});
     }
     active[map[i]].when = stroke_time;
@@ -31,7 +29,7 @@ void clear_active() {
     dirty = {};
     for (const auto &n : active) {
         dirty.include(n.index % w, n.index / w);
-        map[n.index] = -1;
+        map.erase(n.index);
     }
     active.clear();
     streaks.clear();

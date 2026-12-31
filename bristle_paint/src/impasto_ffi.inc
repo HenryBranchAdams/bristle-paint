@@ -199,7 +199,7 @@ int bp_body_settle(Panel *p, float seconds, int steps) noexcept {
         if (p->map.empty())
             p->map.resize(p->bed.size(), -1);
         for (int i = 0; i < int(p->bed.size()); ++i)
-            if (p->bed[i].wet() > 0) {
+            if (static_cast<const Panel &>(*p).bed[i].wet() > 0) {
                 p->touch(i);
                 int side[4];
                 p->neighbors(i, side);
@@ -224,10 +224,7 @@ int bp_body_dry(Panel *p) noexcept {
 }
 void bp_body_stats(const Panel *p, double *out) {
     double wet = 0, dry = 0, held = 0;
-    for (const auto &c : p->bed) {
-        wet += c.wet();
-        dry += c.dry;
-    }
+    p->bed.inventory(wet, dry);
     int i = 8;
     for (const auto &b : p->brushes) {
         out[i++] = b.inventory();
@@ -241,6 +238,42 @@ void bp_body_stats(const Panel *p, double *out) {
     out[5] = p->picked;
     out[6] = p->moved;
     out[7] = p->missed;
+}
+void bp_body_storage(const Panel *p, uint64_t *out) {
+    std::fill_n(out, 14, 0);
+    out[0] = Bed::block;
+    auto page = [&](int index, const auto &ptr, size_t size) {
+        if (!ptr)
+            return;
+        out[index]++;
+        out[index + 2] += size;
+        if (!ptr.unique()) {
+            out[index + 1]++;
+            out[11] += size;
+        }
+    };
+    for (auto &slot : p->bed.wet.slots)
+        page(1, slot.data, sizeof(*slot.data));
+    for (auto &slot : p->store.chunks.slots)
+        page(4, slot.data, sizeof(*slot.data));
+    for (auto &fixed : p->bed.base)
+        page(7, fixed, sizeof(*fixed) + (fixed && fixed->moments ? sizeof(Bed::Moments) : 0));
+    if (p->bed.linen) {
+        out[10] = p->bed.linen->size() * sizeof(float);
+        if (!p->bed.linen.unique())
+            out[11] += out[10];
+    }
+    auto bytes = [](const auto &a) { return a.capacity() * sizeof(*a.data()); };
+    out[12] = bytes(p->active) + bytes(p->streaks) + bytes(p->accessible) + bytes(p->contact_points);
+    for (auto &a : p->map.pages)
+        if (a)
+            out[12] += sizeof(*a);
+    out[13] = bytes(p->brushes);
+    for (auto &b : p->brushes) {
+        out[13] += bytes(b.tips) + bytes(b.sheets);
+        for (auto &a : b.tips)
+            out[13] += bytes(a.core.packets);
+    }
 }
 void bp_body_plane(const Panel *p, int what, float *out, int x, int y, int w, int h) {
     for (int m = 0; m < w * h; m++) {
@@ -283,7 +316,7 @@ void bp_body_plane(const Panel *p, int what, float *out, int x, int y, int w, in
 int bp_body_field(const Panel *p, float lateral, int x, int y, int w, int h, float *out) noexcept {
     try {
         p->illuminate(lateral, [&](int i, const Spectrum &light, V3) {
-            auto &c = p->bed[i];
+            const auto &c = p->bed[i];
             auto color = p->palette.color(light);
             float *q = out + ((i / p->w - y) * w + i % p->w - x) * 5;
             q[0] = color.x;

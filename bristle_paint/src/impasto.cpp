@@ -208,6 +208,7 @@ struct Palette {
         return {clamp(c.x), clamp(c.y), clamp(c.z)};
     }
 };
+#include "impasto_pages.hpp"
 // Additional wet coats are sparse. A site stores only its newest pass
 // inline. Scraping takes material from the top down, whereas the optical
 // solve walks up from the dry ground. Neither operation needs a recursive
@@ -218,22 +219,13 @@ struct Coats {
         float depth;
         uint32_t above, below;
     };
-    static constexpr int block = 16384;
-    std::vector<std::unique_ptr<Layer[]>> chunks;
+    static constexpr int block = 128;
+    Pages<Layer, block> chunks;
     uint32_t unused = 1, free_list = 0;
-    Coats() = default;
-    Coats(Coats &&) = default;
-    Coats &operator=(Coats &&) = default;
-    Coats(const Coats &other) : unused(other.unused), free_list(other.free_list) {
-        chunks.reserve(other.chunks.size());
-        for (auto &chunk : other.chunks) {
-            auto p = std::make_unique<Layer[]>(block);
-            std::copy_n(chunk.get(), block, p.get());
-            chunks.emplace_back(std::move(p));
-        }
+    Layer &operator[](uint32_t id) {
+        return chunks.write(id / block, [](auto &) {})[id % block];
     }
-    Layer &operator[](uint32_t id) { return chunks[id / block][id % block]; }
-    const Layer &operator[](uint32_t id) const { return chunks[id / block][id % block]; }
+    const Layer &operator[](uint32_t id) const { return (*chunks.read(id / block))[id % block]; }
     uint32_t push(uint32_t previous, const Oil &material) {
         uint32_t id = free_list;
         if (id)
@@ -241,8 +233,8 @@ struct Coats {
         else {
             if (unused == UINT32_MAX)
                 throw std::bad_alloc();
-            if (unused / block == chunks.size())
-                chunks.emplace_back(std::make_unique<Layer[]>(block));
+            if (unused / block == chunks.slots.size())
+                chunks.slots.emplace_back();
             id = unused++;
         }
         auto &next = (*this)[id];
@@ -314,6 +306,7 @@ struct Site {
     }
 };
 
+#include "impasto_bed.hpp"
 // A yarn passes over every other crossing in a plain weave. Vary its
 // gauge and centreline on scales longer than its diameter, then cover
 // the crossing with a finer tooth. This is the contact bed itself.
@@ -373,32 +366,28 @@ struct Panel {
     }
     uint32_t seed, stroke = 0;
     Palette palette;
-    std::vector<Site> bed;
+    Bed bed;
     Coats store;
-    std::vector<std::array<uint16_t, 31>> backing;
-    std::vector<V3> dry_moment;
     std::vector<Brush> brushes;
     double supplied = 0, wiped = 0, picked = 0, moved = 0, missed = 0;
     Panel(int width, int height, float pitch_um, uint32_t initial, V3 paper, float tooth, float grind_um,
           float coupling, const float *rows)
         : w(width), h(height), pitch(pitch_um), grind(grind_um), lateral(coupling), seed(initial),
-          palette(rows, paper), bed(size_t(w) * h) {
-        if (tooth > 0)
-            render_rows(0, h, w, [&](int y) {
-                for (int x = 0; x < w; ++x)
-                    bed[y * w + x].ground = tooth * linen((x + .5f) * pitch, (y + .5f) * pitch, pitch, seed);
-            });
+          palette(rows, paper), bed(w * h) {
+        locate(0, 0, 0, tooth);
     }
     void locate(int x0, int y0, int full, float tooth) {
         origin_x = x0;
         origin_y = y0;
         full_width = full;
-        if (tooth > 0)
+        if (tooth > 0) {
+            bed.linen = std::make_shared<std::vector<float>>(bed.size());
             render_rows(0, h, w, [&](int y) {
                 for (int x = 0; x < w; x++)
-                    bed[y * w + x].ground =
+                    (*bed.linen)[y * w + x] =
                         tooth * linen((x0 + x + .5f) * pitch, (y0 + y + .5f) * pitch, pitch, seed);
             });
+        }
     }
     uint32_t global(int i) const {
         if (!full_width)
@@ -407,14 +396,17 @@ struct Panel {
     }
     Spectrum reflectance(int i, Paths *paths = nullptr) const {
         Spectrum light;
-        if (backing.empty())
-            light = palette.paper;
-        else
+        if (const auto *base = bed.spectrum(i)) {
             for (int j = 0; j < 31; ++j)
-                light[j] = backing[i][j] * (1.f / 65535);
-        for (auto id = bed[i].base; id; id = store[id].above)
-            palette.coat(light, store[id].oil, paths);
-        palette.coat(light, bed[i].top, paths);
+                light[j] = (*base)[j] * (1.f / 65535);
+        } else
+            light = palette.paper;
+        if (const auto *cells = bed.wet.read(i / Bed::block)) {
+            const Site &c = (*cells)[i % Bed::block];
+            for (auto id = c.base; id; id = store[id].above)
+                palette.coat(light, store[id].oil, paths);
+            palette.coat(light, c.top, paths);
+        }
         return light;
     }
 #include "impasto_radiance.inc"
@@ -449,25 +441,67 @@ struct Panel {
     }
     void dry() {
         dirty = {0, 0, w, h};
-        // Tiles read through a halo. They must all see the same backing.
-        decltype(backing) base(bed.size());
-        std::vector<V3> moment(bed.size());
-        illuminate(lateral, [&](int i, const Spectrum &r, V3 radius) {
-            moment[i] = radius;
+        // A broad first pass can use more scratch than a full fixed
+        // layer. Release its work arrays before allocating new spectra.
+        active.shrink_to_fit();
+        streaks.shrink_to_fit();
+        accessible.clear();
+        accessible.shrink_to_fit();
+        map.pages.clear();
+        auto record = [&](Bed::Solid &base, int i, const Spectrum &r, V3 radius) {
+            int k = i % Bed::block;
+            auto &c = (*bed.wet.read(i / Bed::block))[k];
+            base.dry[k] = c.dry + c.wet();
+            base.alpha[k] = roughness(c, true);
+            if (base.moments)
+                (*base.moments)[k] = radius;
             for (int j = 0; j < 31; ++j)
-                base[i][j] = uint16_t(65535 * r[j] + .5f);
-        });
-        std::swap(base, backing);
-        dry_moment.swap(moment);
-        for (auto &c : bed) {
-            c.dry_alpha = roughness(c, true);
-            c.dry += c.wet();
-            c.last_shear = -std::numeric_limits<double>::infinity();
-            c.top = {};
-            c.head = c.base = 0;
-            c.buried = 0;
+                base.light[k][j] = uint16_t(65535 * r[j] + .5f);
+        };
+        if (lateral > 0) {
+            // Tiles read through a halo. Keep their common base in
+            // place until every affected page has been exposed.
+            auto next = bed.base;
+            for (size_t j = 0; j < next.size(); j++)
+                if (bed.wet.read(j)) {
+                    next[j] = std::make_shared<Bed::Solid>();
+                    next[j]->moments = std::make_unique<Bed::Moments>();
+                }
+            illuminate(lateral, [&](int i, const Spectrum &r, V3 radius) {
+                if (bed.wet.read(i / Bed::block))
+                    record(*next[i / Bed::block], i, r, radius);
+            });
+            bed.base.swap(next);
+            for (auto &s : bed.wet.slots)
+                s.data.reset();
+        } else {
+            // No lateral coupling. Replace one wet page at a time.
+            std::atomic<bool> failed{false};
+            render_rows(0, int(bed.base.size()), Bed::block, [&](int j) {
+                if (!bed.wet.read(j) || failed.load())
+                    return;
+                try {
+                    auto next = std::make_shared<Bed::Solid>();
+                    for (int k = 0; k < bed.extent(j); k++) {
+                        int i = j * Bed::block + k;
+                        record(*next, i, reflectance(i), {});
+                    }
+                    bed.base[j] = std::move(next);
+                    bed.wet.slots[j].data.reset();
+                } catch (const std::bad_alloc &) {
+                    failed.store(true);
+                }
+            });
+            if (failed.load())
+                throw std::bad_alloc();
         }
-        store = {};
+        // The empty part of the support also goes through the original
+        // 16-bit backing quantization upon the first drying.
+        if (!bed.dried)
+            for (float &x : palette.paper)
+                x = uint16_t(65535 * x + .5f) * (1.f / 65535);
+        bed.dried = true;
+        store = Coats();
     }
 #include "impasto_trial.inc"
 #include "impasto_flow.inc"

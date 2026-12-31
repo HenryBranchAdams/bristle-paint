@@ -9,7 +9,7 @@
 // through the new film twice. Lengths squared are in um^2 before
 // applying the lateral coupling.
 V3 footprint(int index, const Column &column) const {
-    V3 old = dry_moment.empty() ? V3{} : dry_moment[index];
+    V3 old = bed.moment(index);
     if (bed[index].wet() <= 0)
         return old;
     constexpr float t = pigments == 20 ? .51f / 1.49f : 1.f;
@@ -20,8 +20,9 @@ V3 footprint(int index, const Column &column) const {
         float y = (1 - base) / (1 + base);
         float weight = t * (1 + t) / sq(t + y);
         float transfer = 0;
-        if (!backing.empty()) {
-            float r = backing[index][k] * (1.f / 65535);
+        if (bed.dried) {
+            const auto *base = bed.spectrum(index);
+            float r = base ? (*base)[k] * (1.f / 65535) : palette.paper[k];
             float load = (1 - r) / (1 + r);
             transfer = path.transmission[k] * (t + load) * (1 - load) / (1 + t);
         }
