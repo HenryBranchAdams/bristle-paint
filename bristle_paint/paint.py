@@ -163,6 +163,11 @@ class Panel:
         fork(self._session.path, revision, journal)
         return _open(journal, self._session)
 
+    def plate(self, crop=None):
+        """Freeze a journal's physical relief and albedo for independent relighting."""
+        from .plate import Plate
+        return Plate._legacy(self._session.engine, crop)
+
     def render(
         self, path: str | Path, *, crop: tuple[int, int, int, int] | None = None, light_turn: float = 0.,
         window_light: bool = False,
