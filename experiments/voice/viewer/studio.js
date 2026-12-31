@@ -1,5 +1,5 @@
 import {Surface} from './surface.js';
-import {section,drawSection} from './section.js';
+import {section,drawSection,heightAt,pick,projectPoint} from './section.js';
 
 const $ = id => document.getElementById(id);
 const {min, max, floor, ceil, round, exp, log10, hypot, abs} = Math;
@@ -12,7 +12,7 @@ const time = () => performance.now();
 const nextFrame = () => new Promise(resolve => requestAnimationFrame(resolve));
 const tempo = clamp(Number(new URLSearchParams(location.search).get('tempo')) || 1,.2,8);
 const canvas = $('panel');
-const camera = {};
+const camera = {tilt:0,focus:0};
 let state, scene, surface, lamp, home, mode=0, tool='move', lock=false, playing=false;
 let animation=0, refinement=0, settle, failure, probeTimer, probeSeq=0;
 let ready=false, atHome=true;
@@ -42,6 +42,9 @@ function mm(width) { return format(width*state.pitch*state.scale/1000)+' mm'; }
 
 function settings() {
     const painting = tool==='paint';
+    $('width-label').hidden=tool==='fold';
+    $('press-params').hidden=tool!=='fold';
+    $('peel-val').textContent=$('peel').value+'°';
     $('width').disabled = !painting && !!(state.locked_width || choosing?.skim);
     if (state.locked_width && !painting) $('width').value = state.locked_width;
     $('gap-label').hidden = tool!=='skim';
@@ -52,6 +55,10 @@ function settings() {
     $('pigment').disabled = $('dirty').checked;
 }
 function instrument(name) {
+    clearPrint();
+    if (tool==='fold') pressPressure=+$('pressure').value;
+    else bladePressure=+$('pressure').value;
+    $('pressure').value=name==='fold'?pressPressure:bladePressure;
     tool = name;
     for (const b of document.querySelectorAll('[data-tool]'))
         b.classList.toggle('selected',b.dataset.tool===tool);
@@ -61,25 +68,30 @@ function instrument(name) {
         move:'Scroll or pinch to zoom. Drag to pan.',
         skim:'Drag across wet paint or tap for a short cut.',
         lay:'Drag to lay the load. The knife keeps any paint left on it.',
+        fold:'Drag a rectangle over wet paint. Press Esc to cancel.',
         paint:'Draw a pull with the filbert. Right-drag to pan.'
     }[tool];
     settings();
 }
 function ledger() {
     const {knife,tracer,tube,last,ledger:s,changed,saved,fork,revision} = state;
-    $('compare').disabled = $('undo').disabled = !changed.length;
+    $('compare').disabled = !changed.length;
+    $('undo').disabled = !state.edits;
     $('wipe').disabled = !knife;
     $('reopen').disabled = !saved;
     $('saved').textContent = saved ? '↓ '+saved : '';
     $('saved').download = saved || '';
     $('branch').textContent = (fork ? 'Fork' : 'Original') + ' · '+revision;
     $('held').textContent = knife ? volume(knife) : 'Clean';
-    $('last').textContent = last ? (last.op==='skim'?'Lifted ':'Laid ')+volume(last.volume) : '';
+    $('held').classList.toggle('clean',!knife);
+    $('last').textContent = last?.op==='fold' ? volume(last.to_target)+' ⇄ '+volume(last.to_source) : last ? (last.op==='skim'?'Lifted ':'Laid ')+volume(last.volume) : '';
     const items = [
         [tube+' on knife',tracer],['Wet panel',s.wet],['Dry panel',s.dry],
         ['All tools',s.held],['Wiped',s.wiped],['Missed',s.missed],['Supplied',s.supplied],
         ['Balance error',s.balance_error],
     ];
+    if (last?.op==='fold') items.unshift(['To print',last.to_target],['Returned',last.to_source],
+                                        ['Squeezed',last.squeezed],['Drawn',last.drawn]);
     $('ledger').replaceChildren();
     for (const [label,x] of items) {
         const term = document.createElement('dt'), amount = document.createElement('dd');
@@ -109,7 +121,7 @@ function scaleBar() {
 function resize() {
     const {clientWidth:w,clientHeight:h} = $('stage');
     if (!w || !h) return;
-    home = {cx:state.width/2,cy:state.height/2,pixel:max(state.width/w,state.height/h)/.96};
+    home = {tilt:0,cx:state.width/2,cy:state.height/2,pixel:max(state.width/w,state.height/h)/.96};
     Object.assign(camera,{w,h});
     if (atHome) Object.assign(camera,home);
     paint();
@@ -118,8 +130,12 @@ let plot, hovering=false, drawn=0;
 function profileRule() {
     const rule=$('rule');
     if (!hovering || !plot || !$('profile').open) return rule.removeAttribute('d');
-    const points=[plot.start,plot.end].map(q=>project(q.map(x=>x/state.scale)));
-    rule.setAttribute('d','M'+points[0]+' L'+points[1]);
+    const points=[];
+    for (let i=0;i<=64;i++) {
+        const q=plot.start.map((x,k)=>mix(x,plot.end[k],i/64));
+        points.push(projectPoint(surface,camera,...q));
+    }
+    rule.setAttribute('d','M'+points.join(' L'));
 }
 function profile(moving=false) {
     if (!$('profile').open || (moving && time()-drawn<65)) return;
@@ -143,8 +159,12 @@ function paint(moving=false) {
     cancelAnimationFrame(refinement);
     clearTimeout(settle);
     scaleBar();
+    $('tilt-val').textContent=round(camera.tilt)+'°';
+    $('tilt').value=camera.tilt;
     profile(moving);
-    surface.begin(camera,lamp,mode,moving);
+    guidePrint();
+    const fast=moving || (playing && tempo>1.5 && surface.software);
+    surface.begin(camera,lamp,mode,fast,{touring:playing});
     function draw() {
         const more = surface.draw();
         if (more) refinement = requestAnimationFrame(draw);
@@ -159,26 +179,31 @@ function local(x,y) {
 }
 function world([u,v]) {
     const {cx,cy,w,h,pixel} = camera;
-    return [(cx+(u-w/2)*pixel)/state.scale,(cy+(v-h/2)*pixel)/state.scale];
+    return pick(surface,camera,cx+(u-w/2)*pixel,cy+(v-h/2)*pixel).map(x=>x/state.scale);
 }
 function project([x,y]) {
-    const {cx,cy,w,h,pixel} = camera;
-    return [w/2+(x*state.scale-cx)/pixel,h/2+(y*state.scale-cy)/pixel];
+    return projectPoint(surface,camera,x*state.scale,y*state.scale);
 }
 function focus(path, factor=1) {
     const [a,b] = path;
     const d = hypot(b[0]-a[0],b[1]-a[1]);
     const field = max(64/state.scale,scene.blade_width*1.85,d*1.8);
-    return {cx:(a[0]+b[0])*.5*state.scale, cy:(a[1]+b[1])*.5*state.scale,
+    return {tilt:0,cx:(a[0]+b[0])*.5*state.scale, cy:(a[1]+b[1])*.5*state.scale,
             pixel:min(home.pixel,field*state.scale*factor/min(camera.w,camera.h))};
 }
 
+function stretch() { return 1/Math.cos(camera.tilt*Math.PI/180); }
+function tilt(angle) {
+    if (angle && !camera.tilt)
+        camera.focus=heightAt(surface,camera.cx,camera.cy,surface.original);
+    camera.tilt=angle;
+}
 function zoom(by,u=camera.w/2,v=camera.h/2) {
     stop();
     atHome=false;
     const pixel = clamp(camera.pixel/by,1/48,home.pixel*1.6);
     camera.cx = clamp(camera.cx+(u-camera.w/2)*(camera.pixel-pixel),0,state.width);
-    camera.cy = clamp(camera.cy+(v-camera.h/2)*(camera.pixel-pixel),0,state.height);
+    camera.cy = clamp(camera.cy+(v-camera.h/2)*(camera.pixel-pixel)*stretch(),0,state.height);
     camera.pixel = pixel;
     paint(true);
 }
@@ -213,6 +238,11 @@ async function action(op, options) {
         if (op==='skim' && state.knife) instrument('lay');
         if (op==='skim' && !state.knife) $('tip').textContent='No wet paint met the blade. Try the glint or use the brush.';
         if (op==='lay') instrument('move');
+        if (op==='fold') {
+            const m=state.last;
+            $('tip').textContent=volume(m.to_target)+' across, '+volume(m.to_source)+' back over '+
+                format(m.contact_mm2,3)+' mm².';
+        }
     } catch(e) { alertError(e); }
     finally { busy(false); }
 }
@@ -238,14 +268,14 @@ function guide(points=null,width=0,t=1) {
         edge.removeAttribute('d');
         return;
     }
-    const coords=points.map(project);
-    const [[x,y],[x1,y1]] = [coords[0],coords[coords.length-1]];
-    const u = mix(x,x1,t), v = mix(y,y1,t);
-    const pixels = width*.5*state.scale/camera.pixel;
-    const length = max(1,hypot(x1-x,y1-y));
-    const dx = (y-y1)*pixels/length, dy=(x1-x)*pixels/length;
-    path.setAttribute('d','M'+coords.map(pair=>pair.join(' ')).join(' L'));
-    if (width) edge.setAttribute('d','M'+[u-dx,v-dy]+' L'+[u+dx,v+dy]);
+    path.setAttribute('d','M'+points.map(project).join(' L'));
+    if (width) {
+        const [[x,y],[x1,y1]]=points;
+        const u=mix(x,x1,t), v=mix(y,y1,t);
+        const scale=.5*width/max(1e-6,hypot(x1-x,y1-y));
+        const dx=(y-y1)*scale, dy=(x1-x)*scale;
+        edge.setAttribute('d','M'+project([u-dx,v-dy])+' L'+project([u+dx,v+dy]));
+    }
 }
 
 function stop() {
@@ -278,6 +308,7 @@ async function fly(id, target, duration, light=null) {
         camera.cx=mix(from.cx,target.cx,s);
         camera.cy=mix(from.cy,target.cy,s);
         camera.pixel=from.pixel*ratio**t;
+        tilt(mix(from.tilt,target.tilt,t));
         if (light) {
             for (const name of Object.keys(light)) lamp[name]=mix(initial[name]??0,light[name],t);
             syncLamp();
@@ -298,6 +329,123 @@ function reverse() {
     move(null,{...lamp,azimuth:lamp.azimuth+180},1300);
 }
 
+// A press connects two disjoint panels of the same painting. The native
+// solver decides how much crosses the gap in *each* direction.
+let sheet=null, placement=null, bladePressure=100, pressPressure=48;
+function outline([x,y,w,h],axis,flip=false) {
+    const pt=(u,v)=>project([x+w*u,y+h*v]);
+    let path='M'+[pt(0,0),pt(1,0),pt(1,1),pt(0,1)].join(' L')+' Z';
+    const end=flip ? .82 : .18;
+    const a=axis==='x' ? pt(end,.5) : pt(.5,end);
+    const b=axis==='x' ? pt(1-end,.5) : pt(.5,1-end);
+    const d=Math.atan2(a[1]-b[1],a[0]-b[0]), size=min(8,.3*hypot(a[0]-b[0],a[1]-b[1]));
+    const tip=t=>[a[0]-size*Math.cos(d+t),a[1]-size*Math.sin(d+t)];
+    return path+' M'+b+' L'+a+' M'+tip(.55)+' L'+a+' L'+tip(-.55);
+}
+function guidePrint() {
+    if (!sheet) return;
+    const axis=playing ? scene.print.axis||'y' : $('axis-choice').value;
+    $('sheet').setAttribute('d',outline(sheet,axis));
+    if (placement) {
+        $('target').setAttribute('d',outline([...placement,...sheet.slice(2)],axis,true));
+        $('target').classList.toggle('overlap',overlap());
+    }
+}
+function clearPrint() {
+    sheet=null;
+    placement=null;
+    $('sheet').removeAttribute('d');
+    $('target').removeAttribute('d');
+}
+function overlap() {
+    return abs(placement[0]-sheet[0])<sheet[2] && abs(placement[1]-sheet[1])<sheet[3];
+}
+function place([x,y]) {
+    placement=[clamp(round(x-sheet[2]/2),0,state.width/state.scale-sheet[2]),
+               clamp(round(y-sheet[3]/2),0,state.height/state.scale-sheet[3])];
+    guidePrint();
+}
+function rect(path) {
+    const [x,y]=path[0].map(round), [u,v]=path[path.length-1].map(round);
+    return [min(x,u),min(y,v),abs(x-u),abs(y-v)];
+}
+function selectSheet(path) {
+    if (!sheet) {
+        const box=rect(path);
+        if (!box[2] || !box[3]) {
+            $('tip').textContent='Drag a rectangle over wet paint.';
+            $('sheet').removeAttribute('d');
+            return;
+        }
+        sheet=box;
+        $('tip').textContent=mm(sheet[2])+' × '+mm(sheet[3])+'. Tap the centre of a separate area to print.';
+        guidePrint();
+    } else {
+        place(path[path.length-1]);
+        if (overlap()) {
+            $('tip').textContent='These regions overlap. Choose another centre.';
+            return;
+        }
+        const params={rect:sheet,at:placement,pressure:+$('pressure').value/100,
+                      axis:$('axis-choice').value,peel:+$('peel').value};
+        clearPrint();
+        action('fold',params);
+    }
+}
+function printFocus(receiving) {
+    const {rect:[x,y,w,h],at}=scene.print;
+    const [a,b]=receiving?at:[x,y];
+    return {tilt:0,cx:(a+w/2)*state.scale,cy:(b+h/2)*state.scale,
+            pixel:min(home.pixel,max(w/camera.w,h/camera.h)*1.18*state.scale)};
+}
+async function impression() {
+    if (lock || !scene.print) return;
+    stop();
+    const id=animation, wait=ms=>animate(id,ms,()=>{});
+    const {rect,at,axis,pressure,gap_um,ms,peel}=scene.print;
+    playing=true;
+    busy(true);
+    resize();
+    instrument('move');
+    $('probe').textContent='';
+    try {
+        mode=0;
+        await fly(id,home,850,scene.lamp);
+        await edit('fork');
+        await wait(1000);
+        sheet=rect; placement=at;
+        guidePrint();
+        caption('Face to face');
+        await wait(1600);
+        caption('Press  ·  '+round((pressure??.48)*100)+'%');
+        await wait(450);
+        const result=await edit('fold',{rect,at,axis,pressure,gap_um,ms,peel});
+        clearPrint();
+        caption(volume(result.last.to_target)+' across  ·  '+volume(result.last.to_source)+' back');
+        await wait(2400);
+        await edit('save');
+        await edit('reopen');
+        caption('Reopened impression');
+        await fly(id,home,2300,scene.rake);
+        await fly(id,home,3200,{...scene.rake,azimuth:scene.rake.azimuth+180});
+        caption();
+        await fly(id,home,1700,scene.lamp);
+        showOriginal(true);
+        caption('Before contact');
+        await wait(1900);
+        showOriginal(false);
+        caption('After contact');
+        await wait(1700);
+    } catch(e) { if (e!==stopped) alertError(e); }
+    finally {
+        clearPrint(); caption();
+        playing=false;
+        busy(false);
+        showOriginal(false);
+        paint();
+    }
+}
+
 // Choosing a route records two physical gestures and a journal bookmark.
 // Repetition always starts from the same wet state, including new paint.
 let choosing=null;
@@ -307,6 +455,9 @@ function routeUI() {
     $('cuff').textContent=state.route?'Landing':scene.labels[1];
     $('play').querySelector('span').textContent=state.route?'Repeat transfer':'Steal the light';
     $('play').disabled=!!choosing;
+    $('play').hidden=!scene.transfer && !state.route;
+    $('impression').hidden=!scene.print;
+    $('impression').disabled=!!choosing;
     $('choose').textContent=choosing?'Cancel':'Choose two gestures';
     $('reset-route').hidden=!!choosing || !state.route;
 }
@@ -354,6 +505,7 @@ async function tour() {
     const tourProfile=window.innerWidth>760 && window.innerHeight>610;
     playing=true;
     busy(true);
+    resize();
     instrument('move');
     $('probe').textContent='';
     try {
@@ -368,8 +520,14 @@ async function tour() {
         showProfile(tourProfile);
         caption(state.route?'The chosen mark':'The window is paint.');
         await fly(id,eye,2200,scene.rake);
+        const tipped={...eye,tilt:scene.tilt};
+        if (scene.tilt) {
+            caption('Along the surface');
+            await fly(id,tipped,1750);
+            await wait(650);
+        }
         caption('The lamp moves.');
-        await fly(id,eye,3050,{...scene.rake,azimuth:scene.rake.azimuth+180});
+        await fly(id,eye,3150,{...scene.rake,azimuth:scene.rake.azimuth+180});
         await wait(600);
         caption('Clean blade  ·  '+mm(scene.blade_width));
         await blade('skim');
@@ -433,12 +591,13 @@ function controls() {
     $('profile').onpointerenter = ()=>{ hovering=true; profileRule(); };
     $('profile').onpointerleave = ()=>{ hovering=false; profileRule(); };
     $('room').onclick = ()=>move(home);
-    $('eye').onclick = ()=>move(focus(scene.skim));
-    $('cuff').onclick = ()=>move(focus(scene.lay));
+    $('eye').onclick = ()=>move(!scene.transfer&&!state.route?printFocus(false):focus(scene.skim));
+    $('cuff').onclick = ()=>move(!scene.transfer&&!state.route?printFocus(true):focus(scene.lay));
     $('zoom-in').onclick = ()=>zoom(1.45);
     $('zoom-out').onclick = ()=>zoom(1/1.45);
     $('full').onclick = ()=>document.body.classList.toggle('focus');
     $('play').onclick = tour;
+    $('impression').onclick = impression;
     $('choose').onclick = choose;
     $('reset-route').onclick = async ()=>{
         await action('reset_route');
@@ -448,6 +607,13 @@ function controls() {
     $('day').onclick = ()=>move(null,scene.lamp);
     $('graze').onclick = ()=>move(null,scene.rake);
     $('reverse').onclick = reverse;
+    $('tilt').oninput = ()=>{
+        if (lock) return;
+        stop();
+        atHome=false;
+        tilt(+$('tilt').value);
+        paint(true);
+    };
     $('compare').onpointerdown = e=>{
         if (lock) return;
         $('compare').setPointerCapture(e.pointerId);
@@ -466,7 +632,8 @@ function controls() {
         syncLamp();
         paint(true);
     };
-    for (const name of ['pressure','width','gap','dirty']) $(name).oninput = settings;
+    for (const name of ['pressure','width','gap','dirty','peel']) $(name).oninput = settings;
+    $('axis-choice').onchange=guidePrint;
     for (const button of document.querySelectorAll('[data-mode]'))
         button.onclick = ()=>{
             stop();
@@ -481,6 +648,7 @@ function controls() {
     window.onkeydown = e=>{
         if (e.key==='Escape') {
             if (choosing) endChoice();
+            if (tool==='fold') instrument('move');
             stop();
             document.body.classList.remove('focus');
             return;
@@ -512,7 +680,7 @@ function controls() {
     function pan(dx,dy) {
         atHome=false;
         camera.cx=clamp(camera.cx-camera.pixel*dx,0,state.width);
-        camera.cy=clamp(camera.cy-camera.pixel*dy,0,state.height);
+        camera.cy=clamp(camera.cy-camera.pixel*dy*stretch(),0,state.height);
     }
     function motion(pt) {
         if (!onPanel(pt)) return;
@@ -548,14 +716,21 @@ function controls() {
         if (pointers.size>1) { path=null; guide(); return; }
         if (tool!=='move' && e.button===0 && onPanel(pt)) {
             path=[pt];
-            guide(gesture(),tool==='paint'?0:+$('width').value,0);
+            if (tool==='fold') {
+                if (sheet) place(pt);
+            } else guide(gesture(),tool==='paint'?0:+$('width').value,0);
         }
     };
     canvas.onpointermove=e=>{
         if (lock) return;
         const xy=local(e.clientX,e.clientY);
         const prev=pointers.get(e.pointerId);
-        if (!prev) { probe(world(xy)); return; }
+        if (!prev) {
+            const pt=world(xy);
+            if (tool==='fold' && sheet && onPanel(pt)) place(pt);
+            probe(pt);
+            return;
+        }
         const pinch=pointers.size===2 ? midpoint() : null;
         pointers.set(e.pointerId,xy);
         if (pinch) {
@@ -564,7 +739,10 @@ function controls() {
             zoom(now.distance/pinch.distance,now.u,now.v);
         } else if (path) {
             motion(world(xy));
-            guide(gesture(),tool==='paint'?0:+$('width').value);
+            if (tool==='fold') {
+                if (sheet) place(path[path.length-1]);
+                else $('sheet').setAttribute('d',outline(rect(path),$('axis-choice').value));
+            } else guide(gesture(),tool==='paint'?0:+$('width').value);
         } else {
             pan(xy[0]-prev[0],xy[1]-prev[1]);
             paint(true);
@@ -574,6 +752,11 @@ function controls() {
         pointers.delete(e.pointerId);
         if (!path) return;
         motion(world(local(e.clientX,e.clientY)));
+        if (tool==='fold') {
+            selectSheet(path);
+            path=null;
+            return;
+        }
         const opt = {points:gesture(),width:+$('width').value,pressure:+$('pressure').value/100,
                      clearance_um:+$('gap').value};
         if (tool==='paint') opt.color = $('dirty').checked?null:$('pigment').value;
@@ -611,8 +794,10 @@ async function open() {
     $('tube').textContent = state.tube[0].toUpperCase()+state.tube.slice(1);
     $('opening-text').textContent = 'Reading the oil surface…';
     surface = new Surface(canvas,shader,state);
-    await surface.fetch(state,true,f=>$('progress').value=f);
-    $('opening-text').textContent = 'Lighting the panel…';
+    await surface.fetch(state,true,f=>{
+        $('progress').value=f;
+        if (f===1) $('opening-text').textContent='Lighting the panel…';
+    });
     controls();
     ledger(); syncLamp();
     ready=true;

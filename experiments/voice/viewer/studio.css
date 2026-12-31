@@ -13,7 +13,7 @@
 * { box-sizing: border-box; }
 body { margin: 0; display: flex; height: 100vh; height: 100dvh; overflow: hidden; }
 [hidden] { display: none !important; }
-button, input { color: inherit; font: inherit; cursor: pointer; touch-action: manipulation; }
+button, input, select { color: inherit; font: inherit; cursor: pointer; touch-action: manipulation; }
 button {
     border: 0;
     border-radius: 4px;
@@ -59,6 +59,9 @@ header button { padding: .45rem .72rem; }
 #key span:nth-child(2)::before { border-top:1px dashed var(--text); }
 #key span:last-child::before { border-top:5px solid #87a9c988; }
 body.tour #tools :is(h2, #instruments, #tip, details, #wipe) { display:none; }
+#sheet, #target { stroke: #fff7ea; stroke-width: 1.6; }
+#target { stroke: #f2b474; stroke-dasharray: 6 4; }
+#target.overlap { stroke: #dc5a45; }
 #path { stroke: #ffdeb9; stroke-width: 1; stroke-dasharray: 4 5; }
 #opening, #caption, #error, #stop {
     position: absolute;
@@ -109,8 +112,10 @@ h1 {
 p { margin: .72rem 0 0; }
 p:empty { display: none; }
 h2 { margin: 0 0 .65rem; color: var(--muted); font-weight: 400; font-size: .84rem; letter-spacing: .1em; text-transform: uppercase; }
+#impression { width:100%; padding:.65rem; font-weight:600; margin-top:.4rem; }
+#play[hidden] + #impression { margin:0; background:var(--gold); color:#281a0d; }
 #tour-note { display:flex; justify-content:space-between; margin-top:.4rem; gap:.5rem; }
-#tour-note button:enabled { font-size:.89rem; color:var(--muted); border:0; padding:.25rem 0; }
+aside #tour-note button:enabled:not(.selected,#play) { font-size:.89rem; color:var(--muted); border:0; padding:.25rem 0; }
 #tour-note button:hover:enabled { color:var(--gold); background:none; }
 #tour { border: none; padding-top: .3rem; }
 #play {
@@ -126,6 +131,8 @@ h2 { margin: 0 0 .65rem; color: var(--muted); font-weight: 400; font-size: .84re
 aside .group button { flex: 1; padding: .4rem .38rem; }
 aside button:not(.selected,#play):enabled { border: 1px solid var(--rule); }
 aside .group.small button { font-size: .92rem; border: none; }
+#instruments button { padding-inline:.25rem; font-size:.94rem; }
+#axis-choice { background:#292724; padding:.25rem; border:1px solid var(--rule); }
 #modes { margin-top: .55rem; }
 label, #knife-row, #brush-load {
     display: flex;
@@ -191,4 +198,31 @@ body.focus #full:hover { opacity: 1; }
     #probe { text-wrap: balance; }
     body.tour aside { max-height: 16%; }
     #caption { width:max-content; }
+}
+/* The guided performance uses the full window. Only measurements remain. */
+body.tour header, body.tour #tour, body.tour .name, body.tour #history,
+body.tour #lamp > :not(#profile), body.tour #lamp:not(:has(#profile[open])),
+body.tour #tools:has(#held.clean), body.tour #probe, body.tour #zoom { display:none; }
+body.tour aside {
+    position:fixed;
+    right:1.2rem;
+    bottom:1.2rem;
+    width:clamp(185px,20vw,260px);
+    padding:0;
+    background:none;
+    border:0;
+    max-height:none;
+    overflow:hidden;
+}
+body.tour section { padding:.75rem 1rem; border:0; background:#100f0edb; border-radius:5px; }
+body.tour #profile, body.tour #knife-row { margin:0; }
+body.tour #profile summary { list-style:none; }
+body.tour #tools { margin-top:.4rem; }
+body.tour footer { position:fixed; bottom:0; left:0; height:3.8rem; color:#ffefdc; text-shadow:0 1px 3px black; }
+body.tour #scale { box-shadow:0 -1px 0 #0005; }
+body.tour #stop { top:1rem; right:1rem; left:auto; transform:none; font-size:.86rem; padding:.4rem .65rem; }
+body.tour #caption { bottom:1.4rem; max-width:48%; }
+@media (max-width:760px) {
+    body.tour aside { bottom:auto; top:1rem; right:auto; left:1rem; }
+    body.tour #caption { bottom:4.5rem; max-width:85%; }
 }

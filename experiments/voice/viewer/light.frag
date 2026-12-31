@@ -1,5 +1,5 @@
 #version 300 es
-// Port of impasto_relief.hpp and impasto_light.hpp for the normal camera.
+// Port of impasto_relief.hpp and impasto_light.hpp with a tilting eye.
 // Grid coordinates start at the top-left cell centre. No view-dependent
 // state enters the material textures or the shadow acceleration structure.
 precision highp float;
@@ -8,8 +8,8 @@ precision highp sampler2D;
 out vec4 outColor;
 uniform sampler2D heights, paint, white, sky, bounds, film;
 uniform vec2 panel, screen, centre, span, jitter;
-uniform vec3 wi;
-uniform float blend, exposure, ceiling, fill, gloss, intensity;
+uniform vec3 wi, view;
+uniform float exposure, ceiling, floorZ, focus, fill, gloss, intensity;
 uniform int mode;
 uniform bool floating;
 
@@ -131,6 +131,52 @@ bool visible(vec3 p) {
     return true;
 }
 
+// Orthographic eye, bearing 90 degrees. Start at the top of the paint
+// slab and march towards the panel. The first crossing hides the rest.
+float skipRows(vec3 p,float fall) {
+    float size=8., top=0., safe=0.;
+    for (int level=0;level<7;level++) {
+        vec2 b=floor(p.xy/size);
+        float upper=texelFetch(bounds,ivec2(b.x,b.y+top),0).r;
+        if (p.z<=upper) break;
+        safe=max(safe,min(p.y-b.y*size,(p.z-upper)/fall));
+        if (size>=max(panel.x,panel.y)) break;
+        top+=ceil(panel.y/size);
+        size*=4.;
+    }
+    return safe;
+}
+bool hit(inout vec2 p) {
+    if (view.y<1.e-5) return !outside(p);
+    if (p.x<0. || p.x>=panel.x) return false;
+    float fall=view.z/view.y;
+    float initial=centre.y+(p.y-centre.y)/view.z+(ceiling-focus)/fall;
+    float start=max(0.,initial-panel.y);
+    float end=min(initial,(ceiling-floorZ+.002)/fall);
+    if (end<start) return false;
+    float lo=start, t=start;
+    while (t<=end+.43) {
+        float u=min(t,end);
+        vec3 q=vec3(p.x,clamp(initial-u,0.,panel.y-.001),ceiling-u*fall);
+        if (q.z<=heightAt(q.xy-.5)) {
+            if (t==start && start>0.) return false;
+            float hi=u;
+            for (int k=0;k<12 && hi-lo>.0004;k++) {
+                float mid=.5*(hi+lo);
+                float h=heightAt(vec2(p.x,clamp(initial-mid,0.,panel.y))-.5);
+                if (ceiling-mid*fall<=h) hi=mid;
+                else lo=mid;
+            }
+            p.y=initial-hi;
+            return !outside(p);
+        }
+        if (t>=end) break;
+        lo=t;
+        t=min(end,t+max(.42,skipRows(q,fall)));
+    }
+    return false;
+}
+
 // Decode before interpolation so a dark and a light pigment meet in
 // linear reflectance, just as they do on the native optical bench.
 vec4 field(ivec2 i) {
@@ -147,13 +193,13 @@ vec4 interpolate(vec2 p) {
 vec3 shade(vec2 p, vec4 c) {
     vec3 n;
     float h = evaluate(p-.5, n);
-    float nv = max(.0001, n.z), nl = dot(n,wi), a2 = sq(c.a);
+    float nv = max(.0001,dot(n,view)), nl = dot(n,wi), a2 = sq(c.a);
     float gv = sqrt(a2+(1.-a2)*sq(nv));
     float diffuse = 0., specular = 0.;
     if (nl > 0. && visible(vec3(p,h))) {
         diffuse = nl*(1.-fifth(1.-nl));
-        vec3 halfway = normalize(wi+vec3(0,0,1));
-        float f = .038+.962*fifth(1.-halfway.z);
+        vec3 halfway = normalize(wi+view);
+        float f = .038+.962*fifth(1.-clamp(dot(view,halfway),0.,1.));
         float nh = clamp(dot(n,halfway),0.,1.);
         float d = a2 / sq(1.-(1.-a2)*sq(nh));
         float g = sqrt(a2+(1.-a2)*sq(nl));
@@ -163,7 +209,7 @@ vec3 shade(vec2 p, vec4 c) {
     vec3 ambient = fill*((.65+.35*n.z)*hemi.a+hemi.rgb);
     float edge = fifth(1.-min(gv,1.));
     vec3 color = c.rgb*(diffuse*intensity+ambient)*(1.-edge);
-    float window = smoothstep(-.35,.45,2.*nv*n.z-1.);
+    float window = smoothstep(-.35,.45,2.*nv*n.z-view.z);
     vec3 reflection = ambient*mix(.31,1.,window)*(.038+.962*edge);
     return color+gloss*(specular*intensity+reflection);
 }
@@ -171,7 +217,7 @@ vec3 shade(vec2 p, vec4 c) {
 void main() {
     vec2 p = centre + ((gl_FragCoord.xy+jitter)/screen-.5)*span;
     vec3 color;
-    if (outside(p)) color = vec3(-1.);
+    if (!hit(p)) { outColor=vec4(0.); return; }
     else if (mode == 3) {
         float v = textureLod(white,p/panel,0.).r;
         color = vec3(sq(v));
@@ -180,7 +226,7 @@ void main() {
         if (mode == 2) c.rgb = vec3(.42);
         color = (mode == 1) ? c.rgb : shade(p,c);
     }
-    outColor = vec4(floating ? color : color*.5, blend);
+    outColor = vec4(floating ? color : color*.5, 1.);
 }
 #endif
 
@@ -195,12 +241,8 @@ vec3 printColor(vec3 x) {
 void main() {
     vec2 uv = gl_FragCoord.xy/screen;
     uv.y = 1.-uv.y;
-    vec2 p = centre + (uv-.5)*span;
-    if (outside(p)) {
-        outColor = vec4(0.);
-    } else {
-        vec3 x = texture(film,uv).rgb;
-        outColor = vec4(printColor(floating ? x : x*2.),1.);
-    }
+    vec4 q = texture(film,uv);
+    vec3 x = q.rgb / max(.0001,q.a);
+    outColor = vec4(printColor(floating ? x : x*2.)*q.a,q.a);
 }
 #endif

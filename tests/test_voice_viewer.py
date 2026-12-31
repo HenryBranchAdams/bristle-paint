@@ -2,6 +2,8 @@
 from http.client import HTTPConnection
 import gzip
 import json
+import os
+import shutil
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from threading import Thread
@@ -143,6 +145,26 @@ class StudioTest(unittest.TestCase):
         finally:
             p.close()
 
+    def test_face_to_face_transfer_invalidates_both_sheets(self):
+        s = self.studio
+        self.do("paint", points=[[49, 42], [62, 44]], color="#a47643", width=6)
+        before = s.live.field()
+        supplied = s.ledger["supplied"]
+        with self.assertRaises(ValueError):
+            self.do("fold", rect=[8, 5, 24, 20], at=[15, 8])
+        state = self.do("fold", rect=[8, 5, 24, 20], at=[44, 34], axis="x", pressure=.62, peel=25)
+        self.assertGreater(state["last"]["to_source"], 0)
+        self.assertGreater(state["last"]["to_target"], 0)
+        self.assertEqual(state["ledger"]["supplied"], supplied)
+        self.assertEqual(state["patches"], [(24, 15, 72, 60), (132, 102, 72, 60)])
+        after = s.live.field()
+        self.assertNotEqual(before, after)
+        self.do("save")
+        self.do("undo")
+        self.assertEqual(s.live.field(), before)
+        self.assertEqual(self.do("reopen")["last"], state["last"])
+        self.assertEqual(s.live.field(), after)
+
     def test_only_dirty_rectangles_are_needed(self):
         s = self.studio
         planes = unpack(material(s.origin, self.box, s.tube), self.box)
@@ -155,6 +177,7 @@ class StudioTest(unittest.TestCase):
             ("lay", {"points": [[23, 21], [15, 12]]}),
             ("paint", {"points": [[21, 13], [57, 46]], "width": 5, "color": "#7d6852"}),
             ("paint", {"points": [[60, 44], [23, 14]], "width": 5}),
+            ("fold", {"rect": [7, 6, 25, 20], "at": [40, 32]}),
             ("undo", {}),
             ("reopen", {}),
             ("fork", {}),
@@ -203,3 +226,79 @@ def unpack(blob, rect):
     return (np.frombuffer(blob, "<f4", n).reshape(h, w),
             np.frombuffer(blob, "u1", 4*n, 4*n).reshape(h, w, 4),
             np.frombuffer(blob, "u1", n, 8*n).reshape(h, w))
+
+
+@unittest.skipUnless(os.environ.get("BRISTLE_WEBGL"), "opt-in Playwright/Chromium test")
+class ViewerInteraction(unittest.TestCase):
+    def test_custom_mark_interrupted_load_and_reciprocal_print(self):
+        from playwright.sync_api import sync_playwright
+        from experiments.voice.viewer.verify import play, session
+
+        scene = dict(title="Wet study", blade_width=12, skim=[[20, 6], [20, 24]],
+                     lay=[[59, 38], [56, 51]],
+                     print=dict(rect=[8, 5, 24, 20], at=[44, 34], axis="x", pressure=.55))
+        with TemporaryDirectory() as out, study() as panel, sync_playwright() as pw:
+            browser = pw.chromium.launch(executable_path=shutil.which("chromium"),
+                                         args=["--enable-unsafe-swiftshader"])
+            with session(browser, panel, scene, Path(out)) as (page, url, studio):
+                page.set_viewport_size({"width": 930, "height": 660})
+                page.goto(url + "?tempo=8")
+                page.wait_for_selector("#opening", state="hidden")
+
+                def click(selector):
+                    page.locator(selector).click()
+                    page.wait_for_selector("body.busy", state="detached")
+
+                def gesture(start, end):
+                    box = page.locator("#panel").bounding_box()
+                    k = min(box["width"]/80, box["height"]/61)*.96
+
+                    def project(x, y):
+                        return (box["x"]+box["width"]/2+(x-40)*k,
+                                box["y"]+box["height"]/2+(y-30.5)*k)
+                    page.mouse.move(*project(*start))
+                    page.mouse.down()
+                    page.mouse.move(*project(*end), steps=4)
+                    page.mouse.up()
+                    page.wait_for_selector("body.busy", state="detached")
+
+                # Add a wet mark away from the scene's designated source.
+                click('[data-tool="paint"]')
+                gesture((49, 38), (64, 41))
+                before = studio.live.field()
+                click("#choose")
+                gesture((55, 29), (55, 50))
+                gesture((40, 45), (43, 33))
+                self.assertEqual(studio.live.field(), before)
+                play(page)
+                once = studio.live.field()
+                self.assertNotEqual(once, before)
+                play(page)
+                self.assertEqual(studio.live.field(), once)
+                click("#reset-route")
+                click("#fork")
+
+                click('[data-tool="skim"]')
+                gesture((20, 6), (20, 24))
+                self.assertGreater(studio.on_knife, 0)
+                click("#save")
+                gesture((59, 37), (56, 51))
+                deposition = studio.live.field()
+                click("#reopen")
+                click('[data-tool="lay"]')
+                gesture((59, 37), (56, 51))
+                self.assertEqual(studio.live.field(), deposition)
+                click("#undo")
+                click("#wipe")
+                self.assertIsNone(studio.knife)
+
+                click("#fork")
+                click('[data-tool="fold"]')
+                gesture((8, 5), (32, 25))
+                gesture((56, 44), (56, 44))
+                self.assertGreater(studio.last_move["to_target"], 0)
+                click("#impression")
+                self.assertGreater(studio.last_move["to_target"], 0)
+                self.assertEqual(studio.live.revision, panel.revision+1)
+                self.assertFalse(page.locator("#error").text_content())
+            browser.close()

@@ -43,6 +43,7 @@ export class Bounds {
         this.ny = 0;
         this.levels = [];
         this.z = new Float32Array(w*h);
+        this.floor=0;
         for (let step = 8;; step*=4) {
             const rows = ceil(h/step);
             this.levels.push({top:this.ny, step, rows, cols:ceil(w/step)});
@@ -52,6 +53,10 @@ export class Bounds {
         this.blocks = new Float32Array(this.nx*this.ny);
     }
     patch([x,y,w,h], z) {
+        // Keeping any old minimum is conservative after a change.
+        let low=this.floor;
+        for (let i=0;i<z.length;i++) low=min(low,z[i]);
+        this.floor=low;
         for (let j=0;j<h;j++)
             this.z.set(z.subarray(j*w,(j+1)*w), (j+y)*this.w+x);
     }
@@ -233,6 +238,7 @@ export class Surface {
         const gl = this.gl, {nx,ny,blocks} = this.cache;
         for (const rect of rects) this.cache.build(rect);
         this.args.ceiling = this.cache.ceiling;
+        this.args.floorZ = this.cache.floor;
         gl.activeTexture(gl.TEXTURE0+this.args.bounds);
         gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,nx,ny,gl.RED,gl.FLOAT,blocks);
         this.attach('sky',...this.args.panel);
@@ -312,11 +318,22 @@ export class Surface {
         }
         if (!state.changed.length) this.comparisons.clear();
         this.rebuild(initial?[this.whole]:rects);
+        if (initial) {
+            // Finish the one-time sky calculation while the opening status
+            // is still visible. Avoid a blank first frame on software GPUs.
+            const gl=this.gl;
+            const done=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0);
+            gl.flush();
+            while (gl.clientWaitSync(done,0,0)===gl.TIMEOUT_EXPIRED)
+                await new Promise(resolve=>setTimeout(resolve,24));
+            gl.deleteSync(done);
+        }
     }
     begin(camera, lamp, mode, moving, quality={}) {
         const gl = this.gl;
         const {w,h,pixel,cx,cy} = camera;
-        const budget = this.software ? (moving?105000:1200000) : (moving?1050000:4100000);
+        const budget = this.software ? (moving ? (camera.tilt ? 54000 : 92000)
+            : (quality.touring ? 380000 : 1200000)) : (moving ? 1050000 : 4100000);
         const ratio = min(devicePixelRatio||1,sqrt(budget/(w*h)));
         const width=max(1,Math.round(w*ratio)), height=max(1,Math.round(h*ratio));
         if (this.canvas.width!==width || this.canvas.height!==height || !this.started) {
@@ -336,7 +353,9 @@ export class Surface {
             (!this.software && pixel/ratio>3 ? 6 : 3));
         this.count = ceil(this.aa*this.aa/rays.length)*rays.length;
         this.index = 0;
+        const angle=(camera.tilt||0)*PI/180;
         Object.assign(this.args,{...lamp, mode, intensity, centre:[cx,cy],
+            view:[0,sin(angle),cos(angle)], focus:camera.focus??0,
             screen:[width,height], span:[w*pixel,h*pixel]});
         if (mode===3) this.args.exposure = 0;
     }
@@ -346,12 +365,12 @@ export class Surface {
         if (j>=this.count) return false;
         this.attach('film',...u.screen);
         u.wi = this.rays[j % this.rays.length];
-        u.blend = 1/(j+1);
+        gl.blendColor(0,0,0,1/(j+1));
         const k=n===3 ? [4,0,8,2,6,5,7,3,1][j%9] : j;
         u.jitter = n===1 ? [0,0] :
             [(k%n+.5)/n-.5, (floor(k/n)%n+.5)/n-.5];
         gl.enable(gl.BLEND);
-        gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA,gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
+        gl.blendFunc(gl.CONSTANT_ALPHA,gl.ONE_MINUS_CONSTANT_ALPHA);
         this.expose(u);
         gl.drawArrays(gl.TRIANGLES,0,3);
         this.attach(null,...u.screen);

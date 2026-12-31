@@ -102,3 +102,45 @@ export function drawSection(canvas,data,pitch) {
     const excursion=((high-low)*pitch).toFixed(1);
     canvas.setAttribute('aria-label','Surface elevation range '+excursion+' micrometres');
 }
+
+// Inverse projection for picking, including the first visible crossing
+// when the nearer lip of a ridge hides paint behind it.
+export function pick(surface,camera,x,y) {
+    if (!camera.tilt) return [x,y];
+    const [width,height]=surface.args.panel;
+    if (x<0 || x>=width) return [x,-1];
+    const a=camera.tilt*PI/180, fall=1/tan(a);
+    const {ceiling,floorZ}=surface.args;
+    const from=camera.cy+(y-camera.cy)/cos(a)+(ceiling-camera.focus)/fall;
+    const start=max(0,from-height), end=min(from,(ceiling-floorZ+.002)/fall);
+    if (end<start) return [x,-1];
+    const inside=t=>ceiling-t*fall<=heightAt(surface,x,min(height,max(0,from-t)),surface.original);
+    let low=start;
+    for (let t=start;;t=min(end,t+.42)) {
+        if (inside(t)) {
+            if (t===start && start>0) break;
+            let high=t;
+            for (let k=0;k<12 && high-low>.0004;k++) {
+                const mid=(high+low)*.5;
+                if (inside(mid)) high=mid;
+                else low=mid;
+            }
+            return [x,from-high];
+        }
+        if (t>=end) break;
+        low=t;
+    }
+    return [x,-1];
+}
+
+// Project a point on the wet surface back into CSS pixels.
+export function projectPoint(surface,camera,x,y) {
+    const {cx,cy,w,h,pixel,tilt,focus}=camera;
+    let offset=y-cy;
+    if (tilt) {
+        const a=tilt*PI/180;
+        const z=heightAt(surface,x,y,surface.original);
+        offset=offset*cos(a)-(z-focus)*sin(a);
+    }
+    return [w/2+(x-cx)/pixel,h/2+offset/pixel];
+}

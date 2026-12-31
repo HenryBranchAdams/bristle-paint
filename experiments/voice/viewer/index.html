@@ -14,6 +14,8 @@
     <canvas id="panel" aria-label="Live oil surface. Scroll or pinch to zoom. Drag to move, or choose a tool."></canvas>
     <svg id="guides" aria-hidden="true">
       <path id="rule"></path>
+      <path id="sheet"></path>
+      <path id="target"></path>
       <path id="path"></path>
       <path id="edge"></path>
     </svg>
@@ -50,6 +52,7 @@
   </section>
   <section id="tour">
     <button id="play"><svg viewBox="0 0 20 20"><path d="M6 4 L15 10 L6 16 Z" /></svg><span>Steal the light</span></button>
+    <button id="impression" hidden>Pull an impression</button>
     <div id="tour-note">
       <button id="choose">Choose two gestures</button>
       <button id="reset-route" hidden>Reset</button>
@@ -70,6 +73,7 @@
       <button data-mode="2" title="Neutral grey pigment with the same real relief">Relief</button>
       <button data-mode="3" id="tube" title="Wet white tube thickness. Black is 0 µm, white is 300 µm.">White</button>
     </div>
+    <label>View tilt <input id="tilt" type="range" min="0" max="72" value="0"><output for="tilt" id="tilt-val">0°</output></label>
     <details id="profile">
       <summary>Section <span id="length"></span></summary>
       <canvas id="curve"></canvas>
@@ -84,11 +88,18 @@
       <button data-tool="skim">Skim</button>
       <button data-tool="lay">Lay</button>
       <button data-tool="paint">Brush</button>
+      <button data-tool="fold">Print</button>
     </div>
     <div id="settings" hidden>
-      <label>Width <input id="width" type="range" min="1" max="75" step=".1"><output for="width" id="mm"></output></label>
+      <label id="width-label">Width <input id="width" type="range" min="1" max="75" step=".1"><output for="width" id="mm"></output></label>
       <label>Pressure <input id="pressure" type="range" min="1" max="100" value="100"><output for="pressure" id="pr"></output></label>
       <label id="gap-label">Clearance <input id="gap" type="range" min="0" max="300" step="1" value="0"><output for="gap" id="um"></output></label>
+      <div id="press-params" hidden>
+        <label>Mirror <select id="axis-choice">
+          <option value="y">Top to bottom</option><option value="x">Left to right</option>
+        </select></label>
+        <label>Peel <input id="peel" type="range" min="0" max="360" step="5" value="0"><output for="peel" id="peel-val">0°</output></label>
+      </div>
       <div id="brush-load" hidden>
         <input type="color" id="pigment" value="#b86143" aria-label="Brush paint">
         <label><input type="checkbox" id="dirty"> Keep brush load</label>

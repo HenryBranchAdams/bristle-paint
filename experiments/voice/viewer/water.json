@@ -1,0 +1,6 @@
+{
+    "title": "First Dive",
+    "journal": "../gallery/The-Water-Before.json.gz",
+    "labels": ["Bird", "Water"],
+    "print": {"rect": [0, 0, 840, 540], "at": [0, 540], "axis": "y", "pressure": 0.21, "ms": 217, "peel": 90}
+}

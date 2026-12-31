@@ -113,7 +113,7 @@ class Studio:
                      skim=[[cx, max(0, cy-length)], [cx, min(h, cy+length)]])
         return dict(
             title=s.get("title", "Voice"),
-            lamp={**DAY, **s.get("lamp", {})},
+            lamp={**DAY, **s.get("lamp", {})}, tilt=s.get("tilt", 52),
             rake={**RAKE, **s.get("rake", {})},
             blade_width=s.get("blade_width", max(.1, length)),
             skim=s.get("skim", [[w*.44-length, h*.36], [w*.44+length, h*.36]]),
@@ -121,7 +121,8 @@ class Studio:
             clearance_um=s.get("clearance_um", 0),
             skim_pressure=s.get("skim_pressure", 1),
             lay_pressure=s.get("lay_pressure", 1),
-            labels=s.get("labels", ["Eye", "Cuff"]),
+            labels=s.get("labels", ["Source", "Landing"] if s.get("print") else ["Eye", "Cuff"]),
+            print=s.get("print"), transfer="skim" in s or not s.get("print"),
         )
 
     def close(self):
@@ -149,7 +150,8 @@ class Studio:
             knife=self.on_knife, tracer=self.tracer, tube=self.tube, last=self.last_move,
             locked_width=(self.named_width if self.knife == self.named else
                           float(self.knife.split()[-1]) if self.knife else None),
-            changed=self.changed.copy(), patches=patches, max_cells=MAX_CELLS,
+            changed=[rect for group in self.changed for rect in group], edits=len(self.changed),
+            patches=patches, max_cells=MAX_CELLS,
         )
 
     def _point(self, xy):
@@ -172,6 +174,7 @@ class Studio:
         self.live.save(path)
         self.saved = path
         self.saved_rects = self.changed.copy()
+        self.saved_last = self.last_move
 
     def _replace(self, panel, changed):
         old = self.live
@@ -181,7 +184,7 @@ class Studio:
         patches = [*self.changed, *changed]
         self.changed = changed.copy()
         self.last_move = None
-        return list(dict.fromkeys(rect for rect in patches if rect))
+        return list(dict.fromkeys(rect for group in patches for rect in group))
 
     def _restore(self, journal, changed):
         # Only reuse the verified unchanged prefix. The brush rack and
@@ -203,9 +206,23 @@ class Studio:
             if not self.knife:
                 raise ValueError("The knife is already clean")
             p.wipe(self.knife)
-            self.changed.append(None)
+            self.changed.append(())
             self.last_move = None
             return []
+        if op == "fold":
+            # The native contact solve confines all flow to these two
+            # disjoint boxes. The intervening panel needs no upload.
+            x, y, w, h = req["rect"]
+            u, v = req["at"]
+            report = p.fold((x, y, w, h), at=(u, v), axis=req.get("axis", "y"),
+                            pressure=req.get("pressure", .48), gap_um=req.get("gap_um"),
+                            ms=req.get("ms", 350), peel=req.get("peel", 0))
+            patches = []
+            if p.dirty_rect():
+                patches = [tuple(k*p.scale for k in (a, b, w, h)) for a, b in ((x, y), (u, v))]
+            self.changed.append(tuple(patches))
+            self.last_move = dict(op=op, **report)
+            return patches
         points = [self._point(q) for q in req["points"]]
         if not 2 <= len(points) <= (512 if op == "paint" else 2):
             raise ValueError("Invalid path")
@@ -239,7 +256,7 @@ class Studio:
                 volume = p.lay(*points, brush=name, pressure=pressure)
             self.last_move = dict(op=op, volume=volume, start=points[0], end=points[-1])
         rect = p.dirty_rect()
-        self.changed.append(rect)
+        self.changed.append((rect,) if rect else ())
         return [rect] if rect else []
 
     def _bookmark(self, req):
@@ -270,6 +287,7 @@ class Studio:
             if self.saved is None:
                 raise ValueError("Save your fork first")
             patches = self._restore(json.loads(self.saved.read_bytes()), self.saved_rects)
+            self.last_move = self.saved_last
         elif op == "bookmark":
             self._bookmark(req)
         elif op == "reset_route":
@@ -291,7 +309,7 @@ class Studio:
             if self.changed:
                 self._save()
             patches = self._replace(self.origin.fork(), [])
-        elif op in ("skim", "lay", "paint", "wipe"):
+        elif op in ("skim", "lay", "paint", "wipe", "fold"):
             if self.live is self.origin:
                 self.live = self.origin.fork()
             patches = self._edit(op, req)
