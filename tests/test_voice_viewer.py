@@ -1,0 +1,164 @@
+"""The viewer consumes live material, including after a mid-transfer restart."""
+from http.client import HTTPConnection
+import gzip
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from threading import Thread
+import unittest
+
+import numpy as np
+
+from bristle_paint import Impasto
+from experiments.voice.viewer import Studio, load, material
+from experiments.voice.viewer.http import server
+
+
+def study():
+    p = Impasto(80, 61, pitch_um=80, scale=3, tooth=.24, steps=2, lateral=0,
+                brushes={"ground": 14, "spark": (6, "filbert")})
+    p.stroke((9, 15), (65, 18), brush="ground", color="#472325", pressure=.75, body=120)
+    p.dry()
+    p.stroke((16, 16), (25, 15), brush="spark", color={"white": 1}, pressure=.68, body=200)
+    return p
+
+
+class StudioTest(unittest.TestCase):
+    def setUp(self):
+        temp = TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.studio = Studio(study(), {"blade_width": 17}, temp.name)
+        self.addCleanup(self.studio.close)
+        p = self.studio.origin
+        self.box = 0, 0, p.width, p.height
+        self.skim = [[20, 5], [20, 24]]
+        self.lay = [[60, 40], [57, 52]]
+
+    def do(self, op, **kwargs):
+        return self.studio.command(dict(op=op, version=self.studio.version, **kwargs))
+
+    def test_material_rectangles_reassemble_exactly(self):
+        p = self.studio.origin
+        z, rgba, trace = unpack(material(p, self.box, "white"), self.box)
+        for rect in [(31, 20, 72, 49), (52, 21, 38, 70), (0, 0, 1, 2), (198, 143, 42, 40)]:
+            i, j, w, h = rect
+            for plane, cropped in zip((z, rgba, trace), unpack(material(p, rect, "white"), rect), strict=True):
+                np.testing.assert_array_equal(cropped, plane[j:j+h, i:i+w])
+        # Display encoding is bounded. No edited image ever returns to the panel.
+        with p.plate(lateral=0) as plate:
+            np.testing.assert_allclose(z.ravel(), plate.surface("elevation"), atol=1e-5)
+            for k, channel in enumerate(("red", "green", "blue", "alpha")):
+                d = rgba[:, :, k].ravel().astype(float)/255
+                if k < 3:
+                    d = d**2
+                np.testing.assert_allclose(d, plate.surface(channel), atol=1/255)
+        self.assertGreater(trace.max(), 10)
+        self.assertEqual(p.revision, 3)
+
+    def test_clean_knife_restart_and_reuse(self):
+        s = self.studio
+        original = material(s.origin, self.box, s.tube)
+        self.do("fork")
+        source = s.state()["ledger"]
+        lifted = self.do("skim", points=self.skim)
+        self.assertGreater(lifted["knife"], .001)
+        self.assertAlmostEqual(lifted["knife"], lifted["tracer"], places=6)
+        self.assertAlmostEqual(lifted["knife"], source["wet"]-lifted["ledger"]["wet"], places=6)
+        self.assertEqual(material(s.origin, self.box, s.tube), original)
+        self.assertNotEqual(material(s.live, self.box, s.tube), original)
+        self.do("save")
+        name = s.saved
+        charge = s.live.filaments(s.knife, tube=s.tube)
+        deposited = self.do("lay", points=self.lay)
+        patch = s.probe((59, 46))
+        self.assertGreater(patch["wet"], 0)
+        self.assertEqual(s.probe((59, 46), original=True)["wet"], 0)
+        self.assertEqual(source["supplied"], deposited["ledger"]["supplied"])
+        self.assertGreater(deposited["last"]["volume"], lifted["knife"]*.6)
+        self.assertAlmostEqual(lifted["knife"]-deposited["knife"], deposited["last"]["volume"], places=6)
+        self.assertAlmostEqual(source["wet"], deposited["ledger"]["wet"]+deposited["knife"], places=6)
+        after = s.live.field()
+        self.do("reopen")
+        self.assertEqual(s.live.filaments(s.knife, tube=s.tube), charge)
+        self.do("lay", points=self.lay)
+        self.assertEqual(s.live.field(), after)
+        with Impasto.load(name) as cold:
+            cold.lay(*self.lay, brush=s.knife)
+            self.assertEqual(cold.field(), after)
+            self.assertEqual(cold.stats(), s.live.stats())
+        self.do("save")
+        self.assertNotEqual(name, s.saved)
+        path = Path(s.saved).with_suffix(".json.gz")
+        path.write_bytes(gzip.compress(s.saved.read_bytes()))
+        with load(path) as cold:
+            self.assertEqual(cold.field(), after)
+        self.do("paint", width=6, points=[[55, 43], [64, 48]], color="#983133")
+        red = s.live.field()
+        self.assertNotEqual(red, after)
+        self.do("undo")
+        self.assertEqual(s.live.field(), after)
+        self.do("reopen")
+        self.assertEqual(s.live.field(), after)
+        self.do("paint", width=6, points=[[55, 43], [64, 48]], color="#983133")
+        self.assertEqual(s.live.field(), red)
+
+    def test_only_dirty_rectangles_are_needed(self):
+        s = self.studio
+        planes = unpack(material(s.origin, self.box, s.tube), self.box)
+        cached = [plane.copy() for plane in planes]
+        actions = [
+            ("skim", {"points": self.skim}),
+            ("save", {}),
+            ("lay", {"points": self.lay}),
+            ("skim", {"points": self.lay[::-1]}),
+            ("lay", {"points": [[23, 21], [15, 12]]}),
+            ("paint", {"points": [[21, 13], [57, 46]], "width": 5, "color": "#7d6852"}),
+            ("paint", {"points": [[60, 44], [23, 14]], "width": 5}),
+            ("undo", {}),
+            ("reopen", {}),
+            ("fork", {}),
+        ]
+        for op, kwargs in actions:
+            state = self.do(op, **kwargs)
+            for box in state["patches"]:
+                i, j, w, h = box
+                patch = unpack(material(s.live, box, s.tube), box)
+                for layer, part in zip(cached, patch, strict=True):
+                    layer[j:j+h, i:i+w] = part
+            exact = unpack(material(s.live, self.box, s.tube), self.box)
+            for layer, ref in zip(cached, exact, strict=True):
+                np.testing.assert_array_equal(layer, ref, err_msg=f"stale display after {op}")
+
+    def test_http_stale_edit_and_invalid_rectangle(self):
+        with server(self.studio, ("127.0.0.1", 0)) as live:
+            task = Thread(target=live.serve_forever, kwargs={"poll_interval": .05})
+            task.start()
+            c = HTTPConnection("127.0.0.1", live.server_port, timeout=3)
+            try:
+                def request(url, status, data=None):
+                    headers = {"Content-Type":"application/json", "X-Voice":"edit"}
+                    c.request("POST" if data else "GET", url, data, headers)
+                    reply = c.getresponse()
+                    self.assertEqual(reply.status, status)
+                    return reply.read()
+                self.assertEqual(json.loads(request("/api/state", 200))["version"], 0)
+                self.assertEqual(len(request("/api/material?version=0&rect=7,8,17,10", 200)), 9*170)
+                request("/api/material?version=0&rect=7,-8,17,10", 400)
+                gesture = json.dumps({"version":0, "op":"skim", "points":self.skim})
+                request("/api/edit", 200, gesture)
+                request("/api/edit", 400, gesture)
+                request("/api/material?version=0&rect=7,8,17,10", 409)
+                request("/api/edit", 400, json.dumps({"version":1, "op":"lay", "points":[[1,2],[3,999]]}))
+                self.assertEqual(self.studio.live.revision, self.studio.origin.revision+1)
+            finally:
+                c.close()
+                live.shutdown()
+                task.join()
+
+
+def unpack(blob, rect):
+    _, _, w, h = rect
+    n = w*h
+    return (np.frombuffer(blob, "<f4", n).reshape(h, w),
+            np.frombuffer(blob, "u1", 4*n, 4*n).reshape(h, w, 4),
+            np.frombuffer(blob, "u1", n, 8*n).reshape(h, w))

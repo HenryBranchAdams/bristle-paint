@@ -1,0 +1,9 @@
+{
+    "title": "The voice",
+    "journal": "../../../work/voice/thirty.json.gz",
+    "blade_width": 21,
+    "skim": [[351, 349], [352, 374]],
+    "lay": [[540, 842], [546, 855]],
+    "lamp": {"azimuth": 230, "elevation": 55, "radius": 20, "fill": 0.62, "gloss": 0.28},
+    "rake": {"azimuth": 203, "elevation": 10, "radius": 4, "fill": 0.5, "gloss": 0.54}
+}

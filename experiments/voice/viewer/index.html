@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Voice · Bristle Paint</title>
+<link rel="stylesheet" href="studio.css">
+<link rel="icon" href="data:,">
+<script type="module" src="studio.js"></script>
+</head>
+<body>
+<main>
+  <div id="stage">
+    <canvas id="panel" aria-label="Live oil surface. Scroll or pinch to zoom. Drag to move, or choose a tool."></canvas>
+    <svg id="guides" aria-hidden="true">
+      <path id="path"></path>
+      <path id="edge"></path>
+    </svg>
+    <div id="caption" role="status"></div>
+    <div id="opening" role="status"><span id="opening-text">Opening the panel…</span><progress id="progress" max="1"></progress></div>
+    <div id="error" role="alert" hidden></div>
+    <button id="stop" hidden>Stop <span>Esc</span></button>
+  </div>
+  <header>
+    <div class="group">
+      <button id="room" title="Fit to room (0)">Room</button>
+      <button id="eye" title="Go to the source (1)">Eye</button>
+      <button id="cuff" title="Go to the destination (2)">Cuff</button>
+    </div>
+    <div class="group">
+      <button id="compare" title="Hold to see the untouched source (Space)" disabled>Hold original</button>
+      <button id="zoom-out" aria-label="Zoom out" title="Zoom out (−)">−</button>
+      <button id="zoom-in" aria-label="Zoom in" title="Zoom in (+)">+</button>
+      <button id="full" aria-label="Hide or show controls" title="Show only the painting (F)">
+        <svg viewBox="0 0 20 20"><path d="M3 8 V3 H8 M12 3 H17 V8 M17 12 V17 H12 M8 17 H3 V12"/></svg>
+      </button>
+    </div>
+  </header>
+  <footer>
+    <span id="scale"></span>
+    <span id="probe"></span>
+    <span id="zoom"></span>
+  </footer>
+</main>
+<aside>
+  <section class="name">
+    <h1 id="title">The voice</h1>
+    <div id="dimensions" class="subtle"></div>
+  </section>
+  <section id="tour">
+    <button id="play"><svg viewBox="0 0 20 20"><path d="M6 4 L15 10 L6 16 Z" /></svg><span>Steal the light</span></button>
+    <p id="tour-note">Follow a painted glint onto the cuff.</p>
+  </section>
+  <section id="lamp">
+    <h2>Light</h2>
+    <div class="group">
+      <button id="day">Daylight</button>
+      <button id="graze">Rake</button>
+      <button id="reverse" title="Rotate lamp by 180° (R)">Reverse</button>
+    </div>
+    <label>Azimuth <input id="azimuth" type="range" min="0" max="360"><output for="azimuth" id="az-val"></output></label>
+    <label>Elevation <input id="elevation" type="range" min="2" max="90"><output for="elevation" id="el-val"></output></label>
+    <div class="group small" id="modes">
+      <button data-mode="0" class="selected">Oil</button>
+      <button data-mode="1" title="Daylight reflectance without lamp or specular light">Colour</button>
+      <button data-mode="2" title="Neutral grey pigment with the same real relief">Relief</button>
+      <button data-mode="3" id="tube" title="Wet white tube thickness. Black is 0 µm, white is 300 µm.">White</button>
+    </div>
+  </section>
+  <section id="tools">
+    <h2>Tools</h2>
+    <div class="group" id="instruments">
+      <button data-tool="move" class="selected">Move</button>
+      <button data-tool="skim">Skim</button>
+      <button data-tool="lay">Lay</button>
+      <button data-tool="paint">Brush</button>
+    </div>
+    <div id="settings" hidden>
+      <label>Width <input id="width" type="range" min="1" max="75" step=".1"><output for="width" id="mm"></output></label>
+      <label>Pressure <input id="pressure" type="range" min="1" max="100" value="100"><output for="pressure" id="pr"></output></label>
+      <label id="gap-label">Clearance <input id="gap" type="range" min="0" max="300" step="1" value="0"><output for="gap" id="um"></output></label>
+      <div id="brush-load" hidden>
+        <input type="color" id="pigment" value="#b86143" aria-label="Brush paint">
+        <label><input type="checkbox" id="dirty"> Keep brush load</label>
+      </div>
+    </div>
+    <p id="tip">Scroll or pinch to zoom. Drag to pan.</p>
+    <div id="knife-row">
+      <span>On knife</span><output id="held">Clean</output>
+      <button id="wipe" disabled>Wipe</button>
+    </div>
+    <details>
+      <summary>Ledger <span id="last"></span></summary>
+      <dl id="ledger"></dl>
+    </details>
+  </section>
+  <section id="history">
+    <h2 id="branch">Original</h2>
+    <div class="group">
+      <button id="fork" title="Save current edits and start again on a clean fork">Fork</button>
+      <button id="undo" title="Reconstruct the previous revision (Ctrl+Z)" disabled>Undo</button>
+      <button id="save" title="Write the complete journal (Ctrl+S)">Save</button>
+      <button id="reopen" title="Reopen the last saved journal" disabled>Reopen</button>
+    </div>
+    <a id="saved" href="api/last.json" download></a>
+  </section>
+</aside>
+</body>
+</html>

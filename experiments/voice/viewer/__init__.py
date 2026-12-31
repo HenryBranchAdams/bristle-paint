@@ -1,0 +1,276 @@
+"""A local, single-painting studio. All physical edits happen in Impasto."""
+
+from __future__ import annotations
+
+import gzip
+import json
+import math
+from pathlib import Path
+import re
+import secrets
+import time
+
+import numpy as np
+
+from bristle_paint import Impasto
+
+HERE = Path(__file__).parent
+MAX_CELLS = 1_500_000
+KNIFE = "voice / knife"
+BRUSH = "voice / brush"
+DAY = dict(azimuth=230, elevation=55, radius=20, gloss=.28, fill=.62, exposure=0)
+RAKE = dict(azimuth=203, elevation=9, radius=3, gloss=.54, fill=.5, exposure=0)
+
+
+def load(path, scale=None):
+    data = Path(path).read_bytes()
+    if data.startswith(b"\x1f\x8b"):
+        data = gzip.decompress(data)
+    return Impasto.replay(json.loads(data), scale=scale)
+
+
+def _box(panel, rect):
+    x, y, w, h = rect
+    if (min(x, y) < 0 or min(w, h) < 1 or x+w > panel.width or y+h > panel.height
+            or w*h > MAX_CELLS):
+        raise ValueError("Invalid material region")
+    return x, y, w, h
+
+
+def material(panel, rect, tube):
+    """Little-endian float height in cell units, RGBA8 and R8 tracer.
+
+    Quantization is confined to the display cache. RGB is square-root
+    encoded linear albedo. A is the GGX alpha, not opacity. Tracer
+    encodes sqrt(wet tube thickness / 300 µm), clipped at 300 µm.
+    """
+    box = _box(panel, rect)
+    fields = np.asarray(panel.field(crop=box, lateral=0)).reshape(-1, 5)
+    z = np.asarray(fields[:, 4] / panel.pitch_um, dtype="<f4")
+    rgba = np.clip(fields[:, :4], 0, 1)
+    np.sqrt(rgba[:, :3], out=rgba[:, :3])
+    rgba = (rgba * 255 + .5).astype("u1")
+    tube_um = np.asarray(panel.surface(tube, crop=box))
+    trace = (np.sqrt(np.clip(tube_um / 300, 0, 1)) * 255 + .5).astype("u1")
+    return b"".join((z.tobytes(), rgba.tobytes(), trace.tobytes()))
+
+
+def _check(value, low, high):
+    if not isinstance(value, (float, int)) or not low <= value <= high:
+        raise ValueError(f"Expected a number between {low:g} and {high:g}")
+    return value
+
+
+def _tool(base, width):
+    return f"{base} {width:.4f}"
+
+
+class Studio:
+    """Keep an immutable source, one working fork and durable full journals.
+
+    The rectangles are invalidations for the renderer, never simulation
+    boundaries. A saved branch can also be opened cold with Impasto.load().
+    """
+
+    def __init__(self, original, scene, directory):
+        self.origin = self.live = original
+        self.directory = Path(directory)
+        self.scene = self._scene(scene)
+        rack = original.journal()["setup"]
+        self.tube = "lead" if rack["palette"] == "revigo" else "white"
+        self.named = scene.get("blade", "steel")
+        blade = rack["brushes"].get(self.named)
+        self.named_width = blade[0] if blade and blade[1] == "blade" else None
+        self.saved = None
+        self.version = 0
+        self.changed = []
+        self.last_move = None
+        self._read_ledger()
+
+    def _scene(self, s):
+        p = self.origin
+        w, h = p.width / p.scale, p.height / p.scale
+        length = min(w, h) * .016
+        return dict(
+            title=s.get("title", "Voice"),
+            lamp={**DAY, **s.get("lamp", {})},
+            rake={**RAKE, **s.get("rake", {})},
+            blade_width=s.get("blade_width", max(.1, length)),
+            skim=s.get("skim", [[w*.44-length, h*.36], [w*.44+length, h*.36]]),
+            lay=s.get("lay", [[w*.68-length, h*.82], [w*.68+length, h*.82]]),
+            clearance_um=s.get("clearance_um", 0),
+            lay_pressure=s.get("lay_pressure", 1),
+            labels=s.get("labels", ["Eye", "Cuff"]),
+        )
+
+    def close(self):
+        if self.live is not self.origin:
+            self.live.close()
+        self.origin.close()
+
+    def _read_ledger(self):
+        self.ledger = self.live.stats()
+        self.knife = next((name for name, amount in self.ledger["brushes"].items()
+                           if (name.startswith(KNIFE + " ") or
+                               (name == self.named and self.named_width)) and amount > 1e-12), None)
+        self.on_knife = self.ledger["brushes"].get(self.knife, 0)
+        self.tracer = 0.
+        if self.knife:
+            self.tracer = sum(sum(t[3:7]) for t in self.live.filaments(self.knife, tube=self.tube))
+
+    def state(self, patches=()):
+        p = self.live
+        return dict(
+            scene=self.scene, width=p.width, height=p.height, scale=p.scale, pitch=p.pitch_um,
+            version=self.version, revision=p.revision, source=self.origin.revision,
+            fork=p is not self.origin, saved=self.saved.name if self.saved else None,
+            ledger={k: v for k, v in self.ledger.items() if k != "brushes"},
+            knife=self.on_knife, tracer=self.tracer, tube=self.tube, last=self.last_move,
+            locked_width=(self.named_width if self.knife == self.named else
+                          float(self.knife.split()[-1]) if self.knife else None),
+            changed=self.changed.copy(), patches=patches, max_cells=MAX_CELLS,
+        )
+
+    def _point(self, xy):
+        x, y = xy
+        p = self.live
+        return _check(x, 0, p.width / p.scale), _check(y, 0, p.height / p.scale)
+
+    def probe(self, xy, original=False):
+        p = self.origin if original else self.live
+        x, y = self._point(xy)
+        sample, = p.probe((x, y))
+        i, j = min(int(x*p.scale), p.width-1), min(int(y*p.scale), p.height-1)
+        return dict(color=sample.color, height=sample.height_um, wet=sample.wet_um,
+                    tracer=p.surface(self.tube, crop=(i, j, 1, 1))[0])
+
+    def _save(self):
+        self.directory.mkdir(parents=True, exist_ok=True)
+        name = time.strftime("%Y%m%d-%H%M%S-") + secrets.token_hex(4) + ".json"
+        path = self.directory / name
+        self.live.save(path)
+        self.saved = path
+        self.saved_rects = self.changed.copy()
+
+    def _replace(self, panel, changed):
+        old = self.live
+        self.live = panel
+        if old is not self.origin:
+            old.close()
+        patches = [*self.changed, *changed]
+        self.changed = changed.copy()
+        self.last_move = None
+        return list(dict.fromkeys(rect for rect in patches if rect))
+
+    def _restore(self, journal, changed):
+        # Only reuse the verified unchanged prefix. The brush rack and
+        # every edit are reconstructed from the journal on a new fork.
+        p = self.origin.fork()
+        try:
+            for name, head in journal["setup"]["brushes"].items():
+                if name not in p.brushes:
+                    p.brush(name, *head)
+            p.resume(journal)
+        except BaseException:
+            p.close()
+            raise
+        return self._replace(p, changed)
+
+    def _edit(self, op, req):
+        p = self.live
+        if op == "wipe":
+            if not self.knife:
+                raise ValueError("The knife is already clean")
+            p.wipe(self.knife)
+            self.changed.append(None)
+            self.last_move = None
+            return []
+        points = [self._point(q) for q in req["points"]]
+        if not 2 <= len(points) <= (512 if op == "paint" else 2):
+            raise ValueError("Invalid path")
+        pressure = _check(req.get("pressure", 1), .01, 1)
+        width = _check(req.get("width", self.scene["blade_width"]), .1, 256)
+        width = round(width, 4)
+        if op == "paint":
+            color = req.get("color")
+            if color is not None and not re.fullmatch("#[A-Fa-f0-9]{6}", color):
+                raise ValueError("Choose a brush colour")
+            name = _tool(BRUSH, width)
+            if name not in p.brushes:
+                p.brush(name, width, "filbert")
+            p.stroke(*points, brush=name, color=color, body=105,
+                     pressure=(.35*pressure, pressure, .78*pressure, .12*pressure))
+            self.last_move = None
+        else:
+            name = self.named if width == self.named_width else _tool(KNIFE, width)
+            if self.knife and name != self.knife:
+                raise ValueError("Lay down the charge or wipe the blade before changing its width")
+            if op == "lay" and not self.knife:
+                raise ValueError("Skim some wet paint first")
+            if math.dist(*points) < 1e-6:
+                raise ValueError("Draw a path for the blade")
+            if name not in p.brushes:
+                p.brush(name, width, "blade")
+            if op == "skim":
+                gap = _check(req.get("clearance_um", 0), 0, 1000)
+                volume = p.skim(*points, brush=name, pressure=pressure, clearance_um=gap)
+            else:
+                volume = p.lay(*points, brush=name, pressure=pressure)
+            self.last_move = dict(op=op, volume=volume, start=points[0], end=points[-1])
+        rect = p.dirty_rect()
+        self.changed.append(rect)
+        return [rect] if rect else []
+
+    def command(self, req):
+        if req["version"] != self.version:
+            raise ValueError("The painting changed in another tab. Reload to see it")
+        op = req["op"]
+        patches = []
+        if op == "save":
+            self._save()
+        elif op == "reopen":
+            if self.saved is None:
+                raise ValueError("Save your fork first")
+            patches = self._restore(json.loads(self.saved.read_bytes()), self.saved_rects)
+        elif op == "undo":
+            if not self.changed:
+                raise ValueError("No edits on this fork")
+            j = self.live.journal()
+            j["actions"].pop()
+            patches = self._restore(j, self.changed[:-1])
+        elif op == "fork":
+            if self.changed:
+                self._save()
+            patches = self._replace(self.origin.fork(), [])
+        elif op in ("skim", "lay", "paint", "wipe"):
+            if self.live is self.origin:
+                self.live = self.origin.fork()
+            patches = self._edit(op, req)
+        else:
+            raise ValueError("Unknown action")
+        self.version += 1
+        if op != "save":
+            self._read_ledger()
+        return self.state(patches)
+
+
+def serve(panel, *, scene=None, out="work/voice/sittings", host="127.0.0.1", port=8723):
+    """Run the viewer directly on a freshly painted panel, without replay.
+
+    All gestures use a fork. The caller still owns the source after Ctrl+C.
+    """
+    from .http import server
+
+    if scene is None:
+        scene = json.loads((HERE / "scene.json").read_text())
+    studio = Studio(panel, scene, out)
+    try:
+        with server(studio, (host, port)) as httpd:
+            print(f"{panel.width} × {panel.height} at {panel.pitch_um:g} µm"
+                  f"\nJournals go to {out}\nhttp://{host}:{httpd.server_port}/", flush=True)
+            httpd.serve_forever()
+    except KeyboardInterrupt:
+        pass
+    finally:
+        if studio.live is not panel:
+            studio.live.close()

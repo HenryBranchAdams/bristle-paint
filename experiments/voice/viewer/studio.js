@@ -1,0 +1,530 @@
+import {Surface} from './surface.js';
+
+const $ = id => document.getElementById(id);
+const {min, max, floor, ceil, round, exp, log10, hypot, abs} = Math;
+const clamp = (x,a,b) => min(b,max(a,x));
+const mix = (a,b,t) => a+(b-a)*t;
+const wrap = a => (a%360+360)%360;
+const format = (n,d=2) => n.toFixed(d).replace(/\.?0+$/, '') || '0';
+const volume = v => abs(v)>=1 ? format(v,4)+' µL' : format(v*1000,3)+' nL';
+const time = () => performance.now();
+const nextFrame = () => new Promise(resolve => requestAnimationFrame(resolve));
+const tempo = clamp(Number(new URLSearchParams(location.search).get('tempo')) || 1,.2,8);
+const canvas = $('panel');
+const camera = {};
+let state, scene, surface, lamp, home, mode=0, tool='move', lock=false, playing=false;
+let animation=0, refinement=0, settle, failure, probeTimer, probeSeq=0;
+let ready=false, atHome=true;
+const onPanel = ([x,y]) => x>=0 && y>=0 && x<=state.width/state.scale && y<=state.height/state.scale;
+
+function alertError(error) {
+    console.error(error);
+    $('error').textContent = error.message;
+    $('error').hidden = false;
+    clearTimeout(failure);
+    failure = setTimeout(() => $('error').hidden=true, 10000);
+}
+function caption(message='') { $('caption').textContent = message; }
+function busy(value) {
+    lock = value;
+    document.body.classList.toggle('busy',lock);
+    $('stop').hidden = !playing;
+    document.body.classList.toggle('tour',playing);
+}
+async function request(url, options={}) {
+    const response = await fetch(url, options);
+    const body = await response.json();
+    if (!response.ok) throw Error(body.error || 'The studio did not answer');
+    return body;
+}
+function mm(width) { return format(width*state.pitch*state.scale/1000)+' mm'; }
+
+function settings() {
+    const painting = tool==='paint';
+    $('width').disabled = !painting && !!state.locked_width;
+    if ($('width').disabled) $('width').value = state.locked_width;
+    $('gap-label').hidden = tool!=='skim';
+    $('brush-load').hidden = !painting;
+    $('mm').textContent = mm(+$('width').value);
+    $('pr').textContent = $('pressure').value+'%';
+    $('um').textContent = $('gap').value+' µm';
+    $('pigment').disabled = $('dirty').checked;
+}
+function instrument(name) {
+    tool = name;
+    for (const b of document.querySelectorAll('[data-tool]'))
+        b.classList.toggle('selected',b.dataset.tool===tool);
+    canvas.classList.toggle('tool',tool!=='move');
+    $('settings').hidden = tool==='move';
+    $('tip').textContent = {
+        move:'Scroll or pinch to zoom. Drag to pan.',
+        skim:'Drag across wet paint or tap for a short cut.',
+        lay:'Drag to lay the load. The knife keeps any paint left on it.',
+        paint:'Draw a pull with the filbert. Right-drag to pan.'
+    }[tool];
+    settings();
+}
+function ledger() {
+    const {knife,tracer,tube,last,ledger:s,changed,saved,fork,revision} = state;
+    $('compare').disabled = $('undo').disabled = !changed.length;
+    $('wipe').disabled = !knife;
+    $('reopen').disabled = !saved;
+    $('saved').textContent = saved ? '↓ '+saved : '';
+    $('saved').download = saved || '';
+    $('branch').textContent = (fork ? 'Fork' : 'Original') + ' · '+revision;
+    $('held').textContent = knife ? volume(knife) : 'Clean';
+    $('last').textContent = last ? (last.op==='skim'?'Lifted ':'Laid ')+volume(last.volume) : '';
+    const items = [
+        [tube+' on knife',tracer],['Wet panel',s.wet],['Dry panel',s.dry],
+        ['All tools',s.held],['Wiped',s.wiped],['Missed',s.missed],['Supplied',s.supplied],
+        ['Balance error',s.balance_error],
+    ];
+    $('ledger').replaceChildren();
+    for (const [label,x] of items) {
+        const term = document.createElement('dt'), amount = document.createElement('dd');
+        term.textContent = label;
+        amount.textContent = volume(x);
+        $('ledger').append(term,amount);
+    }
+    settings();
+}
+function syncLamp() {
+    $('az-val').textContent = round(wrap(lamp.azimuth))+'°';
+    $('el-val').textContent = round(lamp.elevation)+'°';
+    $('azimuth').value = wrap(lamp.azimuth);
+    $('elevation').value = lamp.elevation;
+    for (const b of document.querySelectorAll('[data-mode]'))
+        b.classList.toggle('selected', Number(b.dataset.mode)===mode);
+}
+function scaleBar() {
+    const um = camera.pixel*state.pitch;
+    const desired = um*min(camera.w*.16,95);
+    const order = 10**floor(log10(desired));
+    const length = [5,2,1].find(n=>n*order<=desired)*order;
+    $('scale').style.width = length/um+'px';
+    $('scale').textContent = length>=1000 ? format(length/1000)+' mm' : format(length)+' µm';
+    $('zoom').textContent = format(home.pixel/camera.pixel,1)+'×';
+}
+function resize() {
+    const {clientWidth:w,clientHeight:h} = $('stage');
+    if (!w || !h) return;
+    home = {cx:state.width/2,cy:state.height/2,pixel:max(state.width/w,state.height/h)/.96};
+    Object.assign(camera,{w,h});
+    if (atHome) Object.assign(camera,home);
+    paint();
+}
+function paint(moving=false) {
+    if (!ready) return;
+    cancelAnimationFrame(refinement);
+    clearTimeout(settle);
+    scaleBar();
+    surface.begin(camera,lamp,mode,moving);
+    function draw() {
+        const more = surface.draw();
+        if (more) refinement = requestAnimationFrame(draw);
+        else if (!moving) surface.check();
+    }
+    draw();
+    if (moving) settle = setTimeout(()=>paint(),150);
+}
+function local(x,y) {
+    const r = canvas.getBoundingClientRect();
+    return [x-r.left, y-r.top];
+}
+function world([u,v]) {
+    const {cx,cy,w,h,pixel} = camera;
+    return [(cx+(u-w/2)*pixel)/state.scale,(cy+(v-h/2)*pixel)/state.scale];
+}
+function project([x,y]) {
+    const {cx,cy,w,h,pixel} = camera;
+    return [w/2+(x*state.scale-cx)/pixel,h/2+(y*state.scale-cy)/pixel];
+}
+function focus(path, factor=1) {
+    const [a,b] = path;
+    const d = hypot(b[0]-a[0],b[1]-a[1]);
+    const field = max(50/state.scale,scene.blade_width*3.2,d*2.55);
+    return {cx:(a[0]+b[0])*.5*state.scale, cy:(a[1]+b[1])*.5*state.scale,
+            pixel:min(home.pixel,field*state.scale*factor/min(camera.w,camera.h))};
+}
+
+function zoom(by,u=camera.w/2,v=camera.h/2) {
+    stop();
+    atHome=false;
+    const pixel = clamp(camera.pixel/by,1/48,home.pixel*1.6);
+    camera.cx = clamp(camera.cx+(u-camera.w/2)*(camera.pixel-pixel),0,state.width);
+    camera.cy = clamp(camera.cy+(v-camera.h/2)*(camera.pixel-pixel),0,state.height);
+    camera.pixel = pixel;
+    paint(true);
+}
+function showOriginal(value) {
+    if (!ready || value===surface.original || !state.changed.length) return;
+    surface.compare(value);
+    $('compare').classList.toggle('selected',value);
+    $('branch').textContent = value ? 'Original · '+state.source : 'Fork · '+state.revision;
+    if (!playing) caption(value ? 'Original' : '');
+    paint();
+}
+
+async function edit(op, options={}) {
+    showOriginal(false);
+    const next = await request('api/edit',{
+        method:'POST',
+        headers:{'Content-Type':'application/json','X-Voice':'edit'},
+        body:JSON.stringify({op,version:state.version,...options})
+    });
+    state = next;
+    await surface.fetch(state,false,['fork','undo','reopen'].includes(op));
+    ledger();
+    paint();
+    return next;
+}
+async function action(op, options) {
+    if (lock) return;
+    stop();
+    busy(true);
+    try {
+        await edit(op,options);
+        if (op==='skim' && state.knife) instrument('lay');
+        if (op==='skim' && !state.knife) $('tip').textContent='No wet paint met the blade. Try the glint or use the brush.';
+        if (op==='lay') instrument('move');
+    } catch(e) { alertError(e); }
+    finally { busy(false); }
+}
+function probe(pt) {
+    const id = ++probeSeq;
+    clearTimeout(probeTimer);
+    if (!onPanel(pt)) { $('probe').textContent=''; return; }
+    probeTimer = setTimeout(async()=>{
+        try {
+            const q = 'api/probe?x='+pt[0]+'&y='+pt[1]+(surface.original?'&original=1':'');
+            const result = await request(q);
+            if (id!==probeSeq) return;
+            $('probe').textContent = [result.color, round(result.height)+' µm high',
+                format(result.wet,1)+' µm wet', format(result.tracer,1)+' µm '+state.tube].join('  ·  ');
+        } catch(e) { if (id===probeSeq) alertError(e); }
+    },85);
+}
+
+function guide(points=null,width=0,t=1) {
+    const path=$('path'), edge=$('edge');
+    if (!points) {
+        path.removeAttribute('d');
+        edge.removeAttribute('d');
+        return;
+    }
+    const coords=points.map(project);
+    const [[x,y],[x1,y1]] = [coords[0],coords[coords.length-1]];
+    const u = mix(x,x1,t), v = mix(y,y1,t);
+    const pixels = width*.5*state.scale/camera.pixel;
+    const length = max(1,hypot(x1-x,y1-y));
+    const dx = (y-y1)*pixels/length, dy=(x1-x)*pixels/length;
+    path.setAttribute('d','M'+coords.map(pair=>pair.join(' ')).join(' L'));
+    if (width) edge.setAttribute('d','M'+[u-dx,v-dy]+' L'+[u+dx,v+dy]);
+}
+
+function stop() {
+    animation++;
+    if (playing) {
+        playing = false;
+        guide();
+        caption();
+    }
+}
+const stopped = new Error('Stopped');
+async function animate(id,duration,fn) {
+    const start=time();
+    while (true) {
+        if (id!==animation) throw stopped;
+        const f = min(1,(time()-start)*tempo/max(1,duration));
+        fn(f*f*(3-2*f),f);
+        if (f===1) return;
+        await nextFrame();
+    }
+}
+async function fly(id, target, duration, light=null) {
+    const from={...camera}, initial={...lamp};
+    const ratio=target.pixel/from.pixel;
+    atHome=false;
+    await animate(id,duration,(t)=>{
+        // Exponential magnification with the target held under its
+        // projected point. A straight centre tween would whip past it.
+        const s = abs(ratio-1)<1e-6 ? t : (ratio**t-1)/(ratio-1);
+        camera.cx=mix(from.cx,target.cx,s);
+        camera.cy=mix(from.cy,target.cy,s);
+        camera.pixel=from.pixel*ratio**t;
+        if (light) {
+            for (const name of Object.keys(light)) lamp[name]=mix(initial[name]??0,light[name],t);
+            syncLamp();
+        }
+        paint(t<1);
+    });
+    atHome=target===home;
+}
+async function move(target, light=null, duration=820) {
+    if (lock) return;
+    stop();
+    const id=animation;
+    if (light) mode=0;
+    try { await fly(id,target??{...camera},duration,light); }
+    catch(e) { if (e!==stopped) alertError(e); }
+}
+function reverse() {
+    move(null,{...lamp,azimuth:lamp.azimuth+180},1300);
+}
+
+async function tour() {
+    if (lock) return;
+    stop();
+    const id=animation, wait=ms=>animate(id,ms,()=>{});
+    const blade = async (op) => {
+        const points = scene[op];
+        await animate(id,900,t=>guide(points,scene.blade_width,t));
+        await edit(op,{points,width:scene.blade_width,clearance_um:scene.clearance_um,
+            pressure:op==='lay'?scene.lay_pressure:1});
+        guide();
+        if (id!==animation) throw stopped;
+    };
+    playing=true;
+    busy(true);
+    instrument('move');
+    $('probe').textContent='';
+    try {
+        mode=0;
+        await fly(id,home,760,scene.lamp);
+        await edit('fork');
+        if (state.knife) await edit('wipe');
+        await wait(1250);
+        const eye=focus(scene.skim), cuff=focus(scene.lay);
+        await fly(id,eye,4250);
+        await wait(500);
+        caption('The window is paint.');
+        await fly(id,eye,2200,scene.rake);
+        caption('The lamp moves.');
+        await fly(id,eye,3050,{...scene.rake,azimuth:scene.rake.azimuth+180});
+        await wait(600);
+        caption('Clean blade  ·  '+mm(scene.blade_width));
+        await blade('skim');
+        if (!state.knife) throw Error('No wet paint here. Choose a wet mark, then skim and lay it.');
+        const held=state.knife;
+        caption(volume(held)+' on the knife');
+        await wait(1500);
+        await edit('save');
+        caption('Saved with the blade loaded');
+        await fly(id,home,2700,scene.lamp);
+        await edit('reopen');
+        if (abs(state.knife-held)>1e-9) throw Error('Charge changed across restart');
+        caption('Reopened  ·  '+volume(state.knife)+' still on the knife');
+        await wait(1100);
+        await fly(id,cuff,2800,scene.rake);
+        caption('Lay the charge');
+        await blade('lay');
+        caption(volume(state.last.volume)+' laid  ·  '+volume(state.knife)+' retained');
+        await wait(1400);
+        caption('Turn the lamp');
+        await fly(id,cuff,2900,{...scene.rake,azimuth:scene.rake.azimuth+180});
+        caption('Wet '+state.tube+'  ·  0–300 µm');
+        mode=3; syncLamp(); paint();
+        await wait(1200);
+        mode=0; syncLamp(); paint();
+        caption();
+        await fly(id,home,3100,scene.lamp);
+        await edit('save');
+        await edit('reopen');
+        await wait(1200);
+        showOriginal(true);
+        caption('Original');
+        await wait(1900);
+        showOriginal(false);
+        caption('Reopened fork');
+        await wait(1600);
+    } catch(e) { if (e!==stopped) alertError(e); }
+    finally {
+        guide(); caption();
+        playing=false;
+        busy(false);
+        showOriginal(false);
+        paint();
+    }
+}
+
+function controls() {
+    $('room').onclick = ()=>move(home);
+    $('eye').onclick = ()=>move(focus(scene.skim));
+    $('cuff').onclick = ()=>move(focus(scene.lay));
+    $('zoom-in').onclick = ()=>zoom(1.45);
+    $('zoom-out').onclick = ()=>zoom(1/1.45);
+    $('full').onclick = ()=>document.body.classList.toggle('focus');
+    $('play').onclick = tour;
+    $('stop').onclick = stop;
+    $('day').onclick = ()=>move(null,scene.lamp);
+    $('graze').onclick = ()=>move(null,scene.rake);
+    $('reverse').onclick = reverse;
+    $('compare').onpointerdown = e=>{
+        if (lock) return;
+        $('compare').setPointerCapture(e.pointerId);
+        showOriginal(true);
+    };
+    $('compare').onlostpointercapture = ()=>showOriginal(false);
+    for (const op of ['fork','save','reopen','undo','wipe'])
+        $(op).onclick = ()=>action(op);
+    for (const name of ['azimuth','elevation']) $(name).oninput = ()=>{
+        if (lock) return;
+        stop();
+        lamp[name] = Number($(name).value);
+        if (mode===1 || mode===3) mode=0;
+        if (name==='elevation')
+            lamp.radius=min(lamp.radius,max(1,lamp.elevation*.6));
+        syncLamp();
+        paint(true);
+    };
+    for (const name of ['pressure','width','gap','dirty']) $(name).oninput = settings;
+    for (const button of document.querySelectorAll('[data-mode]'))
+        button.onclick = ()=>{
+            stop();
+            mode=Number(button.dataset.mode);
+            syncLamp(); paint();
+        };
+    for (const button of document.querySelectorAll('[data-tool]'))
+        button.onclick = ()=>instrument(button.dataset.tool);
+    window.onkeydown = e=>{
+        if (e.key==='Escape') {
+            stop();
+            document.body.classList.remove('focus');
+            return;
+        }
+        if (lock || e.target.tagName==='INPUT') return;
+        if (e.ctrlKey || e.metaKey) {
+            if (e.key==='s' || e.key==='z') {
+                e.preventDefault(); action(e.key==='s'?'save':'undo');
+            }
+            return;
+        }
+        if (e.code==='Space' && state.changed.length) {
+            e.preventDefault();
+            showOriginal(true);
+        }
+        const keys = {'0':'room','1':'eye','2':'cuff','+':'zoom-in','=':'zoom-in','-':'zoom-out',
+                      f:'full',r:'reverse'};
+        if (keys[e.key]) $(keys[e.key]).click();
+    };
+    window.onkeyup = e=>{ if (!lock && e.code==='Space') showOriginal(false); };
+    window.onblur = ()=>{ if (!lock) showOriginal(false); };
+
+    const pointers=new Map();
+    let path=null;
+    const midpoint = () => {
+        const [[x,y],[u,v]] = pointers.values();
+        return {u:(x+u)*.5,v:(y+v)*.5,distance:max(.1,hypot(x-u,y-v))};
+    };
+    function pan(dx,dy) {
+        atHome=false;
+        camera.cx=clamp(camera.cx-camera.pixel*dx,0,state.width);
+        camera.cy=clamp(camera.cy-camera.pixel*dy,0,state.height);
+    }
+    function motion(pt) {
+        if (!onPanel(pt)) return;
+        const last=path[path.length-1];
+        const distance=hypot(pt[0]-last[0],pt[1]-last[1])*state.scale;
+        if (distance<max(.1,camera.pixel*1.2)) return;
+        if (tool==='paint') {
+            if (path.length>=511) path=path.filter((_,i)=>i%2===0);
+            path.push(pt);
+        } else path[1]=pt;
+    }
+    function gesture() {
+        if (path.length>=2) return path;
+        const key=tool==='lay'?'lay':'skim';
+        const [[x0,y0],[x1,y1]]=scene[key];
+        const [x,y]=path[0], k=+$('width').value/(2*scene.blade_width);
+        return [-k,k].map(sign=>[clamp(x+(x1-x0)*sign,0,state.width/state.scale),
+            clamp(y+(y1-y0)*sign,0,state.height/state.scale)]);
+    }
+    canvas.oncontextmenu=e=>e.preventDefault();
+    canvas.onwheel=e=>{
+        e.preventDefault();
+        if (lock || path) return;
+        const delta=e.deltaY*(e.deltaMode?16:1);
+        zoom(exp(-clamp(delta*(e.ctrlKey ? .009 : .0023),-.66,.66)),...local(e.clientX,e.clientY));
+    };
+    canvas.onpointerdown=e=>{
+        if (lock || surface.original) return;
+        stop();
+        canvas.setPointerCapture(e.pointerId);
+        const xy=local(e.clientX,e.clientY), pt=world(xy);
+        pointers.set(e.pointerId,xy);
+        if (pointers.size>1) { path=null; guide(); return; }
+        if (tool!=='move' && e.button===0 && onPanel(pt)) {
+            path=[pt];
+            guide(gesture(),tool==='paint'?0:+$('width').value,0);
+        }
+    };
+    canvas.onpointermove=e=>{
+        if (lock) return;
+        const xy=local(e.clientX,e.clientY);
+        const prev=pointers.get(e.pointerId);
+        if (!prev) { probe(world(xy)); return; }
+        const pinch=pointers.size===2 ? midpoint() : null;
+        pointers.set(e.pointerId,xy);
+        if (pinch) {
+            const now=midpoint();
+            pan(now.u-pinch.u,now.v-pinch.v);
+            zoom(now.distance/pinch.distance,now.u,now.v);
+        } else if (path) {
+            motion(world(xy));
+            guide(gesture(),tool==='paint'?0:+$('width').value);
+        } else {
+            pan(xy[0]-prev[0],xy[1]-prev[1]);
+            paint(true);
+        }
+    };
+    canvas.onpointerup=e=>{
+        pointers.delete(e.pointerId);
+        if (!path) return;
+        motion(world(local(e.clientX,e.clientY)));
+        const opt = {points:gesture(),width:+$('width').value,pressure:+$('pressure').value/100,
+                     clearance_um:+$('gap').value};
+        if (tool==='paint') opt.color = $('dirty').checked?null:$('pigment').value;
+        path=null; guide();
+        action(tool,opt);
+    };
+    canvas.onlostpointercapture=e=>{
+        pointers.delete(e.pointerId);
+        path=null;
+        guide();
+    };
+    canvas.onpointerleave=()=>{
+        probeSeq++;
+        $('probe').textContent='';
+    };
+}
+
+async function open() {
+    busy(true);
+    const [initial, shader] = await Promise.all([
+        request('api/state'), fetch('light.frag').then(r=>r.text())
+    ]);
+    state=initial;
+    scene=state.scene;
+    lamp={...scene.lamp};
+    $('title').textContent = scene.title;
+    document.title = scene.title+' · Bristle Paint';
+    $('dimensions').textContent = format(state.width*state.pitch/1000)+' × '+
+        format(state.height*state.pitch/1000)+' mm  ·  '+format(state.pitch,1)+' µm cells';
+    $('width').value = scene.blade_width;
+    $('gap').value = scene.clearance_um;
+    $('eye').textContent = scene.labels[0];
+    $('cuff').textContent = scene.labels[1];
+    $('tube').textContent = state.tube[0].toUpperCase()+state.tube.slice(1);
+    $('opening-text').textContent = 'Reading the oil surface…';
+    surface = new Surface(canvas,shader,state);
+    await surface.fetch(state,true,false,f=>$('progress').value=f);
+    $('opening-text').textContent = 'Lighting the panel…';
+    controls();
+    ledger(); syncLamp();
+    ready=true;
+    resize();
+    new ResizeObserver(resize).observe($('stage'));
+    $('opening').hidden=true;
+    busy(false);
+}
+open().catch(e=>{$('opening').hidden=true;alertError(e);});
