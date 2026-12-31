@@ -243,3 +243,45 @@ class Windows(unittest.TestCase):
                 self.assertEqual(p.field(), original)
             self.assertEqual(p.storage()["shared_bytes"], 0)
             self.assertEqual(p.stats(), stats)
+
+
+class Restart(unittest.TestCase):
+    def test_wet_checkpoint_preserves_each_layer_and_tool(self):
+        with Impasto(
+            55, 41, pitch_um=86, scale=2, board=(29, 31), brushes={"h": 13, "k": (6, "blade")}, steps=2
+        ) as p, TemporaryDirectory() as d:
+            p.stroke((3, 11), (51, 23), color="#321837", body=213)
+            p.dry()
+            p.stroke((26, 5), (19, 35), brush="h", color={"white": 1}, body=232, tack=0.9)
+            p.stroke((13, 15), (31, 22), brush="h", color={"blue": 1}, pressure=0.63)
+            p.skim((15, 17), (27, 22), brush="k", pressure=0.77)
+            p.select("board")
+            p.stroke((4, 15), (24, 20), brush="h", pressure=0.56)
+            path = Path(d) / "restart.wet"
+            with p.trial(), self.assertRaises(ValueError):
+                p.checkpoint(path)
+            p.checkpoint(path)
+            with Impasto.restore(path) as q:
+                self.assertEqual(json.loads(json.dumps(p.journal())), json.loads(json.dumps(q.journal())))
+                self.assertEqual(p.field(), q.field())
+                self.assertEqual(p.stats(), q.stats())
+                self.assertEqual(p.dirty_rect(), q.dirty_rect())
+                self.assertEqual(p.filaments("h"), q.filaments("h"))
+                self.assertEqual(p.filaments("k"), q.filaments("k"))
+                for r in (p, q):
+                    r.select("canvas")
+                with p.plate(spectral=True) as a, q.plate(spectral=True) as b:
+                    for xy in [(47, 18), (38, 39), (2, 65), (19, 21)]:
+                        self.assertEqual(a.spectrum(*xy), b.spectrum(*xy))
+                    self.assertEqual(a.pixels(illuminant=3800), b.pixels(illuminant=3800))
+                for r in (p, q):
+                    r.lay((41, 35), (31, 31), brush="k")
+                    r.stroke((41, 34), (20, 21), brush="h", pressure=0.85, scoop=0.61)
+                    r.skim((16, 15), (33, 22), brush="k")
+                    r.settle(0.17, 2)
+                self.assertEqual(p.stats(), q.stats())
+                self.assertEqual(p.field(), q.field())
+                self.assertEqual(p.filaments("k"), q.filaments("k"))
+            path.write_bytes(path.read_bytes()[:-87])
+            with self.assertRaises(ValueError):
+                Impasto.restore(path)

@@ -76,6 +76,16 @@ void bp_body_restore(Panel *p) {
 void bp_body_delete(Panel *p) {
     delete p;
 }
+int bp_body_checkpoint(Panel *p, int load, int linen, Checkpoint::Transfer transfer) noexcept {
+    try {
+        Checkpoint(load, transfer).panel(*p, linen);
+        return 1;
+    } catch (const std::bad_alloc &) {
+        return 0;
+    } catch (...) {
+        return -1;
+    }
+}
 void bp_body_sync(Panel *p, Panel *tile) {
     tile->elapsed = p->elapsed;
 }

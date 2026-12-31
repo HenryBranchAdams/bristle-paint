@@ -6,6 +6,7 @@
 #include <cmath>
 #include <cstdint>
 #include <cstdlib>
+#include <cstring>
 #include <limits>
 #include <memory>
 #include <new>
@@ -511,5 +512,6 @@ struct Panel {
 #include "impasto_edge.inc"
 #include "impasto_flick.inc"
 };
+#include "impasto_checkpoint.hpp"
 } // namespace impasto
 #include "impasto_ffi.inc"

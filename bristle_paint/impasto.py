@@ -10,13 +10,15 @@ import hashlib
 import json
 from math import ceil, dist, remainder
 from pathlib import Path
+import sys
 from types import MappingProxyType
 from typing import NamedTuple
+from zipfile import BadZipFile, ZipFile, ZIP_DEFLATED
 
 from . import pigments
-from ._impasto import _Resource, _readonly, _locked, _native, _check, _dimensions, _rows, _rgb, _Pose
+from ._impasto import _Resource, _readonly, _locked, _native, _check, _dimensions, _rows, _rgb, _Pose, _Transfer
 from .brush_path import MAX_PATH_POSES, _profile, _value, smooth_centerline, timed_path
-from .engine import atomic_write, number, redundant_pose
+from .engine import atomic_output, atomic_write, number, redundant_pose
 from .oil_mixture import TUBES as STUDIO_TUBES, volumes
 from .paint import _travel
 from .plate import Plate
@@ -25,6 +27,7 @@ HEADS = ("hog", "filbert", "round", "blade", "mop", "scumble", "badger")
 _LEGACY = "bristle-impasto-v1"
 _V2 = "bristle-impasto-v2"
 _FORMAT = "bristle-impasto-v3"
+_CHECKPOINT = "bristle-wet-checkpoint-v1"
 
 
 def _paint(color, strength, concentration, historical):
@@ -926,6 +929,103 @@ class Impasto(_Resource):
         """Atomically write a replayable stroke journal, including resolved mixtures."""
         data = json.dumps(self.journal(), ensure_ascii=False, allow_nan=False, separators=(",", ":"))
         atomic_write(Path(path), data.encode("utf-8"))
+
+    def _stream(self, archive, reading):
+        panels = [(self.current, self)]
+        if self._other is not None:
+            panels.append(("canvas" if self.current == "board" else "board", self._other))
+        for name, panel in panels:
+            with archive.open(name + ".oil", "r" if reading else "w", force_zip64=not reading) as f:
+                linen = name == "canvas" and self._setup["tooth"] > 0
+                self._exchange(panel, f, reading, linen)
+
+    def _exchange(self, panel, file, reading, linen):
+        errors = []
+
+        @_Transfer
+        def transfer(address, length):
+            # The native buffer is borrowed only for this call.
+            try:
+                view = memoryview((ct.c_ubyte * length).from_address(address)).cast("B")
+                return file.readinto(view) if reading else file.write(view)
+            except BaseException as exc:
+                errors.append(exc)
+                return -1
+
+        result = self._api.bp_body_checkpoint(panel._handle, reading, linen, transfer)
+        if errors:
+            raise errors[0]
+        _check(result)
+        if result < 0 or (reading and file.read(1)):
+            raise ValueError("invalid wet material in checkpoint")
+
+    @_locked
+    def checkpoint(self, path):
+        """Atomically save all working material and tools for a fast restart.
+
+        A solver-specific cache. The ZIP also contains journal.json for portable
+        replay and editing. Only the material and history are persisted.
+        """
+        if self._format != _FORMAT or self._trying or self._tile is not None:
+            raise ValueError("checkpoint a v3 panel outside a trial")
+        journal = json.dumps(self.journal(), separators=(",", ":"), allow_nan=False).encode("utf-8")
+        manifest = dict(
+            format=_CHECKPOINT, solver=Path(self._api._name).name, order=sys.byteorder,
+            current=self.current, journal_sha256=hashlib.sha256(journal).hexdigest(),
+        )
+        with (
+            atomic_output(path) as file,
+            ZipFile(file, "w", compression=ZIP_DEFLATED, compresslevel=1) as archive,
+        ):
+            archive.writestr("cache.json", json.dumps(manifest))
+            archive.writestr("journal.json", journal)
+            self._stream(archive, False)
+
+    @classmethod
+    def restore(cls, path):
+        """Open a v3 wet checkpoint for more painting, without replay."""
+        try:
+            with ZipFile(path) as archive:
+                if archive.getinfo("cache.json").file_size > 4096:
+                    raise ValueError("invalid cache header")
+                header = json.loads(archive.read("cache.json"))
+                if not isinstance(header, dict) or header.get("format") != _CHECKPOINT:
+                    raise ValueError("expected a Bristle wet checkpoint")
+                data = archive.read("journal.json")
+                if hashlib.sha256(data).hexdigest() != header.get("journal_sha256"):
+                    raise ValueError("checkpoint journal mismatch")
+                journal = json.loads(data)
+                if (
+                    not isinstance(journal, dict) or journal.get("format") != _FORMAT
+                    or not isinstance(journal.get("setup"), dict)
+                    or not isinstance(journal.get("actions"), list)
+                ):
+                    raise ValueError("invalid checkpoint journal")
+                setup = journal["setup"]
+                tooth = number(setup["tooth"], "tooth", 0, 5)
+                # The immutable linen is included. Skip its procedural growth.
+                p = cls(**dict(setup, tooth=0), _format=_FORMAT)
+                try:
+                    # Retain the exact build ID for provenance. Compatible
+                    # builds have the same checkpoint schema, native mode,
+                    # word order and architecture, independent of new tools.
+                    solver = Path(p._api._name).name.rsplit("-", 1)[0]
+                    if (
+                        not isinstance(header.get("solver"), str)
+                        or header["solver"].rsplit("-", 1)[0] != solver
+                        or header.get("order") != sys.byteorder
+                    ):
+                        raise ValueError("different solver, replay the embedded journal.json instead")
+                    p._setup["tooth"] = tooth
+                    p.select(header["current"])
+                    p._stream(archive, True)
+                    p._actions = journal["actions"]
+                    return p
+                except BaseException:
+                    p.close()
+                    raise
+        except (BadZipFile, KeyError, EOFError) as exc:
+            raise ValueError("invalid wet checkpoint") from exc
 
     @classmethod
     def load(cls, path, *, at=None, scale=None):

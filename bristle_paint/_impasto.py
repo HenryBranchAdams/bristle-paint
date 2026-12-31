@@ -20,6 +20,7 @@ from . import pigments
 
 _SRC = Path(__file__).parent / "src"
 _FILES = sorted(_SRC.glob("impasto.*")) + sorted(_SRC.glob("impasto_*")) + [_SRC / "parallel_rows.hpp"]
+_Transfer = ct.CFUNCTYPE(ct.c_int, ct.c_void_p, ct.c_int)
 
 
 class _Light(ct.Structure):
@@ -113,6 +114,7 @@ def _native(historical=False, fibres=False):
         "body_delete": (None, ptr),
         "body_rheology": (None, ptr, real, real, real, real),
         "body_copy": (ptr, ptr),
+        "body_checkpoint": (integer, ptr, integer, integer, _Transfer),
         "body_location": (None, ptr, integer, integer, integer, real),
         "body_import": (integer, ptr, ptr, integer),
         "body_exchange": (None, ptr, ptr),
