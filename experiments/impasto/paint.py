@@ -3,6 +3,9 @@
 From the repository root, run python -m experiments.impasto.paint swatch
 or use bar, salt, crest, cutter or scales. The detailed views replay the
 painting to the indicated sitting and run a second simulation inside the crop.
+After scales, run python -m experiments.impasto.studies.hang scales to rebuild
+the three gallery assets, then python -m experiments.impasto.studies.check_scales
+to compare the plate and gold view with their references.
 """
 
 import argparse

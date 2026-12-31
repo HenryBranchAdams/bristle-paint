@@ -54,6 +54,14 @@ if "lamp" in sys.argv:
             samples=21,
             exposure=-0.163,
         )
+
+# Rebuild the Scales stills and film without requiring the other paintings.
+scales_only = "scales" in sys.argv
+if scales_only:
+    with Image.open(D / "zm62.png") as image:
+        image.convert("RGB").save(D / "Scales.jpg", quality=95, subsampling=0, optimize=True)
+
+if "lamp" in sys.argv or scales_only:
     with Plate.load(T / "zm62.plate") as p:
         save(
             p,
@@ -73,11 +81,13 @@ if "lamp" in sys.argv:
             camera_mm=46,
             aperture_mm=1.08,
         )
-if "spin" in sys.argv:
+if "spin" in sys.argv or scales_only:
     for path, tag, opts in [
         ("foam79", "Crest", dict(crop=(143, 208, 960, 478), size=(1152, 574), tilt=40, bearing=88)),
         ("zm62", "Scales", dict(crop=(72, 136, 691, 356), size=(1036, 534), tilt=39, bearing=93)),
     ]:
+        if scales_only and tag != "Scales":
+            continue
         with Plate.load(T / (path + ".plate")) as p:
             w, h = opts["size"]
             n = 192
