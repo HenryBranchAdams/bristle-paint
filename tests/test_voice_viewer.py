@@ -3,6 +3,7 @@ import base64
 import csv
 from http.client import HTTPConnection
 import gzip
+import io
 import json
 import os
 import shutil
@@ -12,6 +13,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from threading import Thread
 import unittest
+import zipfile
 
 import numpy as np
 
@@ -164,6 +166,37 @@ class StudioTest(unittest.TestCase):
         self.do("reset_route")
         self.assertIsNone(s.route)
 
+    def test_export_custom_scene_from_dirty_fork(self):
+        s = self.studio
+        self.do("skim", points=self.skim, width=11)
+        charge = s.on_knife
+        self.assertGreater(charge, 0)
+        self.do("paint", points=[[55, 39], [63, 39]], color="#a47643", width=6)
+        self.do("bookmark", skim=[[59, 30], [59, 49]], lay=[[42, 29], [39, 37]],
+                pressure=.94, skim_pressure=.89, width=11, clearance_um=3)
+        self.assertEqual(charge, s.on_knife)
+        self.do("repeat")
+        self.do("wipe")
+        self.do("skim", points=s.route["skim"], width=11, clearance_um=3, pressure=.89)
+        self.do("lay", points=s.route["lay"], width=11, pressure=.94)
+        self.do("save")
+        with zipfile.ZipFile(io.BytesIO(s.route_archive())) as archive:
+            scene = json.loads(archive.read(s.route_file.name))
+            start = json.loads(archive.read(scene["journal"]))
+        self.assertTrue(scene["custom"])
+        self.assertIsNone(scene["first_clearance_um"])
+        # Replay entirely from the download, including the initial charge
+        # and the wipe on the fork. No access to the old session.
+        with Impasto.replay(start) as cold:
+            brush = scene["blade"]
+            self.assertEqual(cold.stats()["brushes"][brush], 0)
+            cold.skim(*scene["skim"], brush=brush, clearance_um=scene["clearance_um"],
+                      pressure=scene["skim_pressure"])
+            cold.lay(*scene["lay"], brush=brush, pressure=scene["lay_pressure"])
+            self.assertEqual(cold.field(), s.live.field())
+            self.assertEqual(cold.journal(), s.live.journal())
+            self.assertEqual(cold.filaments(brush), s.live.filaments(brush))
+
     def test_live_sweep_exposes_real_cells_not_extra_gestures(self):
         s = self.studio
         with s.origin.fork() as reference:
@@ -269,6 +302,10 @@ class StudioTest(unittest.TestCase):
                 request("/api/material?version=0&rect=7,8,17,10", 409)
                 request("/api/edit", 400, json.dumps({"version":1, "op":"lay", "points":[[1,2],[3,999]]}))
                 self.assertEqual(self.studio.live.revision, self.studio.origin.revision+1)
+                request("/api/transfer.zip", 404)
+                self.do("bookmark", skim=self.skim, lay=self.lay, pressure=1, width=17, clearance_um=0)
+                bundle = request("/api/transfer.zip", 200)
+                self.assertEqual(bundle, self.studio.route_archive())
             finally:
                 c.close()
                 live.shutdown()
@@ -386,6 +423,10 @@ class ViewerInteraction(unittest.TestCase):
                 gesture((55, 29), (55, 50))
                 gesture((40, 45), (43, 33))
                 self.assertEqual(studio.live.field(), before)
+                with page.expect_download() as transfer:
+                    page.locator("#export").click()
+                with zipfile.ZipFile(transfer.value.path()) as archive:
+                    self.assertEqual(archive.read(studio.route_file.name), studio.route_file.read_bytes())
                 play(page)
                 once = studio.live.field()
                 self.assertNotEqual(once, before)

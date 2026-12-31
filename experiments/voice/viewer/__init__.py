@@ -5,6 +5,7 @@ from __future__ import annotations
 import base64
 import gzip
 import hashlib
+import io
 import json
 import math
 from pathlib import Path
@@ -12,6 +13,7 @@ import re
 import secrets
 import time
 import warnings
+import zipfile
 
 import numpy as np
 
@@ -173,6 +175,7 @@ class Studio:
             lay_pressure=s.get("lay_pressure", 1),
             labels=s.get("labels", ["Source", "Landing"] if s.get("print") else ["Eye", "Cuff"]),
             print=s.get("print"), reveal=s.get("reveal"), transfer="skim" in s or not s.get("print"),
+            custom=bool(s.get("custom")),
         )
 
     def close(self):
@@ -344,15 +347,37 @@ class Studio:
             if math.dist(a, b) < 1e-6:
                 raise ValueError("Draw a path for the blade")
             route[key] = [a, b]
-        route["blade_width"] = _check(req["width"], .1, 256)
+        width = route["blade_width"] = round(_check(req["width"], .1, 256), 4)
         route["clearance_um"] = _check(req["clearance_um"], 0, 1000)
         route["skim_pressure"] = _check(req.get("skim_pressure", 1), .01, 1)
         route["lay_pressure"] = _check(req["pressure"], .01, 1)
         # Pin the actual wet state where the two gestures were chosen.
         # A newly painted mark need not exist in the original portrait.
         self._save()
+        self.route_start = self.saved
+        if self.knife:
+            # The tour starts by wiping an already charged tool, keeping
+            # the bookmark itself intact for Before and further painting.
+            self.route_start = self.saved.with_suffix(".clean.json")
+            with self.live.fork() as start:
+                start.wipe(self.knife)
+                start.save(self.route_start)
+        name = self.named if width == self.named_width else _tool(KNIFE, width)
+        scene = {**self.scene, **route, "journal": self.route_start.name, "custom": True,
+                 "blade": name, "first_clearance_um": None, "labels": ["Source", "Landing"],
+                 "print": None, "reveal": None, "transfer": True}
+        self.route_file = self.saved.with_suffix(".scene.json")
+        self.route_file.write_text(json.dumps(scene, indent=2)+"\n")
         self.route = route
         self.bookmark = (self.saved, self.saved_rects)
+
+    def route_archive(self):
+        """Bundle the portable starting state with its two measured gestures."""
+        buf = io.BytesIO()
+        with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as archive:
+            archive.write(self.route_start, self.route_start.name)
+            archive.write(self.route_file, self.route_file.name)
+        return buf.getvalue()
 
     def command(self, req):
         if req["version"] != self.version:

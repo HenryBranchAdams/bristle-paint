@@ -58,6 +58,8 @@ def server(studio, address=("127.0.0.1", 8723)):
                         return self.respond(result)
                     if url.path == "/api/last.json" and studio.saved:
                         return self.respond(studio.saved.read_bytes(), mime="application/json; charset=utf-8")
+                    if url.path == "/api/transfer.zip" and studio.route:
+                        return self.respond(studio.route_archive(), mime="application/zip")
                     if url.path != "/api/material":
                         return self.respond({"error": "Unknown route"}, 404)
                     if int(q["version"][0]) != studio.version:

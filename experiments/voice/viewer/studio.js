@@ -551,12 +551,13 @@ function routeUI() {
     scene={...state.scene,...state.route};
     $('eye').textContent=state.route?'Source':scene.labels[0];
     $('cuff').textContent=state.route?'Landing':scene.labels[1];
-    $('play').querySelector('span').textContent=state.route?'Repeat transfer':'Steal the light';
+    $('play').querySelector('span').textContent=state.route||scene.custom?'Repeat transfer':'Steal the light';
     $('play').disabled=!!choosing;
     $('play').hidden=!scene.transfer && !state.route;
     $('impression').hidden=!scene.print;
     $('impression').disabled=!!choosing;
     $('choose').textContent=choosing?'Cancel':'Choose two gestures';
+    $('export').hidden=!!choosing || !state.route;
     $('reset-route').hidden=!!choosing || !state.route;
 }
 function endChoice() {
@@ -618,7 +619,7 @@ async function tour() {
         await fly(id,eye,4250);
         await wait(500);
         showProfile(tourProfile);
-        caption(state.route?'The chosen mark':'The window is paint.');
+        caption(state.route||scene.custom?'The chosen mark':'The window is paint.');
         await fly(id,eye,2200,scene.rake);
         const tipped={...eye,tilt:scene.tilt};
         if (scene.tilt) {
@@ -664,8 +665,8 @@ async function tour() {
         await fly(id,cuff,2900,{...scene.rake,azimuth:scene.rake.azimuth+180});
         await wait(1650);
         showProfile(false);
-        caption(state.route?'Relief without pigment colour':'Wet '+state.tube+'  ·  0–300 µm');
-        mode=state.route?2:3; syncLamp(); paint();
+        caption(state.route||scene.custom?'Relief without pigment colour':'Wet '+state.tube+'  ·  0–300 µm');
+        mode=state.route||scene.custom?2:3; syncLamp(); paint();
         await wait(1200);
         mode=0; syncLamp(); paint();
         caption();
