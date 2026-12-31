@@ -16,7 +16,9 @@ from typing import NamedTuple
 from zipfile import BadZipFile, ZipFile, ZIP_DEFLATED
 
 from . import pigments
-from ._impasto import _Resource, _readonly, _locked, _native, _check, _dimensions, _rows, _rgb, _Pose, _Transfer
+from ._impasto import (
+    _Resource, _readonly, _locked, _native, _check, _dimensions, _rows, _rgb, _Pose, _Transfer, _Observer,
+)
 from .brush_path import MAX_PATH_POSES, _profile, _value, smooth_centerline, timed_path
 from .engine import atomic_output, atomic_write, number, redundant_pose
 from .oil_mixture import TUBES as STUDIO_TUBES, volumes
@@ -166,6 +168,7 @@ class Impasto(_Resource):
     _other = None
     _tile = None
     _trying = False
+    _observing = False
     _view = None
 
     def __init__(
@@ -272,6 +275,8 @@ class Impasto(_Resource):
     def close(self):
         if self._handle:
             with self._lock:
+                if self._observing:
+                    raise RuntimeError("cannot close during observation")
                 self._release_view()
                 if self._tile is not None:
                     self._tile.close()
@@ -546,26 +551,30 @@ class Impasto(_Resource):
             Filament(int(data[j]), *data[j + 1 : j + 7], int(data[j + 7])) for j in range(0, len(data), 8)
         )
 
-    def skim(self, start, end, *, brush, clearance_um=0, pressure=1, lean=0, ms=None):
+    def skim(self, start, end, *, brush, clearance_um=0, pressure=1, lean=0, ms=None, frames=0, observe=None):
         """Draw a blade upright, collecting wet paint on its edge. Return µL lifted.
 
         The edge is perpendicular to the motion, centred on start and end.
         Clearance is above the local solid support. At full pressure and zero
         lean a clean edge cuts to that depth until its face fills. Positive
         lean presses the right corner when moving along the panel.
+        With frames=N, call observe(1)..observe(N) between complete
+        strips along the pull. The final view includes release. Observers
+        may only read. If one fails, the stroke still completes first.
         """
-        return self._edge("skim", start, end, brush, clearance_um, pressure, lean, ms)
+        return self._edge("skim", start, end, brush, clearance_um, pressure, lean, ms, frames, observe)
 
-    def lay(self, start, end, *, brush, pressure=1, lean=0, ms=None):
+    def lay(self, start, end, *, brush, pressure=1, lean=0, ms=None, frames=0, observe=None):
         """Turn the loaded face down and pull a bead out of it. Return µL laid.
 
         Shares a physical blade with skim, stroke, dip, wipe and the mixing
         board. The last paint gathered reaches the new surface first.
+        frames and observe work as in skim().
         """
-        return self._edge("lay", start, end, brush, 0, pressure, lean, ms)
+        return self._edge("lay", start, end, brush, 0, pressure, lean, ms, frames, observe)
 
     @_locked
-    def _edge(self, op, start, end, brush, clearance_um, pressure, lean, ms):
+    def _edge(self, op, start, end, brush, clearance_um, pressure, lean, ms, frames, observe):
         brush = self._brush(brush)
         if self._format != _FORMAT or self._setup["brushes"][brush][1] != "blade":
             raise ValueError(f"{op} needs a v3 blade")
@@ -577,9 +586,26 @@ class Impasto(_Resource):
         record = dict(op=op, start=start, end=end, brush=brush, pressure=pressure, lean=lean, ms=ms)
         if op == "skim":
             record.update(clearance_um=clearance_um)
+        number(frames, "frames", 0, 4096, True)
+        if (frames and not callable(observe)) or (not frames and observe is not None):
+            raise ValueError("provide positive frames and a callable observer together")
+        errors = []
+
+        def progress(index):
+            if errors:
+                return
+            self._observing = True
+            try:
+                self._release_view()
+                observe(index)
+            except BaseException as exc:
+                errors.append(exc)
+            finally:
+                self._observing = False
+
         volume = ct.c_double()
         self._changed(
-            self._api.bp_body_edge(
+            self._api.bp_body_edge_observe(
                 self._handle,
                 self._brushes[brush],
                 op == "skim",
@@ -589,10 +615,14 @@ class Impasto(_Resource):
                 number(lean, "lean", -1, 1),
                 ms,
                 self.steps,
+                frames,
+                _Observer(progress) if frames else _Observer(),
                 ct.byref(volume),
             )
         )
         self._actions.append(record)
+        if errors:
+            raise errors[0]
         return volume.value * self.pitch_um**2 / 1e9
 
     @_locked
@@ -961,6 +991,8 @@ class Impasto(_Resource):
         with self._lock:
             if not self._handle:
                 raise RuntimeError("closed panel")
+            if self._observing:
+                raise RuntimeError("cannot start a trial during observation")
             if self._trying:
                 raise RuntimeError("a trial is already active")
             start = self.revision

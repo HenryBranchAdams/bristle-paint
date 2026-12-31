@@ -20,6 +20,50 @@ def volume(p, tube):
 
 
 class Edge(unittest.TestCase):
+    def test_observe_without_restarting_steel(self):
+        with Impasto(
+            47, 32, pitch_um=40, scale=2, steps=3,
+            brushes={"p": 9, "k": (5, "blade")},
+        ) as p:
+            p.stroke((1, 10), (39, 12), color={"white": 1}, brush="p", pressure=.65)
+            with p.fork() as q:
+                for op, y in (("skim", 10), ("lay", 25)):
+                    frames = []
+                    def witness(index):
+                        self.assertEqual(index, len(frames) + 1)
+                        self.assertLess(abs(q.stats()["balance_error"]), 1e-6)
+                        self.assertEqual(len(q.field()), 5 * q.width * q.height)
+                        self.assertEqual(len(q.surface("white")), q.width * q.height)
+                        with q.plate(crop=(10, 10, 12, 12)):
+                            pass
+                        with self.assertRaises(RuntimeError):
+                            q.close()
+                        with self.assertRaises(RuntimeError):
+                            q.wipe("k")
+                        with self.assertRaises(RuntimeError):
+                            q.fork()
+                        with self.assertRaises(RuntimeError), q.trial():
+                            pass
+                        frames.append((held(q, "k", "white"), q.dirty_rect()))
+                    options = dict(start=(1, y), end=(39, y + 2), brush="k", pressure=.86)
+                    moved = getattr(q, op)(**options, frames=11, observe=witness)
+                    self.assertEqual(moved, getattr(p, op)(**options))
+                    self.assertEqual(len(frames), 11)
+                    self.assertEqual(frames[-1][1], q.dirty_rect())
+                    self.assertNotEqual(frames[0][0], frames[-1][0])
+                    stock = [f[0] for f in frames]
+                    self.assertEqual(stock, sorted(stock, reverse=(op == "lay")))
+                    self.assertEqual(q.journal(), p.journal())
+                    self.assertEqual(q.stats(), p.stats())
+                    self.assertEqual(q.filaments("k"), p.filaments("k"))
+                    self.assertEqual(q.field(), p.field())
+                # A failed camera must still leave a replayable gesture.
+                with self.assertRaises(ZeroDivisionError):
+                    q.skim(**options, frames=5, observe=lambda i: 1 / (i - 2))
+                p.skim(**options)
+                self.assertEqual(q.field(), p.field())
+                self.assertEqual(q.journal(), p.journal())
+
     def test_buried_color_resume_on_loaded_edge(self):
         with Impasto(
             48, 37, pitch_um=90, scale=3, seed=193, tooth=0.3, steps=2,

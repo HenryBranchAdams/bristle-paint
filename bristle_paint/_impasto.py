@@ -21,6 +21,7 @@ from . import pigments
 _SRC = Path(__file__).parent / "src"
 _FILES = sorted(_SRC.glob("impasto.*")) + sorted(_SRC.glob("impasto_*")) + [_SRC / "parallel_rows.hpp"]
 _Transfer = ct.CFUNCTYPE(ct.c_int, ct.c_void_p, ct.c_int)
+_Observer = ct.CFUNCTYPE(None, ct.c_int)
 
 
 class _Light(ct.Structure):
@@ -143,7 +144,7 @@ def _native(historical=False, fibres=False):
             ptr,
         ),
         "body_stroke": (integer, ptr, integer, ptr, integer, real, real, integer, real, real, ptr),
-        "body_edge": (integer, ptr, integer, integer, *([real] * 8), integer, ptr),
+        "body_edge_observe": (integer, ptr, integer, integer, *([real] * 8), integer, integer, _Observer, ptr),
         "body_dirty": (integer, ptr, ptr),
         "body_dry": (integer, ptr),
         "body_settle": (integer, ptr, real, integer),
@@ -263,6 +264,11 @@ def _locked(method):
         with self._lock:
             if not self._handle:
                 raise RuntimeError("closed oil panel or plate")
+            if getattr(self, "_observing", False) and method.__name__ not in {
+                "dirty_rect", "field", "filaments", "match", "pixels", "plate",
+                "probe", "stats", "storage", "surface", "window",
+            }:
+                raise RuntimeError("the moving blade is read-only during observation")
             return method(self, *args, **kwargs)
 
     return call

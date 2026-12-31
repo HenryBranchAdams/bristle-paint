@@ -38,8 +38,8 @@ struct Footprint {
 // Enumerate in strips one pitch long, in travel order. The major axis
 // spans at most sqrt(2) cells per scanline in such a strip. Even on a
 // long diagonal the workspace is proportional only to the edge length.
-template<class F>
-void sweep_edge(V2 start, V2 end, const Brush &b, F apply) {
+template<class F, class Observer>
+void sweep_edge(V2 start, V2 end, const Brush &b, F apply, Observer progress) {
     double dx = double(end.x) - start.x, dy = double(end.y) - start.y;
     double length = std::hypot(dx, dy);
     if (length <= 0)
@@ -60,6 +60,7 @@ void sweep_edge(V2 start, V2 end, const Brush &b, F apply) {
     int last = int(std::ceil(std::min(length + spread, mid + half)));
     std::vector<double> shares(b.columns);
     for (int k = first; k < last; k++) {
+        progress(k / length);
         double v = start.y + (k + .5) * dy, reach = .5 * (width * std::abs(dx) + std::abs(dy)) + 1;
         int lo = std::max(0, int(std::floor(v - reach)));
         int hi = std::min(ny, int(std::ceil(v + reach)));
@@ -119,12 +120,22 @@ Oil meter(Tine &a, float length, float slot, float coefficient) const {
     parcel.add(a.foot.take(q - parcel.h()));
     return parcel;
 }
+using Observer = void (*)(int);
 double edge(Brush &b, bool skim, V2 start, V2 end, float clearance, float pressure, float lean,
-            float ms, int steps) {
+            float ms, int steps, int frames, Observer observe) {
     float duration = ms * .001f;
+    // Observe only between complete strips. Never break a contact,
+    // restart the pressure solve or change the quadrature to take a view.
+    int frame = 1;
+    auto progress = [&](double t) {
+        while (frame < frames && frame <= t * frames)
+            observe(frame++);
+    };
+    dirty = {};
     if (!pressure || (!skim && b.inventory() == 0)) {
-        dirty = {};
         elapsed += duration;
+        for (int i = 1; i <= frames; i++)
+            observe(i);
         return 0;
     }
     begin_pull(b);
@@ -154,6 +165,8 @@ double edge(Brush &b, bool skim, V2 start, V2 end, float clearance, float pressu
                 }
             }
             if (coat.h() > 0) {
+                if (frames)
+                    dirty.include(i % w, i / w);
                 deposit(i, coat, area, pressure, bed[i].height(), left);
                 total += coat.h();
             }
@@ -176,6 +189,8 @@ double edge(Brush &b, bool skim, V2 start, V2 end, float clearance, float pressu
         }
         if (q <= 0)
             return;
+        if (frames)
+            dirty.include(i % w, i / w);
         touch(i);
         Site &c = bed[i];
         // Clear all strata at a full cut even if rounding the cached
@@ -192,10 +207,13 @@ double edge(Brush &b, bool skim, V2 start, V2 end, float clearance, float pressu
             b.tips[j].core.pack(m, loaded[j] ? bin : 0, 256);
             loaded[j] = 1;
         }
-    });
+    }, progress);
+    progress(1);
     // In upright mode the lifted ridge leaves on the blade. No return
     // bead or artificial recoil of the exposed underpainting. A laydown
     // experiences the usual squeeze, recoil and capillary levelling.
     finish_pull(b, duration, skim ? 0 : steps);
+    if (frames)
+        observe(frames);
     return total;
 }
