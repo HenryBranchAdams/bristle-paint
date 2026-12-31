@@ -1,4 +1,5 @@
 """The viewer consumes live material, including after a mid-transfer restart."""
+import base64
 from http.client import HTTPConnection
 import gzip
 import json
@@ -131,6 +132,23 @@ class StudioTest(unittest.TestCase):
         self.do("reset_route")
         self.assertIsNone(s.route)
 
+    def test_live_sweep_exposes_real_cells_not_extra_gestures(self):
+        s = self.studio
+        with s.origin.fork() as reference:
+            reference.brush("voice / knife 17.0000", 17, "blade")
+            for op, points in [("skim", self.skim), ("lay", self.lay)]:
+                result = self.do(op, points=points, frames=16)
+                getattr(reference, op)(*points, brush="voice / knife 17.0000")
+                self.assertEqual(reference.field(), s.live.field())
+                self.assertEqual(reference.journal(), s.live.journal())
+                observations = result["observations"]
+                self.assertEqual(len(observations), 16)
+                self.assertEqual([x["index"] for x in observations], list(range(1, 17)))
+                self.assertGreater(len({x.get("data") for x in observations}), 3)
+                self.assertGreater(len({sum(a for a, _ in x["load"]) for x in observations}), 3)
+                end = observations[-1]
+                self.assertEqual(base64.b64decode(end["data"]), material(s.live, end["rect"], s.tube))
+
     def test_checkpoint_continues_on_a_loaded_blade(self):
         s = self.studio
         self.do("skim", points=self.skim)
@@ -236,7 +254,8 @@ class ViewerInteraction(unittest.TestCase):
 
         scene = dict(title="Wet study", blade_width=12, skim=[[20, 6], [20, 24]],
                      lay=[[59, 38], [56, 51]],
-                     print=dict(rect=[8, 5, 24, 20], at=[44, 34], axis="x", pressure=.55))
+                     print=dict(rect=[8, 5, 24, 20], at=[44, 34], axis="x", pressure=.55),
+                     reveal=dict(start=[56, 34], end=[56, 54], focus=[56, 44], clearance_um=5))
         with TemporaryDirectory() as out, study() as panel, sync_playwright() as pw:
             browser = pw.chromium.launch(executable_path=shutil.which("chromium"),
                                          args=["--enable-unsafe-swiftshader"])
@@ -300,5 +319,11 @@ class ViewerInteraction(unittest.TestCase):
                 click("#impression")
                 self.assertGreater(studio.last_move["to_target"], 0)
                 self.assertEqual(studio.live.revision, panel.revision+1)
+                proof = studio.live.field()
+                play(page, "#reveal")
+                self.assertGreater(studio.on_knife, 0)
+                click("#undo")
+                self.assertEqual(studio.live.field(), proof)
+                self.assertTrue(page.locator("#reveal").is_visible())
                 self.assertFalse(page.locator("#error").text_content())
             browser.close()

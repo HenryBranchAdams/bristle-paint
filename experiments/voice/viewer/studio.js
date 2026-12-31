@@ -73,17 +73,65 @@ function instrument(name) {
     }[tool];
     settings();
 }
+let edgeScale=0;
+function showEdge(load, amount=null) {
+    const charge=amount??load.reduce((s,t)=>s+t[0],0);
+    const trace=load.reduce((s,t)=>s+t[1],0);
+    $('held').textContent=charge ? volume(charge) : 'Clean';
+    $('held').classList.toggle('clean',!charge);
+    const plot=$('edge-chart');
+    plot.hidden=!charge;
+    if (!charge) {
+        edgeScale=0;
+        return;
+    }
+    edgeScale=max(edgeScale,...load.map(t=>t[0]),1e-12);
+    const ratio=min(2,devicePixelRatio||1), w=plot.clientWidth, h=plot.clientHeight;
+    plot.width=w*ratio;
+    plot.height=h*ratio;
+    const ctx=plot.getContext('2d');
+    ctx.scale(ratio,ratio);
+    for (let k=0;k<load.length;k++) {
+        const left=k*w/load.length, width=w/load.length;
+        for (const lane of [0,1]) {
+            ctx.fillStyle=lane?'#f3ecdd':'#c28558';
+            ctx.fillRect(left,h,max(.5,width-1),-h*load[k][lane]/edgeScale);
+        }
+    }
+    plot.title=volume(charge)+' along the edge, including '+volume(trace)+' '+state.tube;
+    plot.setAttribute('aria-label',plot.title);
+}
+
+async function showSweep(frames,{points,width}) {
+    if (!frames.length) return;
+    const id=animation, start=time(), interval=(playing?1250/tempo:300)/frames.length;
+    for (const frame of frames) {
+        if (id!==animation) break;
+        if (frame.rect) {
+            const bytes=Uint8Array.from(atob(frame.data),c=>c.charCodeAt(0));
+            surface.upload(frame.rect,bytes.buffer);
+            surface.rebuild([frame.rect]);
+        }
+        showEdge(frame.load);
+        guide(points,width,frame.index/frames.length);
+        paint(true);
+        await new Promise(resolve=>setTimeout(resolve,max(0,start+frame.index*interval-time())));
+        await nextFrame();
+    }
+    guide();
+}
+
 function ledger() {
     const {knife,tracer,tube,last,ledger:s,changed,saved,fork,revision} = state;
     $('compare').disabled = !changed.length;
+    $('reveal-controls').hidden = !state.printed || !scene.reveal;
     $('undo').disabled = !state.edits;
     $('wipe').disabled = !knife;
     $('reopen').disabled = !saved;
     $('saved').textContent = saved ? '↓ '+saved : '';
     $('saved').download = saved || '';
     $('branch').textContent = (fork ? 'Fork' : 'Original') + ' · '+revision;
-    $('held').textContent = knife ? volume(knife) : 'Clean';
-    $('held').classList.toggle('clean',!knife);
+    showEdge(state.load,knife);
     $('last').textContent = last?.op==='fold' ? volume(last.to_target)+' ⇄ '+volume(last.to_source) : last ? (last.op==='skim'?'Lifted ':'Laid ')+volume(last.volume) : '';
     const items = [
         [tube+' on knife',tracer],['Wet panel',s.wet],['Dry panel',s.dry],
@@ -124,6 +172,7 @@ function resize() {
     home = {tilt:0,cx:state.width/2,cy:state.height/2,pixel:max(state.width/w,state.height/h)/.96};
     Object.assign(camera,{w,h});
     if (atHome) Object.assign(camera,home);
+    if (state.knife) showEdge(state.load,state.knife);
     paint();
 }
 let plot, hovering=false, drawn=0;
@@ -218,11 +267,15 @@ function showOriginal(value) {
 
 async function edit(op, options={}) {
     showOriginal(false);
+    const edge=op==='skim' || op==='lay';
+    const frames=edge ? (playing && tempo<=2 ? 20 : 7) : 0;
     const next = await request('api/edit',{
         method:'POST',
         headers:{'Content-Type':'application/json','X-Voice':'edit'},
-        body:JSON.stringify({op,version:state.version,...options})
+        body:JSON.stringify({op,version:state.version,frames,...options})
     });
+    if (frames) await showSweep(next.observations,options);
+    delete next.observations;
     state = next;
     await surface.fetch(state,false);
     ledger();
@@ -398,6 +451,41 @@ function printFocus(receiving) {
     return {tilt:0,cx:(a+w/2)*state.scale,cy:(b+h/2)*state.scale,
             pixel:min(home.pixel,max(w/camera.w,h/camera.h)*1.18*state.scale)};
 }
+async function reveal() {
+    if (lock || !state.printed || !scene.reveal) return;
+    stop();
+    const id=animation, wait=ms=>animate(id,ms,()=>{});
+    const {start,end,focus:[x,y]}=scene.reveal;
+    const points=[start,end];
+    const gap=+$('reveal-depth').value;
+    playing=true; busy(true); resize();
+    instrument('move');
+    try {
+        const pose={cx:x*state.scale,cy:y*state.scale,tilt:0,
+                    pixel:1.25*scene.blade_width*state.scale/min(camera.w,camera.h)};
+        mode=0;
+        await fly(id,pose,2600,scene.lamp);
+        caption('Wet reflection');
+        await wait(1400);
+        caption('Skim  ·  '+gap+' µm clearance');
+        guide(points,scene.blade_width,0);
+        await wait(750);
+        await edit('skim',{points,width:scene.blade_width,clearance_um:gap,pressure:1});
+        guide();
+        caption(volume(state.last.volume)+' lifted');
+        await wait(1800);
+        await edit('save');
+        await edit('reopen');
+        showOriginal(false);
+        caption('Reopened  ·  Undo to try another depth');
+        await wait(1700);
+    } catch(e) { if (e!==stopped) alertError(e); }
+    finally {
+        guide(); caption();
+        playing=false; busy(false);
+        paint();
+    }
+}
 async function impression() {
     if (lock || !scene.print) return;
     stop();
@@ -495,7 +583,9 @@ async function tour() {
     const id=animation, wait=ms=>animate(id,ms,()=>{});
     const blade = async (op) => {
         const points = scene[op];
-        await animate(id,900,t=>guide(points,scene.blade_width,t));
+        guide(points,scene.blade_width,0);
+        await wait(550);
+        caption(op==='skim'?'Skimming':'Laying down');
         await edit(op,{points,width:scene.blade_width,clearance_um:scene.clearance_um,
             pressure:op==='lay'?scene.lay_pressure:scene.skim_pressure});
         guide();
@@ -598,6 +688,10 @@ function controls() {
     $('full').onclick = ()=>document.body.classList.toggle('focus');
     $('play').onclick = tour;
     $('impression').onclick = impression;
+    $('reveal').onclick = reveal;
+    $('reveal-depth').oninput = ()=>$('depth-val').textContent=$('reveal-depth').value+' µm';
+    $('reveal-depth').value=scene.reveal?.clearance_um??0;
+    $('reveal-depth').oninput();
     $('choose').onclick = choose;
     $('reset-route').onclick = async ()=>{
         await action('reset_route');

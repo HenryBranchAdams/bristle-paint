@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import base64
 import gzip
 import json
 import math
@@ -80,11 +81,16 @@ class Studio:
         self.origin = self.live = original
         self.directory = Path(directory)
         self.scene = self._scene(scene)
-        rack = original.journal()["setup"]
+        journal = original.journal()
+        rack = journal["setup"]
+        self.initial_op = journal["actions"][-1]["op"] if journal["actions"] else None
+        self.last_op = self.initial_op
         self.tube = "lead" if rack["palette"] == "revigo" else "white"
         self.named = scene.get("blade", "steel")
         blade = rack["brushes"].get(self.named)
         self.named_width = blade[0] if blade and blade[1] == "blade" else None
+        if not blade and "blade" in scene:
+            self.named_width = self.scene["blade_width"]
         self.saved = None
         self.route = None
         self.version = 0
@@ -122,7 +128,7 @@ class Studio:
             skim_pressure=s.get("skim_pressure", 1),
             lay_pressure=s.get("lay_pressure", 1),
             labels=s.get("labels", ["Source", "Landing"] if s.get("print") else ["Eye", "Cuff"]),
-            print=s.get("print"), transfer="skim" in s or not s.get("print"),
+            print=s.get("print"), reveal=s.get("reveal"), transfer="skim" in s or not s.get("print"),
         )
 
     def close(self):
@@ -130,24 +136,49 @@ class Studio:
             self.live.close()
         self.origin.close()
 
+    def _edge_load(self, name):
+        def lane(tube):
+            return [sum(t[3:7]) for t in self.live.filaments(name, tube=tube)]
+        return list(zip(lane(None), lane(self.tube), strict=True))
+
+    def _observe(self, name, observations):
+        # Collect actual intermediate optical fields as the *single* edge
+        # gesture advances. Bound only the response, never the gesture.
+        remaining = 720_000
+
+        def sample(index):
+            nonlocal remaining
+            if remaining < 0:
+                return
+            box = self.live.dirty_rect()
+            if box:
+                remaining -= box[2]*box[3]
+                if remaining < 0:
+                    observations.clear()
+                    return
+            snaps = dict(index=index, rect=box, load=self._edge_load(name))
+            if box:
+                snaps["data"] = base64.b64encode(material(self.live, box, self.tube)).decode("ascii")
+            observations.append(snaps)
+        return sample
+
     def _read_ledger(self):
         self.ledger = self.live.stats()
         self.knife = next((name for name, amount in self.ledger["brushes"].items()
                            if (name.startswith(KNIFE + " ") or
                                (name == self.named and self.named_width)) and amount > 1e-12), None)
         self.on_knife = self.ledger["brushes"].get(self.knife, 0)
-        self.tracer = 0.
-        if self.knife:
-            self.tracer = sum(sum(t[3:7]) for t in self.live.filaments(self.knife, tube=self.tube))
+        self.load = self._edge_load(self.knife) if self.knife else []
+        self.tracer = sum(t[1] for t in self.load)
 
     def state(self, patches=()):
         p = self.live
         return dict(
             scene=self.scene, route=self.route, width=p.width, height=p.height, scale=p.scale, pitch=p.pitch_um,
-            version=self.version, revision=p.revision, source=self.origin.revision,
+            version=self.version, revision=p.revision, source=self.origin.revision, printed=self.last_op == "fold",
             fork=p is not self.origin, saved=self.saved.name if self.saved else None,
             ledger={k: v for k, v in self.ledger.items() if k != "brushes"},
-            knife=self.on_knife, tracer=self.tracer, tube=self.tube, last=self.last_move,
+            knife=self.on_knife, load=self.load, tracer=self.tracer, tube=self.tube, last=self.last_move,
             locked_width=(self.named_width if self.knife == self.named else
                           float(self.knife.split()[-1]) if self.knife else None),
             changed=[rect for group in self.changed for rect in group], edits=len(self.changed),
@@ -198,9 +229,10 @@ class Studio:
         except BaseException:
             p.close()
             raise
+        self.last_op = journal["actions"][-1]["op"] if journal["actions"] else None
         return self._replace(p, changed)
 
-    def _edit(self, op, req):
+    def _edit(self, op, req, observations):
         p = self.live
         if op == "wipe":
             if not self.knife:
@@ -249,11 +281,13 @@ class Studio:
                 raise ValueError("Draw a path for the blade")
             if name not in p.brushes:
                 p.brush(name, width, "blade")
+            n = int(_check(req.get("frames", 0), 0, 32))
+            progress = dict(frames=n, observe=self._observe(name, observations)) if n else {}
             if op == "skim":
                 gap = _check(req.get("clearance_um", 0), 0, 1000)
-                volume = p.skim(*points, brush=name, pressure=pressure, clearance_um=gap)
+                volume = p.skim(*points, brush=name, pressure=pressure, clearance_um=gap, **progress)
             else:
-                volume = p.lay(*points, brush=name, pressure=pressure)
+                volume = p.lay(*points, brush=name, pressure=pressure, **progress)
             self.last_move = dict(op=op, volume=volume, start=points[0], end=points[-1])
         rect = p.dirty_rect()
         self.changed.append((rect,) if rect else ())
@@ -280,7 +314,7 @@ class Studio:
         if req["version"] != self.version:
             raise ValueError("The painting changed in another tab. Reload to see it")
         op = req["op"]
-        patches = []
+        patches, observations = [], []
         if op == "save":
             self._save()
         elif op == "reopen":
@@ -309,16 +343,18 @@ class Studio:
             if self.changed:
                 self._save()
             patches = self._replace(self.origin.fork(), [])
+            self.last_op = self.initial_op
         elif op in ("skim", "lay", "paint", "wipe", "fold"):
             if self.live is self.origin:
                 self.live = self.origin.fork()
-            patches = self._edit(op, req)
+            patches = self._edit(op, req, observations)
+            self.last_op = op
         else:
             raise ValueError("Unknown action")
         self.version += 1
         if op != "save":
             self._read_ledger()
-        return self.state(patches)
+        return dict(self.state(patches), observations=observations)
 
 
 def serve(panel, *, scene=None, out="work/voice/sittings", host="127.0.0.1", port=8723):

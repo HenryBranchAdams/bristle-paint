@@ -53,6 +53,10 @@
   <section id="tour">
     <button id="play"><svg viewBox="0 0 20 20"><path d="M6 4 L15 10 L6 16 Z" /></svg><span>Steal the light</span></button>
     <button id="impression" hidden>Pull an impression</button>
+    <div id="reveal-controls" hidden>
+      <label>Clearance <input id="reveal-depth" type="range" min="0" max="230" step="1"><output id="depth-val" for="reveal-depth"></output></label>
+      <button id="reveal">Reveal the buried eye</button>
+    </div>
     <div id="tour-note">
       <button id="choose">Choose two gestures</button>
       <button id="reset-route" hidden>Reset</button>
@@ -110,6 +114,7 @@
       <span>On knife</span><output id="held">Clean</output>
       <button id="wipe" disabled>Wipe</button>
     </div>
+    <canvas id="edge-chart" hidden></canvas>
     <details>
       <summary>Ledger <span id="last"></span></summary>
       <dl id="ledger"></dl>

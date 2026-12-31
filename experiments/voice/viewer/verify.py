@@ -191,6 +191,11 @@ def tour(page, url, studio):
         page.screenshot(path=studio.directory/"after-impression.png")
         if not studio.saved or not studio.last_move or studio.last_move["op"] != "fold":
             raise AssertionError("Impression was not saved and reopened")
+        if studio.scene["reveal"]:
+            play(page, "#reveal")
+            page.screenshot(path=studio.directory/"after-reveal.png")
+            if studio.last_op != "skim" or studio.on_knife <= 0:
+                raise AssertionError("Reveal failed to remove wet paint")
     print(f"Reopened {studio.saved}, revision {studio.live.revision}")
 
 
