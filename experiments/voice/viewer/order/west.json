@@ -1,0 +1,41 @@
+{
+  "title": "The order of the cut",
+  "journal": "Thread.json.gz",
+  "blade_width": 21,
+  "skim": [
+    [
+      371,
+      352
+    ],
+    [
+      354,
+      352
+    ]
+  ],
+  "lay": [
+    [
+      513,
+      838
+    ],
+    [
+      517,
+      844
+    ]
+  ],
+  "lamp": {
+    "azimuth": 183,
+    "elevation": 53,
+    "radius": 35,
+    "fill": 0.77,
+    "gloss": 0.045
+  },
+  "day_samples": 5,
+  "rake": {
+    "azimuth": 203,
+    "elevation": 8,
+    "radius": 3,
+    "fill": 0.5,
+    "gloss": 0.54
+  },
+  "clearance_um": 147.1374282836914
+}
