@@ -131,6 +131,19 @@ bool visible(vec3 p) {
     return true;
 }
 
+// Decode before interpolation so a dark and a light pigment meet in
+// linear reflectance, just as they do on the native optical bench.
+vec4 field(ivec2 i) {
+    vec4 value=texelFetch(paint,clamp(i,ivec2(0),ivec2(panel)-1),0);
+    value.rgb*=value.rgb;
+    return value;
+}
+vec4 interpolate(vec2 p) {
+    ivec2 i=ivec2(floor(p));
+    vec2 f=fract(p);
+    return mix(mix(field(i),field(i+ivec2(1,0)),f.x),
+               mix(field(i+ivec2(0,1)),field(i+ivec2(1,1)),f.x),f.y);
+}
 vec3 shade(vec2 p, vec4 c) {
     vec3 n;
     float h = evaluate(p-.5, n);
@@ -163,8 +176,7 @@ void main() {
         float v = textureLod(white,p/panel,0.).r;
         color = vec3(sq(v));
     } else {
-        vec4 c = textureLod(paint,p/panel,0.);
-        c.rgb *= c.rgb;
+        vec4 c = interpolate(p-.5);
         if (mode == 2) c.rgb = vec3(.42);
         color = (mode == 1) ? c.rgb : shade(p,c);
     }

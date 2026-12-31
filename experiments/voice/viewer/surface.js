@@ -105,6 +105,57 @@ function lampRays(lamp,n) {
     return {rays,intensity};
 }
 
+// A dirty rectangle may be a diagonal pull running from corner to corner.
+// Retain only tiles with actual differences. Repeated passes on a wet edge
+// replace their display patch instead of appending another panel-sized copy.
+const tile = 64;
+
+function cover(rects,[w,h],limit) {
+    const rows=new Map(), result=[];
+    for (const [x,y,r,s] of rects) {
+        for (let j=floor(y/tile)*tile;j<y+s;j+=tile) {
+            if (!rows.has(j)) rows.set(j,new Set());
+            for (let i=floor(x/tile)*tile;i<x+r;i+=tile) rows.get(j).add(i);
+        }
+    }
+    const last=new Map();
+    for (const j of [...rows.keys()].sort((a,b)=>a-b)) {
+        const cols=[...rows.get(j)].sort((a,b)=>a-b);
+        for (let k=0;k<cols.length;k++) {
+            const x=cols[k], height=min(h-j,tile);
+            while (cols[k+1]===cols[k]+tile) k++;
+            const width=min(w,cols[k]+tile)-x;
+            const old=last.get(x);
+            if (old && old[2]===width && old[1]+old[3]===j && width*(old[3]+height)<=limit)
+                old[3]+=height;
+            else {
+                const rect=[x,j,width,height];
+                last.set(x,rect);
+                result.push(rect);
+            }
+        }
+    }
+    return result;
+}
+
+function extract(buffer,r,t) {
+    const [x,y,w,h]=r, [i,j,m,n]=t;
+    if (m===w && n===h) return buffer;
+    const src=new Uint8Array(buffer), out=new Uint8Array(m*n*9);
+    for (let row=0;row<n;row++) {
+        const k=(row+j-y)*w+i-x;
+        out.set(src.subarray(k*4,(k+m)*4),row*m*4);
+        out.set(src.subarray((k+w*h)*4,(k+w*h+m)*4),(row*m+m*n)*4);
+        out.set(src.subarray(k+w*h*8,k+w*h*8+m),row*m+m*n*8);
+    }
+    return out.buffer;
+}
+function differs(before,after) {
+    const a=new Uint8Array(before), b=new Uint8Array(after);
+    for (let i=0;i<a.length;i++) if (a[i]!==b[i]) return true;
+    return false;
+}
+
 export class Surface {
     constructor(canvas, shader, state) {
         const {width:w,height:h} = state;
@@ -145,7 +196,7 @@ export class Surface {
         texture('sky',gl.RGBA8,gl.LINEAR);
         texture('film',null,gl.LINEAR);
         this.target = gl.createFramebuffer();
-        this.comparisons = [];
+        this.comparisons = new Map();
         this.whole = [0,0,w,h];
         this.original = false;
         this.check();
@@ -198,45 +249,69 @@ export class Surface {
     compare(original) {
         if (this.original===original) return;
         const rects = [];
-        for (const patch of this.comparisons) {
+        for (const patch of this.comparisons.values()) {
             this.upload(patch.rect, original ? patch.before : patch.after);
             rects.push(patch.rect);
         }
-        this.rebuild(rects);
+        this.rebuild(cover(rects,this.args.panel,Infinity));
         this.original = original;
     }
+    cell(i,j,original) {
+        const {z,w,h}=this.cache;
+        i=min(2*w-i-1,max(i,-i-1));
+        j=min(2*h-j-1,max(j,-j-1));
+        if (original!==this.original) {
+            const x=floor(i/tile)*tile, y=floor(j/tile)*tile;
+            const data=this.comparisons.get(y*w+x);
+            if (data) return (original ? data.oldZ : data.newZ)[(j-y)*data.rect[2]+i-x];
+        }
+        return z[j*w+i];
+    }
+    async remember(rect,after,read) {
+        const [x,y,w,h]=rect;
+        let source;
+        for (let j=y;j<y+h;j+=tile) {
+            for (let i=x;i<x+w;i+=tile) {
+                const key=j*this.cache.w+i;
+                const part=[i,j,min(tile,x+w-i),min(tile,y+h-j)];
+                const prior=this.comparisons.get(key);
+                if (!prior && !source) source=await read(rect,true);
+                const before=prior ? prior.before : extract(source,rect,part);
+                const now=extract(after,rect,part);
+                if (differs(before,now)) {
+                    const n=part[2]*part[3];
+                    this.comparisons.set(key,{rect:part, before, after:now,
+                        oldZ:new Float32Array(before,0,n), newZ:new Float32Array(now,0,n)});
+                } else this.comparisons.delete(key);
+            }
+        }
+    }
     // Use y bands solely to cap HTTP and transient decode memory.
-    async fetch(state, initial, resetHistory, progress) {
+    async fetch(state,initial,progress) {
         const read = async (rect,original) => {
             const url = 'api/material?rect='+rect.join(',')+'&version='+state.version+(original?'&original=1':'');
             const res = await fetch(url);
             if (!res.ok) throw Error((await res.json()).error);
             return res.arrayBuffer();
         };
-        const rects = initial ? [this.whole] : state.patches;
-        if (initial || resetHistory) this.comparisons = [];
-        for (const [x,y,w,h] of rects) {
+        if (initial) {
+            const {width:w,height:h} = state;
             const chunk = floor(state.max_cells/w);
-            for (let d=0; d<h; d+=chunk) {
-                const rect = [x,y+d,w,min(chunk,h-d)];
-                const after = await read(rect,false);
-                if (!initial && state.changed.length) {
-                    const before = await read(rect,true);
-                    this.comparisons.push({rect,before,after});
-                }
-                this.upload(rect,after);
-                if (initial) progress((d+rect[3])/h);
+            for (let y=0;y<h;y+=chunk) {
+                const rect = [0,y,w,min(chunk,h-y)];
+                this.upload(rect,await read(rect,false));
+                progress((y+rect[3])/h);
             }
         }
-        if (initial && state.changed.length) {
-            for (const rect of state.changed.filter(Boolean)) {
-                for (let d=0, step=floor(state.max_cells/rect[2]); d<rect[3]; d+=step) {
-                    const r = [rect[0],rect[1]+d,rect[2],min(step,rect[3]-d)];
-                    this.comparisons.push({rect:r,before:await read(r,true),after:await read(r,false)});
-                }
-            }
+        const patches = initial ? state.changed.filter(Boolean) : state.patches;
+        const rects = cover(patches,this.args.panel,state.max_cells);
+        for (const rect of rects) {
+            const after=await read(rect,false);
+            if (state.changed.length) await this.remember(rect,after,read);
+            this.upload(rect,after);
         }
-        this.rebuild(rects);
+        if (!state.changed.length) this.comparisons.clear();
+        this.rebuild(initial?[this.whole]:rects);
     }
     begin(camera, lamp, mode, moving, quality={}) {
         const gl = this.gl;
@@ -255,8 +330,11 @@ export class Surface {
         const n = quality.samples ?? (moving || mode===1 || mode===3 ? 1 : 9);
         const {rays,intensity} = lampRays(lamp,n);
         this.rays = rays;
-        this.aa = quality.aa ?? (moving ? 1 : min(6,max(1,ceil(pixel/ratio))));
-        this.count = max(this.aa*this.aa,rays.length);
+        // Stratify the sensor and the angular light source together.
+        // Complete whole disks even when additional pixel samples are needed.
+        this.aa = quality.aa ?? (moving || pixel/ratio<=1 ? 1 :
+            (!this.software && pixel/ratio>3 ? 6 : 3));
+        this.count = ceil(this.aa*this.aa/rays.length)*rays.length;
         this.index = 0;
         Object.assign(this.args,{...lamp, mode, intensity, centre:[cx,cy],
             screen:[width,height], span:[w*pixel,h*pixel]});
@@ -269,8 +347,9 @@ export class Surface {
         this.attach('film',...u.screen);
         u.wi = this.rays[j % this.rays.length];
         u.blend = 1/(j+1);
+        const k=n===3 ? [4,0,8,2,6,5,7,3,1][j%9] : j;
         u.jitter = n===1 ? [0,0] :
-            [(j% n+.5)/n-.5, (floor(j/n)%n+.5)/n-.5];
+            [(k%n+.5)/n-.5, (floor(k/n)%n+.5)/n-.5];
         gl.enable(gl.BLEND);
         gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA,gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
         this.expose(u);

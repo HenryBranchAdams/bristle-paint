@@ -1,4 +1,5 @@
 import {Surface} from './surface.js';
+import {section,drawSection} from './section.js';
 
 const $ = id => document.getElementById(id);
 const {min, max, floor, ceil, round, exp, log10, hypot, abs} = Math;
@@ -41,8 +42,8 @@ function mm(width) { return format(width*state.pitch*state.scale/1000)+' mm'; }
 
 function settings() {
     const painting = tool==='paint';
-    $('width').disabled = !painting && !!state.locked_width;
-    if ($('width').disabled) $('width').value = state.locked_width;
+    $('width').disabled = !painting && !!(state.locked_width || choosing?.skim);
+    if (state.locked_width && !painting) $('width').value = state.locked_width;
     $('gap-label').hidden = tool!=='skim';
     $('brush-load').hidden = !painting;
     $('mm').textContent = mm(+$('width').value);
@@ -113,11 +114,36 @@ function resize() {
     if (atHome) Object.assign(camera,home);
     paint();
 }
+let plot, hovering=false, drawn=0;
+function profileRule() {
+    const rule=$('rule');
+    if (!hovering || !plot || !$('profile').open) return rule.removeAttribute('d');
+    const points=[plot.start,plot.end].map(q=>project(q.map(x=>x/state.scale)));
+    rule.setAttribute('d','M'+points[0]+' L'+points[1]);
+}
+function profile(moving=false) {
+    if (!$('profile').open || (moving && time()-drawn<65)) return;
+    drawn=time();
+    plot=section(surface,camera,lamp);
+    drawSection($('curve'),plot,state.pitch);
+    const height = value=>format(value*state.pitch,1);
+    $('length').textContent=mm(plot.length/state.scale);
+    $('source-line').hidden=!plot.compare;
+    $('axis').textContent = height(plot.low)+'–'+height(plot.high)+' µm'+
+        (abs(plot.change)>.005?'  ·  Δ '+(plot.change>0?'+':'')+height(plot.change)+' µm':'');
+    profileRule();
+}
+function showProfile(open) {
+    $('profile').open=open;
+    profileRule();
+    profile();
+}
 function paint(moving=false) {
     if (!ready) return;
     cancelAnimationFrame(refinement);
     clearTimeout(settle);
     scaleBar();
+    profile(moving);
     surface.begin(camera,lamp,mode,moving);
     function draw() {
         const more = surface.draw();
@@ -142,7 +168,7 @@ function project([x,y]) {
 function focus(path, factor=1) {
     const [a,b] = path;
     const d = hypot(b[0]-a[0],b[1]-a[1]);
-    const field = max(50/state.scale,scene.blade_width*3.2,d*2.55);
+    const field = max(64/state.scale,scene.blade_width*1.85,d*1.8);
     return {cx:(a[0]+b[0])*.5*state.scale, cy:(a[1]+b[1])*.5*state.scale,
             pixel:min(home.pixel,field*state.scale*factor/min(camera.w,camera.h))};
 }
@@ -173,9 +199,9 @@ async function edit(op, options={}) {
         body:JSON.stringify({op,version:state.version,...options})
     });
     state = next;
-    await surface.fetch(state,false,['fork','undo','reopen'].includes(op));
+    await surface.fetch(state,false);
     ledger();
-    paint();
+    if (state.patches.length) paint();
     return next;
 }
 async function action(op, options) {
@@ -272,6 +298,46 @@ function reverse() {
     move(null,{...lamp,azimuth:lamp.azimuth+180},1300);
 }
 
+// Choosing a route records two physical gestures and a journal bookmark.
+// Repetition always starts from the same wet state, including new paint.
+let choosing=null;
+function routeUI() {
+    scene={...state.scene,...state.route};
+    $('eye').textContent=state.route?'Source':scene.labels[0];
+    $('cuff').textContent=state.route?'Landing':scene.labels[1];
+    $('play').querySelector('span').textContent=state.route?'Repeat transfer':'Steal the light';
+    $('play').disabled=!!choosing;
+    $('choose').textContent=choosing?'Cancel':'Choose two gestures';
+    $('reset-route').hidden=!!choosing || !state.route;
+}
+function endChoice() {
+    choosing=null;
+    caption();
+    guide();
+    instrument('move');
+    routeUI();
+}
+function choose() {
+    if (lock) return;
+    if (choosing) { endChoice(); return; }
+    choosing={};
+    instrument('skim');
+    caption('Drag or tap across a wet mark');
+    routeUI();
+}
+async function record(options) {
+    if (!choosing.skim) {
+        Object.assign(choosing,{skim:options.points,width:options.width,
+                               clearance_um:options.clearance_um,skim_pressure:options.pressure});
+        caption('Drag or tap where the paint should go');
+        instrument('lay');
+        $('width').disabled=true;
+        return;
+    }
+    await action('bookmark',{...choosing,lay:options.points,pressure:options.pressure});
+    endChoice();
+}
+
 async function tour() {
     if (lock) return;
     stop();
@@ -280,10 +346,12 @@ async function tour() {
         const points = scene[op];
         await animate(id,900,t=>guide(points,scene.blade_width,t));
         await edit(op,{points,width:scene.blade_width,clearance_um:scene.clearance_um,
-            pressure:op==='lay'?scene.lay_pressure:1});
+            pressure:op==='lay'?scene.lay_pressure:scene.skim_pressure});
         guide();
         if (id!==animation) throw stopped;
     };
+    const profileWasOpen=$('profile').open;
+    const tourProfile=window.innerWidth>760 && window.innerHeight>610;
     playing=true;
     busy(true);
     instrument('move');
@@ -291,13 +359,14 @@ async function tour() {
     try {
         mode=0;
         await fly(id,home,760,scene.lamp);
-        await edit('fork');
+        await edit(state.route?'repeat':'fork');
         if (state.knife) await edit('wipe');
         await wait(1250);
         const eye=focus(scene.skim), cuff=focus(scene.lay);
         await fly(id,eye,4250);
         await wait(500);
-        caption('The window is paint.');
+        showProfile(tourProfile);
+        caption(state.route?'The chosen mark':'The window is paint.');
         await fly(id,eye,2200,scene.rake);
         caption('The lamp moves.');
         await fly(id,eye,3050,{...scene.rake,azimuth:scene.rake.azimuth+180});
@@ -307,8 +376,9 @@ async function tour() {
         if (!state.knife) throw Error('No wet paint here. Choose a wet mark, then skim and lay it.');
         const held=state.knife;
         caption(volume(held)+' on the knife');
-        await wait(1500);
+        await wait(2400);
         await edit('save');
+        showProfile(false);
         caption('Saved with the blade loaded');
         await fly(id,home,2700,scene.lamp);
         await edit('reopen');
@@ -316,14 +386,16 @@ async function tour() {
         caption('Reopened  ·  '+volume(state.knife)+' still on the knife');
         await wait(1100);
         await fly(id,cuff,2800,scene.rake);
+        showProfile(tourProfile);
         caption('Lay the charge');
         await blade('lay');
         caption(volume(state.last.volume)+' laid  ·  '+volume(state.knife)+' retained');
-        await wait(1400);
+        await wait(2300);
         caption('Turn the lamp');
         await fly(id,cuff,2900,{...scene.rake,azimuth:scene.rake.azimuth+180});
-        caption('Wet '+state.tube+'  ·  0–300 µm');
-        mode=3; syncLamp(); paint();
+        showProfile(false);
+        caption(state.route?'Relief without pigment colour':'Wet '+state.tube+'  ·  0–300 µm');
+        mode=state.route?2:3; syncLamp(); paint();
         await wait(1200);
         mode=0; syncLamp(); paint();
         caption();
@@ -331,15 +403,23 @@ async function tour() {
         await edit('save');
         await edit('reopen');
         await wait(1200);
-        showOriginal(true);
-        caption('Original');
-        await wait(1900);
-        showOriginal(false);
+        if (state.route) {
+            await edit('before');
+            caption('Before transfer');
+            try { await wait(1900); }
+            finally { await edit('reopen'); }
+        } else {
+            showOriginal(true);
+            caption('Original');
+            await wait(1900);
+            showOriginal(false);
+        }
         caption('Reopened fork');
         await wait(1600);
     } catch(e) { if (e!==stopped) alertError(e); }
     finally {
         guide(); caption();
+        showProfile(profileWasOpen);
         playing=false;
         busy(false);
         showOriginal(false);
@@ -348,6 +428,10 @@ async function tour() {
 }
 
 function controls() {
+    $('profile').ontoggle = ()=>{ profileRule(); profile(); };
+    $('profile').title = 'Through the centre, parallel to the lamp. The blue wedge shows the region hidden from its central ray.';
+    $('profile').onpointerenter = ()=>{ hovering=true; profileRule(); };
+    $('profile').onpointerleave = ()=>{ hovering=false; profileRule(); };
     $('room').onclick = ()=>move(home);
     $('eye').onclick = ()=>move(focus(scene.skim));
     $('cuff').onclick = ()=>move(focus(scene.lay));
@@ -355,6 +439,11 @@ function controls() {
     $('zoom-out').onclick = ()=>zoom(1/1.45);
     $('full').onclick = ()=>document.body.classList.toggle('focus');
     $('play').onclick = tour;
+    $('choose').onclick = choose;
+    $('reset-route').onclick = async ()=>{
+        await action('reset_route');
+        routeUI();
+    };
     $('stop').onclick = stop;
     $('day').onclick = ()=>move(null,scene.lamp);
     $('graze').onclick = ()=>move(null,scene.rake);
@@ -385,9 +474,13 @@ function controls() {
             syncLamp(); paint();
         };
     for (const button of document.querySelectorAll('[data-tool]'))
-        button.onclick = ()=>instrument(button.dataset.tool);
+        button.onclick = ()=>{
+            if (choosing) endChoice();
+            instrument(button.dataset.tool);
+        };
     window.onkeydown = e=>{
         if (e.key==='Escape') {
+            if (choosing) endChoice();
             stop();
             document.body.classList.remove('focus');
             return;
@@ -485,7 +578,8 @@ function controls() {
                      clearance_um:+$('gap').value};
         if (tool==='paint') opt.color = $('dirty').checked?null:$('pigment').value;
         path=null; guide();
-        action(tool,opt);
+        if (choosing) record(opt);
+        else action(tool,opt);
     };
     canvas.onlostpointercapture=e=>{
         pointers.delete(e.pointerId);
@@ -510,14 +604,14 @@ async function open() {
     document.title = scene.title+' · Bristle Paint';
     $('dimensions').textContent = format(state.width*state.pitch/1000)+' × '+
         format(state.height*state.pitch/1000)+' mm  ·  '+format(state.pitch,1)+' µm cells';
+    $('width').max=max(75,scene.blade_width);
     $('width').value = scene.blade_width;
     $('gap').value = scene.clearance_um;
-    $('eye').textContent = scene.labels[0];
-    $('cuff').textContent = scene.labels[1];
+    routeUI();
     $('tube').textContent = state.tube[0].toUpperCase()+state.tube.slice(1);
     $('opening-text').textContent = 'Reading the oil surface…';
     surface = new Surface(canvas,shader,state);
-    await surface.fetch(state,true,false,f=>$('progress').value=f);
+    await surface.fetch(state,true,f=>$('progress').value=f);
     $('opening-text').textContent = 'Lighting the panel…';
     controls();
     ledger(); syncLamp();

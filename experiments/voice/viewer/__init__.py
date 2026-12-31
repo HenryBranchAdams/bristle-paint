@@ -23,6 +23,10 @@ RAKE = dict(azimuth=203, elevation=9, radius=3, gloss=.54, fill=.5, exposure=0)
 
 
 def load(path, scale=None):
+    if Path(path).suffix == ".wet":
+        if scale is not None:
+            raise ValueError("Use a journal to change the simulation scale")
+        return Impasto.restore(path)
     data = Path(path).read_bytes()
     if data.startswith(b"\x1f\x8b"):
         data = gzip.decompress(data)
@@ -82,6 +86,7 @@ class Studio:
         blade = rack["brushes"].get(self.named)
         self.named_width = blade[0] if blade and blade[1] == "blade" else None
         self.saved = None
+        self.route = None
         self.version = 0
         self.changed = []
         self.last_move = None
@@ -91,6 +96,21 @@ class Studio:
         p = self.origin
         w, h = p.width / p.scale, p.height / p.scale
         length = min(w, h) * .016
+        if any(not (0 <= x <= w and 0 <= y <= h)
+               for op in ("skim", "lay") for x, y in s.get(op, [])):
+            # A journal override can have quite different dimensions.
+            # Centre a first cut on its thickest wet cell.
+            best, cx, cy = 0., w/2, h/2
+            rows = max(1, MAX_CELLS // p.width)
+            for y in range(0, p.height, rows):
+                box = 0, y, p.width, min(rows, p.height-y)
+                wet = np.asarray(p.surface("wet_um", crop=box))
+                i = int(wet.argmax())
+                if wet[i] > best:
+                    best = wet[i]
+                    cx, cy = ((i % p.width)+.5)/p.scale, (y+i//p.width+.5)/p.scale
+            s = dict(title="Wet study", labels=["Source", "Landing"],
+                     skim=[[cx, max(0, cy-length)], [cx, min(h, cy+length)]])
         return dict(
             title=s.get("title", "Voice"),
             lamp={**DAY, **s.get("lamp", {})},
@@ -99,6 +119,7 @@ class Studio:
             skim=s.get("skim", [[w*.44-length, h*.36], [w*.44+length, h*.36]]),
             lay=s.get("lay", [[w*.68-length, h*.82], [w*.68+length, h*.82]]),
             clearance_um=s.get("clearance_um", 0),
+            skim_pressure=s.get("skim_pressure", 1),
             lay_pressure=s.get("lay_pressure", 1),
             labels=s.get("labels", ["Eye", "Cuff"]),
         )
@@ -121,7 +142,7 @@ class Studio:
     def state(self, patches=()):
         p = self.live
         return dict(
-            scene=self.scene, width=p.width, height=p.height, scale=p.scale, pitch=p.pitch_um,
+            scene=self.scene, route=self.route, width=p.width, height=p.height, scale=p.scale, pitch=p.pitch_um,
             version=self.version, revision=p.revision, source=self.origin.revision,
             fork=p is not self.origin, saved=self.saved.name if self.saved else None,
             ledger={k: v for k, v in self.ledger.items() if k != "brushes"},
@@ -221,6 +242,23 @@ class Studio:
         self.changed.append(rect)
         return [rect] if rect else []
 
+    def _bookmark(self, req):
+        route = {}
+        for key in ("skim", "lay"):
+            a, b = map(self._point, req[key])
+            if math.dist(a, b) < 1e-6:
+                raise ValueError("Draw a path for the blade")
+            route[key] = [a, b]
+        route["blade_width"] = _check(req["width"], .1, 256)
+        route["clearance_um"] = _check(req["clearance_um"], 0, 1000)
+        route["skim_pressure"] = _check(req.get("skim_pressure", 1), .01, 1)
+        route["lay_pressure"] = _check(req["pressure"], .01, 1)
+        # Pin the actual wet state where the two gestures were chosen.
+        # A newly painted mark need not exist in the original portrait.
+        self._save()
+        self.route = route
+        self.bookmark = (self.saved, self.saved_rects)
+
     def command(self, req):
         if req["version"] != self.version:
             raise ValueError("The painting changed in another tab. Reload to see it")
@@ -232,6 +270,17 @@ class Studio:
             if self.saved is None:
                 raise ValueError("Save your fork first")
             patches = self._restore(json.loads(self.saved.read_bytes()), self.saved_rects)
+        elif op == "bookmark":
+            self._bookmark(req)
+        elif op == "reset_route":
+            self.route = None
+        elif op in ("repeat", "before"):
+            if not self.route:
+                raise ValueError("Choose two gestures first")
+            if op == "repeat" and self.changed:
+                self._save()
+            path, rects = self.bookmark
+            patches = self._restore(json.loads(path.read_bytes()), rects)
         elif op == "undo":
             if not self.changed:
                 raise ValueError("No edits on this fork")

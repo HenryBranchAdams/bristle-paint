@@ -11,6 +11,7 @@ FILES = {
     "/": ("index.html", "text/html"),
     "/studio.css": ("studio.css", "text/css"),
     "/surface.js": ("surface.js", "text/javascript"),
+    "/section.js": ("section.js", "text/javascript"),
     "/studio.js": ("studio.js", "text/javascript"),
     "/light.frag": ("light.frag", "text/plain"),
 }

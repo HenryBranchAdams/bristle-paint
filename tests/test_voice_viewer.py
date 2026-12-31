@@ -102,6 +102,47 @@ class StudioTest(unittest.TestCase):
         self.do("paint", width=6, points=[[55, 43], [64, 48]], color="#983133")
         self.assertEqual(s.live.field(), red)
 
+    def test_repeat_a_custom_transfer_of_a_new_mark(self):
+        s = self.studio
+        self.do("paint", points=[[55, 39], [63, 39]], color="#a47643", width=6)
+        before = s.live.field()
+        self.do("bookmark", skim=[[59, 30], [59, 49]], lay=[[42, 29], [39, 37]],
+                pressure=.97, width=12, clearance_um=0)
+        self.do("repeat")
+        self.assertEqual(s.live.field(), before)
+
+        def transfer():
+            self.do("skim", points=s.route["skim"], width=12)
+            self.assertGreater(s.on_knife, 0)
+            self.do("lay", points=s.route["lay"], pressure=s.route["lay_pressure"], width=12)
+            self.do("save")
+        transfer()
+        after = s.live.field()
+        self.assertNotEqual(before, after)
+        self.do("before")
+        self.assertEqual(s.live.field(), before)
+        self.do("reopen")
+        self.assertEqual(s.live.field(), after)
+        self.do("repeat")
+        transfer()
+        self.assertEqual(s.live.field(), after)
+        self.do("reset_route")
+        self.assertIsNone(s.route)
+
+    def test_checkpoint_continues_on_a_loaded_blade(self):
+        s = self.studio
+        self.do("skim", points=self.skim)
+        path = s.directory / "on-edge.wet"
+        s.live.checkpoint(path)
+        p = Studio(load(path), s.scene, s.directory)
+        try:
+            self.assertEqual(p.on_knife, s.on_knife)
+            p.command(dict(op="lay", points=self.lay, version=0))
+            self.do("lay", points=self.lay)
+            self.assertEqual(s.live.field(), p.live.field())
+        finally:
+            p.close()
+
     def test_only_dirty_rectangles_are_needed(self):
         s = self.studio
         planes = unpack(material(s.origin, self.box, s.tube), self.box)

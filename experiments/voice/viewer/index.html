@@ -13,6 +13,7 @@
   <div id="stage">
     <canvas id="panel" aria-label="Live oil surface. Scroll or pinch to zoom. Drag to move, or choose a tool."></canvas>
     <svg id="guides" aria-hidden="true">
+      <path id="rule"></path>
       <path id="path"></path>
       <path id="edge"></path>
     </svg>
@@ -49,7 +50,10 @@
   </section>
   <section id="tour">
     <button id="play"><svg viewBox="0 0 20 20"><path d="M6 4 L15 10 L6 16 Z" /></svg><span>Steal the light</span></button>
-    <p id="tour-note">Follow a painted glint onto the cuff.</p>
+    <div id="tour-note">
+      <button id="choose">Choose two gestures</button>
+      <button id="reset-route" hidden>Reset</button>
+    </div>
   </section>
   <section id="lamp">
     <h2>Light</h2>
@@ -66,6 +70,12 @@
       <button data-mode="2" title="Neutral grey pigment with the same real relief">Relief</button>
       <button data-mode="3" id="tube" title="Wet white tube thickness. Black is 0 µm, white is 300 µm.">White</button>
     </div>
+    <details id="profile">
+      <summary>Section <span id="length"></span></summary>
+      <canvas id="curve"></canvas>
+      <div id="axis"></div>
+      <div id="key"><span>Oil</span> <span id="source-line">Original</span> <span>Shadow</span></div>
+    </details>
   </section>
   <section id="tools">
     <h2>Tools</h2>
