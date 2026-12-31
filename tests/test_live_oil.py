@@ -298,6 +298,43 @@ class Windows(unittest.TestCase):
 
 
 class Restart(unittest.TestCase):
+    def test_observe_replay_and_cancel(self):
+        opened = []
+
+        class Observable(Impasto):
+            def __init__(self, *args, **kwargs):
+                super().__init__(*args, **kwargs)
+                opened.append(self)
+
+        with Impasto(39, 34, pitch_um=75, brushes={"p": 8, "k": (6, "blade")}) as p:
+            p.stroke((4, 13), (35, 21), brush="p", color={"white": 1})
+            p.skim((15, 11), (16, 24), brush="k")
+            p.lay((25, 29), (33, 28), brush="k")
+            source = p.journal()
+            counts = []
+
+            def cancel(index):
+                counts.append(index)
+                if index == 2:
+                    raise InterruptedError("cancel")
+
+            with self.assertRaises(InterruptedError):
+                Observable.replay(source, observe=cancel)
+            self.assertEqual(counts, [1, 2])
+            with self.assertRaises(RuntimeError):
+                opened[0].field()
+            counts.clear()
+            with Impasto.replay(source, at=2, observe=counts.append) as q:
+                self.assertEqual(counts, [1, 2])
+                q.resume(source)
+                self.assertEqual(q.stats(), p.stats())
+                self.assertEqual(q.field(), p.field())
+            counts.clear()
+            with Impasto.replay(source, observe=counts.append) as q:
+                self.assertEqual(counts, [1, 2, 3])
+                self.assertEqual(q.journal(), p.journal())
+                self.assertEqual(q.field(), p.field())
+
     def test_comb_immediately_after_reopen(self):
         with Impasto(37, 27, scale=2, pitch_um=90, brushes={"h": 14}) as p, TemporaryDirectory() as d:
             p.stroke((2, 10), (27, 17), color="#ffffff", pressure=0.6)

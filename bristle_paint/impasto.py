@@ -1161,11 +1161,11 @@ class Impasto(_Resource):
             raise ValueError("invalid wet checkpoint") from exc
 
     @classmethod
-    def load(cls, path, *, at=None, scale=None):
-        return cls.replay(json.loads(Path(path).read_bytes()), at=at, scale=scale)
+    def load(cls, path, *, at=None, scale=None, observe=None):
+        return cls.replay(json.loads(Path(path).read_bytes()), at=at, scale=scale, observe=observe)
 
     @classmethod
-    def replay(cls, journal, *, at=None, scale=None):
+    def replay(cls, journal, *, at=None, scale=None, observe=None):
         """Re-simulate to an action boundary. Changing scale refines the
         simulation grid while preserving the physical drawing dimensions.
         V1 journals retain per-leg stepping. V2 paintings compact
@@ -1173,8 +1173,13 @@ class Impasto(_Resource):
         V3 fixes hair spacing and wrist integration in physical units.
         V4 integrates motion over each contact and film resistance over
         the progressive removal of oil under individual hairs.
+        If supplied, observe(completed) runs after each complete action,
+        starting at 1. Raising an exception cancels replay and closes
+        the unfinished panel.
         """
-        return cls._replay(journal, at, scale)
+        if observe is not None and not callable(observe):
+            raise TypeError("observe must be callable")
+        return cls._replay(journal, at, scale, observe=observe)
 
     @_locked
     def resume(self, journal):
@@ -1238,7 +1243,7 @@ class Impasto(_Resource):
         self._api.bp_body_location(self._tile._handle, a * scale, b * scale, w * scale, self._setup["tooth"])
 
     @classmethod
-    def _replay(cls, journal, at, scale, window=None):
+    def _replay(cls, journal, at, scale, window=None, *, observe=None):
         if not isinstance(journal, dict) or journal.get("format") not in (_LEGACY, _V2, *_PHYSICAL):
             raise ValueError("expected a Bristle Impasto journal")
         setup = journal.get("setup")
@@ -1252,13 +1257,13 @@ class Impasto(_Resource):
         try:
             if window is not None:
                 p._nest(*window)
-            p._play(actions[:last])
+            p._play(actions[:last], observe=observe)
             return p
         except BaseException:
             p.close()
             raise
 
-    def _play(self, actions):
+    def _play(self, actions, *, observe=None):
         commands = {
             "stroke": self.stroke,
             "skim": self.skim,
@@ -1273,13 +1278,15 @@ class Impasto(_Resource):
             "press": self.press,
             "fold": self.fold,
         }
-        for action in actions:
+        for completed, action in enumerate(actions, 1):
             if not isinstance(action, dict) or action.get("op") not in commands:
                 raise ValueError("unknown paint action")
             fields = action.copy()
             op = fields.pop("op")
             positions = fields.pop("points") if op == "stroke" else ()
             commands[op](*positions, **fields)
+            if observe is not None:
+                observe(completed)
 
 
 class _Window:
