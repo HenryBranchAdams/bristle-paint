@@ -683,6 +683,7 @@ void pull(Brush &b, const Pose *poses, int n, float feed, float shear, int steps
           int index = 0) {
     float duration = poses[n - 1].ms * .001f;
     if (feed == 0 && shear == 0) {
+        dirty = {};
         elapsed += duration;
         if (tile)
             tile->elapsed = elapsed;

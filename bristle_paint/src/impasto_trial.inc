@@ -4,6 +4,7 @@
 // in this trial but cannot change any older idle slot. Log brushes only
 // on first use, including their ordered capillary contents.
 struct Trial {
+    Bounds bounds;
     bool recording = false;
     uint32_t unused = 0, free = 0, count = 0;
     double clock = 0, supply = 0, wipe = 0, pick = 0, flow = 0, loss = 0;
@@ -12,6 +13,7 @@ struct Trial {
     std::vector<std::pair<int, Brush>> changed;
 } undo;
 void begin_trial() {
+    undo.bounds = dirty;
     undo.unused = store.unused;
     undo.free = store.free_list;
     store.free_list = 0;
@@ -40,6 +42,7 @@ void capture(int i) {
         undo.layers.emplace_back(id, store[id]);
 }
 void revert() noexcept {
+    dirty = undo.bounds;
     for (auto i = undo.sites.rbegin(); i != undo.sites.rend(); ++i)
         bed[i->first] = i->second;
     for (auto i = undo.layers.rbegin(); i != undo.layers.rend(); ++i)

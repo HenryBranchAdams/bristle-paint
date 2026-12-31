@@ -463,6 +463,55 @@ class Impasto(_Resource):
             Filament(int(data[j]), *data[j + 1 : j + 7], int(data[j + 7])) for j in range(0, len(data), 8)
         )
 
+    def skim(self, start, end, *, brush, clearance_um=0, pressure=1, lean=0, ms=None):
+        """Draw a blade upright, collecting wet paint on its edge. Return µL lifted.
+
+        The edge is perpendicular to the motion, centred on start and end.
+        Clearance is above the local solid support. At full pressure and zero
+        lean a clean edge cuts to that depth until its face fills. Positive
+        lean presses the right corner when moving along the panel.
+        """
+        return self._edge("skim", start, end, brush, clearance_um, pressure, lean, ms)
+
+    def lay(self, start, end, *, brush, pressure=1, lean=0, ms=None):
+        """Turn the loaded face down and pull a bead out of it. Return µL laid.
+
+        Shares a physical blade with skim, stroke, dip, wipe and the mixing
+        board. The last paint gathered reaches the new surface first.
+        """
+        return self._edge("lay", start, end, brush, 0, pressure, lean, ms)
+
+    @_locked
+    def _edge(self, op, start, end, brush, clearance_um, pressure, lean, ms):
+        brush = self._brush(brush)
+        if self._format != _FORMAT or self._setup["brushes"][brush][1] != "blade":
+            raise ValueError(f"{op} needs a v3 blade")
+        start, end = [
+            (number(x, "x", -50000, 50000), number(y, "y", -50000, 50000)) for x, y in (start, end)
+        ]
+        length = number(dist(start, end) * self.scale, "edge travel", 1e-6, 1_000_000)
+        ms = max(15.0, length * self.pitch_um / 40) if ms is None else number(ms, "ms", 1e-6, 3600000)
+        record = dict(op=op, start=start, end=end, brush=brush, pressure=pressure, lean=lean, ms=ms)
+        if op == "skim":
+            record.update(clearance_um=clearance_um)
+        volume = ct.c_double()
+        self._changed(
+            self._api.bp_body_edge(
+                self._handle,
+                self._brushes[brush],
+                op == "skim",
+                *(x * self.scale for x in (*start, *end)),
+                number(clearance_um, "clearance", 0, 1e6),
+                number(pressure, "pressure", 0, 1),
+                number(lean, "lean", -1, 1),
+                ms,
+                self.steps,
+                ct.byref(volume),
+            )
+        )
+        self._actions.append(record)
+        return volume.value * self.pitch_um**2 / 1e9
+
     @_locked
     def stroke(
         self,
@@ -661,8 +710,21 @@ class Impasto(_Resource):
         return stats
 
     @_locked
-    def surface(self, name="free_surface_um"):
-        """One float32 plane of the material grid. Tube planes sum all wet layers."""
+    def dirty_rect(self):
+        """Bounds (x,y,w,h) touched by the last surface gesture, or None.
+
+        Units are material cells. Covers geometry, pigment and roughness
+        before optical spread. Age and shadow changes can extend beyond it.
+        """
+        rect = (ct.c_int * 4)()
+        if self._api.bp_body_dirty(self._handle, rect):
+            return tuple(rect)
+
+    @_locked
+    def surface(self, name="free_surface_um", *, crop=None):
+        """One float32 plane, optionally cropped to (x,y,w,h) in material cells.
+        Tube planes sum all wet layers.
+        """
         keys = (
             "ground_um",
             "free_surface_um",
@@ -673,8 +735,9 @@ class Impasto(_Resource):
             "yield_integral",
         ) + (pigments.TUBES if self._historical else ("red", "yellow", "blue", "umber", "white"))
         index = -1 if name == "yield_pa" else -2 if name == "structure" else keys.index(name)
-        plane = array("f", [0]) * (self.width * self.height)
-        self._api.bp_body_plane(self._handle, index, (ct.c_float * len(plane)).from_buffer(plane))
+        box = _region(crop, self.width, self.height)
+        plane = array("f", [0]) * (box[2] * box[3])
+        self._api.bp_body_plane(self._handle, index, (ct.c_float * len(plane)).from_buffer(plane), *box)
         return plane
 
     def _indices(self, points):
@@ -722,6 +785,21 @@ class Impasto(_Resource):
         return dict(pigments._recipe(output))
 
     @_locked
+    def field(self, crop=None, *, lateral=0):
+        """Stream five float32 values per cell in row-major order.
+
+        Linear RGB reflectance, GGX alpha and free surface in µm, before
+        lighting. crop uses material cells. Lateral scatter is off by default
+        so dirty_rect() bounds the area requiring a new optical solve.
+        """
+        box = _region(crop, self.width, self.height)
+        data = array("f", [0]) * (box[2] * box[3] * 5)
+        out = (ct.c_float * len(data)).from_buffer(data)
+        coupling = number(lateral, "lateral coupling", 0, 2)
+        _check(self._api.bp_body_field(self._handle, coupling, *box, out))
+        return data
+
+    @_locked
     def plate(self, crop=None, *, spectral=False, lateral=None):
         """Freeze a relief. spectral=True retains 31 reflectances per cell."""
         spectral = bool(spectral)
@@ -742,7 +820,7 @@ class Impasto(_Resource):
 
         Read colors, compare relief or freeze a plate inside the block.
         The undo log grows with touched columns and brushes. Reversible
-        operations are dip, stroke, wipe and settle on one surface.
+        operations include skim, lay, dip, stroke, wipe and settle on one surface.
         """
         with self._lock:
             if not self._handle:
@@ -805,6 +883,24 @@ class Impasto(_Resource):
         """
         return cls._replay(journal, at, scale)
 
+    @_locked
+    def resume(self, journal):
+        """Apply a saved journal's continuation on a matching live checkpoint.
+
+        Requires the same setup, scale and entire history through this
+        revision. Use on a fork to keep the checkpoint itself reusable.
+        """
+        if self._trying:
+            raise RuntimeError("resume outside the trial")
+        if not isinstance(journal, dict) or not isinstance(journal.get("actions"), list):
+            raise ValueError("expected a Bristle Impasto journal")
+        # Tuples become arrays during persistence. Normalize the live side.
+        prior = dict(format=self._format, setup=self._setup, actions=self._actions)
+        prefix = dict(journal, actions=journal["actions"][: self.revision])
+        if json.loads(json.dumps(prior)) != json.loads(json.dumps(prefix)):
+            raise ValueError("checkpoint and journal do not share a prefix")
+        self._play(journal["actions"][self.revision :])
+
     def detail(self, crop, *, scale, **options):
         """Repaint a window in drawing units, leaving this panel unchanged."""
         return type(self).refine(self.journal(), crop, scale=scale, **options)
@@ -816,14 +912,14 @@ class Impasto(_Resource):
         """Re-simulate a detail at scale samples per drawing unit.
 
         crop is (left,top,width,height) in whole drawing units on the canvas.
-        A full lower resolution simulation supplies incoming brush paint
-        (including pickups on the mixing board). In the padded window a
-        second brush paints on a finer grid, with its own film, bristle
-        deflection, flow and drying. This one-way boundary is approximate.
-        Increase pilot_scale or halo_um for stronger coupling to the rest
-        of the picture. The returned plate excludes the halo.
+        V3 replays a single panel at the requested pitch. Both the board
+        and the canvas must fit. For an existing wet panel use window()
+        to inspect and paint without replay. Only legacy archives use
+        pilot_scale and halo_um for approximate one-way boundaries.
         """
         options = (crop, number(scale, "scale", 1, 128, True), number(halo_um, "halo", 0, 1e6))
+        if isinstance(journal, dict) and journal.get("format") == _FORMAT:
+            pilot_scale = scale
         with cls._replay(journal, at, pilot_scale, options) as p:
             target = p._tile or p
             if target.current != "canvas":
@@ -863,24 +959,29 @@ class Impasto(_Resource):
         try:
             if window is not None:
                 p._nest(*window)
-            commands = {
-                "stroke": p.stroke,
-                "flick": p.flick,
-                "dip": p.dip,
-                "wipe": p.wipe,
-                "comb": p.comb,
-                "dry": p.dry,
-                "settle": p.settle,
-                "select": p.select,
-            }
-            for action in actions[:last]:
-                if not isinstance(action, dict) or action.get("op") not in commands:
-                    raise ValueError("unknown paint action")
-                fields = action.copy()
-                op = fields.pop("op")
-                positions = fields.pop("points") if op == "stroke" else ()
-                commands[op](*positions, **fields)
+            p._play(actions[:last])
             return p
         except BaseException:
             p.close()
             raise
+
+    def _play(self, actions):
+        commands = {
+            "stroke": self.stroke,
+            "skim": self.skim,
+            "lay": self.lay,
+            "flick": self.flick,
+            "dip": self.dip,
+            "wipe": self.wipe,
+            "comb": self.comb,
+            "dry": self.dry,
+            "settle": self.settle,
+            "select": self.select,
+        }
+        for action in actions:
+            if not isinstance(action, dict) or action.get("op") not in commands:
+                raise ValueError("unknown paint action")
+            fields = action.copy()
+            op = fields.pop("op")
+            positions = fields.pop("points") if op == "stroke" else ()
+            commands[op](*positions, **fields)

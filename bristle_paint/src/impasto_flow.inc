@@ -28,8 +28,11 @@ void touch(int i) {
     active[map[i]].last_touch = travel_clock;
 }
 void clear_active() {
-    for (const auto &n : active)
+    dirty = {};
+    for (const auto &n : active) {
+        dirty.include(n.index % w, n.index / w);
         map[n.index] = -1;
+    }
     active.clear();
     streaks.clear();
 }

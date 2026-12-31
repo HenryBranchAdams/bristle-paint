@@ -18,11 +18,11 @@ struct Reservoir {
         volume = 0;
         root.add(paint, q);
     }
-    void pack(const Oil &parcel, float bin) {
+    void pack(const Oil &parcel, float bin, size_t limit = 20) {
         if (parcel.h() <= 0)
             return;
         if (packets.empty() || packets.back().h() >= bin) {
-            if (packets.size() == 20) {
+            if (packets.size() >= limit) {
                 volume -= packets.front().h();
                 root.add(packets.front());
                 packets.erase(packets.begin());

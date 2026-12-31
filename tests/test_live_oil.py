@@ -1,0 +1,137 @@
+"""Live edits on a single, consistently measured film."""
+
+import json
+from math import fsum
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+
+from bristle_paint import Impasto
+
+
+def held(p, brush, tube):
+    return fsum(
+        f.core_ul + f.bead_ul + f.foot_ul + f.bridge_ul for f in p.filaments(brush, tube=tube)
+    )
+
+
+def volume(p, tube):
+    return fsum(p.surface(tube)) * p.pitch_um**2 / 1e9
+
+
+class Edge(unittest.TestCase):
+    def test_buried_color_resume_on_loaded_edge(self):
+        with Impasto(
+            48, 37, pitch_um=90, scale=3, seed=193, tooth=0.3, steps=2,
+            brushes={"ground": 12, "point": (3, "round"), "steel": (12, "blade")}
+        ) as p:
+            p.stroke((2, 11), (40, 9), color={"blue": 1}, brush="ground", pressure=0.7)
+            p.dry()
+            before = p.field()
+            p.stroke((15, 10), (20, 10), color={"white": 1}, brush="point", body=370)
+            glint = p.field()
+            supply = p.stats()["supplied"]
+            white = volume(p, "white")
+            self.assertGreater(white, 0.0)
+            with p.fork() as q, TemporaryDirectory() as d:
+                rect = q.dirty_rect()
+                with q.trial():
+                    lifted = q.skim((11, 10), (25, 10), brush="steel")
+                    self.assertGreater(lifted, 0)
+                    self.assertEqual(q.field(), before)
+                    self.assertAlmostEqual(white, held(q, "steel", "white"), places=8)
+                self.assertEqual(rect, q.dirty_rect())
+                self.assertEqual(q.stats(), p.stats())
+                self.assertEqual(q.filaments("steel"), p.filaments("steel"))
+                self.assertEqual(q.field(), glint)
+                self.assertEqual(lifted, q.skim((11, 10), (25, 10), brush="steel"))
+                save = Path(d) / "held.json"
+                q.save(save)
+                with Impasto.load(save) as r, p.fork() as s:
+                    s.resume(json.loads(save.read_text()))
+                    lay = dict(start=(37, 32), end=(32, 27), brush="steel", pressure=0.7, lean=0.3)
+                    placed = q.lay(**lay)
+                    self.assertGreater(placed, 0)
+                    self.assertLess(placed, lifted)
+                    for other in (r, s):
+                        self.assertEqual(other.lay(**lay), placed)
+                        self.assertEqual(other.stats(), q.stats())
+                        self.assertEqual(other.field(), q.field())
+                        self.assertEqual(other.filaments("steel"), q.filaments("steel"))
+                    self.assertEqual(supply, q.stats()["supplied"])
+                    self.assertAlmostEqual(white, volume(q, "white") + held(q, "steel", "white"), places=7)
+                    self.assertLess(abs(q.stats()["balance_error"]), 1e-6)
+                    q.wipe("steel")
+                    self.assertEqual(0, q.lay(**lay))
+                    self.assertIsNone(q.dirty_rect())
+            self.assertEqual(p.field(), glint)
+
+    def test_order_and_board(self):
+        with Impasto(
+            55, 40, pitch_um=100, scale=2, steps=0, board=(46, 24), tooth=0, grind_um=0,
+            brushes={"b": (7, "blade"), "k": (3, "blade")}
+        ) as p:
+            p.select("board")
+            for x, tube in ((9, "blue"), (21, "red")):
+                p.wipe("b")
+                p.stroke((x, 1), (x, 21), brush="b", color={tube: 1}, body=130, pressure=0.9)
+            moved = p.skim((-16, 11), (53, 11), brush="k")
+            self.assertAlmostEqual(moved, p.stats()["brushes"]["k"], places=8)
+            p.select("canvas")
+            p.lay((1, 33), (53, 33), brush="k")
+            # Red was the last gathered. It reaches the fresh mark first.
+            def centroid(tube):
+                row = p.surface(tube)
+                return fsum(v * (j % p.width) for j, v in enumerate(row)) / fsum(row)
+
+            self.assertLess(centroid("red") + 5, centroid("blue"))
+            self.assertLess(abs(p.stats()["balance_error"]), 1e-6)
+            with Impasto.replay(p.journal()) as q:
+                self.assertEqual(p.field(), q.field())
+                self.assertEqual(p.stats(), q.stats())
+
+    def test_partial_coverage_clearance_and_angles(self):
+        with Impasto(
+            36, 32, pitch_um=90, scale=1, steps=0, brushes={"base": (13, "blade"), "k": (2.5, "blade")}
+        ) as p:
+            p.stroke((2, 15), (33, 15), color={"red": 1}, brush="base", pressure=0.8, body=200)
+            original = p.surface("wet_um")
+            before = p.field()
+            supplied = p.stats()["supplied"]
+            with p.trial():
+                p.skim((10.75, 15), (19.5, 15), brush="k", clearance_um=11)
+                for i, h in enumerate(p.surface("wet_um")):
+                    y, x = divmod(i, p.width)
+                    fx = max(0, min(x + 1, 19.5) - max(x, 10.75))
+                    fy = max(0, min(y + 1, 16.25) - max(y, 13.75))
+                    expected = original[i] - fx * fy * max(0, original[i] - 11)
+                    self.assertAlmostEqual(h, expected, delta=0.0001)
+            for dx, dy in ((13, -4), (-2, 10), (0, 8), (-12, -6), (5, 5), (9.3, 13.2)):
+                a, b = (18.2 - dx, 15.1 - dy), (18.2 + dx, 15.1 + dy)
+                with p.trial():
+                    q = p.skim(a, b, brush="k")
+                    self.assertGreater(q, 0)
+                    expected = p.surface("wet_um")
+                    self.assertAlmostEqual(p.stats()["brushes"]["k"], q, places=8)
+                    rect = p.dirty_rect()
+                    after = p.field()
+                    x, y, w, h = rect
+                    patch = p.field(rect)
+                    self.assertEqual(p.surface(crop=rect), patch[4::5])
+                    rebuilt = before[:]
+                    for j in range(h):
+                        i = ((y + j) * p.width + x) * 5
+                        rebuilt[i : i + 5 * w] = patch[j * w * 5 : (j + 1) * w * 5]
+                    self.assertEqual(rebuilt, after)
+                    # The same blade can return to a normal loaded stroke.
+                    p.stroke((14, 27), (26, 25), brush="k", pressure=0.8)
+                    self.assertLess(p.stats()["brushes"]["k"], q)
+                    self.assertEqual(p.stats()["supplied"], supplied)
+                with p.trial():
+                    self.assertAlmostEqual(q, p.skim(b, a, brush="k"), places=9)
+                    self.assertEqual(expected, p.surface("wet_um"))
+            with self.assertRaises(ValueError):
+                p.skim(a, a, brush="k")
+            with self.assertRaises(ValueError):
+                p.lay(a, b, brush="k", pressure=2)
+            self.assertEqual(before, p.field())

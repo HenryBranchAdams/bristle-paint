@@ -347,6 +347,15 @@ float linen(float x, float y, float pitch, uint32_t seed) {
 #include "impasto_impact.hpp"
 struct Panel {
     int w, h;
+    struct Bounds {
+        int x0 = INT32_MAX, y0 = INT32_MAX, x1 = 0, y1 = 0;
+        void include(int x, int y) {
+            x0 = std::min(x0, x);
+            y0 = std::min(y0, y);
+            x1 = std::max(x1, x + 1);
+            y1 = std::max(y1, y + 1);
+        }
+    } dirty;
     int origin_x = 0, origin_y = 0, full_width = 0;
     float pitch, grind, lateral;
     float viscosity = Stokes::mu, tension = Stokes::gamma, thixotropy = .68f, recovery = 1.65f;
@@ -439,6 +448,7 @@ struct Panel {
         return std::sqrt(variance + rest * sq(c.dry_alpha));
     }
     void dry() {
+        dirty = {0, 0, w, h};
         // Tiles read through a halo. They must all see the same backing.
         decltype(backing) base(bed.size());
         std::vector<V3> moment(bed.size());
@@ -464,6 +474,7 @@ struct Panel {
 #include "impasto_grains.inc"
 #include "impasto_peel.inc"
 #include "impasto_contact.inc"
+#include "impasto_edge.inc"
 #include "impasto_flick.inc"
 };
 } // namespace impasto

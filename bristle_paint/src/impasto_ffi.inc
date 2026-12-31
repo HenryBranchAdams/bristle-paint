@@ -166,6 +166,25 @@ int bp_body_stroke(Panel *p, int brush, const Pose *poses, int n, float feed, fl
         return 0;
     }
 }
+int bp_body_edge(Panel *p, int brush, int skim, float x, float y, float u, float v, float clearance,
+                 float pressure, float lean, float ms, int steps, double *volume) noexcept {
+    try {
+        *volume = p->edge(p->use(brush), skim, {x, y}, {u, v}, clearance, pressure, lean, ms, steps);
+        return 1;
+    } catch (...) {
+        return 0;
+    }
+}
+int bp_body_dirty(const Panel *p, int *out) {
+    auto b = p->dirty;
+    if (b.x1 <= b.x0)
+        return 0;
+    out[0] = b.x0;
+    out[1] = b.y0;
+    out[2] = b.x1 - b.x0;
+    out[3] = b.y1 - b.y0;
+    return 1;
+}
 int bp_body_flick(Panel *p, int index, float x, float y, float height, float speed, float duration,
                   float angle, float tilt, float spread, int steps, Panel *tile, int *count) noexcept {
     try {
@@ -223,8 +242,9 @@ void bp_body_stats(const Panel *p, double *out) {
     out[6] = p->moved;
     out[7] = p->missed;
 }
-void bp_body_plane(const Panel *p, int what, float *out) {
-    for (const auto &c : p->bed) {
+void bp_body_plane(const Panel *p, int what, float *out, int x, int y, int w, int h) {
+    for (int m = 0; m < w * h; m++) {
+        const auto &c = p->bed[(y + m / w) * p->w + x + m % w];
         switch (what) {
         case -1:
             *out++ = p->resistance(c);
@@ -258,6 +278,23 @@ void bp_body_plane(const Panel *p, int what, float *out) {
             *out++ = c.amount(p->store, what - 5);
             break;
         }
+    }
+}
+int bp_body_field(const Panel *p, float lateral, int x, int y, int w, int h, float *out) noexcept {
+    try {
+        p->illuminate(lateral, [&](int i, const Spectrum &light, V3) {
+            auto &c = p->bed[i];
+            auto color = p->palette.color(light);
+            float *q = out + ((i / p->w - y) * w + i % p->w - x) * 5;
+            q[0] = color.x;
+            q[1] = color.y;
+            q[2] = color.z;
+            q[3] = p->roughness(c, false);
+            q[4] = c.height();
+        }, x, y, w, h);
+        return 1;
+    } catch (...) {
+        return 0;
     }
 }
 Plate *bp_body_plate(const Panel *p, int spectral, float lateral, int left, int top, int w, int h) noexcept {
