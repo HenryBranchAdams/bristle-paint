@@ -1,0 +1,13 @@
+{
+    "title": "The Name His Mother Used",
+    "journal": "../gallery/The-Name-His-Mother-Used.json.gz",
+    "blade": "steel",
+    "blade_width": 21,
+    "skim": [[191, 178], [191, 194]],
+    "skim_pressure": 1,
+    "lay": [[447, 374], [458, 383]],
+    "lay_pressure": 0.69,
+    "lamp": {"azimuth": 230, "elevation": 55, "radius": 20, "fill": 0.62, "gloss": 0.28},
+    "day_samples": 5,
+    "rake": {"azimuth": 203, "elevation": 10, "radius": 4, "fill": 0.5, "gloss": 0.54}
+}

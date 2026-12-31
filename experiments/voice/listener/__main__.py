@@ -830,4 +830,3 @@ if __name__ == "__main__":
     parser.add_argument("--scale", type=int, default=1)
     parser.add_argument("--checkpoint", action="store_true")
     paint(**vars(parser.parse_args()))
-
