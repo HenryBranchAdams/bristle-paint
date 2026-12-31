@@ -88,14 +88,23 @@ struct Plate : Relief {
         }
         return sum;
     }
-    void build() {
+    void build(int left, int top, int width, int height) {
+        // For moving steel the reflectance changes only at touched sites.
+        // Refresh the diffuse integral over its complete stencil. Direct
+        // rays may cross the whole panel, so rebuild all geometric bounds.
+        pyramid.clear();
+        floor = ceiling = 0;
         prepare();
         // For the broad diffuse source approximate the horizon integral.
         // Weight of a blocked sector above a horizontal patch is sin²(el).
         // Retain some of that incident energy as one diffuse color bounce.
-        render_rows(0, h, w, [&](int j) {
+        constexpr int reach = 61;
+        int right = std::min(w, left + width + reach), bottom = std::min(h, top + height + reach);
+        left = std::max(0, left - reach);
+        top = std::max(0, top - reach);
+        render_rows(top, bottom - top, right - left, [&](int j) {
             constexpr int ring[8][2] = {{1, 0}, {1, 1}, {0, 1}, {-1, 1}, {-1, 0}, {-1, -1}, {0, -1}, {1, -1}};
-            for (int i = 0; i < w; ++i) {
+            for (int i = left; i < right; ++i) {
                 auto &s = surface[j * w + i];
                 float block = 0;
                 V3 bounce{};
@@ -103,7 +112,7 @@ struct Plate : Relief {
                 for (auto &dir : ring) {
                     float slope = 0;
                     int blocker = j * w + i;
-                    for (int d : {1, 2, 4, 7, 12, 21, 36, 61}) {
+                    for (int d : {1, 2, 4, 7, 12, 21, 36, reach}) {
                         int x = i + dir[0] * d, y = j + dir[1] * d;
                         if (x < 0 || y < 0 || x >= w || y >= h)
                             break;
@@ -122,6 +131,7 @@ struct Plate : Relief {
             }
         });
     }
+    void build() { build(0, 0, w, h); }
     Sample sample(float x, float y) const {
         x = std::clamp(x, 0.f, w - 1.f);
         y = std::clamp(y, 0.f, h - 1.f);

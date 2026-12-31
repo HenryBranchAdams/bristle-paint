@@ -356,27 +356,43 @@ int bp_body_field(const Panel *p, float lateral, int x, int y, int w, int h, flo
         return 0;
     }
 }
+static void optical_patch(const Panel *p, Plate *s, float lateral, int ox, int oy, int left, int top,
+                          int width, int height) {
+    p->illuminate(lateral, [&](int i, const Spectrum &light, V3 moment) {
+        int x = i % p->w - ox, y = i / p->w - oy;
+        int m = y * s->w + x;
+        if (lateral > 0)
+            s->paths[m] = {std::sqrt(moment.x * lateral), std::sqrt(moment.y * lateral),
+                           std::sqrt(moment.z * lateral)};
+        const auto &c = p->bed[i];
+        V3 color = p->palette.color(light);
+        if (!s->bands.empty())
+            for (int k = 0; k < 31; ++k)
+                s->bands[m][k] = uint16_t(.5f + 65535 * clamp(Palette::external(light[k])));
+        float alpha = p->roughness(c, false);
+        s->cell(x, y) = c.height() / p->pitch;
+        s->surface[m] = {color, alpha, {}, 1};
+    }, left, top, width, height);
+    s->build(left - ox, top - oy, width, height);
+}
+int bp_body_refresh(const Panel *p, Plate *s) noexcept {
+    try {
+        if (s->w != p->w || s->h != p->h || !s->paths.empty())
+            return 0;
+        auto b = p->dirty;
+        if (b.x1 > b.x0)
+            optical_patch(p, s, 0, 0, 0, b.x0, b.y0, b.x1 - b.x0, b.y1 - b.y0);
+        return 1;
+    } catch (...) {
+        return 0;
+    }
+}
 Plate *bp_body_plate(const Panel *p, int spectral, float lateral, int left, int top, int w, int h) noexcept {
     try {
         auto s = std::make_unique<Plate>(w, h, p->pitch, spectral);
         if (lateral > 0)
             s->paths.resize(s->surface.size());
-        p->illuminate(lateral, [&](int i, const Spectrum &light, V3 moment) {
-            int x = i % p->w - left, y = i / p->w - top;
-            int m = y * w + x;
-            if (lateral > 0)
-                s->paths[m] = {std::sqrt(moment.x * lateral), std::sqrt(moment.y * lateral),
-                               std::sqrt(moment.z * lateral)};
-            const auto &c = p->bed[i];
-            V3 color = p->palette.color(light);
-            if (spectral)
-                for (int k = 0; k < 31; ++k)
-                    s->bands[m][k] = uint16_t(.5f + 65535 * clamp(Palette::external(light[k])));
-            float alpha = p->roughness(c, false);
-            s->cell(x, y) = c.height() / p->pitch;
-            s->surface[m] = {color, alpha, {}, 1};
-        }, left, top, w, h);
-        s->build();
+        optical_patch(p, s.get(), lateral, left, top, left, top, w, h);
         return s.release();
     } catch (...) {
         return nullptr;

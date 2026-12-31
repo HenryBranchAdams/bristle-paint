@@ -154,6 +154,7 @@ def _native(historical=False, fibres=False):
         "body_plane": (None, ptr, integer, ptr, integer, integer, integer, integer),
         "body_field": (integer, ptr, real, integer, integer, integer, integer, ptr),
         "body_plate": (ptr, ptr, integer, real, integer, integer, integer, integer),
+        "body_refresh": (integer, ptr, ptr),
         "body_sync": (None, ptr, ptr),
         "plate_new": (ptr, integer, integer, real, integer, integer),
         "plate_plane": (None, ptr, integer, integer, integer, ptr, integer),

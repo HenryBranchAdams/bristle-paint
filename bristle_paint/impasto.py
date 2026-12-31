@@ -170,6 +170,7 @@ class Impasto(_Resource):
     _trying = False
     _observing = False
     _view = None
+    _view_changed = False
 
     def __init__(
         self,
@@ -596,7 +597,7 @@ class Impasto(_Resource):
                 return
             self._observing = True
             try:
-                self._release_view()
+                self._view_changed = True
                 observe(index)
             except BaseException as exc:
                 errors.append(exc)
@@ -951,17 +952,25 @@ class Impasto(_Resource):
             self._view = None
 
     @_locked
-    def pixels(self, **lighting):
+    def pixels(self, *, lateral=None, **lighting):
         """Observe a continuous crop in material cells under global lighting.
 
         Reuse one whole-panel Plate while the surface is unchanged. A
         shadow cast from beyond the crop still participates. Arguments and
-        result match Plate.pixels().
+        result match Plate.pixels(). During observation of a moving edge,
+        lateral=0 refreshes just the affected reflectance and sky samples
+        and retains whole-panel geometry for all shadow and camera rays.
         """
         spectral = lighting.get("illuminant") is not None or lighting.get("lights") is not None
-        if self._view is None or (spectral and not self._view.spectral):
+        coupling = self._setup["lateral"] if lateral is None else number(lateral, "lateral coupling", 0, 2)
+        if (self._view is None or (spectral and not self._view.spectral)
+                or coupling != self._view_lateral or (self._view_changed and coupling)):
             self._release_view()
-            self._view = self.plate(spectral=spectral)
+            self._view = self.plate(spectral=spectral, lateral=coupling)
+            self._view_lateral = coupling
+        elif self._view_changed:
+            _check(self._api.bp_body_refresh(self._handle, self._view._handle))
+        self._view_changed = False
         return self._view.pixels(**lighting)
 
     @_locked

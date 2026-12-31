@@ -22,12 +22,12 @@ def volume(p, tube):
 class Edge(unittest.TestCase):
     def test_observe_without_restarting_steel(self):
         with Impasto(
-            47, 32, pitch_um=40, scale=2, steps=3,
+            117, 96, pitch_um=40, scale=2, steps=3,
             brushes={"p": 9, "k": (5, "blade")},
         ) as p:
-            p.stroke((1, 10), (39, 12), color={"white": 1}, brush="p", pressure=.65)
+            p.stroke((51, 60), (89, 62), color={"white": 1}, brush="p", pressure=.65)
             with p.fork() as q:
-                for op, y in (("skim", 10), ("lay", 25)):
+                for op, y in (("skim", 60), ("lay", 75)):
                     frames = []
                     def witness(index):
                         self.assertEqual(index, len(frames) + 1)
@@ -36,6 +36,10 @@ class Edge(unittest.TestCase):
                         self.assertEqual(len(q.surface("white")), q.width * q.height)
                         with q.plate(crop=(10, 10, 12, 12)):
                             pass
+                        sun = dict(azimuth=20 if index % 2 else 200, elevation=8, radius=2, fill=.31,
+                                   tilt=18, bearing=53, samples=2, size=(96, 82))
+                        with q.plate(lateral=0) as whole:
+                            self.assertEqual(q.pixels(lateral=0, **sun), whole.pixels(**sun))
                         with self.assertRaises(RuntimeError):
                             q.close()
                         with self.assertRaises(RuntimeError):
@@ -45,7 +49,7 @@ class Edge(unittest.TestCase):
                         with self.assertRaises(RuntimeError), q.trial():
                             pass
                         frames.append((held(q, "k", "white"), q.dirty_rect()))
-                    options = dict(start=(1, y), end=(39, y + 2), brush="k", pressure=.86)
+                    options = dict(start=(51, y), end=(89, y + 2), brush="k", pressure=.86)
                     moved = getattr(q, op)(**options, frames=11, observe=witness)
                     self.assertEqual(moved, getattr(p, op)(**options))
                     self.assertEqual(len(frames), 11)
@@ -406,6 +410,7 @@ class Counterproof(unittest.TestCase):
                     self.assertEqual(ghost(q), second)
                     self.assertEqual(p.stats(), q.stats())
                     self.assertEqual(q.field(), p.field())
+                    self.assertEqual(q.pixels(lateral=0, samples=1), p.pixels(lateral=0, samples=1))
 
     def test_fold_mirrors_and_touches_only_the_registered_regions(self):
         with Impasto(
