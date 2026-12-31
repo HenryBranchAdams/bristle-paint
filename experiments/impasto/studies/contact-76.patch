@@ -1,0 +1,235 @@
+--- a/bristle_paint/src/impasto_badger.inc
++++ b/bristle_paint/src/impasto_badger.inc
+@@ -14,7 +14,7 @@
+     a.bead.add(a.core.take(area * feed * flow * (.072f + .52f * p)));
+     float fresh = a.bead.h() / pocket;
+     for (int j = 0; j < patch.count; j++) {
+-        auto [i, weight] = patch.point[j];
++        auto [i, weight, rx, ry] = patch.point[j];
+         auto &c = bed[i];
+         float dz = bearing_surface(i) - a.track;
+         float force = clamp(p + .0023f * dz);
+@@ -52,6 +52,6 @@
+             delivery.add(a.foot.take(part * coat * .09f));
+         }
+         if (delivery.h() > 0)
+-            deposit(i, delivery, ca, .36f * force, a.track, int(&a - b.tips.data()));
++            deposit(i, delivery, ca, .36f * force, a.track, int(&a - b.tips.data()), rx, ry);
+     }
+ }
+--- a/bristle_paint/src/impasto_contact.inc
++++ b/bristle_paint/src/impasto_contact.inc
+@@ -3,7 +3,7 @@
+ // it actually travelled. Distribute that area continuously over the bed.
+ struct Contact {
+     int index;
+-    float weight;
++    float weight, rx, ry;
+ };
+ struct Patch {
+     Contact point[4];
+@@ -103,6 +103,7 @@
+     node.last_touch = travel_clock;
+     node.pressure_load = node.area = node.clearance = node.excluded = 0;
+     node.tine = -1;
++    node.contact = {};
+ }
+ // A scooping pass draws paint into the spaces between the hairs.
+ // The last paint encountered displaces the earlier charge away from
+@@ -143,6 +144,10 @@
+         return a;
+     const int left = int(std::floor(centre.x - .5f)), top = int(std::floor(centre.y - .5f));
+     float fx = centre.x - .5f - left, fy = centre.y - .5f - top;
++    auto radius = [](float t) {
++        return t * (.25f + sq(1 - t) * (.1894f - .0945f * (2 * t - 1)) - .01188f * (3 - 2 * t));
++    };
++    float rx[2] = {radius(1 - fx), radius(fx)}, ry[2] = {radius(1 - fy), radius(fy)};
+     for (int y = 0; y < 2; ++y)
+         for (int x = 0; x < 2; ++x) {
+             if (left + x < 0 || left + x >= w || top + y < 0 || top + y >= h)
+@@ -152,7 +157,7 @@
+             if (weight == 0)
+                 continue;
+             revisit(i);
+-            a.point[a.count++] = {i, weight};
++            a.point[a.count++] = {i, weight, rx[x], ry[y]};
+             const Site &c = bed[i];
+             a.depth += weight * bearing_surface(i);
+             a.solid += weight * (c.ground + c.dry);
+@@ -189,13 +194,15 @@
+     a.wick.add(lifted.take(lifted.h() * (.89f * ramp((outside - .48f) / .37f))));
+     a.foot.add(lifted);
+ }
+-void deposit(int i, const Oil &coat, float area, float pressure, float clearance, int tine) {
++void deposit(int i, const Oil &coat, float area, float pressure, float clearance, int tine, float rx,
++             float ry) {
+     if (coat.h() <= 0)
+         return;
+     Site &c = bed[i];
+     touch(i);
+     c.open(store, stroke);
+     auto &node = active[map[i]];
++    node.contact.add(coat.h(), rx, ry);
+     node.tine = tine;
+     node.passage = travel_clock;
+     node.pressure_load += area * pressure;
+@@ -270,7 +277,7 @@
+     float exposure = 1 - shield * (1 - .72f * cut);
+     a.shear = 0;
+     for (int k = 0; k < patch.count; ++k) {
+-        const auto [i, weight] = patch.point[k];
++        const auto [i, weight, rx, ry] = patch.point[k];
+         Site &c = bed[i];
+         float dz = bearing_surface(i) - a.track;
+         float compression = (scumble ? 79.f : 132.f) * pressure + dz + bridge;
+@@ -338,7 +345,7 @@
+                       ramp((p + .16f * extrusion) * 1.57f) * (.19f + .81f * saturation);
+         a.contact = std::max(a.contact, contact);
+         a.roll.add(coat.take(shove * coat.h()));
+-        deposit(i, coat, areaHere, 2.1f * p, a.track + toe * fill, int(&a - b.tips.data()));
++        deposit(i, coat, areaHere, 2.1f * p, a.track + toe * fill, int(&a - b.tips.data()), rx, ry);
+     }
+ }
+ void begin_pull(Brush &b) {
+@@ -537,6 +544,10 @@
+     }
+     for (auto &n : active) {
+         return_plug(n);
++    }
++    if (b.head != Head::badger)
++        footprint();
++    for (auto &n : active) {
+         auto &c = bed[n.index];
+         if (c.wet() <= 0)
+             continue;
+--- a/bristle_paint/src/impasto_flow.inc
++++ b/bristle_paint/src/impasto_flow.inc
+@@ -1,3 +1,19 @@
++// An emitted parcel lands on the two cells straddling its centre on
++// each axis. If t is its linear weight on one cell, send t/4 of that
++// share to each neighbour. The resulting four weights for an offset x
++// are [(1-x)^2, 2-x^2, 2-(1-x)^2, x^2] / 4. They reproduce constants
++// and position, put half the load in each grid parity and have constant
++// second moment 1/2. Store only the moments needed by this expansion,
++// so an expensive stratigraphic exchange touches four columns, not 16.
++struct Foot {
++    float x = 0, y = 0, xy = 0, h = 0;
++    void add(float q, float rx, float ry) {
++        h += q;
++        x += q * rx;
++        y += q * ry;
++        xy += q * rx * ry;
++    }
++};
+ // Surface tension drives an arrested thin film. Work only along the
+ // contacted strip, not the full bounding box of a long diagonal stroke.
+ // Directed transfers are gathered before any incoming paint is applied.
+@@ -11,6 +27,7 @@
+     int ribbon = -1;
+     float last_touch = 0, passage = 0, shaped = 0;
+     int tine = -1;
++    Foot contact{};
+ };
+ std::vector<Node> active;
+ std::vector<Oil> streaks;
+@@ -37,6 +54,64 @@
+     j[1] = i % w == w - 1 ? i : i + 1;
+     j[2] = i < w ? i : i - w;
+     j[3] = i >= w * (h - 1) ? i : i + w;
++}
++// Expand the deposited parcels of this pass, before the pressure solve.
++// Use the local film composition at each source. The previously buried
++// coats, dragged plug, and distinct filaments are not part of that film.
++void footprint() {
++    int n = int(active.size());
++    for (int k = 0; k < n; ++k) {
++        int i = active[k].index;
++        Foot f = active[k].contact;
++        auto &c = bed[i];
++        if (f.h < .0001f || c.mark != stroke || c.top.h() <= 0)
++            continue;
++        float d = 1 / std::max(f.h, c.top.h());
++        float u = f.x * d, v = f.y * d, t = f.xy * d;
++        float side = u - 2 * t, end = v - 2 * t;
++        int X = i % w, Y = i / w;
++        auto send = [&](int j, float fraction) {
++            const auto &s = active[k];
++            auto &n = active[map[j]];
++            n.out[0] += s.area * fraction;
++            n.out[1] += s.pressure_load * fraction;
++            n.out[2] += s.clearance * fraction;
++        };
++        float sent = 0;
++        for (int y = -1; y <= 1; ++y) {
++            if (y + Y < 0 || y + Y >= h)
++                continue;
++            for (int x = -1; x <= 1; ++x) {
++                if ((x == 0 && y == 0) || x + X < 0 || x + X >= w)
++                    continue;
++                float q = x == 0 ? end : y == 0 ? side : t;
++                if (q <= 0)
++                    continue;
++                int j = i + x + y * w;
++                if (map[j] < 0)
++                    touch(j);
++                active[map[j]].incoming.add(c.top, q);
++                send(j, q);
++                sent += q;
++            }
++        }
++        send(i, 1 - sent);
++        for (auto &v : c.top.v)
++            v *= 1 - sent;
++    }
++    for (auto &n : active) {
++        if (n.out[0] > 0) {
++            n.area = n.out[0];
++            n.pressure_load = n.out[1];
++            n.clearance = n.out[2];
++        }
++        if (n.incoming.h() <= 0)
++            continue;
++        auto &c = bed[n.index];
++        c.open(store, stroke);
++        c.top.add(n.incoming);
++        n.incoming = {};
++    }
+ }
+ // Resolve the pressurized film between bristles at a physical length,
+ // independent of sample pitch. Model the load carried by each cell as
+--- a/bristle_paint/src/impasto_knife.inc
++++ b/bristle_paint/src/impasto_knife.inc
+@@ -101,7 +101,7 @@
+             a.shove = std::max(0.f, -distance) * .47f;
+             float edge = ramp((load + .13f * a.bond) / .17f);
+             for (int k = 0; k < patch.count; k++) {
+-                const auto [i, weight] = patch.point[k];
++                const auto [i, weight, rx, ry] = patch.point[k];
+                 Site &c = bed[i];
+                 float surface = c.height() - (c.mark == stroke ? c.top.h() : 0);
+                 float gap = tip - surface;
+@@ -129,7 +129,7 @@
+                 coat.add(a.foot.take(a.foot.h() * drag));
+                 float shove = (.16f + .32f * load) * ramp((reach + plough) / 62);
+                 a.roll.add(coat.take(shove * coat.h()));
+-                deposit(i, coat, swept, 3.f * load, tip + .35f * fresh, int(&a - b.tips.data()));
++                deposit(i, coat, swept, 3.f * load, tip + .35f * fresh, int(&a - b.tips.data()), rx, ry);
+             }
+         }
+         a.pos = a.sweep;
+--- a/bristle_paint/src/impasto_roll.inc
++++ b/bristle_paint/src/impasto_roll.inc
+@@ -92,11 +92,12 @@
+                 continue;
+             Oil parcel = a.roll.take(a.roll.h() * fraction * patch.sum);
+             for (int k = 0; k < patch.count; ++k) {
+-                const auto [i, weight] = patch.point[k];
++                const auto [i, weight, rx, ry] = patch.point[k];
+                 auto &c = bed[i];
+                 touch(i);
+                 c.open(store, stroke);
+                 c.top.add(parcel, weight / patch.sum);
++                active[map[i]].contact.add(parcel.h() * (weight / patch.sum), rx, ry);
+             }
+         }
+     }
