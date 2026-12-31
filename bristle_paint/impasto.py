@@ -13,7 +13,7 @@ from pathlib import Path
 import sys
 from types import MappingProxyType
 from typing import NamedTuple
-from zipfile import BadZipFile, ZipFile, ZIP_DEFLATED
+from zipfile import BadZipFile, ZipFile, ZIP_DEFLATED, ZIP_STORED
 
 from . import pigments
 from ._impasto import (
@@ -1086,11 +1086,12 @@ class Impasto(_Resource):
             raise ValueError("invalid wet material in checkpoint")
 
     @_locked
-    def checkpoint(self, path):
+    def checkpoint(self, path, *, compress=True):
         """Atomically save all working material and tools for a fast restart.
 
         A solver-specific cache. The ZIP also contains journal.json for portable
         replay and editing. Only the material and history are persisted.
+        For temporary saves on spacious disks, compress=False skips DEFLATE.
         """
         if self._format != _FORMAT or self._trying or self._tile is not None:
             raise ValueError("checkpoint a v3 panel outside a trial")
@@ -1101,7 +1102,8 @@ class Impasto(_Resource):
         )
         with (
             atomic_output(path) as file,
-            ZipFile(file, "w", compression=ZIP_DEFLATED, compresslevel=1) as archive,
+            ZipFile(file, "w", compression=ZIP_DEFLATED if compress else ZIP_STORED,
+                    compresslevel=1 if compress else None) as archive,
         ):
             archive.writestr("cache.json", json.dumps(manifest))
             archive.writestr("journal.json", journal)

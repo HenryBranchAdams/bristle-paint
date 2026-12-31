@@ -5,6 +5,7 @@ from math import fsum
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
+from zipfile import ZipFile, ZIP_STORED
 
 from bristle_paint import Impasto
 
@@ -322,6 +323,12 @@ class Restart(unittest.TestCase):
             path = Path(d) / "restart.wet"
             with p.trial(), self.assertRaises(ValueError):
                 p.checkpoint(path)
+            p.checkpoint(path, compress=False)
+            with ZipFile(path) as saved, Impasto.restore(path) as q:
+                self.assertTrue(all(f.compress_type == ZIP_STORED for f in saved.infolist()))
+                self.assertEqual(p.field(), q.field())
+                self.assertEqual(p.stats(), q.stats())
+                self.assertEqual(p.filaments("k"), q.filaments("k"))
             p.checkpoint(path)
             with Impasto.restore(path) as q:
                 self.assertEqual(json.loads(json.dumps(p.journal())), json.loads(json.dumps(q.journal())))
