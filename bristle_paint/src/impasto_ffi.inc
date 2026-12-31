@@ -238,8 +238,6 @@ Plate *bp_body_plate(const Panel *p, int spectral, float lateral, int left, int 
             s->paths.resize(s->surface.size());
         p->illuminate(lateral, [&](int i, const Spectrum &light, V3 moment) {
             int x = i % p->w - left, y = i / p->w - top;
-            if (x < 0 || x >= w || y < 0 || y >= h)
-                return;
             int m = y * w + x;
             if (lateral > 0)
                 s->paths[m] = {std::sqrt(moment.x * lateral), std::sqrt(moment.y * lateral),
@@ -252,7 +250,7 @@ Plate *bp_body_plate(const Panel *p, int spectral, float lateral, int left, int 
             float alpha = p->roughness(c, false);
             s->cell(x, y) = c.height() / p->pitch;
             s->surface[m] = {color, alpha, {}, 1};
-        });
+        }, left, top, w, h);
         s->build();
         return s.release();
     } catch (...) {

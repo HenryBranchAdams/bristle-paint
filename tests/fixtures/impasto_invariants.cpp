@@ -4,6 +4,32 @@
 
 using namespace impasto;
 
+// Compare occupied tiles with a dense solve on exactly the same domain.
+// The wide dry collar keeps every possible receiving site in both solves.
+static bool diagonal() {
+    constexpr int w = 320;
+    float table[2048]{};
+    Panel sparse(w, w, 50, 42, {1, 1, 1}, 0, 0, 0, table);
+    sparse.map.resize(w * w, -1);
+    for (int y = 0; y < w; ++y)
+        for (int x = 0; x < w; ++x) {
+            int i = y * w + x;
+            if (std::abs(x - y) < 10)
+                sparse.touch(i);
+            if (std::abs(x - y) < 3)
+                sparse.bed[i].top.v[0] = 40 + 20 * random_signed(i);
+        }
+    Panel dense(sparse);
+    for (int i = 0; i < w * w; ++i)
+        dense.touch(i);
+    sparse.relax(2, .16f);
+    dense.relax(2, .16f);
+    for (int i = 0; i < w * w; ++i)
+        if (sparse.bed[i].height() != dense.bed[i].height())
+            return false;
+    return sparse.moved > 0;
+}
+
 static bool ripples() {
     // Neumann modes of a closed, uniform trough. Linear Newtonian limit
     // of Henle & Levine (2007), Eqs. 15 and 19, with zero slip. Use the
@@ -244,5 +270,5 @@ static bool splash() {
 }
 
 int main() {
-    return splash() && lift() && transfers() && ripples() && reciprocal() && grazing() ? 0 : 1;
+    return diagonal() && splash() && lift() && transfers() && ripples() && reciprocal() && grazing() ? 0 : 1;
 }

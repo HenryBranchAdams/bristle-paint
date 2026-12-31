@@ -35,7 +35,7 @@ void bp_plate_bands(Plate *s, int start, int count, uint16_t *data, int load) {
             std::copy_n(s->bands[i].begin(), 31, data);
     }
 }
-int bp_plate_finish(Plate *s) noexcept {
+int bp_plate_valid(const Plate *s) noexcept {
     for (int i = 0; i < s->w * s->h; ++i) {
         auto &a = s->surface[i];
         if (!s->paths.empty()) {
@@ -48,6 +48,11 @@ int bp_plate_finish(Plate *s) noexcept {
             !(a.alpha >= .001f && a.alpha <= 1) || !(std::abs(s->cell(i % s->w, i / s->w)) <= 1e5f))
             return 0;
     }
+    return 1;
+}
+int bp_plate_finish(Plate *s) noexcept {
+    if (!bp_plate_valid(s))
+        return 0;
     try {
         s->build();
         return 1;

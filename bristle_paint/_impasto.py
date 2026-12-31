@@ -145,6 +145,7 @@ def _native(historical=False):
         "plate_new": (ptr, integer, integer, real, integer, integer),
         "plate_plane": (None, ptr, integer, integer, integer, ptr, integer),
         "plate_bands": (None, ptr, integer, integer, ptr, integer),
+        "plate_valid": (integer, ptr),
         "plate_finish": (integer, ptr),
         "plate_legacy": (ptr, integer, integer, real, ptr, ptr, ptr, ptr),
         "plate_delete": (None, ptr),

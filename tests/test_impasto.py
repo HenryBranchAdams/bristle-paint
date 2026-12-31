@@ -391,6 +391,72 @@ class Records(unittest.TestCase):
         self.addCleanup(tmp.cleanup)
         self.path = Path(tmp.name)
 
+    def test_equivalent_pose_sampling_and_v1_replay(self):
+        def motion(p, turn, timing):
+            p.stroke((10, 20), (88, 20), pressure=0.75, color="#aa1122", ms=200, turn=turn, timing=timing)
+            return p.surface("wet_um"), p.stats()["held"]
+
+        with Impasto(100, 40, brushes={"b": 17}) as a, a.fork() as b:
+            ref = motion(a, [33, -21], None)
+            self.assertEqual(ref, motion(b, [33, 6, -21], [i / 100 for i in range(101)]))
+            with a.detail((0, 0, 100, 40), scale=2) as x, b.detail((0, 0, 100, 40), scale=2) as y:
+                self.assertEqual(x.surface(), y.surface())
+            earlier = dict(b.journal(), format="bristle-impasto-v1")
+            with Impasto.replay(earlier) as old, old.fork() as branch:
+                self.assertEqual(branch.journal(), earlier)
+                self.assertNotEqual(old.surface("wet_um"), ref[0])
+
+    def test_zero_drop_flick_retains_local_pickup(self):
+        with Impasto(
+            100, 60, brushes={"b": 14, "k": (18, "blade")}, tooth=0, steps=0, grind_um=0
+        ) as p:
+            p.stroke((16, 6), (16, 54), brush="k", pressure=0.8, body=500, color="#cc1122")
+            p.stroke((4, 30), (30, 30), brush="b", pressure=0.85, feed=0, scoop=1)
+            self.assertEqual(p.flick(40, 25, brush="b", speed_m_s=0), 0)
+            p.stroke((54, 30), (90, 30), brush="b", pressure=0.7)
+            with p.detail((0, 0, 100, 60), scale=4) as tile, Impasto.replay(p.journal(), scale=4) as full:
+                with full.plate() as reference:
+                    self.assertEqual(tile.surface(), reference.surface())
+
+    def test_flick_debits_fine_brush(self):
+        with Impasto(64, 48, brushes={"b": 12}, steps=0) as p:
+            p._nest((0, 0, 64, 48), 3, 0)
+            p.dip("#abcdef", body=400)
+            before = p.stats()["held"], p._tile.stats()["held"]
+            self.assertGreater(p.flick(32, 24, speed_m_s=10), 0)
+            loss = before[0] - p.stats()["held"]
+            self.assertGreater(loss, 0)
+            self.assertAlmostEqual(loss, before[1] - p._tile.stats()["held"], delta=loss * 0.001)
+
+    def test_plate_range_checked_before_replace(self):
+        path = self.path / "tall.plate"
+        with Impasto(10, 6, scale=20, pitch_um=10, steps=0, tooth=0, brushes={"b": 4}) as p:
+            with p.plate() as initial:
+                initial.save(path)
+            before = path.read_bytes()
+            for _ in range(4):
+                p.stroke((1, 3), (9, 3), body=2000, color="#ff1100", pressure=1, feed=3, shear=0)
+            with p.plate() as s, self.assertRaisesRegex(ValueError, "invalid material"):
+                s.save(path)
+            self.assertEqual(path.read_bytes(), before)
+
+    def test_cropped_optical_fields_match_across_tiles(self):
+        with Impasto(189, 162, brushes={"b": 16}, pitch_um=30) as p:
+            p.stroke((3, 6), (178, 157), color="#1459aa", body=240)
+            for lateral in (0, 0.32):
+                with p.plate(lateral=lateral, spectral=True) as full:
+                    for box in [(124, 127, 21, 20), (13, 11, 176, 151)]:
+                        x, y, w, h = box
+                        with p.plate(box, lateral=lateral, spectral=True) as cut:
+                            for field in ("red", "green", "blue", "alpha", "elevation"):
+                                a = full.surface(field)
+                                expected = [
+                                    a[j * p.width + i] for j in range(y, y + h) for i in range(x, x + w)
+                                ]
+                                self.assertEqual(list(cut.surface(field)), expected)
+                            for i, j in [(0, 0), (12, 10), (w - 1, h - 1)]:
+                                self.assertEqual(cut.spectrum(i, j), full.spectrum(x + i, y + j))
+
     def test_editable_history_partial_replay_and_physical_resampling(self):
         with Impasto(103, 95, palette="revigo", brushes={"point": (14, "round")}) as p:
             p.dip("minium", span=(0, 0.5))

@@ -45,10 +45,15 @@ V3 footprint(int index, const Column &column) const {
 // This approximates lateral exchange in the material. The directional
 // surface light, visibility and dielectric reflection are evaluated
 // separately at observation time.
-template <class Output> void illuminate(float coupling, const Output &write) const {
+template <class Output> void illuminate(float coupling, const Output &write,
+                                           int left = 0, int top = 0, int width = 0, int height = 0) const {
+    if (!width)
+        width = w;
+    if (!height)
+        height = h;
     if (coupling == 0) {
-        render_rows(0, h, w, [&](int y) {
-            for (int i = y * w; i < (y + 1) * w; ++i)
+        render_rows(top, height, width, [&](int y) {
+            for (int i = y * w + left; i < y * w + left + width; ++i)
                 write(i, reflectance(i), V3{});
         });
         return;
@@ -56,7 +61,7 @@ template <class Output> void illuminate(float coupling, const Output &write) con
     const int sweeps = std::clamp(int(std::ceil(128 / pitch)), 2, 18);
     constexpr int span = 136;
     constexpr float t = pigments == 20 ? .51f / 1.49f : 1.f;
-    int nx = (w + span - 1) / span, ny = (h + span - 1) / span;
+    int nx = (width + span - 1) / span, ny = (height + span - 1) / span;
     std::atomic<bool> failed{false};
     // Jacobi has finite propagation per sweep. A halo as wide as the
     // iteration count makes tile boundaries invisible, including when
@@ -67,8 +72,8 @@ template <class Output> void illuminate(float coupling, const Output &write) con
             if (failed.load())
                 return;
             try {
-                int x0 = (tile % nx) * span, y0 = (tile / nx) * span;
-                int x1 = std::min(w, x0 + span), y1 = std::min(h, y0 + span);
+                int x0 = left + (tile % nx) * span, y0 = top + (tile / nx) * span;
+                int x1 = std::min(left + width, x0 + span), y1 = std::min(top + height, y0 + span);
                 int l = std::max(0, x0 - sweeps), r = std::min(w, x1 + sweeps);
                 int a = std::max(0, y0 - sweeps), b = std::min(h, y1 + sweeps);
                 int width = r - l, height = b - a, count = width * height;

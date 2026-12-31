@@ -293,6 +293,8 @@ class Plate(_Resource):
         """Lossless, little-endian relief archive. Spectra are stored as
         uint16 reflectances per cell, 400 to 700 nm at 10 nm intervals.
         """
+        if not self._api.bp_plate_valid(self._handle):
+            raise ValueError("invalid material data for plate archive")
         header = dict(
             format=_FORMAT,
             width=self.width,

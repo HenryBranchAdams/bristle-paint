@@ -240,6 +240,7 @@ int flick(int index, V2 aim, float mm, float speed, float ms, float angle, float
     // Integrate the available charge over a physical interval. Adjacent
     // outlets draw from adjacent, possibly overlapping, tine intervals.
     std::vector<float> available(n);
+    std::vector<float> released(tile ? b.tips.size() : 0);
     for (int row = 0; row < b.lanes; row++) {
         Tine *tips = b.tips.data() + row * n;
         for (int i = 0; i < n; i++) {
@@ -296,6 +297,8 @@ int flick(int index, V2 aim, float mm, float speed, float ms, float angle, float
                 Oil blob = a.foot.take(q);
                 blob.add(a.bead.take(q - blob.h()));
                 blob.add(a.core.take(q - blob.h()));
+                if (tile)
+                    released[row * n + i] += blob.h();
                 load.add(blob);
             }
             if (load.h() <= 0)
@@ -350,8 +353,20 @@ int flick(int index, V2 aim, float mm, float speed, float ms, float angle, float
     settle_spray(finish, steps);
     if (tile) {
         tile->settle_spray(finish, steps);
-        auto &fine = tile->brushes[index];
-        Boundary(b, fine).refresh(b, fine, {}, 0, 0, true);
+        if (!drops.empty()) {
+            // Share the pilot flight. Debit only the projected ejection from
+            // each local reservoir, retaining its own pickups and deformation.
+            auto &fine = tile->brushes[index];
+            Boundary boundary(b, fine);
+            for (size_t i = 0; i < fine.tips.size(); ++i) {
+                const auto &link = boundary.links[i];
+                float q = link.f * released[link.x] + link.g * released[link.y];
+                auto &a = fine.tips[i];
+                q -= a.foot.take(q).h();
+                q -= a.bead.take(q).h();
+                a.core.take(q);
+            }
+        }
     }
     return int(drops.size());
 }

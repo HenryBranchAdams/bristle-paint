@@ -409,32 +409,62 @@ void relax(int substeps, float seconds, bool local = false) {
         int levels = 1;
         while (levels < Stokes::bands && stokes->penetration[levels - 1] < deep * 1.25f + .6f)
             ++levels;
-        FilmGrid grid(nx, ny, levels);
-        auto cell = [&](int i) { return i % w - x0 + nx * (i / w - y0); };
-        for (int y = 0; y < ny; y++)
-            for (int x = 0; x < nx; x++) {
-                int i = (y + y0) * w + x + x0, k = y * nx + x;
-                auto &c = bed[i];
-                int j[4];
-                neighbors(i, j);
-                float z = c.height(), pressure = 0;
-                for (int a : j) {
-                    float d = (z - bed[a].height()) / pitch;
-                    pressure += d / std::sqrt(1 + sq(d));
-                }
-                grid.p[k] = pressure;
-                if (map[i] >= 0)
-                    grid.data[k] = stokes->mobilize(c.wet() / pitch, c.strength(store) * pitch / tension *
-                                                                         (1 - thixotropy * damaged(c, now)));
-            }
-        grid.run(*stokes, levels);
+        // Pressure and flux pass through the same stencils in opposite
+        // order. Include both radii plus the adjacent face sample so that
+        // artificial tile edges cannot affect the retained fluxes.
+        int halo = 1;
+        for (int b = 1; b < levels; ++b)
+            halo += 2 * Stokes::stencil[b].r;
+        int span = std::max(64, 4 * halo);
+        if (size_t(nx) * ny <= 4 * active.size())
+            span = std::max(nx, ny);
+        int cols = (nx + span - 1) / span;
+        std::vector<unsigned char> used(cols * ((ny + span - 1) / span));
         for (auto &n : active) {
-            int i = n.index, k = cell(i);
+            int x = n.index % w - x0, y = n.index / w - y0;
+            used[(y / span) * cols + x / span] = 1;
+        }
+        std::vector<V2> flux(active.size());
+        for (int tile = 0; tile < int(used.size()); ++tile) {
+            if (!used[tile])
+                continue;
+            int u = x0 + (tile % cols) * span, v = y0 + (tile / cols) * span;
+            int right = std::min(x1 + 1, u + span), bottom = std::min(y1 + 1, v + span);
+            int left = std::max(x0, u - halo), top = std::max(y0, v - halo);
+            FilmGrid grid(std::min(x1 + 1, right + halo) - left,
+                          std::min(y1 + 1, bottom + halo) - top, levels);
+            for (int y = 0; y < grid.ny; y++)
+                for (int x = 0; x < grid.nx; x++) {
+                    int i = (y + top) * w + x + left, k = y * grid.nx + x;
+                    auto &c = bed[i];
+                    int j[4];
+                    neighbors(i, j);
+                    float z = c.height(), pressure = 0;
+                    for (int a : j) {
+                        float d = (z - bed[a].height()) / pitch;
+                        pressure += d / std::sqrt(1 + sq(d));
+                    }
+                    grid.p[k] = pressure;
+                    if (map[i] >= 0)
+                        grid.data[k] = stokes->mobilize(c.wet() / pitch, c.strength(store) * pitch / tension *
+                                                                             (1 - thixotropy * damaged(c, now)));
+                }
+            grid.run(*stokes, levels);
+            for (int y = v; y < bottom; ++y)
+                for (int x = u; x < right; ++x) {
+                    int k = map[y * w + x];
+                    if (k >= 0)
+                        flux[k] = grid.q[(y - top) * grid.nx + x - left];
+                }
+        }
+        // All tiles must see the unmodified film before any transfers.
+        for (auto &n : active) {
+            int i = n.index, k = map[i];
             float q = 0;
             int j[4];
             neighbors(i, j);
             for (int u = 0; u < 4; u++) {
-                V2 v = grid.q[((u & 1) || map[j[u]] < 0) ? k : cell(j[u])];
+                V2 v = flux[((u & 1) || map[j[u]] < 0) ? k : map[j[u]]];
                 float out = (u < 2 ? v.x : v.y) * (u % 2 ? pitch : -pitch);
                 n.out[u] = map[j[u]] < 0 || i == j[u]
                                ? 0

@@ -8,7 +8,7 @@ from contextlib import contextmanager
 import ctypes as ct
 import hashlib
 import json
-from math import ceil, dist
+from math import ceil, dist, remainder
 from pathlib import Path
 from types import MappingProxyType
 from typing import NamedTuple
@@ -16,13 +16,14 @@ from typing import NamedTuple
 from . import pigments
 from ._impasto import _Resource, _readonly, _locked, _native, _check, _dimensions, _rows, _rgb, _Pose
 from .brush_path import MAX_PATH_POSES, _profile, _value, smooth_centerline, timed_path
-from .engine import atomic_write, number
+from .engine import atomic_write, number, redundant_pose
 from .oil_mixture import TUBES as STUDIO_TUBES, volumes
 from .paint import _travel
 from .plate import Plate
 
 HEADS = ("hog", "filbert", "round", "blade", "mop", "scumble", "badger")
-_FORMAT = "bristle-impasto-v1"
+_LEGACY = "bristle-impasto-v1"
+_FORMAT = "bristle-impasto-v2"
 
 
 def _paint(color, strength, concentration, historical):
@@ -75,6 +76,22 @@ def _gesture(positions, ms, pressure, turn, lean, angle, timing):
         pose[4] = _value(wrist, u, angle=True)
         pose[0] = ms * (_value((fractions, elapsed), u) if clock else u)
     return poses
+
+
+def _canonical_poses(poses):
+    """Remove only knots implied by time-linear interpolation on the same wrist arc."""
+    result = []
+    for end in poses:
+        while len(result) >= 2:
+            start, mid = result[-2:]
+            # Preserve ambiguous half-turns and distinct time discontinuities.
+            if end[0] <= start[0] or abs(remainder(end[4] - start[4], 360)) >= 180 - 1e-8:
+                break
+            if not redundant_pose(start, mid, end):
+                break
+            result.pop()
+        result.append(end)
+    return result
 
 
 class Sample(NamedTuple):
@@ -156,6 +173,7 @@ class Impasto(_Resource):
     ):
         if palette not in ("studio", pigments.REVIGO):
             raise ValueError("expected studio or revigo palette")
+        self._format = _FORMAT
         self._historical = palette == pigments.REVIGO
         self._scale = number(scale, "scale", 1, 128, True)
         _dimensions(width, height)
@@ -448,6 +466,8 @@ class Impasto(_Resource):
             ms = max(15.0, length * self.pitch_um * self.scale / 80)
         ms = number(ms, "ms", 1e-6, 3600000)
         poses = _gesture(positions, ms, pressure, turn, lean, angle, timing)
+        if self._format != _LEGACY:
+            poses = _canonical_poses(poses)
         for row in poses:
             for i in (1, 2):
                 row[i] = number(row[i], "position", -50000, 50000) * self.scale
@@ -708,6 +728,7 @@ class Impasto(_Resource):
             raise RuntimeError("fork outside the trial")
         copy = object.__new__(type(self))
         api = self._api
+        copy._format = self._format
         for key in ("_scale", "_seed", "_steps", "_current", "_historical", "_setup", "_actions", "_brushes"):
             setattr(copy, key, deepcopy(getattr(self, key)))
 
@@ -724,7 +745,7 @@ class Impasto(_Resource):
     def journal(self):
         """Editable copy. Revision n ends after the first n actions."""
         with self._lock:
-            return deepcopy(dict(format=_FORMAT, setup=self._setup, actions=self._actions))
+            return deepcopy(dict(format=self._format, setup=self._setup, actions=self._actions))
 
     def save(self, path):
         """Atomically write a replayable stroke journal, including resolved mixtures."""
@@ -739,6 +760,8 @@ class Impasto(_Resource):
     def replay(cls, journal, *, at=None, scale=None):
         """Re-simulate to an action boundary. Changing scale refines the
         simulation grid while preserving the physical drawing dimensions.
+        V1 journals retain per-leg stepping. New v2 paintings compact
+        time-linear poses before stepping on the pilot and detail grids.
         """
         return cls._replay(journal, at, scale)
 
@@ -785,7 +808,7 @@ class Impasto(_Resource):
 
     @classmethod
     def _replay(cls, journal, at, scale, window=None):
-        if not isinstance(journal, dict) or journal.get("format") != _FORMAT:
+        if not isinstance(journal, dict) or journal.get("format") not in (_LEGACY, _FORMAT):
             raise ValueError("expected a Bristle Impasto journal")
         setup = journal.get("setup")
         actions = journal.get("actions")
@@ -795,6 +818,8 @@ class Impasto(_Resource):
             setup = dict(setup, scale=scale)
         last = len(actions) if at is None else number(at, "revision", 0, len(actions), True)
         p = cls(**setup)
+        # Preserve the original integration schedule when extending a v1 painting.
+        p._format = journal["format"]
         try:
             if window is not None:
                 p._nest(*window)
