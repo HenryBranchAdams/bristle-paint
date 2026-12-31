@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bristle Paint · Impasto</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--paper:#f3eee2;--accent:#f2bc7a;--line:#454542}
+body{margin:0 auto;max-width:1450px;padding:0 clamp(16px,4vw,60px) 6rem;background:#161715;color:var(--paper);font:15px/1.55 system-ui,sans-serif}
+a{color:inherit;text-decoration:none}
+a:hover,button:hover{color:var(--accent)}
+header,nav,.choices,.meta{display:flex;align-items:center;gap:8px 20px;flex-wrap:wrap}
+header,.meta{justify-content:space-between}
+header{padding:22px 0;border-bottom:1px solid var(--line);font-size:13px}
+header b,small{font-size:11px;font-weight:600;letter-spacing:.19em;color:var(--accent);text-transform:uppercase}
+h1{font:normal clamp(32px,4.6vw,70px)/1.05 Georgia,serif;letter-spacing:-.035em;margin:.25em 0}
+section{padding:clamp(22px,3vw,55px) 0 50px;border-bottom:1px solid var(--line)}
+p,figcaption,.meta{color:#c4c3bb;font-size:14px}
+figcaption{margin:12px 0 0}
+figcaption em{font:italic 23px Georgia,serif;color:var(--paper);margin-right:8px}
+p{max-width:75ch;margin:.6rem 0 1.4rem}
+.choices{gap:7px;margin:12px 0}
+button{border:1px solid var(--line);color:var(--paper);border-radius:4px;background:transparent;padding:7px 13px;font:inherit;font-size:13px;cursor:pointer}
+button[aria-pressed=true]{background:var(--paper);border-color:var(--paper);color:#161715}
+figure{margin:0}
+img,video{width:100%;height:auto;display:block}
+.expand{display:block}.main{max-height:79vh;object-fit:contain;cursor:zoom-in}
+.zoom .main{max-height:none;cursor:zoom-out}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:34px 0 0}
+.meta{padding:4px 0 18px}
+.meta a{border-bottom:1px solid var(--line)}
+.mix{position:relative;--x:50%;overflow:hidden;max-width:1070px;margin:12px auto}
+.mix img+img{position:absolute;inset:0;clip-path:inset(0 0 0 var(--x))}
+.mix:after{position:absolute;top:0;bottom:0;left:var(--x);content:"";width:2px;background:#fff8e3;pointer-events:none}
+.mix input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.mix:focus-within{outline:2px solid var(--accent)}
+.mix b{position:absolute;inset:12px auto auto 12px;background:#191a17e0;padding:5px 10px;font-size:12px;pointer-events:none}
+.mix b+b{left:auto;right:12px}
+.mix i{position:absolute;top:50%;left:var(--x);transform:translate(-50%,-50%);padding:3px 9px;border-radius:18px;background:var(--paper);color:black;font:normal 22px Georgia;pointer-events:none}
+@media(max-width:700px){.pair{grid-template-columns:1fr}nav{gap:14px}.meta{gap:2px}header{gap:14px}}
+</style>
+<header><b>Bristle Paint &nbsp; / &nbsp; Impasto</b><nav><a href="#bar">Breaker</a><a href="#salt">Still life</a><a href="#compare">Compare engines</a></nav></header>
+<section id="bar">
+<small>01 &nbsp; / &nbsp; 38.16 × 24.17 cm</small>
+<h1>Across the Bar</h1>
+<div class="meta"><span>17,564 strokes &nbsp; · &nbsp; 301 brush flicks</span><a download href="../journals/Across-the-Bar.json.gz">Stroke journal ↓</a></div>
+<figure>
+<a href="Across-the-Bar.png" class="expand" aria-label="Toggle larger view"><img class="main" src="Across-the-Bar.png" alt="A sunset breaks through a green wave in front of a red cutter"></a>
+<div class="choices" data-set="bar"></div>
+</figure>
+<div class="pair">
+<figure><video muted playsinline controls loop preload="none" poster="Crest-Gold.png" src="Crest.mp4"></video>
+<figcaption><em>The crest</em> Play to move the lamp around the paint. <a href="Crest.jpg">View from above ↗</a></figcaption></figure>
+<figure><a href="Cutter.jpg"><img loading="lazy" src="Cutter.jpg" alt="The gaff cutter under sail"></a>
+<figcaption><em>Red sail</em> Both studies replay earlier sittings at five times the grid resolution, with 63.6 µm between samples.</figcaption></figure>
+</div>
+</section>
+<section id="salt">
+<small>02 &nbsp; / &nbsp; 24 × 17.76 cm</small>
+<h1>Salt and Blood</h1>
+<div class="meta"><span>3,302 strokes &nbsp; · &nbsp; 120 µm grid</span><a download href="../journals/Salt-and-Blood.json.gz">Stroke journal ↓</a></div>
+<figure>
+<a href="Salt-and-Blood.png" class="expand" aria-label="Toggle larger view"><img loading="lazy" class="main" src="Salt-and-Blood.png" alt="Two mackerel and a halved blood orange on a market counter"></a>
+<div class="choices" data-set="salt"></div>
+</figure>
+<div class="pair">
+<figure><a href="Salt-Detail.jpg"><img loading="lazy" src="Salt-Detail.jpg" alt="A close view along the blue back of a mackerel"></a>
+<figcaption><em>Silver skin</em> A window lights the surface at an angle.</figcaption></figure>
+<figure><video muted playsinline controls loop preload="none" poster="Scales-Gold.png" src="Scales.mp4"></video>
+<figcaption><em>Scales</em> A 6.72 × 5.04 mm passage repainted at 8 µm. <a href="Scales.jpg">View from above ↗</a></figcaption></figure>
+</div>
+</section>
+<section id="compare">
+<small>03 &nbsp; / &nbsp; The control</small>
+<h1>Seven gestures</h1>
+<p>Drag the divider to compare the engines. Both use the same paths, nominal widths, colors, pressures, load fractions, lighting and 50 µm pitch. The brush models and grounds differ. Each engine determines how much paint transfers.</p>
+<div class="choices" data-set="compare"></div>
+<div class="mix">
+<img src="Original-Light.jpg" alt="Original engine"><img src="Impasto-Light.jpg" alt="Impasto">
+<b>Original</b><b>Impasto</b>
+<input id="split" type="range" aria-label="Width of the original painting shown" value="50" min="0" max="100" step=".1"><i>↔</i>
+</div>
+<div class="pair">
+<figure><a href="Folds.jpg"><img loading="lazy" src="Folds.jpg" alt="A series of pigment folding trials"></a><figcaption><em>Mixing</em> Layers of paint fold into one another before they reach the panel.</figcaption></figure>
+<figure><a href="Droplets.jpg"><img loading="lazy" src="Droplets.jpg" alt="Drops of four paint colors on a dark ground"></a><figcaption><em>Impact</em> The brush throws its remaining paint across a dark ground.</figcaption></figure>
+</div>
+</section>
+<script>
+const sets={
+ bar:{"Daylight":"Across-the-Bar.png","Skylight":"Bar-Sky.jpg","Low amber":"Bar-Rake.jpg","Cool side light":"Bar-Moon.jpg"},
+ salt:{"Window":"Salt-and-Blood.png","Daylight":"Salt-Day.jpg","Skylight":"Salt-Sky.jpg","Low amber":"Salt-Rake.jpg"},
+ compare:{"Front light":"Light","Reverse light":"Reverse","Crossing":"Close","Lift":"Ribbon","Albedo":"Pigment"}
+}
+const split=document.querySelector('#split')
+split.oninput=()=>split.parentElement.style.setProperty('--x',split.value+'%')
+for(const row of document.querySelectorAll('.choices')){
+ const set=row.dataset.set
+ for(const [label,path] of Object.entries(sets[set])){
+   const b=document.createElement('button')
+   b.textContent=label
+   b.setAttribute('aria-pressed',String(!row.children.length))
+   b.onclick=()=>{
+     if(set==='compare'){
+       const images=document.querySelectorAll('.mix img')
+       images[0].src='Original-'+path+'.jpg'
+       images[1].src='Impasto-'+path+'.jpg'
+     }else{
+       row.parentElement.querySelector('img').src=path
+       row.parentElement.querySelector('a').href=path
+     }
+     for(const k of row.children)k.setAttribute('aria-pressed',String(k===b))
+   }
+   row.append(b)
+ }
+}
+for(const link of document.querySelectorAll('.expand')){
+ link.onclick=event=>{
+   if(event.ctrlKey||event.metaKey)return
+   event.preventDefault()
+   link.classList.toggle('zoom')
+ }
+}
+</script>
+</html>
