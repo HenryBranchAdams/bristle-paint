@@ -1,0 +1,10 @@
+{
+    "title": "At the Ferry",
+    "journal": "At-the-Ferry.json.gz",
+    "blade_width": 21,
+    "skim": [[349, 333], [349, 355]],
+    "lay": [[513, 838], [517, 844]],
+    "lamp": {"azimuth": 257, "elevation": 38, "radius": 24, "fill": 0.67, "gloss": 0.19, "exposure": -0.12},
+    "day_samples": 7,
+    "rake": {"azimuth": 214, "elevation": 9, "radius": 3, "fill": 0.49, "gloss": 0.47}
+}
