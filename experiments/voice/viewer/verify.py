@@ -179,21 +179,26 @@ def play(page, control="#play"):
 
 
 def tour(page, url, studio):
+    def proof(name):
+        page.wait_for_selector('#panel[aria-busy="false"]', timeout=180_000)
+        page.screenshot(path=studio.directory/name)
+
     page.goto(url)
-    page.wait_for_selector("#opening", state="hidden", timeout=120_000)
+    page.wait_for_selector("#opening", state="hidden", timeout=300_000)
+    proof("room.png")
     if studio.scene["transfer"]:
         play(page)
-        page.screenshot(path=studio.directory/"after-tour.png")
+        proof("after-tour.png")
         if not studio.saved or studio.live.revision < studio.origin.revision + 2:
             raise AssertionError("Tour did not persist both gestures")
     if studio.scene["print"]:
         play(page, "#impression")
-        page.screenshot(path=studio.directory/"after-impression.png")
+        proof("after-impression.png")
         if not studio.saved or not studio.last_move or studio.last_move["op"] != "fold":
             raise AssertionError("Impression was not saved and reopened")
         if studio.scene["reveal"]:
             play(page, "#reveal")
-            page.screenshot(path=studio.directory/"after-reveal.png")
+            proof("after-reveal.png")
             if studio.last_op != "skim" or studio.on_knife <= 0:
                 raise AssertionError("Reveal failed to remove wet paint")
     print(f"Reopened {studio.saved}, revision {studio.live.revision}")
@@ -207,7 +212,9 @@ def main():
     cli.add_argument("--journal", type=Path)
     cli.add_argument("--out", type=Path, default=Path("work/voice/optics"))
     cli.add_argument("--browser", default=shutil.which("chromium"))
-    cli.add_argument("--tour", action="store_true", help="Also run the guided transfer via the UI")
+    checks = cli.add_mutually_exclusive_group()
+    checks.add_argument("--tour", action="store_true", help="Also run the guided transfer via the UI")
+    checks.add_argument("--tour-only", action="store_true", help="Run the UI without native optical comparisons")
     args = cli.parse_args()
     scene = json.loads(args.scene.read_text())
     start = time.monotonic()
@@ -215,7 +222,7 @@ def main():
     out.mkdir(parents=True)
     with load(args.journal or args.scene.parent/scene["journal"]) as panel, sync_playwright() as pw:
         browser = pw.chromium.launch(executable_path=args.browser, args=["--enable-unsafe-swiftshader"])
-        for check in ([compare, tour] if args.tour else [compare]):
+        for check in ([tour] if args.tour_only else [compare, tour] if args.tour else [compare]):
             with session(browser, panel, scene, out) as bench:
                 check(*bench)
         browser.close()

@@ -301,7 +301,7 @@ class FilmTest(unittest.TestCase):
             def film(source, out):
                 subprocess.run([sys.executable, "-m", "experiments.voice.viewer.film",
                                 "--scene", str(source/"scene.json"), "--out", str(out),
-                                "--fast-restart"], check=True, stdout=subprocess.PIPE)
+                                "--fast-restart", "--stills"], check=True, stdout=subprocess.PIPE)
 
             first, second = root/"a", root/"b"
             film(root, first)
@@ -309,6 +309,10 @@ class FilmTest(unittest.TestCase):
             for name in ("frames.csv", "mass.csv", "original.json.gz", "crest.json.gz",
                          "charged.json.gz", "transferred.json.gz"):
                 self.assertEqual((first/name).read_bytes(), (second/name).read_bytes())
+            plates = first/"plates"
+            self.assertEqual(next(plates.glob("*-exposed.png")).read_bytes(),
+                             next(plates.glob("*-restored.png")).read_bytes())
+            self.assertEqual(len(list(plates.glob("*-skim.png"))), 2)
             with (first/"mass.csv").open(newline="") as f:
                 start, crest, charged, laid = csv.DictReader(f)
             self.assertEqual(start["supplied_nL"], laid["supplied_nL"])

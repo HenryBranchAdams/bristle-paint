@@ -209,6 +209,7 @@ function showProfile(open) {
 }
 function paint(moving=false) {
     if (!ready) return;
+    canvas.setAttribute('aria-busy','true');
     cancelAnimationFrame(refinement);
     clearTimeout(settle);
     scaleBar();
@@ -222,7 +223,10 @@ function paint(moving=false) {
     function draw() {
         const more = surface.draw();
         if (more) refinement = requestAnimationFrame(draw);
-        else if (!moving) surface.check();
+        else if (!moving) {
+            surface.check();
+            canvas.setAttribute('aria-busy','false');
+        }
     }
     draw();
     if (moving) settle = setTimeout(()=>paint(),150);
@@ -931,4 +935,8 @@ async function open() {
     $('opening').hidden=true;
     busy(false);
 }
-open().catch(e=>{$('opening').hidden=true;alertError(e);});
+open().catch(e=>{
+    $('opening').hidden=true;
+    alertError(e);
+    clearTimeout(failure);
+});

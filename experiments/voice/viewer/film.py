@@ -21,6 +21,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 from bristle_paint import Impasto
+from bristle_paint.engine import png
 from . import HERE, Studio, load
 
 
@@ -44,7 +45,7 @@ class Pose:
 
 
 class Take:
-    def __init__(self, panel, scene, out, width, fps, samples, writer, fast_restart=False):
+    def __init__(self, panel, scene, out, width, fps, samples, writer, fast_restart=False, stills=False):
         self.p = panel
         self.scene = scene
         self.out = out
@@ -55,6 +56,9 @@ class Take:
         self.frame = 0
         self.writer = writer
         self.fast_restart = fast_restart
+        self.stills = stills
+        if stills:
+            (out/"plates").mkdir()
         self.start = time.monotonic()
         self.steel = scene.get("blade", "steel")
         self.white = "lead" if panel.journal()["setup"]["palette"] == "revigo" else "white"
@@ -94,9 +98,14 @@ class Take:
         self.last_exposure = x+w/2, y+h/2, w, h, aa
         return self.p.pixels(lateral=0, crop=(x, y, w, h), size=(self.width, self.height), **options)[2]
 
-    def record(self, event, rgb, repeat=1):
+    def record(self, event, rgb, repeat=1, *, proof=False):
         q, light = self.camera, self.camera.light
         cx, cy, width, height, aa = self.last_exposure
+        if self.stills and proof:
+            # The same RGB buffer that goes to the encoder below, before
+            # colour conversion and without the instrument margins.
+            filename = f"{self.frame:05d}-{event.split()[0].lower()}.png"
+            (self.out/"plates"/filename).write_bytes(png((self.width, self.height, rgb)))
         for _ in range(repeat):
             self.writer.write(self.margin)
             self.writer.write(rgb)
@@ -109,7 +118,7 @@ class Take:
 
     def hold(self, seconds, event, label=None):
         self.status(label)
-        self.record(event, self.expose(), max(1, round(seconds*self.fps)))
+        self.record(event, self.expose(), max(1, round(seconds*self.fps)), proof=True)
 
     def move(self, seconds, event, pose, label=None):
         self.status(label)
@@ -117,7 +126,7 @@ class Take:
         count = max(2, round(seconds*self.fps))
         for j in range(1, count+1):
             self.camera = pose if j == count else a.towards(pose, j/count)
-            self.record(event, self.expose())
+            self.record(event, self.expose(), proof=j == count and event in ("Approach", "Rake", "Tilt"))
         self.progress(event)
 
     def status(self, label):
@@ -157,7 +166,7 @@ class Take:
             # Freeze the actual intermediate state, including the current
             # blade contents, at a strip boundary of the one native sweep.
             self.status(label)
-            self.record(f"{name} {index}/{frames}", self.expose())
+            self.record(f"{name} {index}/{frames}", self.expose(), proof=index == (frames+1)//2)
 
         options = dict(brush=self.steel, pressure=self.scene[name+"_pressure"],
                        frames=frames, observe=observe)
@@ -280,6 +289,7 @@ def main():
     cli.add_argument("--samples", type=int, help="Light samples, normally 5")
     cli.add_argument("--fast-restart", action="store_true",
                      help="Write temporary restart files without compression on roomy scratch disks")
+    cli.add_argument("--stills", action="store_true", help="Keep lossless camera frames at the holds and gestures")
     args = cli.parse_args()
     scene = json.loads(args.scene.read_text())
     capture = scene.get("capture", {})
@@ -311,7 +321,7 @@ def main():
            "-movflags", "+faststart", str(args.out/"take.mp4")]
     with subprocess.Popen(cmd, stdin=subprocess.PIPE) as encoder:
         take = Take(live, scene, args.out, args.width, args.fps, args.samples, encoder.stdin,
-                    fast_restart=args.fast_restart)
+                    fast_restart=args.fast_restart, stills=args.stills)
         try:
             take.run()
         finally:
