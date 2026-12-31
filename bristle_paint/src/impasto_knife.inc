@@ -53,7 +53,7 @@ void blade_step(Brush &b, V2 center, V2 side, V2 forward, float load, float lean
     blade_height += follow * (bearing_plane - blade_height);
     if (start)
         return;
-    float approach = 1 - ramp(arc / std::max(.4f, run * .78f / pitch));
+    float approach = 1 - ramp(arc / std::max(fibres ? 8 / pitch : .4f, run * .78f / pitch));
     float line = blade_height + 68 - 76 * load + sq(approach) * 135 * (1 - .63f * load) + 225 * lift;
     // A pressure gradient inside the bead moves oil sideways. On lift,
     // a pinned liquid neck draws fluid off its separating neighbours.
@@ -77,7 +77,7 @@ void blade_step(Brush &b, V2 center, V2 side, V2 forward, float load, float lean
         a.sideflow = {};
         V2 slide = a.sweep - a.pos;
         float distance = slide.norm();
-        int hops = std::max(1, int(std::ceil(distance / .78f)));
+        int hops = std::max(1, int(std::ceil(distance / (fibres ? 1.14f * b.station_um() / pitch : .78f))));
         float stride = distance / hops;
         float area = stride * b.spacing * (1 - .78f * std::abs(slope));
         float tip = line + a.offset;

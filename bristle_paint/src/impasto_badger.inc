@@ -6,7 +6,7 @@
 void soften(Brush &b, Tine &a, const Patch &patch, float p, float area, float speed, float shear,
             float feed) {
     float distance = b.width * pitch;
-    float hold = std::max(2.2f, std::min(4900.f, 451 + .087f * distance) / pitch);
+    float hold = std::max(fibres ? 0.f : 2.2f, std::min(4900.f, 451 + .087f * distance) / pitch);
     hold *= std::clamp(1 + .16f * a.flow + .27f * a.depth + .18f * a.flex, .67f, 1.48f);
     float pocket = (b.width * .06f + 330 / pitch) * b.spacing;
     float fill = a.core.h() / a.capacity;

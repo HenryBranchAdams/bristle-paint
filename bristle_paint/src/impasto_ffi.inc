@@ -126,6 +126,35 @@ int bp_body_wipe(Panel *p, int brush, float fraction) noexcept {
         return 0;
     }
 }
+int bp_body_comb(Panel *p, int brush) noexcept {
+    try {
+        p->use(brush).comb();
+        return 1;
+    } catch (...) {
+        return 0;
+    }
+}
+int bp_body_tines(const Panel *p, int brush, int channel, double *out) noexcept {
+    const auto &b = p->brushes[brush];
+    if (out) {
+        int j = 0;
+        double unit = sq(p->pitch) / 1e9;
+        for (const Tine &a : b.tips) {
+            double core = a.core.root.v[channel];
+            for (auto &m : a.core.packets)
+                core += m.v[channel];
+            *out++ = j++ / b.columns;
+            *out++ = a.u;
+            *out++ = a.clump * p->pitch;
+            *out++ = core * unit;
+            *out++ = a.bead.v[channel] * unit;
+            *out++ = a.foot.v[channel] * unit;
+            *out++ = a.web.v[channel] * unit;
+            *out++ = a.breaks;
+        }
+    }
+    return int(b.tips.size());
+}
 int bp_body_stroke(Panel *p, int brush, const Pose *poses, int n, float feed, float shear, int steps,
                    float scoop, float tack, Panel *tile) noexcept {
     p->tack = tack;

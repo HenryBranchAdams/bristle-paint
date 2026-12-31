@@ -430,15 +430,22 @@ class Records(unittest.TestCase):
 
     def test_plate_range_checked_before_replace(self):
         path = self.path / "tall.plate"
-        with Impasto(10, 6, scale=20, pitch_um=10, steps=0, tooth=0, brushes={"b": 4}) as p:
-            with p.plate() as initial:
-                initial.save(path)
-            before = path.read_bytes()
-            for _ in range(4):
-                p.stroke((1, 3), (9, 3), body=2000, color="#ff1100", pressure=1, feed=3, shear=0)
-            with p.plate() as s, self.assertRaisesRegex(ValueError, "invalid material"):
-                s.save(path)
-            self.assertEqual(path.read_bytes(), before)
+        # Keep the original four-pass fixture. The finite-width toes of
+        # the new brush make lower peaks on this half-micron grid.
+        for version, passes in (("bristle-impasto-v2", 4), ("bristle-impasto-v3", 6)):
+            with (
+                self.subTest(version=version),
+                Impasto(10, 6, scale=20, pitch_um=10, steps=0, tooth=0, brushes={"b": 4}, _format=version) as p,
+            ):
+                with p.plate() as initial:
+                    initial.save(path)
+                before = path.read_bytes()
+                for _ in range(passes):
+                    p.stroke((1, 3), (9, 3), body=2000, color="#ff1100", pressure=1, feed=3, shear=0)
+                with p.plate() as s, self.assertRaisesRegex(ValueError, "invalid material"):
+                    self.assertGreater(max(s.surface("elevation")), 1e5)
+                    s.save(path)
+                self.assertEqual(path.read_bytes(), before)
 
     def test_cropped_optical_fields_match_across_tiles(self):
         with Impasto(189, 162, brushes={"b": 16}, pitch_um=30) as p:

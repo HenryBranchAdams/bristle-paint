@@ -18,6 +18,13 @@
 
 namespace impasto {
 #include "parallel_rows.hpp"
+// The journal version chooses the solver before growing the first tuft.
+// Archives v1 and v2 keep their original quadrature and material transport.
+#ifdef BP_FIBRES
+constexpr bool fibres = true;
+#else
+constexpr bool fibres = false;
+#endif
 constexpr float pi = 3.14159265358979323846f;
 inline float clamp(float x) {
     return std::clamp(x, 0.f, 1.f);

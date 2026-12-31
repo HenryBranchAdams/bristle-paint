@@ -66,12 +66,14 @@ class _Pose(ct.Structure):
     _fields_ = [(k, ct.c_float) for k in ("ms", "x", "y", "pressure", "angle", "lean")]
 
 
-@lru_cache(maxsize=2)
-def _native(historical=False):
+@lru_cache(maxsize=4)
+def _native(historical=False, fibres=False):
     digest = hashlib.sha256(b"\0".join(f.read_bytes() for f in _FILES)).hexdigest()[:20]
     suffix = ".dylib" if sys.platform == "darwin" else ".so"
     folder = Path(tempfile.gettempdir()) / f"bristle-paint-{os.getuid()}"
     mode = "revigo" if historical else "studio"
+    if fibres:
+        mode += "-fibres"
     target = folder / f"impasto-{mode}-{platform.machine()}-{digest}{suffix}"
     folder.mkdir(mode=0o700, parents=True, exist_ok=True)
     st = folder.lstat()
@@ -88,6 +90,7 @@ def _native(historical=False):
                     compiler,
                     "-std=c++17",
                     *(["-DBP_REVIGO"] if historical else []),
+                    *(["-DBP_FIBRES"] if fibres else []),
                     "-O3",
                     "-ffp-contract=off",
                     "-fPIC",
@@ -115,6 +118,8 @@ def _native(historical=False):
         "body_exchange": (None, ptr, ptr),
         "body_brush": (integer, ptr, real, integer, seed),
         "body_wipe": (integer, ptr, integer, real),
+        "body_comb": (integer, ptr, integer),
+        "body_tines": (integer, ptr, integer, integer, ptr),
         "body_trial": (None, ptr),
         "body_restore": (None, ptr),
         "body_dip": (integer, ptr, integer, ptr, integer, real, real, real, real, integer, ptr),

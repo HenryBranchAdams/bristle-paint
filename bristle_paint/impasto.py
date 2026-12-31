@@ -23,7 +23,8 @@ from .plate import Plate
 
 HEADS = ("hog", "filbert", "round", "blade", "mop", "scumble", "badger")
 _LEGACY = "bristle-impasto-v1"
-_FORMAT = "bristle-impasto-v2"
+_V2 = "bristle-impasto-v2"
+_FORMAT = "bristle-impasto-v3"
 
 
 def _paint(color, strength, concentration, historical):
@@ -92,6 +93,19 @@ def _canonical_poses(poses):
             result.pop()
         result.append(end)
     return result
+
+
+class Filament(NamedTuple):
+    """The last offset and remaining load. The bridge joins the next hair in the row."""
+
+    row: int
+    across: float
+    offset_um: float
+    core_ul: float
+    bead_ul: float
+    foot_ul: float
+    bridge_ul: float
+    ruptures: int
 
 
 class Sample(NamedTuple):
@@ -170,10 +184,13 @@ class Impasto(_Resource):
         tension_mn_m=32.0,
         thixotropy=0.68,
         recovery_s=1.65,
+        _format=_FORMAT,
     ):
         if palette not in ("studio", pigments.REVIGO):
             raise ValueError("expected studio or revigo palette")
-        self._format = _FORMAT
+        if _format not in (_LEGACY, _V2, _FORMAT):
+            raise ValueError("unknown oil solver")
+        self._format = _format
         self._historical = palette == pigments.REVIGO
         self._scale = number(scale, "scale", 1, 128, True)
         _dimensions(width, height)
@@ -211,7 +228,7 @@ class Impasto(_Resource):
             **medium,
         )
         self._actions = []
-        api = _native(self._historical)
+        api = _native(self._historical, _format == _FORMAT)
         handle = api.bp_body_create(
             w,
             h,
@@ -423,6 +440,28 @@ class Impasto(_Resource):
         if peer:
             _check(self._api.bp_body_wipe(peer, self._brushes[brush], fraction))
         self._actions.append(dict(op="wipe", brush=brush, fraction=fraction))
+
+    @_locked
+    def comb(self, brush=None):
+        """Part paired hairs. Split the menisci onto the hairs without wiping off any paint."""
+        brush = self._brush(brush)
+        if self._format != _FORMAT or self._setup["brushes"][brush][1] == "blade":
+            raise ValueError("comb needs a v3 bristle brush")
+        self._changed(self._api.bp_body_comb(self._handle, self._brushes[brush]))
+        self._actions.append(dict(op="comb", brush=brush))
+
+    @_locked
+    def filaments(self, brush=None, *, tube=None):
+        """Read the inventory across the tuft, optionally for just one tube paint."""
+        keys = pigments.TUBES if self._historical else ("red", "yellow", "blue", "umber", "white")
+        component = 0 if tube is None else tuple(keys).index(tube) + 2
+        args = self._handle, self._brushes[self._brush(brush)], component
+        count = self._api.bp_body_tines(*args, None)
+        data = (ct.c_double * (count * 8))()
+        self._api.bp_body_tines(*args, data)
+        return tuple(
+            Filament(int(data[j]), *data[j + 1 : j + 7], int(data[j + 7])) for j in range(0, len(data), 8)
+        )
 
     @_locked
     def stroke(
@@ -760,8 +799,9 @@ class Impasto(_Resource):
     def replay(cls, journal, *, at=None, scale=None):
         """Re-simulate to an action boundary. Changing scale refines the
         simulation grid while preserving the physical drawing dimensions.
-        V1 journals retain per-leg stepping. New v2 paintings compact
-        time-linear poses before stepping on the pilot and detail grids.
+        V1 journals retain per-leg stepping. V2 paintings compact
+        time-linear poses. Both use the original grid-dependent tufts.
+        V3 fixes hair spacing and wrist integration in physical units.
         """
         return cls._replay(journal, at, scale)
 
@@ -802,13 +842,15 @@ class Impasto(_Resource):
         a, b = max(0, x - margin), max(0, y - margin)
         u, v = min(w, x + n + margin) - a, min(h, y + m + margin) - b
         self._box = ((x - a) * scale, (y - b) * scale, n * scale, m * scale)
-        self._tile = type(self)(**dict(self._setup, width=u, height=v, scale=scale, board=None, tooth=0))
+        self._tile = type(self)(
+            **dict(self._setup, width=u, height=v, scale=scale, board=None, tooth=0), _format=self._format
+        )
         self._offscreen = set()
         self._api.bp_body_location(self._tile._handle, a * scale, b * scale, w * scale, self._setup["tooth"])
 
     @classmethod
     def _replay(cls, journal, at, scale, window=None):
-        if not isinstance(journal, dict) or journal.get("format") not in (_LEGACY, _FORMAT):
+        if not isinstance(journal, dict) or journal.get("format") not in (_LEGACY, _V2, _FORMAT):
             raise ValueError("expected a Bristle Impasto journal")
         setup = journal.get("setup")
         actions = journal.get("actions")
@@ -817,9 +859,7 @@ class Impasto(_Resource):
         if scale is not None:
             setup = dict(setup, scale=scale)
         last = len(actions) if at is None else number(at, "revision", 0, len(actions), True)
-        p = cls(**setup)
-        # Preserve the original integration schedule when extending a v1 painting.
-        p._format = journal["format"]
+        p = cls(**setup, _format=journal["format"])
         try:
             if window is not None:
                 p._nest(*window)
@@ -828,6 +868,7 @@ class Impasto(_Resource):
                 "flick": p.flick,
                 "dip": p.dip,
                 "wipe": p.wipe,
+                "comb": p.comb,
                 "dry": p.dry,
                 "settle": p.settle,
                 "select": p.select,

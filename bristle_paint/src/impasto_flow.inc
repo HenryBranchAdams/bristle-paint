@@ -11,6 +11,7 @@ struct Node {
     int ribbon = -1;
     float last_touch = 0, passage = 0, shaped = 0;
     int tine = -1;
+    size_t exposure = SIZE_MAX;
 };
 std::vector<Node> active;
 std::vector<Oil> streaks;

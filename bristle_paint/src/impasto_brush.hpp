@@ -83,6 +83,8 @@ struct Tine {
     float last_p = 0, gate = 0;
     float clump = 0, adhesion = 0, crown = 0;
     float grit = 0, parting = 0, loose = 0;
+    Oil web;
+    uint32_t breaks = 0;
 };
 struct Brush {
     Head head;
@@ -96,6 +98,29 @@ struct Brush {
     // In a local simulation only a subset of columns of each sheet
     // needs fine integration. On the primary grid use entire sheets.
     std::vector<Span> sheets;
+    // Divide the physical ferrule into filaments once. Even a blade has
+    // bins for the parcels along its edge. None depend on the support.
+    float diameter_um() const { return std::min(hair_um(), spacing * lanes * pitch); }
+    float toe_um() const {
+        // A narrow tuft tapers. Limit overlap by the projected spacing
+        // across all its rows. The flat steel edge is continuous.
+        float rad = std::clamp(.32f * hair_um(), 16.f, 30.f);
+        return std::max(.5f, std::min(rad, .75f * spacing * pitch));
+    }
+    float station_um() const {
+        return std::min(head == Head::blade ? 15.f : 19.f, toe_um());
+    }
+    float hair_um() const {
+        switch (head) {
+        case Head::blade: return 32;
+        case Head::scumble: return 107;
+        case Head::hog: return 79;
+        case Head::badger: return 53;
+        case Head::round: return 46;
+        case Head::mop: return 74;
+        default: return 63;
+        }
+    }
     Brush(float size, Head type, float pitch_um, uint32_t salt)
         : head(type), width(size), pitch(pitch_um), seed(salt) {
         // Each row is a sheet of deformable hairs, with independent
@@ -105,6 +130,8 @@ struct Brush {
         float resolution =
             lanes > 1 ? std::clamp(75 / pitch, 1.38f, 1.67f) : std::clamp(46 / pitch, .55f, .74f);
         columns = std::clamp(int(std::ceil(width / resolution)), 6, 16384);
+        if constexpr (fibres)
+            columns = std::clamp(int(std::round(width * pitch / hair_um())), 6, 16384);
         const int n = columns * lanes;
         spacing = width / n;
         tips.resize(n);
@@ -204,15 +231,17 @@ struct Brush {
             }
         }
     }
+#include "impasto_web.inc"
     double inventory() const {
         double q = 0;
         for (const Tine &a : tips)
-            q += double(a.core.h()) + a.foot.h() + a.bead.h();
+            q += double(a.core.h()) + a.foot.h() + a.bead.h() + a.web.h();
         return q;
     }
     double wipe(float fraction) {
         double removed = 0;
         for (Tine &a : tips) {
+            removed += a.web.take(a.web.h() * fraction).h();
             removed += a.foot.take(a.foot.h() * fraction).h();
             removed += a.bead.take(a.bead.h() * fraction).h();
             removed += a.core.take(a.core.h() * fraction).h();
@@ -259,6 +288,7 @@ struct Brush {
                 continue;
             // Displaced oil remains on the palette, accounted with wipes.
             float cover = clamp(q / (thickness * a.capacity));
+            wiped += a.web.take(a.web.h() * cover * .64f).h();
             wiped += a.foot.take(a.foot.h() * cover * .91f).h();
             wiped += a.core.take(a.core.h() * cover * .87f).h();
             supplied += q;

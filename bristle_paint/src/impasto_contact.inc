@@ -6,11 +6,70 @@ struct Contact {
     float weight;
 };
 struct Patch {
-    Contact point[4];
+    Contact *point;
     int count = 0;
     float depth = 0, solid = 0, sum = 0;
     float z() const { return depth / sum; }
 };
+// Cell integrals under a finite hair. A tent in each axis models the
+// pressure under the flattened contact. Integrate its CDF at the faces
+// (including a clipped patch at a panel edge). This quadrature stays
+// normalized for a fibre smaller than one cell or many cells across.
+// Only one patch is consumed at a time, including during blade contact.
+std::vector<Contact> contact_points;
+struct Weights {
+    int lo, hi;
+    float area[128];
+    Weights(float u, int extent, float radius) {
+        lo = std::max(0, int(std::floor(u - radius)));
+        hi = std::min(extent, int(std::ceil(u + radius)));
+        float inv = 1 / radius;
+        auto integral = [&](int x) {
+            float d = (x - u) * inv;
+            float q = .5f * sq(std::max(0.f, 1 - std::abs(d)));
+            return d < 0 ? q : 1 - q;
+        };
+        float start = integral(lo);
+        for (int x = lo; x < hi; ++x) {
+            float stop = integral(x + 1);
+            area[x - lo] = stop - start;
+            start = stop;
+        }
+    }
+};
+float tip_radius = 0;
+// Shear is nonlinear. Exposing all of a large cell to the mean traction
+// lets a single hair scrape paint far beyond its reach. Track the depth
+// still accessible at quadrature points during *this* pass. These are
+// not extra oil stores. Only the actual layer stack funds the withdrawal.
+std::vector<float> accessible;
+int subdivisions = 1;
+float swept_depth(int i, V2 centre, float weight, float strain, float existing, float reach) {
+    if (strain <= 0)
+        return 0;
+    int n = subdivisions;
+    if (n == 1)
+        return std::min(reach, existing) * -std::expm1(-strain);
+    touch(i);
+    auto &start = active[map[i]].exposure;
+    if (start == SIZE_MAX) {
+        start = accessible.size();
+        accessible.resize(start + n * n, existing);
+    }
+    float *film = accessible.data() + start;
+    Weights u((centre.x - i % w) * n, n, tip_radius * n);
+    Weights v((centre.y - i / w) * n, n, tip_radius * n);
+    float work = n * n * strain / weight, total = 0;
+    for (int y = v.lo; y < v.hi; ++y)
+        for (int x = u.lo; x < u.hi; ++x) {
+            float &z = film[y * n + x];
+            float a = work * u.area[x - u.lo] * v.area[y - v.lo];
+            float q = std::min(z, reach) * -std::expm1(-a);
+            z -= q;
+            total += q;
+        }
+    return std::min(existing, total / (n * n));
+}
 // The wet layer squeezed ahead of a moving tip is advected with a
 // shorter residence time than the surface film carried on the hair.
 // A second flat pass puts the advected parcel *below* the fresh coat.
@@ -72,7 +131,7 @@ void carry(int i, Tine &a, float area, float pressure, float bearing, float rais
     float open = ramp((head / std::max(2.f, restraint) + strain + .8f * a.opened - .74f) / .89f);
     a.opened += clamp(travel * pitch / 194) * (open - a.opened);
     float q = area * head * (.054f + 1.96f * sq(a.opened));
-    if (q < .001f)
+    if (q < (fibres ? .01f / sq(pitch) : .001f))
         return;
     touch(i);
     Node &n = active[map[i]];
@@ -103,6 +162,7 @@ void revisit(int i) {
     node.last_touch = travel_clock;
     node.pressure_load = node.area = node.clearance = node.excluded = 0;
     node.tine = -1;
+    node.exposure = SIZE_MAX;
 }
 // A scooping pass draws paint into the spaces between the hairs.
 // The last paint encountered displaces the earlier charge away from
@@ -138,7 +198,27 @@ void displace(int i, Tine &a, float q) {
     moved += parcel.h();
 }
 Patch patch_at(V2 centre) {
-    Patch a;
+    Patch a{contact_points.data()};
+    if constexpr (fibres) {
+        float r = tip_radius;
+        if (centre.x <= -r || centre.y <= -r || centre.x >= w + r || centre.y >= h + r)
+            return a;
+        Weights u(centre.x, w, r), v(centre.y, h, r);
+        for (int y = v.lo; y < v.hi; ++y)
+            for (int x = u.lo; x < u.hi; ++x) {
+                int i = y * w + x;
+                float f = u.area[x - u.lo] * v.area[y - v.lo];
+                if (f <= 0)
+                    continue;
+                revisit(i);
+                a.point[a.count++] = {i, f};
+                const Site &c = bed[i];
+                a.depth += f * bearing_surface(i);
+                a.solid += f * (c.ground + c.dry);
+                a.sum += f;
+            }
+        return a;
+    }
     if (centre.x < -.5f || centre.y < -.5f || centre.x >= w + .5f || centre.y >= h + .5f)
         return a;
     const int left = int(std::floor(centre.x - .5f)), top = int(std::floor(centre.y - .5f));
@@ -238,7 +318,7 @@ void exchange(Brush &b, Tine &a, V2 centre, V2 side, float area, float pressure,
     bool mop = b.head == Head::mop, scumble = b.head == Head::scumble;
     float fill = a.core.h() / a.capacity;
     float pocket = (b.width * (.054f) + 188 / pitch) * b.spacing;
-    float pressureChange = (pressure - a.last_p) * b.width / std::max(.1f, travel);
+    float pressureChange = (pressure - a.last_p) * b.width / std::max(fibres ? 3 / pitch : .1f, travel);
     a.last_p = pressure;
     float extrusion = std::clamp(pressureChange, -1.7f, 1.7f);
     float swelling = a.bead.h() / pocket;
@@ -258,7 +338,8 @@ void exchange(Brush &b, Tine &a, V2 centre, V2 side, float area, float pressure,
     // Paint on the outside of a hair travels a shorter distance than
     // the pigment in its core. This leaves comets of lifted color.
     float retention = std::clamp(1 + .72f * a.channel + .35f * a.tilt + .24f * a.root, .28f, 2.f);
-    float release = std::max(.1f, ((mop ? .52f : .26f) * b.width + 340 / pitch) * b.spacing * retention);
+    float release = std::max(fibres ? 1e-10f : .1f,
+                             ((mop ? .52f : .26f) * b.width + 340 / pitch) * b.spacing * retention);
     // A supplied bead separates the hair from the bed. Pickup is vigorous
     // on a deflected, starved tuft and weak beneath a loaded meniscus.
     float bearing = std::max(0.f, coreFlow) / (22 + 49 * pressure);
@@ -295,7 +376,9 @@ void exchange(Brush &b, Tine &a, V2 centre, V2 side, float area, float pressure,
             float strain = shear * areaHere * (.32f + 3.2f * sq(p) + 2.12f * cut + 2.8f * ramp(dz / 75));
             float depth = std::min(existing, 18.f + 306 * p + std::max(0.f, dz));
             float flow = fraction_yielding(c, traction, speed, depth);
-            float moving = depth * clamp(strain * flow);
+            float moving = fibres ? swept_depth(i, centre, weight, strain * flow, existing,
+                                                18.f + 306 * p + std::max(0.f, dz))
+                                  : depth * clamp(strain * flow);
             float remove = moving * (mop ? .84f : .71f * exposure);
             displace(i, a, moving - remove);
             lift_coat(i, a, side, remove, .25f * p * sq(a.u));
@@ -346,6 +429,16 @@ void begin_pull(Brush &b) {
         map.resize(bed.size(), -1);
     ++stroke;
     bearing = false;
+    if constexpr (fibres) {
+        // The flattened toe occupies part of the full fibre spacing.
+        // Even at the minimum pitch (0.5 um), at most 121 cells per axis.
+        tip_radius = std::min(60.f, b.toe_um() / pitch);
+        int diameter = 2 + int(std::ceil(2 * tip_radius));
+        contact_points.resize(diameter * diameter);
+        subdivisions = std::clamp(int(std::round(pitch / 16)), 1, 10);
+        accessible.clear();
+    } else
+        contact_points.resize(4);
     bool blade = b.head == Head::blade;
     for (Tine &a : b.tips)
         a.track = std::numeric_limits<float>::quiet_NaN();
@@ -373,6 +466,10 @@ struct Leg {
         speed = length * b.pitch / std::max(.01f, v.ms - u.ms);
         release = blade ? std::min(1300 / b.pitch, .19f * b.width) : .24f * b.width * std::sqrt(v.pressure);
         lift = end ? int(std::ceil(release / .70f)) : 0;
+        if constexpr (fibres) {
+            count = std::max(1, int(std::ceil(reach * b.pitch / b.station_um())));
+            lift = end ? int(std::ceil(release * b.pitch / std::min(14.f, b.station_um()))) : 0;
+        }
     }
 };
 void frame(Brush &b, const Leg &leg, int j, float &arc, float feed, float shear) {
@@ -397,7 +494,7 @@ void frame(Brush &b, const Leg &leg, int j, float &arc, float feed, float shear)
     travel_clock = arc;
     if (tack > 0 && length > 0 && j <= count)
         slip_velocity = delta * (speed / length);
-    float advance = ramp(arc / (.12f * b.width + 1));
+    float advance = ramp(arc / (.12f * b.width + (fibres ? 15 / pitch : 1)));
     float slope = length > 0 ? (delta.x * side.x + delta.y * side.y) / length : 0;
     if (blade) {
         V2 dir = length > 0 ? delta * (1 / length) : forward;
@@ -410,7 +507,11 @@ void frame(Brush &b, const Leg &leg, int j, float &arc, float feed, float shear)
         return;
     }
     float trail = ds * pitch;
-    b.couple(ds, load, slope, lean);
+    if constexpr (fibres) {
+        if (j)
+            b.bind(trail, side, load, slope, lean, speed, viscosity, tension);
+    } else
+        b.couple(ds, load, slope, lean);
     for (auto spanCols : b.sheets)
         for (int slot = spanCols.start; slot < spanCols.end; ++slot) {
             Tine &a = b.tips[slot];
@@ -468,6 +569,8 @@ void frame(Brush &b, const Leg &leg, int j, float &arc, float feed, float shear)
             V2 goal = center + side * x + forward * y;
             if (j == 0) {
                 a.anchor = a.pos = goal;
+                if constexpr (fibres)
+                    a.pos = a.pos + side * a.clump;
                 continue;
             }
             // The free ends retain their previous displacement through
@@ -480,11 +583,11 @@ void frame(Brush &b, const Leg &leg, int j, float &arc, float feed, float shear)
                     int i = std::clamp(int(p.x), 0, w - 1), j = std::clamp(int(p.y), 0, h - 1);
                     return bearing_surface(j * w + i);
                 };
-                float radius = std::max(1.f, 108 / pitch);
+                float radius = fibres ? 108 / pitch : std::max(1.f, 108 / pitch);
                 float grad = (bedAt(old + side * radius) - bedAt(old - side * radius)) / (2 * radius * pitch);
                 float hill = std::isfinite(a.track) ? (bedAt(old) - a.track) / 92 : 0;
-                float strain = clamp((goal - old).norm() / (lag + 1));
-                float twist = a.u * turn * b.width / std::max(reach, 1.f);
+                float strain = clamp((goal - old).norm() / (lag + (fibres ? 15 / pitch : 1)));
+                float twist = a.u * turn * b.width / std::max(reach, fibres ? 15 / pitch : 1.f);
                 float comb = std::clamp(grad * 2, -1.f, 1.f);
                 float stuck = std::clamp(.33f * hill + .48f * a.shear - .23f * strain, -1.f, 1.f);
                 float target = bend *
@@ -510,10 +613,11 @@ void frame(Brush &b, const Leg &leg, int j, float &arc, float feed, float shear)
             a.pos = a.anchor + side * (a.clump + a.deflect) + forward * a.slip;
             V2 slide = a.pos - old;
             float travel = slide.norm();
-            int hops = std::max(1, int(std::ceil(travel / 1.012f)));
+            int hops = std::max(1, int(std::ceil(travel / (fibres ? 1.16f * b.station_um() / pitch : 1.012f))));
             float portion = travel / hops;
             float area = b.spacing * portion * std::min(1.f, span + .08f) * (1 - .53f * std::abs(slope));
-            float opening = .75f * std::max(0.f, (u.pressure - v.pressure) * b.width / std::max(.25f, reach));
+            float opening = .75f * std::max(0.f, (u.pressure - v.pressure) * b.width /
+                                                          std::max(fibres ? 5 / pitch : .25f, reach));
             area *= 1 + .61f * rising + opening;
             for (int m = 0; m < hops; ++m)
                 exchange(b, a, old + slide * ((m + .5f) / hops), side, area, p, feed, shear, speed, portion);

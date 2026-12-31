@@ -74,6 +74,8 @@ struct Boundary {
         blend(x.wick, y.wick, q.wick);
         blend(x.roll, y.roll, q.roll);
         blend(x.tongue, y.tongue, q.tongue);
+        if constexpr (fibres)
+            blend(x.web, y.web, q.web);
         q.opened = mix(x.opened, y.opened, t);
         q.gate = mix(x.gate, y.gate, t);
         q.bond = mix(x.bond, y.bond, t);
