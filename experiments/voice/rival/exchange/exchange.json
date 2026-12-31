@@ -1,0 +1,153 @@
+{
+  "before": {
+    "fields": {
+      "free_surface_um": "45ce682d2ab390e2d1075b0525ba2c08b64231f62c6b8a1e75b6ca8b9b2d41d9",
+      "wet_um": "4e1fdb8b7e40a34b73e5ffa293529e1f5b928e24a332425231dc5d65a3f41ba0",
+      "dry_um": "725e8cd68558b1733149c1082cd345f8ac6b7c64f782623616006c407496e814"
+    },
+    "revision": 5445,
+    "wet_ul": 765.5061999919579,
+    "residual_ul": -2.2322003292083742e-05,
+    "steel_nl": 0,
+    "paint": [
+      {
+        "colour": "#f7f2d7",
+        "wet_um": 717.3517456054688,
+        "relief_um": 742.2064208984375
+      },
+      {
+        "colour": "#33494f",
+        "wet_um": 361.4367370605469,
+        "relief_um": 352.1039733886719
+      },
+      {
+        "colour": "#c08f57",
+        "wet_um": 340.9962463378906,
+        "relief_um": 338.20458984375
+      }
+    ]
+  },
+  "cut": {
+    "fields": {
+      "free_surface_um": "bd27e4990318c87dd6203e8e9dff280cf680bd98db66654d5c00648a573a6a8f",
+      "wet_um": "a06c59575db9daee4e15fcb5a7910cac43eb09ae013787910ad595a005ac5216",
+      "dry_um": "725e8cd68558b1733149c1082cd345f8ac6b7c64f782623616006c407496e814"
+    },
+    "revision": 5448,
+    "wet_ul": 765.4251793232954,
+    "residual_ul": -2.2323837764739992e-05,
+    "steel_nl": 81.02067049707031,
+    "paint": [
+      {
+        "colour": "#2c181a",
+        "wet_um": 565.0,
+        "relief_um": 589.8546752929688
+      },
+      {
+        "colour": "#33494f",
+        "wet_um": 361.4367370605469,
+        "relief_um": 352.1039733886719
+      },
+      {
+        "colour": "#c08f57",
+        "wet_um": 340.9962463378906,
+        "relief_um": 338.20458984375
+      }
+    ]
+  },
+  "loaded": {
+    "fields": {
+      "free_surface_um": "0cc5ecd0a6e5c4311f5fcc23e7fc896f1fa72a60abd5ae271480e32e421e4b91",
+      "wet_um": "da4d77435cc239e32e07715a08064a7e0c9c4290d3947ec68341733fd4594361",
+      "dry_um": "725e8cd68558b1733149c1082cd345f8ac6b7c64f782623616006c407496e814"
+    },
+    "revision": 5449,
+    "wet_ul": 765.4646145858818,
+    "residual_ul": -2.232327331161499e-05,
+    "steel_nl": 41.58540734619141,
+    "paint": [
+      {
+        "colour": "#2c181a",
+        "wet_um": 565.0,
+        "relief_um": 589.8546752929688
+      },
+      {
+        "colour": "#af9a72",
+        "wet_um": 477.36505126953125,
+        "relief_um": 468.03228759765625
+      },
+      {
+        "colour": "#c08f57",
+        "wet_um": 340.9962463378906,
+        "relief_um": 338.20458984375
+      }
+    ]
+  },
+  "lifted_nl": 81.02067070433044,
+  "stone_nl": 39.4352627714604,
+  "cuff_nl": 40.527808614467766,
+  "withdrawn": {
+    "fields": {
+      "free_surface_um": "7c16bdb60bd1970a7ef1dd0f74a702c80c80ab4ab9c036f1f945d47688d8a651",
+      "wet_um": "422972375f92732c1a23974e5ee9ebbd5395dfc6b1a0367eb69412911c54a64c",
+      "dry_um": "725e8cd68558b1733149c1082cd345f8ac6b7c64f782623616006c407496e814"
+    },
+    "revision": 5450,
+    "wet_ul": 765.5051423972341,
+    "residual_ul": -2.2326064708709717e-05,
+    "steel_nl": 1.057598785293579,
+    "paint": [
+      {
+        "colour": "#2c181a",
+        "wet_um": 565.0,
+        "relief_um": 589.8546752929688
+      },
+      {
+        "colour": "#af9a72",
+        "wet_um": 477.36505126953125,
+        "relief_um": 468.03228759765625
+      },
+      {
+        "colour": "#aa9367",
+        "wet_um": 410.1162109375,
+        "relief_um": 407.3245544433594
+      }
+    ]
+  },
+  "landing": "jewel",
+  "recut_nl": 2.4327928981933598,
+  "returned_nl": 2.40111137958486,
+  "new_light": "#ae9b78",
+  "returned": {
+    "fields": {
+      "free_surface_um": "562f538e6b49fc4556cc3129e512d2a737968fbc7a8a09d0aa4da3bec4675a68",
+      "wet_um": "3dba6b9a07f68b3cd9d1531fc7bad0cae1ee6d86e2364f5b33f9f46359ed6406",
+      "dry_um": "725e8cd68558b1733149c1082cd345f8ac6b7c64f782623616006c407496e814"
+    },
+    "revision": 5452,
+    "wet_ul": 765.5051107173025,
+    "residual_ul": -2.232762081336975e-05,
+    "steel_nl": 1.089280273314476,
+    "paint": [
+      {
+        "colour": "#2c181a",
+        "wet_um": 564.4431762695312,
+        "relief_um": 589.2978515625
+      },
+      {
+        "colour": "#af9a72",
+        "wet_um": 470.0,
+        "relief_um": 460.667236328125
+      },
+      {
+        "colour": "#aa9367",
+        "wet_um": 410.1162109375,
+        "relief_um": 407.3245544433594
+      }
+    ]
+  },
+  "control_nl": {
+    "jewel": 0.0,
+    "cuff": 0.0
+  }
+}
