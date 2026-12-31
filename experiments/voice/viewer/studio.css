@@ -52,7 +52,8 @@ header button { padding: .45rem .72rem; }
 #profile[open] { margin-top:.9rem; }
 #length { float:right; }
 #curve { display:block; width:100%; height:90px; margin-top:.4rem; border-bottom:1px solid var(--rule); }
-#axis { margin:.3rem 0; color:var(--muted); font-size:.84rem; }
+#axis, #shadow-length { margin:.3rem 0; color:var(--muted); font-size:.84rem; }
+#shadow-length { color:#9ecaf1; }
 #key { display:flex; gap:1.2em; font-size:.84rem; }
 #key span { display:flex; align-items:center; gap:.45em; }
 #key span::before { content:""; width:1.2em; border-top:2px solid var(--gold); }

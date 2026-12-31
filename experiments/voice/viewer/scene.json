@@ -4,6 +4,7 @@
     "blade_width": 21,
     "skim": [[362, 342], [362, 363]],
     "lay": [[513, 838], [517, 844]],
-    "lamp": {"azimuth": 230, "elevation": 55, "radius": 20, "fill": 0.62, "gloss": 0.28},
+    "lamp": {"azimuth": 183, "elevation": 53, "radius": 35, "fill": 0.77, "gloss": 0.045},
+    "day_samples": 5,
     "rake": {"azimuth": 203, "elevation": 8, "radius": 3, "fill": 0.5, "gloss": 0.54}
 }

@@ -44,7 +44,7 @@ class Pose:
 
 
 class Take:
-    def __init__(self, panel, scene, out, width, fps, samples, writer):
+    def __init__(self, panel, scene, out, width, fps, samples, writer, fast_restart=False):
         self.p = panel
         self.scene = scene
         self.out = out
@@ -54,6 +54,7 @@ class Take:
         self.samples = samples
         self.frame = 0
         self.writer = writer
+        self.fast_restart = fast_restart
         self.start = time.monotonic()
         self.steel = scene.get("blade", "steel")
         self.white = "lead" if panel.journal()["setup"]["palette"] == "revigo" else "white"
@@ -171,7 +172,7 @@ class Take:
         (self.out/(name+".json.gz")).write_bytes(gzip.compress(journal, mtime=0))
         with tempfile.TemporaryDirectory(dir=self.out) as work:
             path = Path(work)/"wet"
-            self.p.checkpoint(path)
+            self.p.checkpoint(path, compress=not self.fast_restart)
             self.p.close()
             self.p = Impasto.restore(path)
         if self.p.filaments(self.steel) != charge or before != self.expose():
@@ -241,6 +242,8 @@ def main():
     cli.add_argument("--width", type=int, default=768)
     cli.add_argument("--fps", type=int, default=24)
     cli.add_argument("--samples", type=int, default=5)
+    cli.add_argument("--fast-restart", action="store_true",
+                     help="Write temporary restart files without compression on roomy scratch disks")
     args = cli.parse_args()
     scene = json.loads(args.scene.read_text())
     if args.width%24 or args.width < 240 or args.fps < 1 or args.samples < 1:
@@ -261,7 +264,8 @@ def main():
            "-c:v", "libx264", "-threads", "2", "-crf", "16", "-preset", "veryfast",
            "-movflags", "+faststart", str(args.out/"take.mp4")]
     with subprocess.Popen(cmd, stdin=subprocess.PIPE) as encoder:
-        take = Take(live, scene, args.out, args.width, args.fps, args.samples, encoder.stdin)
+        take = Take(live, scene, args.out, args.width, args.fps, args.samples, encoder.stdin,
+                    fast_restart=args.fast_restart)
         try:
             take.run()
         finally:

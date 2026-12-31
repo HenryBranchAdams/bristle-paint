@@ -40,6 +40,35 @@ class StudioTest(unittest.TestCase):
     def do(self, op, **kwargs):
         return self.studio.command(dict(op=op, version=self.studio.version, **kwargs))
 
+    def test_opening_counts_real_actions_and_only_reuses_exact_cache(self):
+        p = self.studio.origin
+        root = self.studio.directory
+        source = root / "portrait.json.gz"
+        source.write_bytes(gzip.compress(json.dumps(p.journal()).encode()))
+        progress = []
+
+        def opening(label, count, total):
+            if count is not None:
+                progress.append((count, total))
+
+        with load(source, cache_dir=root, progress=opening) as cold:
+            self.assertEqual(cold.field(), p.field())
+        self.assertEqual(progress, [(1, 3), (2, 3), (3, 3)])
+        progress.clear()
+        with load(source, cache_dir=root, progress=opening) as warm:
+            self.assertEqual(warm.field(), p.field())
+        self.assertEqual(progress, [])
+        cache, = root.glob("*.wet")
+        with p.fork() as edited:
+            edited.dry()
+            edited.checkpoint(cache)
+        prior = cache.read_bytes()
+        with self.assertWarnsRegex(UserWarning, "mismatched cache"):
+            with load(source, cache_dir=root, progress=opening) as replayed:
+                self.assertEqual(replayed.field(), p.field())
+        self.assertEqual(cache.read_bytes(), prior)
+        self.assertEqual(progress, [(1, 3), (2, 3), (3, 3)])
+
     def test_material_rectangles_reassemble_exactly(self):
         p = self.studio.origin
         z, rgba, trace = unpack(material(p, self.box, "white"), self.box)
@@ -212,7 +241,7 @@ class StudioTest(unittest.TestCase):
                 np.testing.assert_array_equal(layer, ref, err_msg=f"stale display after {op}")
 
     def test_http_stale_edit_and_invalid_rectangle(self):
-        with server(self.studio, ("127.0.0.1", 0)) as live:
+        with server(None, ("127.0.0.1", 0)) as live:
             task = Thread(target=live.serve_forever, kwargs={"poll_interval": .05})
             task.start()
             c = HTTPConnection("127.0.0.1", live.server_port, timeout=3)
@@ -223,6 +252,11 @@ class StudioTest(unittest.TestCase):
                     reply = c.getresponse()
                     self.assertEqual(reply.status, status)
                     return reply.read()
+                live.opening = dict(label="Replaying the journal", count=2, total=3)
+                self.assertEqual(json.loads(request("/api/state", 200))["opening"], live.opening)
+                request("/api/material?version=0&rect=7,8,17,10", 503)
+                request("/api/edit", 503, json.dumps({"version":0, "op":"fork"}))
+                live.studio = self.studio
                 self.assertEqual(json.loads(request("/api/state", 200))["version"], 0)
                 self.assertEqual(len(request("/api/material?version=0&rect=7,8,17,10", 200)), 9*170)
                 request("/api/material?version=0&rect=7,-8,17,10", 400)
@@ -263,6 +297,22 @@ class ViewerInteraction(unittest.TestCase):
                 page.set_viewport_size({"width": 930, "height": 660})
                 page.goto(url + "?tempo=8")
                 page.wait_for_selector("#opening", state="hidden")
+
+                # A ridge entirely outside this crop disappeared on the
+                # fork. Only its old shadow should reach the viewing window.
+                self.assertEqual(page.evaluate("""async () => {
+                    const {section}=await import('./section.js');
+                    const surface={
+                        args:{panel:[180,40],ceiling:1},
+                        comparisons:new Map([[1,1]]), original:false,
+                        cell:(x,y,old)=>old && x<40 ? 20 : 1,
+                    };
+                    const camera={cx:80,cy:20,pixel:1,w:50,h:20};
+                    return [0,180].map(azimuth=>{
+                        const q=section(surface,camera,{azimuth,elevation:10});
+                        return [q.change,q.exposed/q.length,q.shaded];
+                    });
+                }"""), [[0, 0, 0], [0, 1, 0]])
 
                 def click(selector):
                     page.locator(selector).click()

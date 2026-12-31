@@ -32,7 +32,6 @@ export function section(surface,camera,lamp) {
     const n=max(256,ceil((b-a)/.42)), step=(b-a)/n;
     const slope=tan(lamp.elevation*PI/180);
     const current=new Float32Array(n+1), source=new Float32Array(n+1);
-    const horizon=new Float32Array(n+1);
     let low=Infinity, high=-Infinity, change=0;
     const at=t=>[cx+dx*t,cy+dy*t];
     const read=(t,original)=>heightAt(surface,...at(t),original);
@@ -48,17 +47,36 @@ export function section(surface,camera,lamp) {
     }
     // Project the horizon of the lamp centre. A central ray sees even
     // off-screen ridges. The full rendered oil integrates the area source.
-    let upper=-Infinity;
     const outside=fromRight ? min(right,bottom)-b : a-max(left,top);
     const end=fromRight ? b : a;
-    for (let t=.42;t<outside && surface.args.ceiling-t*slope>low;t+=.42)
-        upper=max(upper,read(end+t*sign,surface.original)-t*slope);
-    for (let k=0;k<=n;k++) {
-        const i=fromRight ? n-k : k;
-        upper=max(current[i],k ? upper-step*slope : upper);
-        horizon[i]=upper;
+    function cast(heights,original) {
+        const envelope=new Float32Array(n+1);
+        let upper=-Infinity;
+        // A removed peak may be higher than today's global maximum.
+        const ceiling=original && compare ? Infinity : surface.args.ceiling;
+        for (let t=.42;t<outside && ceiling-t*slope>low;t+=.42)
+            upper=max(upper,read(end+t*sign,original)-t*slope);
+        for (let k=0;k<=n;k++) {
+            const i=fromRight ? n-k : k;
+            upper=max(heights[i],k ? upper-step*slope : upper);
+            envelope[i]=upper;
+        }
+        return envelope;
     }
-    return {start:at(a),end:at(b),length:b-a,current,source,horizon,low,high,change,compare};
+    const horizon=cast(current,surface.original);
+    const previous=compare ? cast(source,true) : horizon;
+    let exposed=0, shaded=0;
+    if (compare) {
+        for (let i=0;i<=n;i++) {
+            const before=previous[i]>source[i], now=horizon[i]>current[i];
+            if (before===now) continue;
+            const ds=(i===0 || i===n) ? step*.5 : step;
+            if (before) exposed+=ds;
+            else shaded+=ds;
+        }
+    }
+    return {start:at(a),end:at(b),length:b-a,current,source,horizon,previous,
+            low,high,change,compare,exposed,shaded};
 }
 
 export function drawSection(canvas,data,pitch) {
@@ -97,6 +115,15 @@ export function drawSection(canvas,data,pitch) {
         ctx.strokeStyle='#f2eee7aa';
         ctx.setLineDash([3,4]);
         ctx.lineWidth=1;
+        ctx.stroke();
+        // Draw just the shadow that used to reach past the ridge.
+        ctx.beginPath();
+        for (let i=0;i<=n;i++) {
+            const height=data.previous[i];
+            if (height<=source[i]) ctx.moveTo(x(i),y(height));
+            else ctx.lineTo(x(i),y(height));
+        }
+        ctx.strokeStyle='#9ecaf1';
         ctx.stroke();
     }
     const excursion=((high-low)*pitch).toFixed(1);

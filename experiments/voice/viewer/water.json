@@ -1,6 +1,6 @@
 {
     "title": "First Dive",
-    "journal": "../gallery/The-Water-Before.json.gz",
+    "journal": "../gallery/First-Dive.json.gz",
     "blade": "scraper",
     "blade_width": 82,
     "reveal": {"start": [471, 668], "end": [471, 761], "focus": [472, 711], "clearance_um": 110},

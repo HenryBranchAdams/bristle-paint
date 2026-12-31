@@ -4,12 +4,14 @@ from __future__ import annotations
 
 import base64
 import gzip
+import hashlib
 import json
 import math
 from pathlib import Path
 import re
 import secrets
 import time
+import warnings
 
 import numpy as np
 
@@ -23,15 +25,55 @@ DAY = dict(azimuth=230, elevation=55, radius=20, gloss=.28, fill=.62, exposure=0
 RAKE = dict(azimuth=203, elevation=9, radius=3, gloss=.54, fill=.5, exposure=0)
 
 
-def load(path, scale=None):
+def load(path, scale=None, *, cache_dir=None, progress=None):
+    """Read one whole panel. Only reuse a cache of this exact journal."""
+    def status(label, completed=None, total=None):
+        if progress:
+            progress(label, completed, total)
+
     if Path(path).suffix == ".wet":
         if scale is not None:
             raise ValueError("Use a journal to change the simulation scale")
+        status("Opening the wet panel")
         return Impasto.restore(path)
     data = Path(path).read_bytes()
     if data.startswith(b"\x1f\x8b"):
         data = gzip.decompress(data)
-    return Impasto.replay(json.loads(data), scale=scale)
+    journal = json.loads(data)
+    cache = None
+    if cache_dir:
+        key = hashlib.sha256(data).hexdigest()
+        cache = Path(cache_dir) / f"{key}.{scale or 'original'}.wet"
+        if cache.exists():
+            status("Verifying the wet cache")
+            try:
+                p = Impasto.restore(cache)
+            except (ValueError, RuntimeError, OSError) as exc:
+                warnings.warn(f"Cannot use {cache} ({exc}). Replaying the journal")
+            else:
+                expected = journal
+                if scale is not None:
+                    expected = dict(journal, setup=dict(journal["setup"], scale=scale))
+                if p.journal() == expected:
+                    return p
+                p.close()
+                warnings.warn(f"Ignoring mismatched cache {cache}. Replaying the journal")
+            cache = None  # Leave pre-existing files alone.
+
+    status("Preparing the panel")
+    options = {}
+    if progress:
+        total = len(journal["actions"])
+        options["observe"] = lambda n: status("Replaying the journal", n, total)
+    panel = Impasto.replay(journal, scale=scale, **options)
+    if cache is not None:
+        try:
+            status("Saving the wet cache")
+            cache.parent.mkdir(exist_ok=True, parents=True)
+            panel.checkpoint(cache)
+        except (ValueError, OSError) as exc:
+            warnings.warn(f"Cannot save the optional wet cache ({exc})")
+    return panel
 
 
 def _box(panel, rect):
@@ -120,6 +162,7 @@ class Studio:
         return dict(
             title=s.get("title", "Voice"),
             lamp={**DAY, **s.get("lamp", {})}, tilt=s.get("tilt", 52),
+            day_samples=s.get("day_samples", 9),
             rake={**RAKE, **s.get("rake", {})},
             blade_width=s.get("blade_width", max(.1, length)),
             skim=s.get("skim", [[w*.44-length, h*.36], [w*.44+length, h*.36]]),

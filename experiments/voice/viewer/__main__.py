@@ -3,9 +3,11 @@
 import argparse
 import json
 from pathlib import Path
+from threading import Thread
 import time
 
-from . import HERE, load, serve
+from . import HERE, Studio, load
+from .http import server
 
 
 def main():
@@ -14,6 +16,8 @@ def main():
                      help="Title, journal, knife paths and lighting in JSON")
     cli.add_argument("--journal", type=Path, help="Override panel (JSON, gzipped JSON or trusted .wet checkpoint)")
     cli.add_argument("--out", type=Path, default=Path("work/voice/sittings"))
+    cli.add_argument("--cache-dir", type=Path,
+                     help="Save verified wet checkpoints here for faster future starts (can require several GB)")
     cli.add_argument("--scale", type=int, help="Re-simulate the entire painting at this scale before viewing")
     cli.add_argument("--host", default="127.0.0.1")
     cli.add_argument("--port", type=int, default=8723)
@@ -23,11 +27,39 @@ def main():
     if not path.is_file():
         cli.error(f"Cannot find {path}. Supply --journal PATH")
     start = time.monotonic()
-    print(f"Opening {path} …", flush=True)
-    panel = load(path, args.scale)
-    print(f"Opened in {time.monotonic()-start:.2f}s", flush=True)
-    with panel:
-        serve(panel, scene=scene, out=args.out, host=args.host, port=args.port)
+    logged = -10
+
+    def progress(label, count=None, total=None):
+        nonlocal logged
+        elapsed = time.monotonic()-start
+        httpd.opening = dict(title=scene.get("title"), label=label, count=count, total=total,
+                             seconds=round(elapsed))
+        if count is None or count == total or elapsed-logged > 10:
+            logged = elapsed
+            step = f" · {count:,} / {total:,}" if total else ""
+            print(f"{elapsed:6.1f}s  {label}{step}", flush=True)
+
+    with server(None, (args.host, args.port)) as httpd:
+        print(f"Opening {path}\nJournals go to {args.out}\n"
+              f"http://{args.host}:{httpd.server_port}/", flush=True)
+        thread = Thread(target=httpd.serve_forever, daemon=True)
+        thread.start()
+        panel = None
+        try:
+            panel = load(path, args.scale, cache_dir=args.cache_dir, progress=progress)
+            progress("Reading the oil surface")
+            httpd.studio = Studio(panel, scene, args.out)
+            print(f"Opened {panel.width} × {panel.height} at {panel.pitch_um:g} µm"
+                  f" in {time.monotonic()-start:.2f}s", flush=True)
+            thread.join()
+        except KeyboardInterrupt:
+            pass
+        finally:
+            httpd.shutdown()
+            if httpd.studio is not None:
+                httpd.studio.close()
+            elif panel is not None:
+                panel.close()
 
 
 if __name__ == "__main__":

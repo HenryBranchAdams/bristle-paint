@@ -196,6 +196,10 @@ function profile(moving=false) {
     $('source-line').hidden=!plot.compare;
     $('axis').textContent = height(plot.low)+'–'+height(plot.high)+' µm'+
         (abs(plot.change)>.005?'  ·  Δ '+(plot.change>0?'+':'')+height(plot.change)+' µm':'');
+    const shadow=$('shadow-length');
+    const lost=round(plot.exposed*state.pitch), gained=round(plot.shaded*state.pitch);
+    shadow.hidden=!(lost || gained);
+    shadow.textContent=[lost && lost+' µm exposed',gained && gained+' µm shaded'].filter(Boolean).join(' · ');
     profileRule();
 }
 function showProfile(open) {
@@ -213,7 +217,8 @@ function paint(moving=false) {
     profile(moving);
     guidePrint();
     const fast=moving || (playing && tempo>1.5 && surface.software);
-    surface.begin(camera,lamp,mode,fast,{touring:playing});
+    const settled = !fast && !mode && Object.keys(scene.lamp).every(k=>lamp[k]===scene.lamp[k]);
+    surface.begin(camera,lamp,mode,fast,{touring:playing,samples:settled?scene.day_samples:undefined});
     function draw() {
         const more = surface.draw();
         if (more) refinement = requestAnimationFrame(draw);
@@ -363,7 +368,8 @@ async function fly(id, target, duration, light=null) {
         camera.pixel=from.pixel*ratio**t;
         tilt(mix(from.tilt,target.tilt,t));
         if (light) {
-            for (const name of Object.keys(light)) lamp[name]=mix(initial[name]??0,light[name],t);
+            for (const name of Object.keys(light))
+                lamp[name] = t===1 ? light[name] : mix(initial[name]??0,light[name],t);
             syncLamp();
         }
         paint(t<1);
@@ -628,6 +634,9 @@ async function tour() {
         await edit('save');
         showProfile(false);
         caption('Saved with the blade loaded');
+        await fly(id,focus(scene.skim,3.6),1600,scene.lamp);
+        caption();
+        await wait(1350);
         await fly(id,home,2700,scene.lamp);
         await edit('reopen');
         if (abs(state.knife-held)>1e-9) throw Error('Charge changed across restart');
@@ -641,6 +650,7 @@ async function tour() {
         await wait(2300);
         caption('Turn the lamp');
         await fly(id,cuff,2900,{...scene.rake,azimuth:scene.rake.azimuth+180});
+        await wait(1650);
         showProfile(false);
         caption(state.route?'Relief without pigment colour':'Wet '+state.tube+'  ·  0–300 µm');
         mode=state.route?2:3; syncLamp(); paint();
@@ -650,7 +660,7 @@ async function tour() {
         await fly(id,home,3100,scene.lamp);
         await edit('save');
         await edit('reopen');
-        await wait(1200);
+        await wait(3100);
         if (state.route) {
             await edit('before');
             caption('Before transfer');
@@ -663,7 +673,9 @@ async function tour() {
             showOriginal(false);
         }
         caption('Reopened fork');
-        await wait(1600);
+        await wait(1100);
+        caption();
+        await wait(2300);
     } catch(e) { if (e!==stopped) alertError(e); }
     finally {
         guide(); caption();
@@ -677,7 +689,7 @@ async function tour() {
 
 function controls() {
     $('profile').ontoggle = ()=>{ profileRule(); profile(); };
-    $('profile').title = 'Through the centre, parallel to the lamp. The blue wedge shows the region hidden from its central ray.';
+    $('profile').title = 'Through the centre, parallel to the lamp. Blue shows where the surface blocks its central ray. Dashes mark the original. Distances estimate the change in shadow along the section.';
     $('profile').onpointerenter = ()=>{ hovering=true; profileRule(); };
     $('profile').onpointerleave = ()=>{ hovering=false; profileRule(); };
     $('room').onclick = ()=>move(home);
@@ -875,6 +887,16 @@ async function open() {
         request('api/state'), fetch('light.frag').then(r=>r.text())
     ]);
     state=initial;
+    while (state.opening) {
+        const {title,label,count,total} = state.opening;
+        if (title) $('title').textContent = title;
+        $('opening-text').textContent = total ? label+' · '+count.toLocaleString()+
+            ' / '+total.toLocaleString() : label+'…';
+        if (total) $('progress').value=count/total;
+        else $('progress').removeAttribute('value');
+        await new Promise(resolve=>setTimeout(resolve,650));
+        state=await request('api/state');
+    }
     scene=state.scene;
     lamp={...scene.lamp};
     $('title').textContent = scene.title;
@@ -887,6 +909,7 @@ async function open() {
     routeUI();
     $('tube').textContent = state.tube[0].toUpperCase()+state.tube.slice(1);
     $('opening-text').textContent = 'Reading the oil surface…';
+    $('progress').value = 0;
     surface = new Surface(canvas,shader,state);
     await surface.fetch(state,true,f=>{
         $('progress').value=f;

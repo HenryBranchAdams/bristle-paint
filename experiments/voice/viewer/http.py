@@ -46,6 +46,11 @@ def server(studio, address=("127.0.0.1", 8723)):
             q = parse_qs(url.query)
             try:
                 with lock:
+                    studio = self.server.studio
+                    if studio is None:
+                        if url.path == "/api/state":
+                            return self.respond({"opening": self.server.opening})
+                        return self.respond({"error": "The panel is still opening"}, 503)
                     if url.path == "/api/state":
                         return self.respond(studio.state())
                     if url.path == "/api/probe":
@@ -80,9 +85,15 @@ def server(studio, address=("127.0.0.1", 8723)):
                     return self.respond({"error": "Invalid request length"}, 413)
                 command = json.loads(self.rfile.read(n))
                 with lock:
+                    studio = self.server.studio
+                    if studio is None:
+                        return self.respond({"error": "The panel is still opening"}, 503)
                     result = studio.command(command)
                 self.respond(result)
             except (ValueError, KeyError, TypeError, RuntimeError, OSError) as exc:
                 self.respond({"error": str(exc)}, 400)
 
-    return ThreadingHTTPServer(address, Handler)
+    service = ThreadingHTTPServer(address, Handler)
+    service.studio = studio
+    service.opening = {"label": "Opening the panel"}
+    return service
