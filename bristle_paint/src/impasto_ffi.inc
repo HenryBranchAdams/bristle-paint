@@ -1,0 +1,276 @@
+using namespace impasto;
+extern "C" {
+#ifdef BP_REVIGO
+void bp_match(const float *data, const float *target, float depth, float cover, uint32_t allowed,
+              float *out) {
+    Palette palette(data, {target[3], target[4], target[5]});
+    auto result = Mixer(palette, {target[0], target[1], target[2]}, depth, cover, allowed).solve();
+    std::copy(result.q.begin(), result.q.end(), out);
+}
+void bp_body_match(const Panel *p, const int *index, int count, const float *target, float depth, float cover,
+                   uint32_t allowed, float *out) {
+    Palette palette = p->palette;
+    std::array<double, 31> mean{};
+    for (int i = 0; i < count; i++) {
+        auto r = p->reflectance(index[i]);
+        for (int j = 0; j < 31; j++)
+            mean[j] += r[j];
+    }
+    for (int j = 0; j < 31; j++)
+        palette.paper[j] = float(mean[j] / count);
+    auto result = Mixer(palette, {target[0], target[1], target[2]}, depth, cover, allowed).solve();
+    std::copy(result.q.begin(), result.q.end(), out);
+}
+#endif
+void bp_body_probe(const Panel *p, const int *index, int count, float *out) {
+    for (int n = 0; n < count; n++) {
+        int i = index[n];
+        const Site &c = p->bed[i];
+        int side[4];
+        p->neighbors(i, side);
+        V3 rgb = p->palette.color(p->reflectance(i));
+        auto gradient = [&](int k) {
+            int a = side[k], b = side[k + 1];
+            return (p->bed[b].height() - p->bed[a].height()) / ((a == i || b == i ? 1 : 2) * p->pitch);
+        };
+        float sample[] = {rgb.x,
+                          rgb.y,
+                          rgb.z,
+                          c.height(),
+                          c.wet(),
+                          c.ground,
+                          gradient(0),
+                          gradient(2),
+                          p->roughness(c, false),
+                          p->resistance(c, 0)};
+        out = std::copy_n(sample, 10, out);
+    }
+}
+Panel *bp_body_create(int w, int h, float pitch, uint32_t seed, float r, float g, float b, float tooth,
+                      float grind, float lateral, const float *rows) noexcept {
+    try {
+        return new Panel(w, h, pitch, seed, {r, g, b}, tooth, grind, lateral, rows);
+    } catch (...) {
+        return nullptr;
+    }
+}
+void bp_body_rheology(Panel *p, float viscosity, float tension, float thixotropy, float recovery) {
+    p->viscosity = viscosity;
+    p->tension = tension * 1000;
+    p->thixotropy = thixotropy;
+    p->recovery = recovery;
+}
+Panel *bp_body_copy(const Panel *p) noexcept {
+    try {
+        return new Panel(*p);
+    } catch (...) {
+        return nullptr;
+    }
+}
+void bp_body_trial(Panel *p) {
+    p->begin_trial();
+}
+void bp_body_restore(Panel *p) {
+    p->revert();
+}
+void bp_body_delete(Panel *p) {
+    delete p;
+}
+void bp_body_sync(Panel *p, Panel *tile) {
+    tile->elapsed = p->elapsed;
+}
+void bp_body_location(Panel *p, int x, int y, int full, float tooth) {
+    p->locate(x, y, full, tooth);
+}
+int bp_body_import(Panel *p, Panel *tile, int index) noexcept {
+    try {
+        tile->elapsed = p->elapsed;
+        auto &a = p->brushes[index], &b = tile->brushes[index];
+        Boundary transfer(a, b);
+        transfer.refresh(a, b, {}, 0, 0, true);
+        return 1;
+    } catch (...) {
+        return 0;
+    }
+}
+void bp_body_exchange(Panel *from, Panel *to) {
+    from->brushes.swap(to->brushes);
+    to->elapsed = from->elapsed;
+}
+int bp_body_brush(Panel *p, float width, int kind, uint32_t seed) noexcept {
+    try {
+        p->brushes.emplace_back(width, Head(kind), p->pitch, seed);
+        return int(p->brushes.size() - 1);
+    } catch (...) {
+        return -1;
+    }
+}
+int bp_body_dip(Panel *p, int brush, const float *data, int n, float amount, float thickness, float lo,
+                float hi, int folds, const float *parts) noexcept {
+    try {
+        std::array<Oil, 20> paints;
+        for (int i = 0; i < n; ++i)
+            std::copy_n(data + Oil::size * i, Oil::size, paints[i].v.begin());
+        p->use(brush).dip(paints.data(), n, amount, thickness, p->stroke, lo, hi, p->supplied, p->wiped,
+                          folds, parts);
+        return 1;
+    } catch (...) {
+        return 0;
+    }
+}
+int bp_body_wipe(Panel *p, int brush, float fraction) noexcept {
+    try {
+        p->wiped += p->use(brush).wipe(fraction);
+        return 1;
+    } catch (...) {
+        return 0;
+    }
+}
+int bp_body_stroke(Panel *p, int brush, const Pose *poses, int n, float feed, float shear, int steps,
+                   float scoop, float tack, Panel *tile) noexcept {
+    p->tack = tack;
+    p->gathering = scoop;
+    try {
+        p->pull(p->use(brush), poses, n, feed, shear, steps, tile, brush);
+        return 1;
+    } catch (...) {
+        return 0;
+    }
+}
+int bp_body_flick(Panel *p, int index, float x, float y, float height, float speed, float duration,
+                  float angle, float tilt, float spread, int steps, Panel *tile, int *count) noexcept {
+    try {
+        *count = p->flick(index, {x, y}, height, speed, duration, angle, tilt, spread, steps, tile);
+        return 1;
+    } catch (...) {
+        return 0;
+    }
+}
+int bp_body_settle(Panel *p, float seconds, int steps) noexcept {
+    try {
+        if (p->map.empty())
+            p->map.resize(p->bed.size(), -1);
+        for (int i = 0; i < int(p->bed.size()); ++i)
+            if (p->bed[i].wet() > 0) {
+                p->touch(i);
+                int side[4];
+                p->neighbors(i, side);
+                for (int j : side)
+                    p->touch(j);
+            }
+        p->relax(steps, seconds);
+        p->elapsed += seconds;
+        p->clear_active();
+        return 1;
+    } catch (...) {
+        return 0;
+    }
+}
+int bp_body_dry(Panel *p) noexcept {
+    try {
+        p->dry();
+        return 1;
+    } catch (...) {
+        return 0;
+    }
+}
+void bp_body_stats(const Panel *p, double *out) {
+    double wet = 0, dry = 0, held = 0;
+    for (const auto &c : p->bed) {
+        wet += c.wet();
+        dry += c.dry;
+    }
+    int i = 8;
+    for (const auto &b : p->brushes) {
+        out[i++] = b.inventory();
+        held += out[i - 1];
+    }
+    out[0] = p->supplied;
+    out[1] = p->wiped;
+    out[2] = held;
+    out[3] = wet;
+    out[4] = dry;
+    out[5] = p->picked;
+    out[6] = p->moved;
+    out[7] = p->missed;
+}
+void bp_body_plane(const Panel *p, int what, float *out) {
+    for (const auto &c : p->bed) {
+        switch (what) {
+        case -1:
+            *out++ = p->resistance(c);
+            break;
+        case -2:
+            *out++ = c.wet() > 0 ? 1 - p->damaged(c, p->elapsed) : 0;
+            break;
+        case 0:
+            *out++ = c.ground;
+            break;
+        case 1:
+            *out++ = c.height();
+            break;
+        case 2:
+            *out++ = c.wet();
+            break;
+        case 3:
+            *out++ = c.dry;
+            break;
+        case 4:
+            *out++ = c.top.h();
+            break;
+        case 5: {
+            float q = c.top.colorant();
+            for (auto i = c.head; i; i = p->store[i].below)
+                q += p->store[i].oil.colorant();
+            *out++ = q;
+            break;
+        }
+        default:
+            *out++ = c.amount(p->store, what - 5);
+            break;
+        }
+    }
+}
+Plate *bp_body_plate(const Panel *p, int spectral, float lateral, int left, int top, int w, int h) noexcept {
+    try {
+        auto s = std::make_unique<Plate>(w, h, p->pitch, spectral);
+        if (lateral > 0)
+            s->paths.resize(s->surface.size());
+        p->illuminate(lateral, [&](int i, const Spectrum &light, V3 moment) {
+            int x = i % p->w - left, y = i / p->w - top;
+            int m = y * w + x;
+            if (lateral > 0)
+                s->paths[m] = {std::sqrt(moment.x * lateral), std::sqrt(moment.y * lateral),
+                               std::sqrt(moment.z * lateral)};
+            const auto &c = p->bed[i];
+            V3 color = p->palette.color(light);
+            if (spectral)
+                for (int k = 0; k < 31; ++k)
+                    s->bands[m][k] = uint16_t(.5f + 65535 * clamp(Palette::external(light[k])));
+            float alpha = p->roughness(c, false);
+            s->cell(x, y) = c.height() / p->pitch;
+            s->surface[m] = {color, alpha, {}, 1};
+        }, left, top, w, h);
+        s->build();
+        return s.release();
+    } catch (...) {
+        return nullptr;
+    }
+}
+#include "impasto_plate.inc"
+void bp_plate_delete(Plate *s) {
+    delete s;
+}
+int bp_plate_render(const Plate *s, uint8_t *out, int nx, int ny, const Light *light,
+                    const Room *room) noexcept {
+    try {
+        if (room)
+            Studio(*s, *light, *room).print(out, nx, ny);
+        else
+            s->print(out, nx, ny, *light);
+        return 1;
+    } catch (...) {
+        return 0;
+    }
+}
+}
