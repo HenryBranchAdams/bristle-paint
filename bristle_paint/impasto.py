@@ -27,7 +27,7 @@ HEADS = ("hog", "filbert", "round", "blade", "mop", "scumble", "badger")
 _LEGACY = "bristle-impasto-v1"
 _V2 = "bristle-impasto-v2"
 _FORMAT = "bristle-impasto-v3"
-_CHECKPOINT = "bristle-wet-checkpoint-v1"
+_CHECKPOINT = "bristle-wet-checkpoint-v2"
 
 
 def _paint(color, strength, concentration, historical):
@@ -1010,7 +1010,7 @@ class Impasto(_Resource):
         data = json.dumps(self.journal(), ensure_ascii=False, allow_nan=False, separators=(",", ":"))
         atomic_write(Path(path), data.encode("utf-8"))
 
-    def _stream(self, archive, reading):
+    def _stream(self, archive, reading, tilt=True):
         panels = [(self.current, self)]
         if self._other is not None:
             panels.append(("canvas" if self.current == "board" else "board", self._other))
@@ -1018,9 +1018,9 @@ class Impasto(_Resource):
             with archive.open(name + ".oil", "r" if reading else "w", force_zip64=not reading) as f:
                 key = "tooth" if name == "canvas" else "board_tooth"
                 linen = self._setup.get(key, 0) > 0
-                self._exchange(panel, f, reading, linen)
+                self._exchange(panel, f, reading, linen, tilt)
 
-    def _exchange(self, panel, file, reading, linen):
+    def _exchange(self, panel, file, reading, linen, tilt):
         errors = []
 
         @_Transfer
@@ -1033,7 +1033,7 @@ class Impasto(_Resource):
                 errors.append(exc)
                 return -1
 
-        result = self._api.bp_body_checkpoint(panel._handle, reading, linen, transfer)
+        result = self._api.bp_body_checkpoint(panel._handle, reading, linen, tilt, transfer)
         if errors:
             raise errors[0]
         _check(result)
@@ -1070,7 +1070,10 @@ class Impasto(_Resource):
                 if archive.getinfo("cache.json").file_size > 4096:
                     raise ValueError("invalid cache header")
                 header = json.loads(archive.read("cache.json"))
-                if not isinstance(header, dict) or header.get("format") != _CHECKPOINT:
+                if not isinstance(header, dict) or header.get("format") not in (
+                    _CHECKPOINT,
+                    "bristle-wet-checkpoint-v1",
+                ):
                     raise ValueError("expected a Bristle wet checkpoint")
                 data = archive.read("journal.json")
                 if hashlib.sha256(data).hexdigest() != header.get("journal_sha256"):
@@ -1099,7 +1102,7 @@ class Impasto(_Resource):
                         raise ValueError("different solver, replay the embedded journal.json instead")
                     p._setup["tooth"] = tooth
                     p.select(header["current"])
-                    p._stream(archive, True)
+                    p._stream(archive, True, tilt=header["format"] == _CHECKPOINT)
                     p._actions = journal["actions"]
                     return p
                 except BaseException:

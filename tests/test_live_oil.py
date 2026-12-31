@@ -246,6 +246,17 @@ class Windows(unittest.TestCase):
 
 
 class Restart(unittest.TestCase):
+    def test_comb_immediately_after_reopen(self):
+        with Impasto(37, 27, scale=2, pitch_um=90, brushes={"h": 14}) as p, TemporaryDirectory() as d:
+            p.stroke((2, 10), (27, 17), color="#ffffff", pressure=0.6)
+            self.assertGreater(sum(t.bridge_ul for t in p.filaments()), 0)
+            path = Path(d) / "wet.wet"
+            p.checkpoint(path)
+            with Impasto.restore(path) as q:
+                p.comb()
+                q.comb()
+                self.assertEqual(p.filaments(), q.filaments())
+
     def test_wet_checkpoint_preserves_each_layer_and_tool(self):
         with Impasto(
             55, 41, pitch_um=86, scale=2, board=(29, 31), brushes={"h": 13, "k": (6, "blade")}, steps=2

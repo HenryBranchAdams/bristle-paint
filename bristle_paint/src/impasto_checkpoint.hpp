@@ -5,11 +5,12 @@
 // its links locally. No file-provided offset is ever dereferenced.
 struct Checkpoint {
     using Transfer = int (*)(void *, int);
-    bool load;
+    bool load, with_tilt;
     Transfer transfer;
     std::vector<unsigned char> buffer;
     int pos = 0, end = 0;
-    Checkpoint(bool reading, Transfer call) : load(reading), transfer(call), buffer(1 << 20) {}
+    Checkpoint(bool reading, bool tilt, Transfer call)
+        : load(reading), with_tilt(tilt), transfer(call), buffer(1 << 20) {}
     static void require(bool valid) {
         if (!valid)
             throw std::runtime_error("invalid oil checkpoint");
@@ -72,6 +73,12 @@ struct Checkpoint {
             // The named tool regenerates its dry geometry. Persist the
             // menisci, bonds and all paint, including the ordered heel.
             fields(a.clump, a.adhesion, a.crown, a.breaks, a.core.volume);
+            // Another stroke resets tilt. Combing before that stroke
+            // instead uses it to partition a bridge between its hairs.
+            if (with_tilt) {
+                fields(a.tilt);
+                require(std::abs(a.tilt) < 1e7f);
+            }
             require(std::abs(a.clump) < 1e7f && std::abs(a.adhesion) < 1e7f &&
                     std::abs(a.crown) < 1e7f && std::abs(a.core.volume) < 1e27);
             oil(a.foot);
