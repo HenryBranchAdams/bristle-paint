@@ -68,14 +68,16 @@ class _Pose(ct.Structure):
     _fields_ = [(k, ct.c_float) for k in ("ms", "x", "y", "pressure", "angle", "lean")]
 
 
-@lru_cache(maxsize=4)
-def _native(historical=False, fibres=False):
+@lru_cache(maxsize=6)
+def _native(historical=False, fibres=False, swept=False):
     digest = hashlib.sha256(b"\0".join(f.read_bytes() for f in _FILES)).hexdigest()[:20]
     suffix = ".dylib" if sys.platform == "darwin" else ".so"
     folder = Path(tempfile.gettempdir()) / f"bristle-paint-{os.getuid()}"
     mode = "revigo" if historical else "studio"
     if fibres:
         mode += "-fibres"
+    if swept:
+        mode += "-swept"
     target = folder / f"impasto-{mode}-{platform.machine()}-{digest}{suffix}"
     folder.mkdir(mode=0o700, parents=True, exist_ok=True)
     st = folder.lstat()
@@ -93,6 +95,7 @@ def _native(historical=False, fibres=False):
                     "-std=c++17",
                     *(["-DBP_REVIGO"] if historical else []),
                     *(["-DBP_FIBRES"] if fibres else []),
+                    *(["-DBP_SWEPT"] if swept else []),
                     "-O3",
                     "-ffp-contract=off",
                     "-fPIC",

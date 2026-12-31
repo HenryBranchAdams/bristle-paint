@@ -28,7 +28,9 @@ from .plate import Plate
 HEADS = ("hog", "filbert", "round", "blade", "mop", "scumble", "badger")
 _LEGACY = "bristle-impasto-v1"
 _V2 = "bristle-impasto-v2"
-_FORMAT = "bristle-impasto-v3"
+_V3 = "bristle-impasto-v3"
+_FORMAT = "bristle-impasto-v4"
+_PHYSICAL = (_V3, _FORMAT)
 _CHECKPOINT = "bristle-wet-checkpoint-v2"
 
 
@@ -198,7 +200,7 @@ class Impasto(_Resource):
     ):
         if palette not in ("studio", pigments.REVIGO):
             raise ValueError("expected studio or revigo palette")
-        if _format not in (_LEGACY, _V2, _FORMAT):
+        if _format not in (_LEGACY, _V2, *_PHYSICAL):
             raise ValueError("unknown oil solver")
         self._format = _format
         self._historical = palette == pigments.REVIGO
@@ -216,8 +218,8 @@ class Impasto(_Resource):
             board = _dimensions(*board)
             bw, bh = _dimensions(board[0] * scale, board[1] * scale)
         if board_tooth != 0 or board_paper != "#756d64":
-            if board is None or _format != _FORMAT:
-                raise ValueError("board_paper and board_tooth need a v3 board")
+            if board is None or _format not in _PHYSICAL:
+                raise ValueError("board_paper and board_tooth need a board (v3 or later)")
             _rgb(board_paper)
             number(board_tooth, "board tooth", 0, 5)
         medium = dict(
@@ -245,7 +247,7 @@ class Impasto(_Resource):
         self._actions = []
         if board_tooth != 0 or board_paper != "#756d64":
             self._setup.update(board_paper=board_paper, board_tooth=board_tooth)
-        api = _native(self._historical, _format == _FORMAT)
+        api = _native(self._historical, _format in _PHYSICAL, _format == _FORMAT)
         handle = api.bp_body_create(
             w,
             h,
@@ -330,8 +332,8 @@ class Impasto(_Resource):
         Select the board to inspect, work or dry the resulting print.
         Reposition the same board for a second, fainter impression.
         """
-        if self._format != _FORMAT or self._other is None or self.current != "canvas":
-            raise ValueError("press needs a v3 canvas and board")
+        if self._format not in _PHYSICAL or self._other is None or self.current != "canvas":
+            raise ValueError("press needs a canvas and board (v3 or later)")
         return self._press(self._other, crop, at, "x", pressure, gap_um, ms, peel)
 
     @_locked
@@ -343,8 +345,8 @@ class Impasto(_Resource):
         a horizontal fold or x for a vertical one. Each face can both
         donate and receive wet paint, reported in to_target and to_source.
         """
-        if self._format != _FORMAT or axis not in ("x", "y"):
-            raise ValueError("fold needs a v3 surface and an x or y axis")
+        if self._format not in _PHYSICAL or axis not in ("x", "y"):
+            raise ValueError("fold needs a surface (v3 or later) and an x or y axis")
         return self._press(self, rect, at, axis, pressure, gap_um, ms, peel)
 
     def _press(self, other, crop, at, axis, pressure, gap_um, ms, peel):
@@ -537,8 +539,8 @@ class Impasto(_Resource):
     def comb(self, brush=None):
         """Part paired hairs. Split the menisci onto the hairs without wiping off any paint."""
         brush = self._brush(brush)
-        if self._format != _FORMAT or self._setup["brushes"][brush][1] == "blade":
-            raise ValueError("comb needs a v3 bristle brush")
+        if self._format not in _PHYSICAL or self._setup["brushes"][brush][1] == "blade":
+            raise ValueError("comb needs a bristle brush (v3 or later)")
         self._changed(self._api.bp_body_comb(self._handle, self._brushes[brush]))
         self._actions.append(dict(op="comb", brush=brush))
 
@@ -580,8 +582,8 @@ class Impasto(_Resource):
     @_locked
     def _edge(self, op, start, end, brush, clearance_um, pressure, lean, ms, frames, observe):
         brush = self._brush(brush)
-        if self._format != _FORMAT or self._setup["brushes"][brush][1] != "blade":
-            raise ValueError(f"{op} needs a v3 blade")
+        if self._format not in _PHYSICAL or self._setup["brushes"][brush][1] != "blade":
+            raise ValueError(f"{op} needs a blade (v3 or later)")
         start, end = [
             (number(x, "x", -50000, 50000), number(y, "y", -50000, 50000)) for x, y in (start, end)
         ]
@@ -1093,8 +1095,8 @@ class Impasto(_Resource):
         replay and editing. Only the material and history are persisted.
         For temporary saves on spacious disks, compress=False skips DEFLATE.
         """
-        if self._format != _FORMAT or self._trying or self._tile is not None:
-            raise ValueError("checkpoint a v3 panel outside a trial")
+        if self._format not in _PHYSICAL or self._trying or self._tile is not None:
+            raise ValueError("checkpoint a panel (v3 or later) outside a trial")
         journal = json.dumps(self.journal(), separators=(",", ":"), allow_nan=False).encode("utf-8")
         manifest = dict(
             format=_CHECKPOINT, solver=Path(self._api._name).name, order=sys.byteorder,
@@ -1111,7 +1113,7 @@ class Impasto(_Resource):
 
     @classmethod
     def restore(cls, path):
-        """Open a v3 wet checkpoint for more painting, without replay."""
+        """Open a wet checkpoint for more painting, without replay."""
         try:
             with ZipFile(path) as archive:
                 if archive.getinfo("cache.json").file_size > 4096:
@@ -1127,7 +1129,7 @@ class Impasto(_Resource):
                     raise ValueError("checkpoint journal mismatch")
                 journal = json.loads(data)
                 if (
-                    not isinstance(journal, dict) or journal.get("format") != _FORMAT
+                    not isinstance(journal, dict) or journal.get("format") not in _PHYSICAL
                     or not isinstance(journal.get("setup"), dict)
                     or not isinstance(journal.get("actions"), list)
                 ):
@@ -1135,7 +1137,7 @@ class Impasto(_Resource):
                 setup = journal["setup"]
                 tooth = number(setup["tooth"], "tooth", 0, 5)
                 # The immutable linen is included. Skip its procedural growth.
-                p = cls(**dict(setup, tooth=0), _format=_FORMAT)
+                p = cls(**dict(setup, tooth=0), _format=journal["format"])
                 try:
                     # Retain the exact build ID for provenance. Compatible
                     # builds have the same checkpoint schema, native mode,
@@ -1169,6 +1171,8 @@ class Impasto(_Resource):
         V1 journals retain per-leg stepping. V2 paintings compact
         time-linear poses. Both use the original grid-dependent tufts.
         V3 fixes hair spacing and wrist integration in physical units.
+        V4 integrates motion over each contact and film resistance over
+        the progressive removal of oil under individual hairs.
         """
         return cls._replay(journal, at, scale)
 
@@ -1207,7 +1211,7 @@ class Impasto(_Resource):
         pilot_scale and halo_um for approximate one-way boundaries.
         """
         options = (crop, number(scale, "scale", 1, 128, True), number(halo_um, "halo", 0, 1e6))
-        if isinstance(journal, dict) and journal.get("format") == _FORMAT:
+        if isinstance(journal, dict) and journal.get("format") in _PHYSICAL:
             pilot_scale = scale
         with cls._replay(journal, at, pilot_scale, options) as p:
             target = p._tile or p
@@ -1235,7 +1239,7 @@ class Impasto(_Resource):
 
     @classmethod
     def _replay(cls, journal, at, scale, window=None):
-        if not isinstance(journal, dict) or journal.get("format") not in (_LEGACY, _V2, _FORMAT):
+        if not isinstance(journal, dict) or journal.get("format") not in (_LEGACY, _V2, *_PHYSICAL):
             raise ValueError("expected a Bristle Impasto journal")
         setup = journal.get("setup")
         actions = journal.get("actions")

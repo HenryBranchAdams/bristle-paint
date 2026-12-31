@@ -33,6 +33,7 @@ void clear_active() {
     }
     active.clear();
     streaks.clear();
+    accessible.clear();
 }
 void neighbors(int i, int *j) const {
     j[0] = i % w == 0 ? i : i - 1;

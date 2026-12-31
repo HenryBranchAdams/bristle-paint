@@ -82,7 +82,7 @@ void blade_step(Brush &b, V2 center, V2 side, V2 forward, float load, float lean
         float area = stride * b.spacing * (1 - .78f * std::abs(slope));
         float tip = line + a.offset;
         for (int m = 0; m < hops && area > 0; ++m) {
-            Patch patch = patch_at(a.pos + slide * ((m + .5f) / hops));
+            Patch patch = patch_at(a.pos + slide * ((m + .5f) / hops), slide * (1.f / hops));
             if (!patch.count)
                 continue;
             float depth = a.core.h() / a.capacity;

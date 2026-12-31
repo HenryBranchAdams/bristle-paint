@@ -26,6 +26,11 @@ constexpr bool fibres = true;
 #else
 constexpr bool fibres = false;
 #endif
+#ifdef BP_SWEPT
+constexpr bool swept_toe = true;
+#else
+constexpr bool swept_toe = false;
+#endif
 constexpr float pi = 3.14159265358979323846f;
 inline float clamp(float x) {
     return std::clamp(x, 0.f, 1.f);

@@ -432,7 +432,7 @@ class Records(unittest.TestCase):
         path = self.path / "tall.plate"
         # Keep the original four-pass fixture. The finite-width toes of
         # the new brush make lower peaks on this half-micron grid.
-        for version, passes in (("bristle-impasto-v2", 4), ("bristle-impasto-v3", 6)):
+        for version, passes in (("bristle-impasto-v2", 4), ("bristle-impasto-v3", 6), ("bristle-impasto-v4", 6)):
             with (
                 self.subTest(version=version),
                 Impasto(10, 6, scale=20, pitch_um=10, steps=0, tooth=0, brushes={"b": 4}, _format=version) as p,

@@ -37,6 +37,7 @@ struct Weights {
         }
     }
 };
+#include "impasto_footprint.hpp"
 float tip_radius = 0;
 // Shear is nonlinear. Exposing all of a large cell to the mean traction
 // lets a single hair scrape paint far beyond its reach. Track the depth
@@ -44,12 +45,17 @@ float tip_radius = 0;
 // not extra oil stores. Only the actual layer stack funds the withdrawal.
 std::vector<float> accessible;
 int subdivisions = 1;
-float swept_depth(int i, V2 centre, float weight, float strain, float existing, float reach) {
+float swept_depth(int i, V2 centre, V2 step, float weight, float strain, float existing, float reach,
+                  float &hindrance) {
     if (strain <= 0)
         return 0;
     int n = subdivisions;
-    if (n == 1)
-        return std::min(reach, existing) * -std::expm1(-strain);
+    if (n == 1) {
+        float q = std::min(reach, existing) * -std::expm1(-strain);
+        if constexpr (swept_toe)
+            hindrance = clamp(drag_integral(existing, reach, strain, q));
+        return q;
+    }
     touch(i);
     auto &start = active[map[i]].exposure;
     if (start == SIZE_MAX) {
@@ -57,6 +63,24 @@ float swept_depth(int i, V2 centre, float weight, float strain, float existing, 
         accessible.resize(start + n * n, existing);
     }
     float *film = accessible.data() + start;
+    if constexpr (swept_toe) {
+        // Integrate the *same* path at contact and exposure resolution.
+        // Only local resistance is area averaged. The actual layer stack
+        // is debited once, by the sum of the withdrawals.
+        SweptContact path({(centre.x - i % w) * n, (centre.y - i / w) * n},
+                          step * float(n), n, n, tip_radius * n);
+        float work = n * n * strain / weight, total = 0, drag = 0;
+        path.apply([&](int j, float f) {
+            float &z = film[j];
+            float s = work * f;
+            float q = std::min(z, reach) * -std::expm1(-s);
+            drag += (f / weight) * drag_integral(z, reach, s, q);
+            z -= q;
+            total += q;
+        });
+        hindrance = clamp(drag);
+        return std::min(existing, total / (n * n));
+    }
     Weights u((centre.x - i % w) * n, n, tip_radius * n);
     Weights v((centre.y - i / w) * n, n, tip_radius * n);
     float work = n * n * strain / weight, total = 0;
@@ -197,8 +221,25 @@ void displace(int i, Tine &a, float q) {
     a.plug.add(parcel);
     moved += parcel.h();
 }
-Patch patch_at(V2 centre) {
+Patch patch_at(V2 centre, V2 step = {}) {
     Patch a{contact_points.data()};
+    if constexpr (swept_toe) {
+        if (step.x || step.y) {
+            float rx = tip_radius + .5f * std::abs(step.x), ry = tip_radius + .5f * std::abs(step.y);
+            if (centre.x < -rx || centre.y < -ry || centre.x >= w + rx || centre.y >= h + ry)
+                return a;
+            SweptContact path(centre, step, w, h, tip_radius);
+            path.apply([&](int i, float f) {
+                revisit(i);
+                a.point[a.count++] = {i, f};
+                const Site &c = bed[i];
+                a.depth += f * bearing_surface(i);
+                a.solid += f * (c.ground + c.dry);
+                a.sum += f;
+            });
+            return a;
+        }
+    }
     if constexpr (fibres) {
         float r = tip_radius;
         if (centre.x <= -r || centre.y <= -r || centre.x >= w + r || centre.y >= h + r)
@@ -299,10 +340,10 @@ float fraction_yielding(const Site &c, float force, float speed, float depth) co
 }
 #include "impasto_badger.inc"
 void exchange(Brush &b, Tine &a, V2 centre, V2 side, float area, float pressure, float feed, float shear,
-              float speed, float travel) {
+              float speed, float travel, V2 step) {
     if (area <= 0 || pressure <= 0)
         return;
-    Patch patch = patch_at(centre);
+    Patch patch = patch_at(centre, step);
     if (!patch.count)
         return;
     float z = patch.z();
@@ -369,6 +410,7 @@ void exchange(Brush &b, Tine &a, V2 centre, V2 side, float area, float pressure,
         // Shear acts only through the active depth of this wet bed.
         Oil coat;
         float existing = c.mark == stroke ? c.buried : c.wet();
+        float hindrance = ramp(existing / 71);
         if (existing > 0 && shear > 0) {
             float traction =
                 (410 + 2720 * sq(p) + 1640 * cut + 460 * ramp(dz / 75)) * (.19f + .81f * exposure);
@@ -376,8 +418,8 @@ void exchange(Brush &b, Tine &a, V2 centre, V2 side, float area, float pressure,
             float strain = shear * areaHere * (.32f + 3.2f * sq(p) + 2.12f * cut + 2.8f * ramp(dz / 75));
             float depth = std::min(existing, 18.f + 306 * p + std::max(0.f, dz));
             float flow = fraction_yielding(c, traction, speed, depth);
-            float moving = fibres ? swept_depth(i, centre, weight, strain * flow, existing,
-                                                18.f + 306 * p + std::max(0.f, dz))
+            float moving = fibres ? swept_depth(i, centre, step, weight, strain * flow, existing,
+                                                18.f + 306 * p + std::max(0.f, dz), hindrance)
                                   : depth * clamp(strain * flow);
             float remove = moving * (mop ? .84f : .71f * exposure);
             displace(i, a, moving - remove);
@@ -402,7 +444,7 @@ void exchange(Brush &b, Tine &a, V2 centre, V2 side, float area, float pressure,
         float slip = ramp((pressure - .26f) / .48f);
         float skid = mix(2.35f * ramp((level - .24f - .18f * grazing) / .41f), 1,
                          saturation + slip * sq(1 - saturation) * saturation);
-        float target = coreFlow * skid * std::max(.18f, 1 - .51f * cut * ramp(existing / 71));
+        float target = coreFlow * skid * std::max(.18f, 1 - .51f * cut * hindrance);
         if (target <= 0 && a.foot.h() <= 0)
             continue;
         float toe = .82f - .48f * p + .15f * a.grip;
@@ -434,6 +476,10 @@ void begin_pull(Brush &b) {
         // Even at the minimum pitch (0.5 um), at most 121 cells per axis.
         tip_radius = std::min(60.f, b.toe_um() / pitch);
         int diameter = 2 + int(std::ceil(2 * tip_radius));
+        // The two supports are translated along a hop of at most
+        // 1.16 station lengths, including a turning or lifting wrist.
+        if constexpr (swept_toe)
+            diameter += 2 + int(std::ceil(1.16f * b.station_um() / pitch));
         contact_points.resize(diameter * diameter);
         subdivisions = std::clamp(int(std::round(pitch / 16)), 1, 10);
         accessible.clear();
@@ -620,7 +666,8 @@ void frame(Brush &b, const Leg &leg, int j, float &arc, float feed, float shear)
                                                           std::max(fibres ? 5 / pitch : .25f, reach));
             area *= 1 + .61f * rising + opening;
             for (int m = 0; m < hops; ++m)
-                exchange(b, a, old + slide * ((m + .5f) / hops), side, area, p, feed, shear, speed, portion);
+                exchange(b, a, old + slide * ((m + .5f) / hops), side, area, p, feed, shear, speed, portion,
+                         slide * (1.f / hops));
         }
     if (j && b.head != Head::badger)
         roll(b, side, ds, load, lean, slope, rising);
