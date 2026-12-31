@@ -168,6 +168,7 @@ class Studio:
             skim=s.get("skim", [[w*.44-length, h*.36], [w*.44+length, h*.36]]),
             lay=s.get("lay", [[w*.68-length, h*.82], [w*.68+length, h*.82]]),
             clearance_um=s.get("clearance_um", 0),
+            first_clearance_um=s.get("first_clearance_um"),
             skim_pressure=s.get("skim_pressure", 1),
             lay_pressure=s.get("lay_pressure", 1),
             labels=s.get("labels", ["Source", "Landing"] if s.get("print") else ["Eye", "Cuff"]),

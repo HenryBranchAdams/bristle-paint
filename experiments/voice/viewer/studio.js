@@ -587,12 +587,12 @@ async function tour() {
     if (lock) return;
     stop();
     const id=animation, wait=ms=>animate(id,ms,()=>{});
-    const blade = async (op) => {
+    const blade = async (op,clearance=scene.clearance_um) => {
         const points = scene[op];
         guide(points,scene.blade_width,0);
         await wait(550);
-        caption(op==='skim'?'Skimming':'Laying down');
-        await edit(op,{points,width:scene.blade_width,clearance_um:scene.clearance_um,
+        caption(op==='skim'?(clearance?'Skimming at '+format(clearance,1)+' µm':'Skimming'):'Laying down');
+        await edit(op,{points,width:scene.blade_width,clearance_um:clearance,
             pressure:op==='lay'?scene.lay_pressure:scene.skim_pressure});
         guide();
         if (id!==animation) throw stopped;
@@ -622,10 +622,18 @@ async function tour() {
             await fly(id,tipped,1750);
             await wait(650);
         }
+        const high=!state.route && scene.first_clearance_um>scene.clearance_um;
+        if (high) {
+            await fly(id,eye,1250,scene.rake);
+            caption('Clean blade  ·  '+mm(scene.blade_width));
+            await blade('skim',scene.first_clearance_um);
+            caption(volume(state.knife)+' from the crest');
+            await wait(1650);
+        }
         caption('The lamp moves.');
         await fly(id,eye,3150,{...scene.rake,azimuth:scene.rake.azimuth+180});
         await wait(600);
-        caption('Clean blade  ·  '+mm(scene.blade_width));
+        caption(high?'Lower the same blade':'Clean blade  ·  '+mm(scene.blade_width));
         await blade('skim');
         if (!state.knife) throw Error('No wet paint here. Choose a wet mark, then skim and lay it.');
         const held=state.knife;

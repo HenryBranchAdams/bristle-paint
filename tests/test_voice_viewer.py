@@ -1,10 +1,13 @@
 """The viewer consumes live material, including after a mid-transfer restart."""
 import base64
+import csv
 from http.client import HTTPConnection
 import gzip
 import json
 import os
 import shutil
+import subprocess
+import sys
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from threading import Thread
@@ -278,6 +281,46 @@ def unpack(blob, rect):
     return (np.frombuffer(blob, "<f4", n).reshape(h, w),
             np.frombuffer(blob, "u1", 4*n, 4*n).reshape(h, w, 4),
             np.frombuffer(blob, "u1", n, 8*n).reshape(h, w))
+
+
+@unittest.skipUnless(os.environ.get("BRISTLE_FILM"), "opt-in ffmpeg/Pillow take")
+class FilmTest(unittest.TestCase):
+    def test_take_repeats_from_its_own_material_history(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            scene = dict(journal="first.json", blade_width=18, first_clearance_um=10,
+                         skim=[[21, 9], [21, 29]],
+                         lay=[[51, 71], [55, 79]], capture=dict(width=240, fps=2, samples=1))
+            (root/"scene.json").write_text(json.dumps(scene))
+            with Impasto(80, 100, pitch_um=80, scale=2, brushes={"round": 6}) as p:
+                p.stroke((13, 19), (61, 14), color="#5d3c28", pressure=.8, brush="round")
+                p.dry()
+                p.stroke((18, 20), (23, 19), color={"white": 1}, pressure=.7, brush="round")
+                p.save(root/"first.json")
+
+            def film(source, out):
+                subprocess.run([sys.executable, "-m", "experiments.voice.viewer.film",
+                                "--scene", str(source/"scene.json"), "--out", str(out),
+                                "--fast-restart"], check=True, stdout=subprocess.PIPE)
+
+            first, second = root/"a", root/"b"
+            film(root, first)
+            film(first, second)
+            for name in ("frames.csv", "mass.csv", "original.json.gz", "crest.json.gz",
+                         "charged.json.gz", "transferred.json.gz"):
+                self.assertEqual((first/name).read_bytes(), (second/name).read_bytes())
+            with (first/"mass.csv").open(newline="") as f:
+                start, crest, charged, laid = csv.DictReader(f)
+            self.assertEqual(start["supplied_nL"], laid["supplied_nL"])
+            self.assertGreater(float(crest["tracer_on_knife_nL"]), 0)
+            self.assertGreater(float(charged["tracer_on_knife_nL"]), float(crest["tracer_on_knife_nL"]))
+            self.assertLess(float(charged["tracer_on_panel_nL"]), 1e-6)
+            self.assertGreater(float(laid["tracer_on_panel_nL"]), 0)
+            with (first/"frames.csv").open(newline="") as f:
+                count = sum(1 for _ in csv.DictReader(f))
+            probe = subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "stream=nb_frames",
+                                             "-of", "json", str(first/"take.mp4")])
+            self.assertEqual(int(json.loads(probe)["streams"][0]["nb_frames"]), count)
 
 
 @unittest.skipUnless(os.environ.get("BRISTLE_WEBGL"), "opt-in Playwright/Chromium test")

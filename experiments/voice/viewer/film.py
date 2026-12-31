@@ -79,6 +79,7 @@ class Take:
         self.held = 0
         self.tracer = 0
         self.ledger = []
+        self.masses = []
 
     def progress(self, *event):
         print(f"{time.monotonic()-self.start:6.1f}s  {self.frame/self.fps:5.2f}s on film", *event, flush=True)
@@ -90,16 +91,20 @@ class Take:
         y = min(self.p.height-h, max(0, q.y-h/2))
         aa = 2 if w > 1.45*self.width else 1
         options = dict(q.light, tilt=q.tilt, bearing=90, samples=self.samples, aa=aa)
+        self.last_exposure = x+w/2, y+h/2, w, h, aa
         return self.p.pixels(lateral=0, crop=(x, y, w, h), size=(self.width, self.height), **options)[2]
 
     def record(self, event, rgb, repeat=1):
         q, light = self.camera, self.camera.light
+        cx, cy, width, height, aa = self.last_exposure
         for _ in range(repeat):
             self.writer.write(self.margin)
             self.writer.write(rgb)
             self.writer.write(self.readout)
-            self.ledger.append((self.frame, event, self.p.revision, q.x, q.y, q.width, q.tilt,
-                                light["azimuth"], light["elevation"], self.held, self.tracer))
+            self.ledger.append((self.frame, event, self.p.revision, cx, cy, width, q.tilt,
+                                light["azimuth"], light["elevation"], self.held, self.tracer,
+                                height, light["radius"], light["fill"], light["gloss"],
+                                light["exposure"], self.samples, aa, self.frame/self.fps))
             self.frame += 1
 
     def hold(self, seconds, event, label=None):
@@ -145,7 +150,7 @@ class Take:
             ink.line((left, .79*h, left+band, .79*h), fill="#6e665c")
         self.readout = strip.tobytes()
 
-    def gesture(self, name, label):
+    def gesture(self, name, label, *, clearance=None):
         frames = max(2, round((1.72 if name == "skim" else 1.24)*self.fps))
 
         def observe(index):
@@ -157,19 +162,22 @@ class Take:
         options = dict(brush=self.steel, pressure=self.scene[name+"_pressure"],
                        frames=frames, observe=observe)
         if name == "skim":
-            options["clearance_um"] = self.scene["clearance_um"]
+            options["clearance_um"] = self.scene["clearance_um"] if clearance is None else clearance
         gesture = self.p.skim if name == "skim" else self.p.lay
         transfer = gesture(*self.scene[name], **options)
         if transfer <= 0 or self.p.stats()["supplied"] != self.baseline["supplied"]:
             raise AssertionError("Empty transfer or unexpected new supply")
         self.progress(name, f"{1000*transfer:.6f} nL moved, {self.held:.6f} nL on steel")
 
+    def archive(self, name):
+        journal = json.dumps(self.p.journal(), separators=(",", ":"), allow_nan=False).encode()
+        (self.out/(name+".json.gz")).write_bytes(gzip.compress(journal, mtime=0))
+
     def reopen(self, name):
         # Close every active material and optical object. Load all layers
         # and the dirty tool from disk and require an identical exposure.
         before, charge = self.expose(), self.p.filaments(self.steel)
-        journal = json.dumps(self.p.journal(), separators=(",", ":"), allow_nan=False).encode()
-        (self.out/(name+".json.gz")).write_bytes(gzip.compress(journal, mtime=0))
+        self.archive(name)
         with tempfile.TemporaryDirectory(dir=self.out) as work:
             path = Path(work)/"wet"
             self.p.checkpoint(path, compress=not self.fast_restart)
@@ -183,6 +191,11 @@ class Take:
         q = self.p.stats()
         trace = np.sum(self.p.surface(self.white), dtype=np.float64)*self.p.pitch_um**2*1e-6
         self.status(event)
+        totals = {key+"_nL": q[key]*1000 for key in (
+            "supplied", "wet", "dry", "held", "wiped", "missed", "balance_error")}
+        self.masses.append(dict(event=event, revision=self.p.revision, **totals,
+                                knife_nL=self.held, tracer=self.white,
+                                tracer_on_panel_nL=trace, tracer_on_knife_nL=self.tracer))
         print(f"{event:12s} {q['supplied']:.9f} µL supplied, {1000*q['wet']:.7f} nL wet,"
               f" {1000*q['balance_error']:+.6g} nL balance error,"
               f" {trace:.7f}/{self.tracer:.7f} nL wet {self.white} on panel/blade", flush=True)
@@ -198,14 +211,32 @@ class Take:
             x, y = np.mean(a[op], axis=0)*self.p.scale
             return Pose(x, y, max(64, 1.92*a["blade_width"]*self.p.scale), lamp, tilt)
 
+        self.archive("original")
+        capture = dict(width=self.width, fps=self.fps, samples=self.samples)
+        scene = dict(a, journal="original.json.gz", capture=capture)
+        (self.out/"scene.json").write_text(json.dumps(scene, indent=2)+"\n")
         self.inventory("Original")
         self.hold(2.6, "Room")
         self.move(5.2, "Approach", close("skim", a["lamp"]))
         self.move(2.3, "Rake", close("skim", rake))
         self.move(2.1, "Tilt", close("skim", rake, a["tilt"]))
+        high = a.get("first_clearance_um")
+        if high is not None:
+            if high <= a["clearance_um"]:
+                raise ValueError("First clearance must exceed the final clearance")
+            self.move(1.25, "Level", close("skim", rake))
+            self.hold(.92, "Clean", "Clean steel")
+            self.gesture("skim", f"Above {high:g} µm", clearance=high)
+            self.inventory("Crest")
+            self.archive("crest")
+            self.hold(1.65, "Crest", f"{self.tracer:.3f} nL {self.white}")
         self.move(3.2, "Window", close("skim", reverse))
-        self.hold(.92, "Clean", "Clean steel")
-        self.gesture("skim", "Skimming")
+        if high is None:
+            self.hold(.92, "Clean", "Clean steel")
+            self.gesture("skim", "Skimming")
+        else:
+            self.hold(1.1, "Lower", "Same blade")
+            self.gesture("skim", f"Down to {a['clearance_um']:g} µm")
         self.inventory("Lifted")
         self.hold(1.85, "Exposed", f"{self.tracer:.3f} nL {self.white}")
         self.reopen("charged")
@@ -229,8 +260,13 @@ class Take:
         with (self.out/"frames.csv").open("w", newline="") as log:
             writer = csv.writer(log)
             writer.writerow(("frame", "event", "revision", "x", "y", "width", "tilt", "azimuth", "elevation",
-                             "knife_nL", "white_on_knife_nL"))
+                             "knife_nL", "white_on_knife_nL", "height", "radius", "fill", "gloss", "exposure",
+                             "samples", "aa", "seconds"))
             writer.writerows(self.ledger)
+        with (self.out/"mass.csv").open("w", newline="") as log:
+            writer = csv.DictWriter(log, fieldnames=self.masses[0].keys())
+            writer.writeheader()
+            writer.writerows(self.masses)
         self.progress("Complete")
 
 
@@ -239,17 +275,27 @@ def main():
     cli.add_argument("--scene", type=Path, default=HERE/"scene.json")
     cli.add_argument("--journal", type=Path)
     cli.add_argument("--out", type=Path, default=Path("work/voice/take"))
-    cli.add_argument("--width", type=int, default=768)
-    cli.add_argument("--fps", type=int, default=24)
-    cli.add_argument("--samples", type=int, default=5)
+    cli.add_argument("--width", type=int, help="Film width, normally 768")
+    cli.add_argument("--fps", type=int, help="Frames per second, normally 24")
+    cli.add_argument("--samples", type=int, help="Light samples, normally 5")
     cli.add_argument("--fast-restart", action="store_true",
                      help="Write temporary restart files without compression on roomy scratch disks")
     args = cli.parse_args()
     scene = json.loads(args.scene.read_text())
+    capture = scene.get("capture", {})
+    if args.width is None:
+        args.width = capture.get("width", 768)
+    if args.fps is None:
+        args.fps = capture.get("fps", 24)
+    if args.samples is None:
+        args.samples = capture.get("samples", scene.get("day_samples", 5))
     if args.width%24 or args.width < 240 or args.fps < 1 or args.samples < 1:
         cli.error("Width must be a multiple of 24 and at least 240. Use positive FPS and samples.")
     if not shutil.which("ffmpeg"):
         cli.error("ffmpeg required")
+    if args.out.exists():
+        cli.error("Choose a new output directory with --out")
+    print("Opening the panel", flush=True)
     panel = load(args.journal or args.scene.parent/scene["journal"])
     if panel.width*5 != panel.height*4:
         cli.error("The portrait take expects a 4 to 5 painting")
