@@ -513,5 +513,6 @@ struct Panel {
 #include "impasto_flick.inc"
 };
 #include "impasto_checkpoint.hpp"
+#include "impasto_press.hpp"
 } // namespace impasto
 #include "impasto_ffi.inc"

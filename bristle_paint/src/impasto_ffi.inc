@@ -86,6 +86,15 @@ int bp_body_checkpoint(Panel *p, int load, int linen, Checkpoint::Transfer trans
         return -1;
     }
 }
+int bp_body_press(Panel *p, Panel *board, int x, int y, int w, int h, int bx, int by, int flip_y,
+                  float load, float gap, float ms, float angle, double *result) noexcept {
+    try {
+        Press(*p, *board, x, y, w, h, bx, by, flip_y, load, ms, angle * pi / 180).run(gap, result);
+        return 1;
+    } catch (...) {
+        return 0;
+    }
+}
 void bp_body_sync(Panel *p, Panel *tile) {
     tile->elapsed = p->elapsed;
 }

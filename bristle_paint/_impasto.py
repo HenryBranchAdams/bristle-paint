@@ -115,6 +115,7 @@ def _native(historical=False, fibres=False):
         "body_rheology": (None, ptr, real, real, real, real),
         "body_copy": (ptr, ptr),
         "body_checkpoint": (integer, ptr, integer, integer, _Transfer),
+        "body_press": (integer, ptr, ptr, *([integer] * 7), *([real] * 4), ptr),
         "body_location": (None, ptr, integer, integer, integer, real),
         "body_import": (integer, ptr, ptr, integer),
         "body_exchange": (None, ptr, ptr),

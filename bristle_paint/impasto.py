@@ -184,6 +184,8 @@ class Impasto(_Resource):
         grind_um=6.0,
         lateral=0.32,
         board=None,
+        board_paper="#756d64",
+        board_tooth=0,
         viscosity_pa_s=34.0,
         tension_mn_m=32.0,
         thixotropy=0.68,
@@ -209,6 +211,11 @@ class Impasto(_Resource):
         if board is not None:
             board = _dimensions(*board)
             bw, bh = _dimensions(board[0] * scale, board[1] * scale)
+        if board_tooth != 0 or board_paper != "#756d64":
+            if board is None or _format != _FORMAT:
+                raise ValueError("board_paper and board_tooth need a v3 board")
+            _rgb(board_paper)
+            number(board_tooth, "board tooth", 0, 5)
         medium = dict(
             viscosity_pa_s=number(viscosity_pa_s, "viscosity", 0.1, 1e5),
             tension_mn_m=number(tension_mn_m, "surface tension", 0.1, 500),
@@ -232,6 +239,8 @@ class Impasto(_Resource):
             **medium,
         )
         self._actions = []
+        if board_tooth != 0 or board_paper != "#756d64":
+            self._setup.update(board_paper=board_paper, board_tooth=board_tooth)
         api = _native(self._historical, _format == _FORMAT)
         handle = api.bp_body_create(
             w,
@@ -249,7 +258,8 @@ class Impasto(_Resource):
         if board is not None:
             self._other = _Resource()
             backing = api.bp_body_create(
-                bw, bh, pitch, seed ^ 427783, *_rgb("#756d64"), 0, grind_um, lateral, _rows(self._historical)
+                bw, bh, pitch, seed ^ 427783, *_rgb(board_paper), board_tooth, grind_um, lateral,
+                _rows(self._historical)
             )
             self._other._attach(api, backing, api.bp_body_delete, bw, bh, pitch)
             api.bp_body_rheology(backing, *medium.values())
@@ -298,6 +308,72 @@ class Impasto(_Resource):
     @property
     def brushes(self):
         return MappingProxyType(self._brushes)
+
+    @_locked
+    def press(self, crop, *, at=(0, 0), pressure=0.48, gap_um=None, ms=350, peel=0):
+        """Press the board face down against the canvas. Both can be wet.
+
+        crop=(left,top,width,height) on the canvas and at=(left,top) on
+        the board use whole drawing units. The patch on the board is
+        mirrored left to right. Pressure seats the supports unless a
+        spacer sets their nominal separation (gap_um). peel is the lift
+        direction, clockwise degrees from +x in canvas coordinates.
+
+        Return directional volumes in µL, contact area in mm², nominal
+        separation in µm and displacement integrated over cell faces.
+        Select the board to inspect, work or dry the resulting print.
+        Reposition the same board for a second, fainter impression.
+        """
+        if self._format != _FORMAT or self._other is None or self.current != "canvas":
+            raise ValueError("press needs a v3 canvas and board")
+        return self._press(self._other, crop, at, "x", pressure, gap_um, ms, peel)
+
+    @_locked
+    def fold(self, rect, *, at, axis="y", pressure=0.48, gap_um=None, ms=350, peel=0):
+        """Touch two nonoverlapping regions of the selected surface.
+
+        Coordinates and pressure controls as in press(). The target's
+        upper left corner is at=(x,y). Reverse y for a reflection across
+        a horizontal fold or x for a vertical one. Each face can both
+        donate and receive wet paint, reported in to_target and to_source.
+        """
+        if self._format != _FORMAT or axis not in ("x", "y"):
+            raise ValueError("fold needs a v3 surface and an x or y axis")
+        return self._press(self, rect, at, axis, pressure, gap_um, ms, peel)
+
+    def _press(self, other, crop, at, axis, pressure, gap_um, ms, peel):
+        s = self.scale
+        box = _region(crop, self.width // s, self.height // s)
+        target = _region((*at, *box[2:]), other.width // s, other.height // s)
+        if other is self and abs(box[0] - target[0]) < box[2] and abs(box[1] - target[1]) < box[3]:
+            raise ValueError("fold rectangles overlap")
+        result = (ct.c_double * 6)()
+        self._changed(
+            self._api.bp_body_press(
+                self._handle,
+                other._handle,
+                *(x * s for x in (*box, *target[:2])),
+                axis == "y",
+                number(pressure, "pressure", 0, 1),
+                -1 if gap_um is None else number(gap_um, "separation", 0, 1e6),
+                number(ms, "contact time", 0.01, 3600000),
+                number(peel, "peel angle", -36000, 36000),
+                result,
+            )
+        )
+        contact = dict(at=target[:2], pressure=pressure, gap_um=gap_um, ms=ms, peel=peel)
+        unit = self.pitch_um**2 / 1e9
+        metrics = dict(
+            contact_mm2=result[2] * self.pitch_um**2 / 1e6,
+            gap_um=result[3],
+            squeezed=result[4] * unit,
+            drawn=result[5] * unit,
+        )
+        if other is self:
+            self._actions.append(dict(op="fold", rect=box, axis=axis, **contact))
+            return dict(to_target=result[0] * unit, to_source=result[1] * unit, **metrics)
+        self._actions.append(dict(op="press", crop=box, **contact))
+        return dict(to_board=result[0] * unit, to_canvas=result[1] * unit, **metrics)
 
     @property
     def revision(self):
@@ -889,6 +965,8 @@ class Impasto(_Resource):
                 raise RuntimeError("a trial is already active")
             start = self.revision
             self._api.bp_body_trial(self._handle)
+            if self._other is not None:
+                self._api.bp_body_trial(self._other._handle)
             self._trying = True
             try:
                 yield self
@@ -896,6 +974,8 @@ class Impasto(_Resource):
                 if self._handle:
                     self._release_view()
                     self._api.bp_body_restore(self._handle)
+                    if self._other is not None:
+                        self._api.bp_body_restore(self._other._handle)
                 self._trying = False
                 del self._actions[start:]
 
@@ -936,7 +1016,8 @@ class Impasto(_Resource):
             panels.append(("canvas" if self.current == "board" else "board", self._other))
         for name, panel in panels:
             with archive.open(name + ".oil", "r" if reading else "w", force_zip64=not reading) as f:
-                linen = name == "canvas" and self._setup["tooth"] > 0
+                key = "tooth" if name == "canvas" else "board_tooth"
+                linen = self._setup.get(key, 0) > 0
                 self._exchange(panel, f, reading, linen)
 
     def _exchange(self, panel, file, reading, linen):
@@ -1135,6 +1216,8 @@ class Impasto(_Resource):
             "dry": self.dry,
             "settle": self.settle,
             "select": self.select,
+            "press": self.press,
+            "fold": self.fold,
         }
         for action in actions:
             if not isinstance(action, dict) or action.get("op") not in commands:

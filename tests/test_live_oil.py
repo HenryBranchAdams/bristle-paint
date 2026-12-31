@@ -285,3 +285,109 @@ class Restart(unittest.TestCase):
             path.write_bytes(path.read_bytes()[:-87])
             with self.assertRaises(ValueError):
                 Impasto.restore(path)
+
+
+class Counterproof(unittest.TestCase):
+    def test_board_bidirectional_and_ghost(self):
+        with Impasto(
+            107, 58, pitch_um=93, scale=2, board=(45, 44), board_tooth=0.77, board_paper="#ffe7cd",
+            brushes={"h": 14, "r": (6, "round")}, steps=3,
+        ) as p, TemporaryDirectory() as directory:
+            crop = (4, 5, 38, 40)
+            p.stroke((7, 11), (18, 28), (30, 7), color={"blue": 1}, pressure=0.72, body=204)
+            initial = p.stats()
+            image = p.field()
+            blue = volume(p, "blue")
+            tool = p.filaments("h")
+            dry = p.press(crop, gap_um=6000)
+            self.assertEqual(dry["to_board"], 0)
+            self.assertEqual(image, p.field())
+            self.assertIsNone(p.dirty_rect())
+            with p.trial():
+                light = p.press(crop, at=(3, 3), pressure=0.22)
+                self.assertGreater(light["to_board"], 0)
+                self.assertGreater(light["contact_mm2"], 0)
+                self.assertEqual(light["to_canvas"], 0)
+            self.assertEqual(initial, p.stats())
+            self.assertEqual(image, p.field())
+            p.select("board")
+            self.assertEqual(max(p.surface("wet_um")), 0)
+            self.assertEqual(p.dirty_rect(), None)
+            p.stroke((4, 30), (29, 17), brush="r", color={"red": 1}, body=136)
+            red = volume(p, "red")
+            p.select("canvas")
+            old = p.stats()
+            mark = p.press(crop, at=(3, 3), pressure=0.72, peel=47)
+            self.assertGreater(mark["to_board"], light["to_board"])
+            self.assertGreater(mark["contact_mm2"], light["contact_mm2"])
+            self.assertLess(mark["gap_um"], light["gap_um"])
+            self.assertGreater(mark["to_canvas"], 0)
+            self.assertGreater(mark["squeezed"], 0)
+            self.assertGreater(mark["drawn"], 0)
+            self.assertEqual(p.filaments("h"), tool)
+            after = p.stats()
+            self.assertEqual(old["supplied"], after["supplied"])
+            self.assertAlmostEqual(after["wet"], old["wet"], places=6)
+            increase = after["surfaces"]["board"]["wet"] - old["surfaces"]["board"]["wet"]
+            self.assertAlmostEqual(increase, mark["to_board"] - mark["to_canvas"], places=6)
+            red2, blue2 = volume(p, "red"), volume(p, "blue")
+            self.assertGreater(red2, 0)
+            p.select("board")
+            self.assertLess(blue2, blue)
+            self.assertAlmostEqual(blue, blue2 + volume(p, "blue"), places=6)
+            self.assertAlmostEqual(red, red2 + volume(p, "red"), places=6)
+            p.select("canvas")
+            path = Path(directory) / "print.wet"
+            p.checkpoint(path)
+            with Impasto.restore(path) as saved, Impasto.replay(p.journal()) as same:
+                def ghost(q):
+                    return q.press((63, 5, 38, 40), at=(3, 3), peel=127)
+
+                second = ghost(p)
+                self.assertGreater(second["to_canvas"], 0)
+                self.assertEqual(second["to_board"], 0)
+                self.assertLess(second["to_canvas"], mark["to_board"])
+                for q in (same, saved):
+                    self.assertEqual(ghost(q), second)
+                    self.assertEqual(p.stats(), q.stats())
+                    self.assertEqual(q.field(), p.field())
+
+    def test_fold_mirrors_and_touches_only_the_registered_regions(self):
+        with Impasto(
+            74, 64, pitch_um=77, scale=2, brushes={"b": (7, "blade")}, tooth=0.2, lateral=0
+        ) as p:
+            p.stroke((7, 6), (15, 9), brush="b", color={"yellow": 1}, pressure=0.87, body=200)
+            rect = (2, 2, 31, 27)
+            target = (38, 33)
+            with self.assertRaises(ValueError):
+                p.fold(rect, at=(30, 24))
+            with self.assertRaises(ValueError):
+                p.fold(rect, at=target, axis="z")
+            volume0 = p.stats()["wet"]
+            original = p.field()
+            heights = []
+            for axis in ("x", "y"):
+                with p.trial():
+                    transfer = p.fold(rect, at=target, axis=axis)
+                    self.assertEqual(transfer["to_source"], 0)
+                    self.assertGreater(transfer["to_target"], 0)
+                    self.assertAlmostEqual(volume0, p.stats()["wet"], places=7)
+                    image = p.field()
+                    for j in range(p.width * p.height):
+                        x, y = j % p.width // 2, j // p.width // 2
+                        if not ((2 <= x < 33 and 2 <= y < 29) or (38 <= x < 69 and 33 <= y < 60)):
+                            self.assertEqual(original[j * 5 : j * 5 + 5], image[j * 5 : j * 5 + 5])
+                    dst = p.surface("wet_um", crop=(76, 66, 62, 54))
+                    x = fsum((j % 62) * v for j, v in enumerate(dst)) / fsum(dst)
+                    y = fsum((j // 62) * v for j, v in enumerate(dst)) / fsum(dst)
+                    self.assertEqual(x > 31, axis == "x")
+                    self.assertEqual(y > 27, axis == "y")
+                    heights.append(dst)
+                self.assertEqual(p.field(), original)
+            with p.trial():
+                p.fold(rect, at=target, axis="y", peel=180)
+                self.assertNotEqual(heights[1], p.surface("wet_um", crop=(76, 66, 62, 54)))
+            p.fold(rect, at=target)
+            with Impasto.replay(p.journal()) as replay:
+                self.assertEqual(replay.surface(), p.surface())
+                self.assertEqual(replay.stats(), p.stats())
