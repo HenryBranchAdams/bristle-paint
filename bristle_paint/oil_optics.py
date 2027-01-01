@@ -77,7 +77,9 @@ class GGXPanelRelighter:
             ("glaze_um", glaze_um, (h, w)),
             ("glaze_abs_rgb", glaze_abs_rgb, (h, w, 3)),
         ):
-            if (name == "albedo_u8" or data is not None) and np.shape(data) != shape:
+            if data is None and name != "albedo_u8":
+                continue
+            if data is None or np.shape(data) != shape:
                 raise ValueError(f"{name} must have shape {shape}")
         self.albedo = np.ascontiguousarray(albedo_u8, dtype=np.uint8)
         self.depth = np.ascontiguousarray(depth_um, dtype=np.float32)
