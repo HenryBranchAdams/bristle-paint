@@ -86,7 +86,7 @@ class StudioTest(unittest.TestCase):
         source.write_bytes(gzip.compress(json.dumps(p.journal()).encode()))
         progress = []
 
-        def opening(label, count, total):
+        def opening(_label, count, total):
             if count is not None:
                 progress.append((count, total))
 
@@ -159,7 +159,8 @@ class StudioTest(unittest.TestCase):
             self.assertEqual(cold.stats(), s.live.stats())
         self.do("save")
         self.assertNotEqual(name, s.saved)
-        path = Path(s.saved).with_suffix(".json.gz")
+        assert s.saved is not None
+        path = s.saved.with_suffix(".json.gz")
         path.write_bytes(gzip.compress(s.saved.read_bytes()))
         with load(path) as cold:
             self.assertEqual(cold.field(), after)
@@ -183,6 +184,7 @@ class StudioTest(unittest.TestCase):
         self.assertEqual(s.live.field(), before)
 
         def transfer():
+            assert s.route is not None
             self.do("skim", points=s.route["skim"], width=12)
             self.assertGreater(s.on_knife, 0)
             self.do("lay", points=s.route["lay"], pressure=s.route["lay_pressure"], width=12)
@@ -211,6 +213,7 @@ class StudioTest(unittest.TestCase):
         self.assertEqual(charge, s.on_knife)
         self.do("repeat")
         self.do("wipe")
+        assert s.route is not None
         self.do("skim", points=s.route["skim"], width=11, clearance_um=3, pressure=.89)
         self.do("lay", points=s.route["lay"], width=11, pressure=.94)
         self.do("save")

@@ -51,7 +51,7 @@ def load(path, scale=None, *, cache_dir=None, progress=None):
             try:
                 p = Impasto.restore(cache)
             except (ValueError, RuntimeError, OSError) as exc:
-                warnings.warn(f"Cannot use {cache} ({exc}). Replaying the journal")
+                warnings.warn(f"Cannot use {cache} ({exc}). Replaying the journal", stacklevel=2)
             else:
                 expected = journal
                 if scale is not None:
@@ -59,7 +59,7 @@ def load(path, scale=None, *, cache_dir=None, progress=None):
                 if p.journal() == expected:
                     return p
                 p.close()
-                warnings.warn(f"Ignoring mismatched cache {cache}. Replaying the journal")
+                warnings.warn(f"Ignoring mismatched cache {cache}. Replaying the journal", stacklevel=2)
             cache = None  # Leave pre-existing files alone.
 
     status("Preparing the panel")
@@ -74,7 +74,7 @@ def load(path, scale=None, *, cache_dir=None, progress=None):
             cache.parent.mkdir(exist_ok=True, parents=True)
             panel.checkpoint(cache)
         except (ValueError, OSError) as exc:
-            warnings.warn(f"Cannot save the optional wet cache ({exc})")
+            warnings.warn(f"Cannot save the optional wet cache ({exc})", stacklevel=2)
     return panel
 
 
