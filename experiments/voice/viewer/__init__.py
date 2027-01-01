@@ -106,6 +106,12 @@ def _box(panel, rect):
     return x, y, w, h
 
 
+def plane_name(tracer):
+    # Direct RGB mixtures have no named pigment tube. Their total wet
+    # volume can still be read exactly, including the steel and buried oil.
+    return "wet_um" if tracer == "paint" else tracer
+
+
 def material(panel, rect, tube):
     """Little-endian float height in cell units, RGBA8 and R8 tracer.
 
@@ -119,7 +125,7 @@ def material(panel, rect, tube):
     rgba = np.clip(fields[:, :4], 0, 1)
     np.sqrt(rgba[:, :3], out=rgba[:, :3])
     rgba = (rgba * 255 + .5).astype("u1")
-    tube_um = np.asarray(panel.surface(tube, crop=box))
+    tube_um = np.asarray(panel.surface(plane_name(tube), crop=box))
     trace = (np.sqrt(np.clip(tube_um / 300, 0, 1)) * 255 + .5).astype("u1")
     return b"".join((z.tobytes(), rgba.tobytes(), trace.tobytes()))
 
@@ -161,8 +167,8 @@ class Studio:
         self.tube = scene.get("tube", "lead" if historical else "white")
         if "tube" in scene:
             tubes = pigments.TUBES if historical else ("red", "yellow", "blue", "umber", "white")
-            if self.tube not in tubes:
-                raise ValueError("Choose a tracer tube from this painting's palette")
+            if self.tube != "paint" and self.tube not in tubes:
+                raise ValueError("Choose a tracer tube from this painting's palette or all paint")
             self.scene["tube"] = self.tube
         self.named = scene.get("blade", "steel")
         blade = rack["brushes"].get(self.named)
@@ -228,7 +234,8 @@ class Studio:
     def _edge_load(self, name):
         def lane(tube):
             return [sum(t[3:7]) for t in self.live.filaments(name, tube=tube)]
-        return list(zip(lane(None), lane(self.tube), strict=True))
+        total = lane(None)
+        return list(zip(total, total if self.tube == "paint" else lane(self.tube), strict=True))
 
     def _observe(self, name, observations):
         # Collect actual intermediate optical fields as the *single* edge
@@ -291,7 +298,7 @@ class Studio:
         sample, = p.probe((x, y))
         i, j = min(int(x*p.scale), p.width-1), min(int(y*p.scale), p.height-1)
         return dict(color=sample.color, height=sample.height_um, wet=sample.wet_um,
-                    tracer=p.surface(self.tube, crop=(i, j, 1, 1))[0])
+                    tracer=p.surface(plane_name(self.tube), crop=(i, j, 1, 1))[0])
 
     def _save(self) -> Path:
         self.directory.mkdir(parents=True, exist_ok=True)

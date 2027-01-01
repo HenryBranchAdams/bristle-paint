@@ -1,0 +1,14 @@
+{
+    "title": "The Loose End",
+    "journal": "../gallery/Before-the-Second-Syllable.json.gz",
+    "blade": "thread",
+    "blade_width": 11,
+    "tube": "paint",
+    "custom": true,
+    "labels": ["Thread", "Lip"],
+    "skim": [[288, 557], [313, 576]],
+    "lay": [[296, 530], [308, 524]],
+    "lamp": {"azimuth": 183, "elevation": 53, "radius": 35, "fill": 0.77, "gloss": 0.045},
+    "day_samples": 5,
+    "rake": {"azimuth": 203, "elevation": 8, "radius": 3, "fill": 0.5, "gloss": 0.54}
+}

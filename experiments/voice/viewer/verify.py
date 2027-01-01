@@ -15,7 +15,7 @@ import time
 import numpy as np
 
 from bristle_paint.engine import png
-from . import HERE, Studio, load
+from . import HERE, Studio, load, plane_name
 from .http import server
 
 # Measure actual WebGL pixels from the production renderer at specified
@@ -124,7 +124,7 @@ def compare(page, url, studio):
             depth = studio.live.surface(key, crop=crop)
             return np.sum(depth, dtype=np.float64)*p.pitch_um**2*1e-6
 
-        wet, tracer = volume("wet_um"), volume(studio.tube)
+        wet, tracer = volume("wet_um"), volume(plane_name(studio.tube))
         for key, (light, tilt) in lights.items():
             camera.update(tilt=tilt)
             gpu, values = read(camera, light)

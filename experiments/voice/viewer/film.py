@@ -22,7 +22,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 from bristle_paint import Impasto
 from bristle_paint.engine import png
-from . import HERE, Studio, load
+from . import HERE, Studio, load, plane_name
 
 
 @dataclass(frozen=True)
@@ -141,7 +141,8 @@ class Take:
         def contents(tube=None):
             return [sum(q[3:7])*1000 for q in self.p.filaments(self.steel, tube=tube)]
 
-        charge, dye = contents(), contents(self.tube)
+        charge = contents()
+        dye = charge if self.tube == "paint" else contents(self.tube)
         self.held, self.tracer = sum(charge), sum(dye)
         self.peak = max(self.peak, max(charge))
         w, h = self.width, self.foot
@@ -200,7 +201,7 @@ class Take:
 
     def inventory(self, event):
         q = self.p.stats()
-        trace = np.sum(self.p.surface(self.tube), dtype=np.float64)*self.p.pitch_um**2*1e-6
+        trace = np.sum(self.p.surface(plane_name(self.tube)), dtype=np.float64)*self.p.pitch_um**2*1e-6
         self.status(event)
         totals = {key+"_nL": q[key]*1000 for key in (
             "supplied", "wet", "dry", "held", "wiped", "missed", "balance_error")}

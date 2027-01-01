@@ -275,6 +275,26 @@ class StudioTest(unittest.TestCase):
         self.assertGreater(s.on_knife, 0)
         self.assertIsNone(self.do("save", arm_echo=True)["echo"])
 
+    def test_trace_direct_colour_without_inventing_a_tube(self):
+        panel = self.studio.origin.fork()
+        panel.dry()
+        panel.wipe("spark")
+        panel.stroke((16, 16), (25, 15), color="#d2130c", brush="spark", pressure=.7, body=180)
+        self.assertFalse(any(panel.surface("red")))
+        self.assertFalse(any(panel.surface("white")))
+        scene = dict(blade="thread", blade_width=17, tube="paint", skim=self.skim, lay=self.lay)
+        s = Studio(panel, scene, self.studio.directory)
+        self.addCleanup(s.close)
+        _, _, trace = unpack(material(panel, self.box, s.tube), self.box)
+        self.assertGreater(trace.max(), 10)
+        point = s.probe((20, 16))
+        self.assertAlmostEqual(point["wet"], point["tracer"])
+        cut = s.command(dict(version=0, op="skim", points=self.skim))
+        self.assertGreater(cut["tracer"], 0)
+        self.assertAlmostEqual(cut["tracer"], cut["knife"])
+        laid = s.command(dict(version=1, op="lay", points=self.lay))
+        self.assertAlmostEqual(cut["tracer"], laid["tracer"]+laid["last"]["volume"])
+
     def test_continue_from_verified_prefix_with_new_tools(self):
         s = self.studio
         original = s.directory/"original.wet"

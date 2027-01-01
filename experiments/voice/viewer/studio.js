@@ -98,7 +98,7 @@ function showEdge(load, amount=null) {
             ctx.fillRect(left,h,max(.5,width-1),-h*load[k][lane]/edgeScale);
         }
     }
-    plot.title=volume(charge)+' along the edge, including '+volume(trace)+' '+state.tube;
+    plot.title=volume(charge)+' along the edge'+(state.tube==='paint'?'':', including '+volume(trace)+' '+state.tube);
     plot.setAttribute('aria-label',plot.title);
 }
 
@@ -332,8 +332,9 @@ function probe(pt) {
             const q = 'api/probe?x='+pt[0]+'&y='+pt[1]+(surface.original?'&original=1':'');
             const result = await request(q);
             if (id!==probeSeq) return;
-            $('probe').textContent = [result.color, round(result.height)+' µm high',
-                format(result.wet,1)+' µm wet', format(result.tracer,1)+' µm '+state.tube].join('  ·  ');
+            const readings=[result.color, round(result.height)+' µm high', format(result.wet,1)+' µm wet'];
+            if (state.tube!=='paint') readings.push(format(result.tracer,1)+' µm '+state.tube);
+            $('probe').textContent = readings.join('  ·  ');
         } catch(e) { if (id===probeSeq) alertError(e); }
     },85);
 }
@@ -981,7 +982,8 @@ async function open() {
     $('gap').value = scene.clearance_um;
     routeUI();
     $('tube').textContent = state.tube[0].toUpperCase()+state.tube.slice(1);
-    $('tube').title = 'Wet '+state.tube+' tube thickness. Black is 0 µm, white is 300 µm.';
+    const kind=state.tube==='paint'?'paint':state.tube+' tube';
+    $('tube').title = 'Wet '+kind+' thickness. Black is 0 µm, white is 300 µm.';
     $('opening-text').textContent = 'Reading the oil surface…';
     $('progress').value = 0;
     surface = new Surface(canvas,shader,state);
