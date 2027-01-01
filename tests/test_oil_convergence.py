@@ -143,4 +143,3 @@ class Convergence(unittest.TestCase):
                     self.assertEqual(q.filaments(), p.filaments())
                 results.append(p.surface("red"))
         self.assertNotEqual(*results)
-

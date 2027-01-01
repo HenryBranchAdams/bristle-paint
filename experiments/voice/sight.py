@@ -8,8 +8,6 @@ from random import Random
 
 import numpy as np
 
-from .easel import Easel
-
 
 def perceptual(samples):
     """A daylight response. Opponent axes suffice for the local comparisons."""
@@ -168,4 +166,3 @@ class Sight:
     def report(self, path):
         Path(path).parent.mkdir(exist_ok=True,parents=True)
         Path(path).write_text(json.dumps(self.record,separators=(",",":"))+"\n")
-

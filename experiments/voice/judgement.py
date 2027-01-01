@@ -236,4 +236,3 @@ def judge_return(e, out=None):
 
     return decide(e,"hems",dict(leave=lambda q:None,fray=fray,scuff=scuff,turn=turn),
                   inspect_hem,out,(398,762,240,180))
-

@@ -52,4 +52,3 @@ if __name__ == "__main__":
     threshold(e)
     e.proof(a.out)
     e.p.close()
-

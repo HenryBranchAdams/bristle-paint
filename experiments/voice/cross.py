@@ -70,7 +70,7 @@ def replay(source,mode,out,size=None,common=False,*,scale=None,prior=None,detail
                   material=fields,ledger=ledger,pitch=p.pitch_um,paint_seconds=duration,
                   total_seconds=time.perf_counter()-start,peak_process_mib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss/1024)
     (out/"reading.json").write_text(json.dumps(data,indent=2)+"\n")
-    print(out,round(duration,2),"s",round(data["peak_process_mib"],2),"MiB",flush=True)
+    print(out,round(duration,2),"s",round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss/1024,2),"MiB",flush=True)
     return data
 
 

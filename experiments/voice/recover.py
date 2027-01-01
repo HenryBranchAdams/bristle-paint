@@ -85,10 +85,10 @@ def recover(out):
             plate.render(out/(TITLE+".png"),size=(1400,1800),**LIGHT)
         if (out/(TITLE+".png")).read_bytes() != (GALLERY/(TITLE+".png")).read_bytes():
             raise ValueError("Finished replay differs from the archived exposure")
-    records["elapsed_s"] = time.perf_counter()-start
-    records["peak_mib"] = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024
-    (out/"ledger.json").write_text(json.dumps(records,indent=2)+"\n")
-    return records
+    data = dict(records, elapsed_s=time.perf_counter()-start,
+                peak_mib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss/1024)
+    (out/"ledger.json").write_text(json.dumps(data,indent=2)+"\n")
+    return data
 
 
 if __name__ == "__main__":

@@ -61,4 +61,3 @@ class Fingers:
                   d=uniform(.65,.97), m=uniform(.01,.19),tack=uniform(.01,.47),
                   s=uniform(.23,.62) if family!="k" else uniform(.53,1.19),
                   ms=max(14, abs(dl)*2*self.e.p.pitch_um*self.e.p.scale/speed))
-

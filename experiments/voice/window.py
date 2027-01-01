@@ -162,4 +162,3 @@ def swatches(out, version=4, first=0):
 if __name__ == "__main__":
     import sys
     swatches(sys.argv[1],*map(int,sys.argv[2:]))
-

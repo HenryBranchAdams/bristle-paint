@@ -159,7 +159,7 @@ def flash(e):
               x-2,y,x-9,y+2,x-12,y+4,p=(.39,.77,.27),b=g(144,271),s=.36,t=g(-21,31))
     # Compression of the throat. Backwards streaks trail the speed of the dive.
     m("k26","cb4206 f76b0b ffbc34",-77,40,-129,65,-191,80,p=(.34,.78,.16),b=171,s=.42,t=13)
-    for j in range(22):
+    for _ in range(22):
         x=g(-246,-121)
         y=82-.002*(x+189)**2-g(1,33)
         l=g(14,47)
@@ -167,7 +167,7 @@ def flash(e):
           x+7,y-4,x-l*.4,y+g(-6,1),x-l,y+g(-12,6),p=(.29,.77,.18),b=g(65,158),d=g(.58,1),t=g(-33,36),s=.41)
     m("f36","e8aa4b fbf0b8 fffddc",-6,18,-38,40,-74,51,-98,51,
       p=(.21,.79,.78,.19),b=108,t=17,s=.31)
-    for j in range(9):
+    for _ in range(9):
         x=g(-59,-27)
         y=25-x*.34+g(-7,7)
         m(r.choice(["f9","s12","k8"]),r.choice(["f2dc8e fff6c4","fffae8 ffffff","d8ac57 ffefa8"]),
@@ -373,7 +373,7 @@ def plunge(e):
               p=(.24,.79,.34),b=f(112,169),s=.29)
     m("s9","f1640c feb024 f77d16",-110,48,-168,78,-207,76,p=(.14,.73,.21),
       t=-13,b=154,s=.31,d=.77)
-    for i in range(13):
+    for _ in range(13):
         x=f(-177,-101)
         y=74-.008*(x+169)**2+f(-17,7)
         m(R.choice(["f10","k9","h8","s9"]),R.choice(["e04e0d ffa61e","ab2d0f d94714","fe8b13 ffca34","f7510a f89c29"]),
@@ -748,4 +748,3 @@ def main():
 
 if __name__=="__main__":
     main()
-

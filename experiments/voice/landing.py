@@ -54,4 +54,3 @@ if __name__ == "__main__":
     landing(e)
     e.proof(a.out)
     e.p.close()
-
