@@ -284,6 +284,7 @@ def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--scene", type=Path, default=HERE/"scene.json")
     cli.add_argument("--journal", type=Path)
+    cli.add_argument("--base", type=Path, help="Verified .wet prefix of the scene journal")
     cli.add_argument("--out", type=Path, default=Path("work/voice/take"))
     cli.add_argument("--width", type=int, help="Film width, normally 768")
     cli.add_argument("--fps", type=int, help="Frames per second, normally 24")
@@ -307,7 +308,7 @@ def main():
     if args.out.exists():
         cli.error("Choose a new output directory with --out")
     print("Opening the panel", flush=True)
-    panel = load(args.journal or args.scene.parent/scene["journal"])
+    panel = load(args.journal or args.scene.parent/scene["journal"], base=args.base)
     if panel.width*5 != panel.height*4:
         cli.error("The portrait take expects a 4 to 5 painting")
     args.out.mkdir(parents=True)

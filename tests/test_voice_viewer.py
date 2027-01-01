@@ -202,6 +202,24 @@ class StudioTest(unittest.TestCase):
         self.do("reset_route")
         self.assertIsNone(s.route)
 
+    def test_continue_from_verified_prefix_with_new_tools(self):
+        s = self.studio
+        original = s.directory/"original.wet"
+        s.origin.checkpoint(original)
+        self.do("skim", points=self.skim, width=11)
+        self.do("save")
+        with load(s.saved, base=original) as q:
+            # Persistence encodes coordinate tuples as JSON arrays.
+            self.assertEqual(json.dumps(q.journal()), json.dumps(s.live.journal()))
+            self.assertEqual(q.field(), s.live.field())
+            self.assertEqual(q.filaments(s.knife), s.live.filaments(s.knife))
+        other = s.directory/"another.wet"
+        with s.origin.fork() as p:
+            p.dry()
+            p.checkpoint(other)
+        with self.assertRaisesRegex(ValueError, "prefix"):
+            load(s.saved, base=other)
+
     def test_export_custom_scene_from_dirty_fork(self):
         s = self.studio
         self.do("skim", points=self.skim, width=11)

@@ -249,6 +249,7 @@ def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--scene", type=Path, default=HERE/"scene.json")
     cli.add_argument("--journal", type=Path)
+    cli.add_argument("--base", type=Path, help="Verified .wet prefix of the scene journal")
     cli.add_argument("--out", type=Path, default=Path("work/voice/optics"))
     cli.add_argument("--browser", default=shutil.which("chromium"))
     checks = cli.add_mutually_exclusive_group()
@@ -259,7 +260,7 @@ def main():
     start = time.monotonic()
     out = args.out/time.strftime("%Y%m%d-%H%M%S")
     out.mkdir(parents=True)
-    with load(args.journal or args.scene.parent/scene["journal"]) as panel, sync_playwright() as pw:
+    with load(args.journal or args.scene.parent/scene["journal"], base=args.base) as panel, sync_playwright() as pw:
         browser = pw.chromium.launch(executable_path=args.browser, args=["--enable-unsafe-swiftshader"])
         for check in ([tour] if args.tour_only else [compare, tour] if args.tour else [compare]):
             with session(browser, panel, scene, out) as bench:

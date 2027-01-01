@@ -15,6 +15,7 @@ def main():
     cli.add_argument("--scene", type=Path, default=HERE / "scene.json",
                      help="Title, journal, knife paths and lighting in JSON")
     cli.add_argument("--journal", type=Path, help="Override panel (JSON, gzipped JSON or trusted .wet checkpoint)")
+    cli.add_argument("--base", type=Path, help="Replay only the continuation of a verified .wet starting panel")
     cli.add_argument("--out", type=Path, default=Path("work/voice/sittings"))
     cli.add_argument("--cache-dir", type=Path,
                      help="Save verified wet checkpoints here for faster future starts (can require several GB)")
@@ -46,7 +47,7 @@ def main():
         thread.start()
         panel = None
         try:
-            panel = load(path, args.scale, cache_dir=args.cache_dir, progress=progress)
+            panel = load(path, args.scale, cache_dir=args.cache_dir, progress=progress, base=args.base)
             progress("Reading the oil surface")
             httpd.studio = Studio(panel, scene, args.out)
             print(f"Opened {panel.width} × {panel.height} at {panel.pitch_um:g} µm"

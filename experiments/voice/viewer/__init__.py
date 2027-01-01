@@ -27,21 +27,41 @@ DAY = dict(azimuth=230, elevation=55, radius=20, gloss=.28, fill=.62, exposure=0
 RAKE = dict(azimuth=203, elevation=9, radius=3, gloss=.54, fill=.5, exposure=0)
 
 
-def load(path, scale=None, *, cache_dir=None, progress=None):
+def _continue(panel, journal):
+    # A new brush may have been installed after the checkpoint. Restore
+    # only absent heads; resume checks every existing head and action.
+    for name, head in journal["setup"]["brushes"].items():
+        if name not in panel.brushes:
+            panel.brush(name, *head)
+    panel.resume(journal)
+
+
+def load(path, scale=None, *, cache_dir=None, progress=None, base=None):
     """Read one whole panel. Only reuse a cache of this exact journal."""
     def status(label, completed=None, total=None):
         if progress:
             progress(label, completed, total)
 
     if Path(path).suffix == ".wet":
-        if scale is not None:
-            raise ValueError("Use a journal to change the simulation scale")
+        if scale is not None or base is not None:
+            raise ValueError("Use a journal to change scale or continue from an earlier checkpoint")
         status("Opening the wet panel")
         return Impasto.restore(path)
     data = Path(path).read_bytes()
     if data.startswith(b"\x1f\x8b"):
         data = gzip.decompress(data)
     journal = json.loads(data)
+    if base is not None:
+        if scale is not None:
+            raise ValueError("A starting checkpoint fixes the material scale")
+        status("Verifying the starting panel")
+        p = Impasto.restore(base)
+        try:
+            _continue(p, journal)
+        except BaseException:
+            p.close()
+            raise
+        return p
     cache = None
     if cache_dir:
         key = hashlib.sha256(data).hexdigest()
@@ -276,10 +296,7 @@ class Studio:
         # every edit are reconstructed from the journal on a new fork.
         p = self.origin.fork()
         try:
-            for name, head in journal["setup"]["brushes"].items():
-                if name not in p.brushes:
-                    p.brush(name, *head)
-            p.resume(journal)
+            _continue(p, journal)
         except BaseException:
             p.close()
             raise
