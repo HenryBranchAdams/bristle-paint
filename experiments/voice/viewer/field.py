@@ -81,7 +81,11 @@ class Field:
         if data.startswith(b"\x1f\x8b"):
             data = gzip.decompress(data)
         journal = json.loads(data)
-        if meta["format"] != "voice-field-1" or meta["scene"] != scene_id(scene):
+        # A recorded take writes out all resolved lighting defaults.
+        # Compare its explicit scene too, including the complete geometry.
+        explicit = scene_id(dict(scene, custom=scene.get("custom", False)))
+        if meta["format"] != "voice-field-1" or (meta["scene"] != scene_id(scene) and
+                                                 explicit != scene_id(meta["state"]["scene"])):
             raise ValueError("Field was made for a different scene")
         if meta["journal"] != digest(journal):
             raise ValueError("Field was made from a different journal")

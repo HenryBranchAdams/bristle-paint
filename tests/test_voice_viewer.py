@@ -65,6 +65,32 @@ class HairTest(unittest.TestCase):
                 self.assertEqual(studio.live.journal(), blue.journal())
 
 
+class ExhibitionTest(unittest.TestCase):
+    def test_both_first_views_and_the_last_touches_belong_to_the_film(self):
+        from experiments.voice.viewer import HERE, echo_path
+        from experiments.voice.viewer.field import Field
+
+        film = HERE.parent/"film"
+
+        def read(path):
+            return json.loads(gzip.decompress(path.read_bytes()))
+
+        for directory in (HERE, film):
+            scene = json.loads((directory/"scene.json").read_text())
+            field = Field(HERE/"portrait.field", scene, directory/scene["journal"])
+            self.assertEqual(sum(w*h for x, y, w, h in field.hashes), 3200*4000)
+        spec = json.loads((HERE/"scene.json").read_text())["echo"]
+        base = read(film/"transferred.json.gz")
+        step = base["setup"]["pitch_um"]
+        for side in ("in", "out"):
+            journal = read(HERE/"echo"/(side+".json.gz"))
+            final = journal["actions"].pop()
+            self.assertEqual(journal, base)
+            a, b = echo_path(spec, step, side)
+            self.assertEqual(final, dict(op="lay", brush="steel", start=list(a), end=list(b),
+                                         pressure=1, lean=0, ms=spec["ms"]))
+
+
 class StudioTest(unittest.TestCase):
     def setUp(self):
         temp = TemporaryDirectory()

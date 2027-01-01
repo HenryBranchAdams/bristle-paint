@@ -230,6 +230,17 @@ def tour(page, url, studio):
         proof("after-tour.png")
         if not studio.saved or studio.live.revision < studio.origin.revision + 2:
             raise AssertionError("Tour did not persist both gestures")
+        if studio.echo_source:
+            anchor = studio.live.journal()
+            blade = studio.live.filaments(studio.knife)
+            for side in ("in", "out", "bare"):
+                page.locator(f'[data-echo="{side}"]').click()
+                page.wait_for_selector("body.busy", state="detached", timeout=120_000)
+                if studio.echo_position != side:
+                    raise AssertionError("The spent blade could not reach the requested position")
+                proof("echo-"+side+".png")
+            if studio.live.journal() != anchor or studio.live.filaments(studio.knife) != blade:
+                raise AssertionError("Reopening the bare iris changed its history or charge")
     if studio.scene["print"]:
         play(page, "#impression")
         proof("after-impression.png")

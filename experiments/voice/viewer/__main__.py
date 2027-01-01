@@ -34,8 +34,8 @@ def main():
     start = time.monotonic()
     logged = -10
     common = not (args.cold or args.journal or args.scale is not None)
-    portrait = args.scene.resolve() == (HERE/"scene.json").resolve()
-    view = scene.get("field", "portrait.field" if portrait else None)
+    portrait = args.scene.resolve() in ((HERE/"scene.json").resolve(), (HERE.parent/"film/scene.json").resolve())
+    view = scene.get("field", HERE/"portrait.field" if portrait else None)
     field = None
     if common and view:
         try:
