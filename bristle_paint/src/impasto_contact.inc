@@ -111,10 +111,8 @@ void return_plug(Node &n) {
     if (c.top.h() == 0) {
         c.top = n.incoming;
     } else {
-        if (c.head && store[c.head].oil.h() < 15) {
-            auto &base = store[c.head];
-            base.oil.add(n.incoming);
-            base.depth += n.incoming.h();
+        if (c.head && store[c.head].h() < 15) {
+            store.add(c.head, n.incoming);
         } else {
             c.head = store.push(c.head, n.incoming);
             if (!c.base)

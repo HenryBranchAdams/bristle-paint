@@ -9,6 +9,7 @@ import ctypes as ct
 import hashlib
 import json
 from math import ceil, dist, remainder
+import os
 from pathlib import Path
 import sys
 from types import MappingProxyType
@@ -163,6 +164,11 @@ class Impasto(_Resource):
     grind_um is an effective floc diameter. Use 0 for complete dispersion.
     thixotropy is the maximum fractional drop in surface yield stress
     after agitation. The structure rebuilds exponentially over recovery_s.
+
+    On Linux, set BRISTLE_PAINT_SCRATCH to a spacious local directory
+    before opening a painting to back buried wet layers with temporary
+    storage. Each 4 MiB extent is unlinked on creation, reserved before
+    use and released with the stack. Leave unset for RAM only.
     """
 
     scale = _readonly("scale")
@@ -200,6 +206,9 @@ class Impasto(_Resource):
         recovery_s=1.65,
         _format=_FORMAT,
     ):
+        if sys.platform == "linux" and (scratch := os.getenv("BRISTLE_PAINT_SCRATCH")):
+            if not Path(scratch).is_dir():
+                raise NotADirectoryError(f"BRISTLE_PAINT_SCRATCH needs an existing directory: {scratch}")
         if palette not in ("studio", pigments.REVIGO):
             raise ValueError("expected studio or revigo palette")
         if _format not in (_LEGACY, _V2, *_PHYSICAL):
@@ -838,7 +847,9 @@ class Impasto(_Resource):
 
         Byte counts exclude allocator overhead, directories, optics cached
         by pixels(), Python objects and rollback logs. Shared bytes are
-        included in the corresponding material totals.
+        included in the corresponding material totals. scratch_bytes
+        reports disk reservations including those shared with live forks
+        of this stack, separately from the logical layer_bytes payload.
         """
         keys = (
             "page_cells", "wet_pages", "shared_wet_pages", "wet_bytes",
@@ -848,7 +859,7 @@ class Impasto(_Resource):
         )
         data = (ct.c_uint64 * len(keys))()
         self._api.bp_body_storage(self._handle, data)
-        return dict(zip(keys, data, strict=True))
+        return dict(zip(keys, data, strict=True), scratch_bytes=self._api.bp_body_scratch(self._handle))
 
     @_locked
     def dirty_rect(self):

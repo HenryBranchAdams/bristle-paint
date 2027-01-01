@@ -98,35 +98,24 @@ struct Checkpoint {
             require(std::abs(volume - a.core.volume) < 1e-4 * (1 + volume));
         }
     }
-    // Fixed spectra are smooth both across wavelength and along the
-    // panel. Reversible second differences in wavelength followed by
-    // first differences across each row of a page leave mostly small
-    // signed residuals. All arithmetic wraps modulo 2^16.
+    // Checkpoints write the same predictor in two planar byte streams,
+    // independent of the in-memory packing.
     void spectra(Bed::Solid &base) {
-        std::array<uint8_t, Bed::block * 31 * 2> packed;
-        if (load)
+        FixedLight::Codes codes;
+        std::array<uint8_t, sizeof(codes)> packed;
+        if (load) {
             fields(packed);
-        for (int k = 0; k < 31; ++k) {
-            uint16_t previous = 0;
-            for (int i = 0; i < Bed::block; ++i) {
-                auto &r = base.light[i];
-                int j = k * Bed::block + i;
-                int u = j + Bed::block * 31;
-                int prediction = previous + (k ? 2 * r[k - 1] : 0) - (k > 1 ? r[k - 2] : 0);
-                if (load) {
-                    int x = packed[j] + 256 * packed[u];
-                    r[k] = uint16_t(prediction + ((x >> 1) ^ -(x & 1)));
-                } else {
-                    uint16_t d = uint16_t(int(r[k]) - prediction);
-                    int x = (d << 1) ^ -(d >> 15);
-                    packed[j] = uint8_t(x);
-                    packed[u] = uint8_t(uint16_t(x) >> 8);
-                }
-                previous = uint16_t(previous + int(r[k]) - prediction);
+            for (size_t k = 0; k < codes.size(); ++k)
+                codes[k] = uint16_t(packed[k] + 256 * packed[k + codes.size()]);
+            base.light = std::make_shared<FixedLight>(codes);
+        } else {
+            codes = base.light->unpack();
+            for (size_t k = 0; k < codes.size(); ++k) {
+                packed[k] = uint8_t(codes[k]);
+                packed[k + codes.size()] = uint8_t(codes[k] >> 8);
             }
-        }
-        if (!load)
             fields(packed);
+        }
     }
     void solid(Bed::Solid &base, bool scatter) {
         fields(base.dry, base.alpha);
@@ -171,7 +160,8 @@ struct Checkpoint {
             for (auto id = c.base; id; id = stack[id].above) {
                 present(true);
                 auto layer = stack[id];
-                oil(layer.oil);
+                auto paint = stack.oil(id);
+                oil(paint);
                 fields(layer.depth);
             }
             present(false);
@@ -211,6 +201,8 @@ struct Checkpoint {
                     require(std::abs(x) < 1e5f);
         }
         for (int i = 0; i < int(bed.base.size()); ++i) {
+            if (i % 4096 == 0 && !bed.scratch.empty())
+                p.cool(true);
             auto &base = bed.base[i];
             if (present(bool(base))) {
                 require(dried);
@@ -231,5 +223,6 @@ struct Checkpoint {
             }
         }
         flush();
+        p.cool(true);
     }
 };

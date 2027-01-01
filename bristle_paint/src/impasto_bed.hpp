@@ -2,13 +2,15 @@
 // relief, roughness and optical boundary survive, exactly as in the
 // original coating solver. Do not keep an empty Oil and layer links at
 // every fixed cell. A fresh wet page is hydrated from this solid bed.
+#include "impasto_spectra.hpp"
 struct Bed {
-    static constexpr int block = 128;
-    using Band = std::array<uint16_t, 31>;
+    static constexpr int block = FixedLight::cells;
+    using Band = FixedLight::Band;
     using Moments = std::array<V3, block>;
+    using Spectra = FixedLight::Spectra;
     struct Solid {
         std::array<float, block> dry, alpha;
-        std::array<Band, block> light;
+        std::shared_ptr<const FixedLight> light;
         std::unique_ptr<Moments> moments;
     };
     int count;
@@ -16,12 +18,20 @@ struct Bed {
     std::shared_ptr<std::vector<float>> linen;
     Pages<Site, block> wet;
     std::vector<std::shared_ptr<Solid>> base;
-    explicit Bed(int size) : count(size), wet((size + block - 1) / block), base(wet.slots.size()) {}
+    std::string scratch;
+    explicit Bed(int size) : count(size), wet((size + block - 1) / block), base(wet.slots.size()) {
+#ifdef __linux__
+        if (const char *path = std::getenv("BRISTLE_PAINT_SCRATCH"))
+            scratch = path;
+#endif
+        if (count >= 131072)
+            wet.depot = std::make_shared<Depot>();
+    }
     int size() const { return count; }
     int extent(int page) const { return std::min(count - page * block, block); }
     const Band *spectrum(int i) const {
         auto &p = base[i / block];
-        return p ? &p->light[i % block] : nullptr;
+        return p ? FixedLight::band(p->light, i % block) : nullptr;
     }
     V3 moment(int i) const {
         auto &p = base[i / block];

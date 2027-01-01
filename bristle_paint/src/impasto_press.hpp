@@ -306,7 +306,7 @@ struct Press {
         auto &c = p.bed[i];
         float total = 0;
         while (total < depth && c.wet() > 0) {
-            float top = c.top.h() > 0 ? c.top.h() : p.store[c.head].oil.h();
+            float top = c.top.h() > 0 ? c.top.h() : p.store[c.head].h();
             Oil m = c.strip(p.store, std::min(top, depth - total));
             if (m.h() <= 0)
                 break;

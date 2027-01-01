@@ -265,6 +265,9 @@ void bp_body_stats(const Panel *p, double *out) {
     out[6] = p->moved;
     out[7] = p->missed;
 }
+uint64_t bp_body_scratch(const Panel *p) {
+    return p->store.chunks.depot ? p->store.chunks.depot->reserved() : 0;
+}
 void bp_body_storage(const Panel *p, uint64_t *out) {
     std::fill_n(out, 14, 0);
     out[0] = Bed::block;
@@ -282,15 +285,24 @@ void bp_body_storage(const Panel *p, uint64_t *out) {
         page(1, slot.data, sizeof(*slot.data));
     for (auto &slot : p->store.chunks.slots)
         page(4, slot.data, sizeof(*slot.data));
+    for (auto &slot : p->store.tube.slots)
+        if (slot.data) {
+            out[6] += sizeof(*slot.data);
+            if (!slot.data.unique())
+                out[11] += sizeof(*slot.data);
+        }
     for (auto &fixed : p->bed.base)
-        page(7, fixed, sizeof(*fixed) + (fixed && fixed->moments ? sizeof(Bed::Moments) : 0));
+        if (fixed)
+            page(7, fixed, sizeof(*fixed) + sizeof(FixedLight) + fixed->light->packed.capacity() +
+                           (fixed->moments ? sizeof(Bed::Moments) : 0));
     if (p->bed.linen) {
         out[10] = p->bed.linen->size() * sizeof(float);
         if (!p->bed.linen.unique())
             out[11] += out[10];
     }
     auto bytes = [](const auto &a) { return a.capacity() * sizeof(*a.data()); };
-    out[12] = bytes(p->active) + bytes(p->streaks) + bytes(p->accessible) + bytes(p->contact_points);
+    out[12] = p->active.capacity() * sizeof(Panel::Node) + p->streaks.capacity() * sizeof(Oil)
+              + bytes(p->accessible) + bytes(p->contact_points);
     for (auto &a : p->map.pages)
         if (a)
             out[12] += sizeof(*a);
@@ -303,6 +315,8 @@ void bp_body_storage(const Panel *p, uint64_t *out) {
 }
 void bp_body_plane(const Panel *p, int what, float *out, int x, int y, int w, int h) {
     for (int m = 0; m < w * h; m++) {
+        if (what >= 5 && (m & 524287) == 524287)
+            p->cool(true);
         const auto &c = p->bed[(y + m / w) * p->w + x + m % w];
         switch (what) {
         case -1:
@@ -329,7 +343,7 @@ void bp_body_plane(const Panel *p, int what, float *out, int x, int y, int w, in
         case 5: {
             float q = c.top.colorant();
             for (auto i = c.head; i; i = p->store[i].below)
-                q += p->store[i].oil.colorant();
+                q += p->store.oil(i).colorant();
             *out++ = q;
             break;
         }

@@ -4,18 +4,26 @@
 #include <array>
 #include <atomic>
 #include <cmath>
+#include <cstddef>
 #include <cstdint>
 #include <cstdlib>
 #include <cstring>
 #include <limits>
 #include <memory>
+#include <mutex>
 #include <new>
 #include <numeric>
-#include <system_error>
 #include <stdexcept>
+#include <string>
+#include <system_error>
 #include <thread>
 #include <type_traits>
 #include <vector>
+#ifdef __linux__
+#include <fcntl.h>
+#include <sys/mman.h>
+#include <unistd.h>
+#endif
 
 namespace impasto {
 #include "parallel_rows.hpp"
@@ -214,53 +222,14 @@ struct Palette {
         return {clamp(c.x), clamp(c.y), clamp(c.z)};
     }
 };
+#include "impasto_depot.hpp"
+#include "impasto_worklist.hpp"
 #include "impasto_pages.hpp"
 // Additional wet coats are sparse. A site stores only its newest pass
 // inline. Scraping takes material from the top down, whereas the optical
 // solve walks up from the dry ground. Neither operation needs a recursive
 // stack or assumes a maximum number of repaints.
-struct Coats {
-    struct Layer {
-        Oil oil;
-        float depth;
-        uint32_t above, below;
-    };
-    static constexpr int block = 128;
-    Pages<Layer, block> chunks;
-    uint32_t unused = 1, free_list = 0;
-    Layer &operator[](uint32_t id) {
-        return chunks.write(id / block, [](auto &) {})[id % block];
-    }
-    const Layer &operator[](uint32_t id) const { return (*chunks.read(id / block))[id % block]; }
-    uint32_t push(uint32_t previous, const Oil &material) {
-        uint32_t id = free_list;
-        if (id)
-            free_list = (*this)[id].below;
-        else {
-            if (unused == UINT32_MAX)
-                throw std::bad_alloc();
-            if (unused / block == chunks.slots.size())
-                chunks.slots.emplace_back();
-            id = unused++;
-        }
-        auto &next = (*this)[id];
-        next = {material, material.h(), 0, previous};
-        if (previous) {
-            next.depth += (*this)[previous].depth;
-            (*this)[previous].above = id;
-        }
-        return id;
-    }
-    void discard(uint32_t &id) {
-        auto &last = (*this)[id];
-        uint32_t next = last.below;
-        last.below = free_list;
-        free_list = id;
-        id = next;
-        if (id)
-            (*this)[id].above = 0;
-    }
-};
+#include "impasto_strata.hpp"
 struct Site {
     double last_shear = -std::numeric_limits<double>::infinity();
     Oil top;
@@ -283,12 +252,12 @@ struct Site {
     float strength(const Coats &store, uint32_t skip = 0) const {
         // A new bead is already in top. A passing tine shears the exposed
         // paint below the bead rather than sampling its own fresh load.
-        return (mark != skip && top.h() > 0) || !head ? top.strength() : store[head].oil.strength();
+        return (mark != skip && top.h() > 0) || !head ? top.strength() : store[head].strength();
     }
     float amount(const Coats &store, int k) const {
         float q = top.v[k];
         for (auto i = head; i; i = store[i].below)
-            q += store[i].oil.v[k];
+            q += store.oil(i).v[k];
         return q;
     }
     Oil strip(Coats &store, float q, bool skim = false) {
@@ -297,10 +266,10 @@ struct Site {
             lifted = top.take(q);
         while (head && lifted.h() < q) {
             auto &a = store[head];
-            Oil taken = a.oil.take(q - lifted.h());
+            Oil taken = store.take(head, a, q - lifted.h());
             lifted.add(taken);
-            if (a.oil.h() > 0) {
-                a.depth = a.oil.h() + (a.below ? store[a.below].depth : 0.f);
+            if (a.h() > 0) {
+                a.depth = a.h() + (a.below ? store[a.below].depth : 0.f);
                 break;
             }
             store.discard(head);
@@ -380,7 +349,16 @@ struct Panel {
           float coupling, const float *rows)
         : w(width), h(height), pitch(pitch_um), grind(grind_um), lateral(coupling), seed(initial),
           palette(rows, paper), bed(w * h) {
+        prepare_layers();
         locate(0, 0, 0, tooth);
+    }
+    void prepare_layers() {
+        if (bed.wet.depot || !bed.scratch.empty())
+            store.chunks.depot = std::make_shared<Depot>(bed.scratch);
+    }
+    void cool(bool force = false) const {
+        if (store.chunks.depot)
+            store.chunks.depot->cool(force);
     }
     void locate(int x0, int y0, int full, float tooth) {
         origin_x = x0;
@@ -410,7 +388,7 @@ struct Panel {
         if (const auto *cells = bed.wet.read(i / Bed::block)) {
             const Site &c = (*cells)[i % Bed::block];
             for (auto id = c.base; id; id = store[id].above)
-                palette.coat(light, store[id].oil, paths);
+                palette.coat(light, store.oil(id), paths);
             palette.coat(light, c.top, paths);
         }
         return light;
@@ -442,7 +420,7 @@ struct Panel {
         };
         expose(c.top);
         for (auto id = c.head; id && rest > .001f; id = store[id].below)
-            expose(store[id].oil);
+            expose(store.oil(id));
         return std::sqrt(variance + rest * sq(c.dry_alpha));
     }
     void dry() {
@@ -454,7 +432,7 @@ struct Panel {
         accessible.clear();
         accessible.shrink_to_fit();
         map.pages.clear();
-        auto record = [&](Bed::Solid &base, int i, const Spectrum &r, V3 radius) {
+        auto record = [&](Bed::Solid &base, Bed::Spectra &light, int i, const Spectrum &r, V3 radius) {
             int k = i % Bed::block;
             auto &c = (*bed.wet.read(i / Bed::block))[k];
             base.dry[k] = c.dry + c.wet();
@@ -462,44 +440,61 @@ struct Panel {
             if (base.moments)
                 (*base.moments)[k] = radius;
             for (int j = 0; j < 31; ++j)
-                base.light[k][j] = uint16_t(65535 * r[j] + .5f);
+                light[k][j] = uint16_t(65535 * r[j] + .5f);
         };
         if (lateral > 0) {
             // Tiles read through a halo. Keep their common base in
             // place until every affected page has been exposed.
             auto next = bed.base;
+            std::vector<std::unique_ptr<Bed::Spectra>> bands(next.size());
             for (size_t j = 0; j < next.size(); j++)
                 if (bed.wet.read(j)) {
+                    bands[j] = std::make_unique<Bed::Spectra>();
                     next[j] = std::make_shared<Bed::Solid>();
                     next[j]->moments = std::make_unique<Bed::Moments>();
                 }
             illuminate(lateral, [&](int i, const Spectrum &r, V3 radius) {
                 if (bed.wet.read(i / Bed::block))
-                    record(*next[i / Bed::block], i, r, radius);
+                    record(*next[i / Bed::block], *bands[i / Bed::block], i, r, radius);
             });
+            for (size_t j = 0; j < next.size(); ++j)
+                if (bands[j])
+                    next[j]->light = std::make_shared<FixedLight>(FixedLight::predict(*bands[j]));
             bed.base.swap(next);
             for (auto &s : bed.wet.slots)
                 s.data.reset();
         } else {
             // No lateral coupling. Replace one wet page at a time.
             std::atomic<bool> failed{false};
-            render_rows(0, int(bed.base.size()), Bed::block, [&](int j) {
+            auto replace = [&](int j) {
                 if (!bed.wet.read(j) || failed.load())
                     return;
                 try {
-                    auto next = std::make_shared<Bed::Solid>();
+                    // A cell depends only on its own previously dried
+                    // spectrum. Reuse a page unless another fork reads it.
+                    auto next = bed.base[j] && bed.base[j].unique() ? bed.base[j] : std::make_shared<Bed::Solid>();
+                    Bed::Spectra bands{};
                     for (int k = 0; k < bed.extent(j); k++) {
                         int i = j * Bed::block + k;
-                        record(*next, i, reflectance(i), {});
+                        record(*next, bands, i, reflectance(i), {});
                     }
+                    next->light = std::make_shared<FixedLight>(FixedLight::predict(bands));
                     bed.base[j] = std::move(next);
                     bed.wet.slots[j].data.reset();
                 } catch (const std::bad_alloc &) {
                     failed.store(true);
                 }
-            });
-            if (failed.load())
-                throw std::bad_alloc();
+            };
+            // A large cold stack can be far larger than the visible
+            // surface. Retire the completed stripes as the next one dries.
+            const int count = int(bed.base.size());
+            const int batch = bed.scratch.empty() ? count : 4096;
+            for (int first = 0; first < count; first += batch) {
+                render_rows(first, std::min(batch, count - first), Bed::block, replace);
+                if (failed.load())
+                    throw std::bad_alloc();
+                cool(true);
+            }
         }
         // The empty part of the support also goes through the original
         // 16-bit backing quantization upon the first drying.
@@ -507,7 +502,11 @@ struct Panel {
             for (float &x : palette.paper)
                 x = uint16_t(65535 * x + .5f) * (1.f / 65535);
         bed.dried = true;
+        cool(true);
         store = Coats();
+        if (bed.wet.depot)
+            bed.wet.depot = std::make_shared<Depot>();
+        prepare_layers();
     }
 #include "impasto_trial.inc"
 #include "impasto_flow.inc"

@@ -12,6 +12,7 @@ void begin_trial() {
     undo.unused = store.unused;
     undo.free = store.free_list;
     store.chunks.begin();
+    store.tube.begin();
     bed.wet.begin();
     undo.count = stroke;
     undo.clock = elapsed;
@@ -35,6 +36,7 @@ void revert() noexcept {
     dirty = undo.bounds;
     bed.wet.revert();
     store.chunks.revert();
+    store.tube.revert();
     for (auto &b : undo.changed)
         brushes[b.first] = std::move(b.second);
     store.unused = undo.unused;

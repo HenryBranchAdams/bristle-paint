@@ -13,8 +13,8 @@ struct Node {
     int tine = -1;
     size_t exposure = SIZE_MAX;
 };
-std::vector<Node> active;
-std::vector<Oil> streaks;
+Worklist<Node> active;
+Worklist<Oil> streaks;
 ContactIndex map;
 float travel_clock = 0, revisit_distance = 0;
 void touch(int i) {
@@ -34,6 +34,9 @@ void clear_active() {
     active.clear();
     streaks.clear();
     accessible.clear();
+    if (accessible.capacity() > 4194304)
+        accessible.shrink_to_fit();
+    cool();
 }
 void neighbors(int i, int *j) const {
     j[0] = i % w == 0 ? i : i - 1;
@@ -206,10 +209,8 @@ void receive(Site &c, Parcel &parcel) {
         return;
     c.open(store, stroke);
     if (parcel.under.h() > .8f && c.top.h() + parcel.skin.h() > 1.4f) {
-        if (c.head && store[c.head].oil.h() < 8) {
-            auto &layer = store[c.head];
-            layer.oil.add(parcel.under);
-            layer.depth += parcel.under.h();
+        if (c.head && store[c.head].h() < 8) {
+            store.add(c.head, parcel.under);
         } else {
             c.head = store.push(c.head, parcel.under);
             if (!c.base)
@@ -421,6 +422,9 @@ void relax(int substeps, float seconds, bool local = false) {
         int span = std::max(64, 4 * halo);
         if (size_t(nx) * ny <= 4 * active.size())
             span = std::max(nx, ny);
+        // The same full stencil halo makes strips of a dense solve
+        // independent too. Bound the pressure pyramid for broad pulls.
+        span = std::min(span, 2560);
         int cols = (nx + span - 1) / span;
         std::vector<unsigned char> used(cols * ((ny + span - 1) / span));
         for (auto &n : active) {

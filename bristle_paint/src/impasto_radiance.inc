@@ -52,6 +52,16 @@ template <class Output> void illuminate(float coupling, const Output &write,
         width = w;
     if (!height)
         height = h;
+    // Reading the full optical field must not pin every buried coat.
+    // Each stripe still uses the same exterior stencil on either side.
+    if (!bed.scratch.empty() && width * height > 524288 && height > 1) {
+        int rows = std::max(1, 524288 / width);
+        for (int y = top; y < top + height; y += rows) {
+            illuminate(coupling, write, left, y, width, std::min(rows, top + height - y));
+            cool(true);
+        }
+        return;
+    }
     if (coupling == 0) {
         render_rows(top, height, width, [&](int y) {
             for (int i = y * w + left; i < y * w + left + width; ++i)

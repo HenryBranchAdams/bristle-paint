@@ -10,6 +10,7 @@ struct Pages {
         std::shared_ptr<Block> data;
         bool saved = false;
     };
+    std::shared_ptr<Depot> depot;
     std::vector<Page> slots;
     std::vector<std::pair<size_t, std::shared_ptr<Block>>> history;
     size_t prior = 0;
@@ -36,10 +37,16 @@ struct Pages {
             s.saved = true;
         }
         if (!ptr) {
-            ptr = std::make_shared<Block>();
+            ptr = depot ? depot->page<Block>() : std::make_shared<Block>();
             init(*ptr);
-        } else if (!ptr.unique())
-            ptr = std::make_shared<Block>(*ptr);
+        } else if (!ptr.unique()) {
+            if (depot) {
+                auto copy = depot->page<Block>();
+                *copy = *ptr;
+                ptr = std::move(copy);
+            } else
+                ptr = std::make_shared<Block>(*ptr);
+        }
         return *ptr;
     }
 };

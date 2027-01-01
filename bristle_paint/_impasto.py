@@ -153,6 +153,7 @@ def _native(historical=False, fibres=False, swept=False):
         "body_settle": (integer, ptr, real, integer),
         "body_stats": (None, ptr, ptr),
         "body_storage": (None, ptr, ptr),
+        "body_scratch": (ct.c_uint64, ptr),
         "body_probe": (None, ptr, ptr, integer, ptr),
         "body_plane": (None, ptr, integer, ptr, integer, integer, integer, integer),
         "body_field": (integer, ptr, real, integer, integer, integer, integer, ptr),

@@ -1,6 +1,8 @@
 """Live edits on a single, consistently measured film."""
 
 import json
+import os
+import sys
 from math import fsum
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -536,3 +538,70 @@ class LargePanel(unittest.TestCase):
                     self.assertGreaterEqual(stream.extract_version, 45)
                 with Plate.load(target) as reopened:
                     self.assertEqual(plate.pixels(illuminant=5100), reopened.pixels(illuminant=5100))
+
+
+class ColdStorage(unittest.TestCase):
+    def test_cold_page_rollback_restart_and_reuse(self):
+        """A tube crossing metamer oil, free-list reuse, and a non-full last page."""
+        with TemporaryDirectory() as scratch:
+            with patch.dict(os.environ, BRISTLE_PAINT_SCRATCH=scratch):
+                with Impasto(103, 79, pitch_um=47, tooth=.32, lateral=0,
+                             brushes={"b": 15, "k": (11, "blade")}) as p:
+                    for color in ("#7b4c21", {"white": .7, "blue": .3}, "#d98a26", "#29293b"):
+                        p.stroke((11, 54), (46, 34), (93, 39), color=color,
+                                 brush="b", pressure=.77, body=127)
+                    expected, chalk = p.field(), p.surface("white")
+                    self.assertGreater(sum(chalk), 0)
+                    self.assertGreater(p.storage()["layer_pages"], 0)
+                    if sys.platform.startswith("linux"):
+                        self.assertGreater(p.storage()["scratch_bytes"], 0)
+                    with p.trial():
+                        p.skim((43, 17), (43, 51), brush="k")
+                        p.lay((84, 57), (35, 69), brush="k")
+                        p.stroke((42, 43), (52, 35), brush="b", color="#698879")
+                        self.assertNotEqual(chalk, p.surface("white"))
+                    self.assertEqual(expected, p.field())
+                    self.assertEqual(chalk, p.surface("white"))
+                    with p.fork() as child:
+                        p.dry()
+                        self.assertEqual(p.storage()["scratch_bytes"], 0)
+                        self.assertEqual(expected, child.field())
+                        path = Path(scratch) / "charged.wet"
+                        child.checkpoint(path)
+                        with Impasto.restore(path) as q:
+                            for r in (child, q):
+                                r.skim((48, 24), (48, 48), brush="k")
+                                r.lay((42, 47), (68, 61), brush="k")
+                                r.dry()
+                                r.stroke((23, 37), (76, 48), color="#413531", brush="b")
+                            self.assertEqual(child.field(), q.field())
+                            self.assertEqual(child.stats(), q.stats())
+                            journal = child.journal()
+                            image = child.field()
+            self.assertEqual(list(Path(scratch).iterdir()), [path])
+            with patch.dict(os.environ, BRISTLE_PAINT_SCRATCH=""):
+                with Impasto.replay(journal) as resident:
+                    self.assertEqual(image, resident.field())
+                    self.assertEqual(resident.storage()["scratch_bytes"], 0)
+
+    def test_scratch_stripe_does_not_cut_the_drying_or_the_light(self):
+        # The final partial page and y=522 cross storage batches.
+        with TemporaryDirectory() as scratch:
+            with patch.dict(os.environ, BRISTLE_PAINT_SCRATCH=scratch):
+                with Impasto(1003, 531, pitch_um=47, tooth=0, lateral=0,
+                             brushes={"b": 12}, steps=2) as p:
+                    p.stroke((962, 503), (951, 529), color="#851002")
+                    p.stroke((928, 522), (999, 524), color="#f9bd31", pressure=.91)
+                    full = p.field(lateral=.13)
+                    patch_field = p.field((935, 511, 64, 19), lateral=.13)
+                    for j in range(19):
+                        i = ((511 + j) * 1003 + 935) * 5
+                        self.assertEqual(full[i:i + 320], patch_field[j * 320:(j + 1) * 320])
+                    p.dry()
+                    p.stroke((998, 530), (963, 519), color="#063395")
+                    journal = p.journal()
+                    field = p.field()
+                    del full
+            with patch.dict(os.environ, BRISTLE_PAINT_SCRATCH=""):
+                with Impasto.replay(journal) as resident:
+                    self.assertEqual(field, resident.field())
