@@ -1,0 +1,67 @@
+{
+  "title": "The selvedge",
+  "journal": "original.json.gz",
+  "blade_width": 22,
+  "skim": [
+    [
+      360,
+      337
+    ],
+    [
+      364,
+      368
+    ]
+  ],
+  "lay": [
+    [
+      499,
+      815
+    ],
+    [
+      523,
+      852
+    ]
+  ],
+  "lamp": {
+    "azimuth": 183,
+    "elevation": 53,
+    "radius": 35,
+    "fill": 0.77,
+    "gloss": 0.045
+  },
+  "day_samples": 5,
+  "rake": {
+    "azimuth": 203,
+    "elevation": 8,
+    "radius": 3,
+    "fill": 0.5,
+    "gloss": 0.54
+  },
+  "blade": "quill",
+  "head": "spring",
+  "skim_pressure": [
+    0.39,
+    0.97,
+    1,
+    0.67
+  ],
+  "skim_lean": [
+    0.11,
+    -0.08
+  ],
+  "clearance_um": [
+    26,
+    0,
+    0,
+    27
+  ],
+  "lay_lean": [
+    0.38,
+    -0.29
+  ],
+  "lay_pressure": [
+    0.12,
+    0.35,
+    0.19
+  ]
+}
