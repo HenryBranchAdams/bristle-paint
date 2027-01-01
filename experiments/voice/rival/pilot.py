@@ -1066,7 +1066,7 @@ def open_eye(h,ix=0,iy=0):
         ('f4','b66d3f','479 296 496 292'),
     ],p=PULL,d=87,a=.96,s=.27)
     for x,y,q in ((381+ix,296+iy,1),(492+ix*.72,282+iy,.78)):
-        def gleam(w,c,xy,**opts):
+        def gleam(w,c,xy,*,x=x,y=y,q=q,**opts):
             path=[(x+q*u,y+q*v) for u,v in pairs(xy)]
             h.mark('f'+str(round(q*w,1)),c,path,**dict(dict(d=126,s=.14,a=.99,p=TOUCH),**opts))
         gleam(4,'a3a097','1 -4 6 -3')

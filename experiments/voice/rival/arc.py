@@ -3,7 +3,7 @@ from copy import copy
 import time
 
 from experiments.voice.rival.hand import (
-    DAY, OUT, PULL, FLICK, STROKE, TOUCH, CUT, Hand, pairs,
+    DAY, OUT, PULL, FLICK, STROKE, TOUCH, Hand, pairs,
 )
 from experiments.voice.rival.pilot import PROOFS, breathe, broken, chip, part, running
 
