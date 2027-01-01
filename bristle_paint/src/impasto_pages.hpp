@@ -11,6 +11,10 @@ struct Pages {
         bool saved = false;
     };
     std::shared_ptr<Depot> depot;
+    // One kept mark can pin a slab of discarded alternatives. Trial
+    // pages therefore have a separate lifetime. Use the heap for RAM
+    // and preserve the scratch setting for very large buried stacks.
+    std::shared_ptr<Depot> temporary;
     std::vector<Page> slots;
     std::vector<std::pair<size_t, std::shared_ptr<Block>>> history;
     size_t prior = 0;
@@ -24,10 +28,20 @@ struct Pages {
         for (auto &entry : history)
             slots[entry.first] = {std::move(entry.second), false};
         history.clear();
+        temporary.reset();
         slots.resize(prior);
         recording = false;
     }
     const Block *read(size_t page) const { return slots[page].data.get(); }
+    std::shared_ptr<Block> allocate() {
+        if (!recording)
+            return depot->page<Block>();
+        if (depot->directory.empty())
+            return std::make_shared<Block>();
+        if (!temporary)
+            temporary = std::make_shared<Depot>(depot->directory);
+        return temporary->page<Block>();
+    }
     template<class Init>
     Block &write(size_t page, const Init &init) {
         auto &s = slots[page];
@@ -37,11 +51,11 @@ struct Pages {
             s.saved = true;
         }
         if (!ptr) {
-            ptr = depot ? depot->page<Block>() : std::make_shared<Block>();
+            ptr = depot ? allocate() : std::make_shared<Block>();
             init(*ptr);
         } else if (!ptr.unique()) {
             if (depot) {
-                auto copy = depot->page<Block>();
+                auto copy = allocate();
                 *copy = *ptr;
                 ptr = std::move(copy);
             } else

@@ -278,7 +278,8 @@ void bp_body_stats(const Panel *p, double *out) {
     out[7] = p->missed;
 }
 uint64_t bp_body_scratch(const Panel *p) {
-    return p->store.chunks.depot ? p->store.chunks.depot->reserved() : 0;
+    const auto &pages = p->store.chunks;
+    return (pages.depot ? pages.depot->reserved() : 0) + (pages.temporary ? pages.temporary->reserved() : 0);
 }
 void bp_body_storage(const Panel *p, uint64_t *out) {
     std::fill_n(out, 14, 0);
