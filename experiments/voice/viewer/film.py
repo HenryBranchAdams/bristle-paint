@@ -321,6 +321,7 @@ def main():
            "-c:v", "libx264", "-threads", "2", "-crf", "16", "-preset", "veryfast",
            "-movflags", "+faststart", str(args.out/"take.mp4")]
     with subprocess.Popen(cmd, stdin=subprocess.PIPE) as encoder:
+        assert encoder.stdin is not None
         take = Take(live, scene, args.out, args.width, args.fps, args.samples, encoder.stdin,
                     fast_restart=args.fast_restart, stills=args.stills)
         try:

@@ -148,7 +148,7 @@ class Studio:
         self.last_move = None
         self._read_ledger()
 
-    def _scene(self, s):
+    def _scene(self, s: dict) -> dict:
         p = self.origin
         w, h = p.width / p.scale, p.height / p.scale
         length = min(w, h) * .016
@@ -165,8 +165,8 @@ class Studio:
                 if wet[i] > best:
                     best = wet[i]
                     cx, cy = ((i % p.width)+.5)/p.scale, (y+i//p.width+.5)/p.scale
-            s = dict(title="Wet study", labels=["Source", "Landing"],
-                     skim=[[cx, max(0, cy-length)], [cx, min(h, cy+length)]])
+            s = {"title": "Wet study", "labels": ["Source", "Landing"],
+                 "skim": [[cx, max(0, cy-length)], [cx, min(h, cy+length)]]}
         return dict(
             title=s.get("title", "Voice"),
             lamp={**DAY, **s.get("lamp", {})}, tilt=s.get("tilt", 52),
@@ -251,7 +251,7 @@ class Studio:
         return dict(color=sample.color, height=sample.height_um, wet=sample.wet_um,
                     tracer=p.surface(self.tube, crop=(i, j, 1, 1))[0])
 
-    def _save(self):
+    def _save(self) -> Path:
         self.directory.mkdir(parents=True, exist_ok=True)
         name = time.strftime("%Y%m%d-%H%M%S-") + secrets.token_hex(4) + ".json"
         path = self.directory / name
@@ -259,6 +259,7 @@ class Studio:
         self.saved = path
         self.saved_rects = self.changed.copy()
         self.saved_last = self.last_move
+        return path
 
     def _replace(self, panel, changed):
         old = self.live
@@ -359,12 +360,12 @@ class Studio:
         route["lay_pressure"] = _check(req["pressure"], .01, 1)
         # Pin the actual wet state where the two gestures were chosen.
         # A newly painted mark need not exist in the original portrait.
-        self._save()
-        self.route_start = self.saved
+        path = self._save()
+        self.route_start = path
         if self.knife:
             # The tour starts by wiping an already charged tool, keeping
             # the bookmark itself intact for Before and further painting.
-            self.route_start = self.saved.with_suffix(".clean.json")
+            self.route_start = path.with_suffix(".clean.json")
             with self.live.fork() as start:
                 start.wipe(self.knife)
                 start.save(self.route_start)
@@ -372,10 +373,10 @@ class Studio:
         scene = {**self.scene, **route, "journal": self.route_start.name, "custom": True,
                  "blade": name, "first_clearance_um": None, "labels": ["Source", "Landing"],
                  "print": None, "reveal": None, "transfer": True}
-        self.route_file = self.saved.with_suffix(".scene.json")
+        self.route_file = path.with_suffix(".scene.json")
         self.route_file.write_text(json.dumps(scene, indent=2)+"\n")
         self.route = route
-        self.bookmark = (self.saved, self.saved_rects)
+        self.bookmark = (path, self.saved_rects)
 
     def route_archive(self):
         """Bundle the portable starting state with its two measured gestures."""

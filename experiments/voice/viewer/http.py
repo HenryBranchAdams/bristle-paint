@@ -5,7 +5,7 @@ import json
 from threading import RLock
 from urllib.parse import parse_qs, urlsplit
 
-from . import HERE, material
+from . import HERE, Studio, material
 
 FILES = {
     "/": ("index.html", "text/html"),
@@ -17,13 +17,18 @@ FILES = {
 }
 
 
+class StudioServer(ThreadingHTTPServer):
+    studio: Studio | None
+    opening: dict
+
+
 def server(studio, address=("127.0.0.1", 8723)):
     lock = RLock()
 
     class Handler(BaseHTTPRequestHandler):
         protocol_version = "HTTP/1.1"
 
-        def log_message(self, fmt, *args):
+        def log_message(self, format, *args):
             pass
 
         def respond(self, data, code=200, mime="application/json"):
@@ -46,10 +51,10 @@ def server(studio, address=("127.0.0.1", 8723)):
             q = parse_qs(url.query)
             try:
                 with lock:
-                    studio = self.server.studio
+                    studio = service.studio
                     if studio is None:
                         if url.path == "/api/state":
-                            return self.respond({"opening": self.server.opening})
+                            return self.respond({"opening": service.opening})
                         return self.respond({"error": "The panel is still opening"}, 503)
                     if url.path == "/api/state":
                         return self.respond(studio.state())
@@ -87,7 +92,7 @@ def server(studio, address=("127.0.0.1", 8723)):
                     return self.respond({"error": "Invalid request length"}, 413)
                 command = json.loads(self.rfile.read(n))
                 with lock:
-                    studio = self.server.studio
+                    studio = service.studio
                     if studio is None:
                         return self.respond({"error": "The panel is still opening"}, 503)
                     result = studio.command(command)
@@ -95,7 +100,7 @@ def server(studio, address=("127.0.0.1", 8723)):
             except (ValueError, KeyError, TypeError, RuntimeError, OSError) as exc:
                 self.respond({"error": str(exc)}, 400)
 
-    service = ThreadingHTTPServer(address, Handler)
+    service = StudioServer(address, Handler)
     service.studio = studio
     service.opening = {"label": "Opening the panel"}
     return service
