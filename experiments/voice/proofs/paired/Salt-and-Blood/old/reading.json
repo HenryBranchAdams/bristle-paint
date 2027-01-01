@@ -1,0 +1,37 @@
+{
+  "source": "Salt-and-Blood.json.gz",
+  "version": "bristle-impasto-v1",
+  "removed": [],
+  "actions": 5756,
+  "journal_key": "6421f50ecee59b8d576de61eb1564181a3704e4f19da66d7c85536d330460fa9",
+  "material": {
+    "free_surface_um": "0b5e6a080dbdaccd1117a308d2fdd51002db3d9ee068eda4cf287f1b38804a54",
+    "wet_um": "eb01446fec76680e81f94464d44c1033af352075908cb428b38ad4c3da86caa1",
+    "dry_um": "b91531f46aa65170796e8c10228a3dd1f97f0f15e502c96bd0b499e726058117"
+  },
+  "ledger": {
+    "supplied": 38853.68094139235,
+    "wiped": 16189.244052602882,
+    "held": 4285.314115088393,
+    "wet": 7595.138486374795,
+    "dry": 10783.983995112878,
+    "picked_up": 18743.9521183868,
+    "displaced": 22475.708462426766,
+    "missed": 0.0,
+    "surfaces": {
+      "canvas": {
+        "wet": 7310.481813548676,
+        "dry": 10783.983995112878
+      },
+      "board": {
+        "wet": 284.65667282612,
+        "dry": 0.0
+      }
+    },
+    "balance_error": 0.00029221340103149413
+  },
+  "pitch": 120.0,
+  "paint_seconds": 1067.962541796,
+  "total_seconds": 1186.019722724,
+  "peak_process_mib": 2404.09765625
+}
