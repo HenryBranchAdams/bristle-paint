@@ -1,0 +1,37 @@
+{
+  "on_tool_nl": {
+    "white": 0.0,
+    "blue": 21.111480628929375
+  },
+  "if_omitted_nl": {
+    "white": 0.0,
+    "blue": 20.056072539866328
+  },
+  "checkpoint_bytes": 1290887682,
+  "verified": {
+    "free_surface_um": "c4bdeeb8b8ccc10c0c668fdbcc876f3998a816a5f4e0ef1bb9b7ec935b811bda",
+    "wet_um": "0581bdd302a2beb9630fe0929f08c392e61b42201041ad817c51310c9e9c6946",
+    "structure": "8e9a63f2a92c48ff063010d4a64b7d60519b81c7068f9640f843ba1d3c3f03bf",
+    "blue": "495c66db83cd04f8ac66998362c916bafc03dc4180e024e5a2519650b092b9f6",
+    "white": "0b778b630dad551f69bdae527dd533dba78e2ede760e5fb33fd63a65fc3be679",
+    "top_um": "597689919c8ea9fe5648250c4b8624da5e3370ee91dd970ce90781115d5d4abc",
+    "field": "8ee792e7d0c7b3f62c699f4e72e306ca71904fec7e007fc0186da4a59f0bc67f",
+    "journal": "5a5465d51e0861381eb525c7fbd0bda18cad2c1a3df2515a848bd22a92904cb7",
+    "tuft": "9014c9bf3bbbae2b345cacb19ef7931f4a170f9dbd4ba11941c316ea8e9a728a",
+    "blue_nl": 20.063715087542413,
+    "white_nl": 0.0009855276028136722,
+    "steel_nl": 0.03988448737992396,
+    "balance_nl": -0.2362555550956726,
+    "lamp194": "d72efc4684d151b1d21b4ec4e232cbccd59a354560f54481963083f8971b1445",
+    "lamp14": "152560240461cb43393c909fee9c6ba80e53032431243ab81ef5e59ae52b0005"
+  },
+  "pitch_um": 13.0,
+  "at": [
+    344,
+    350
+  ],
+  "supplied_ul": 1489.9831382580658,
+  "source": "bristle-impasto-v4",
+  "seconds": 78.02444360499976,
+  "peak_mib": 1863.6015625
+}

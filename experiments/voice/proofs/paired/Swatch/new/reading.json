@@ -1,0 +1,27 @@
+{
+  "source": "Swatch.json.gz",
+  "version": "bristle-impasto-v4",
+  "removed": [],
+  "actions": 7,
+  "journal_key": "188d4cc8827eb8dc83c705fde3250a65b8de7cd9bbd323e7dac86d78eaf5a747",
+  "material": {
+    "free_surface_um": "887fbb04c3b92b33e6fb875a868cbc39fba441a5aa8668e5ce72a5f42c73fbd3",
+    "wet_um": "b65c544dae21673d29798f3419c7d1b48de3cde243977459ac29ebae8a4d79fa",
+    "dry_um": "c692ffe881d3baf0f3b9c788ec9843c87e5e5e603f8f1a777fc0456aaee79131"
+  },
+  "ledger": {
+    "supplied": 66.06480616348267,
+    "wiped": 3.674193826219906,
+    "held": 15.164392345502115,
+    "wet": 47.226222155851765,
+    "dry": 0.0,
+    "picked_up": 2.41544364586687,
+    "displaced": 15.963816209524214,
+    "missed": 0.0,
+    "balance_error": -2.1640911139547827e-06
+  },
+  "pitch": 50.0,
+  "paint_seconds": 13.153856638999969,
+  "total_seconds": 27.94732702300007,
+  "peak_process_mib": 187.50390625
+}

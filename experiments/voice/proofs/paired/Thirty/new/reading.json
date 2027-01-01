@@ -1,0 +1,27 @@
+{
+  "source": "Thirty.json.gz",
+  "version": "bristle-impasto-v4",
+  "removed": [],
+  "actions": 31,
+  "journal_key": "fde28a3d76e19cb5d4aed8ed300e6ee311dafaa9201022b4a3a48aa58d5d43ca",
+  "material": {
+    "free_surface_um": "c7d6baedabf3319874bb0f1dfc77977681ef6fe3f405e057158dc3dafcfc850d",
+    "wet_um": "03f56675f9fb56ff6032c789bed24427efcd31931d8781d725d689a3214affc2",
+    "dry_um": "9aaa8396f817072661a8f0c786acc60e2c35213642b7d6e2ac65b5ae24d9c8e0"
+  },
+  "ledger": {
+    "supplied": 192.8255396376709,
+    "wiped": 0.8161671757154703,
+    "held": 139.50641226835262,
+    "wet": 0.0027842265178568185,
+    "dry": 52.50017903070483,
+    "picked_up": 3.1976701461777215,
+    "displaced": 20.2501256434375,
+    "missed": 0.0,
+    "balance_error": -3.0636198997497555e-06
+  },
+  "pitch": 40.0,
+  "paint_seconds": 56.54398148400014,
+  "total_seconds": 72.69569727599992,
+  "peak_process_mib": 254.73828125
+}

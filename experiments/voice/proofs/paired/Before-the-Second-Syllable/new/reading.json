@@ -1,0 +1,27 @@
+{
+  "source": "Before-the-Second-Syllable.json.gz",
+  "version": "bristle-impasto-v4",
+  "removed": [],
+  "actions": 2516,
+  "journal_key": "6a8c156bf7dd51135ff2bf543b8f082cb4fd04c2e0742807fc49e1426d0b5e15",
+  "material": {
+    "free_surface_um": "ca4d96603456b888d465be1756616214fcee67c0b0caff3afea3c853c30ad8c0",
+    "wet_um": "59ad7bcecabe4a7772ea20d64d1980f6b57de2aa696641ec001e53222d274bd8",
+    "dry_um": "7c57a52917d236fa12333558a3d39829686c3270ad46ed3b83f2f5ed2845f313"
+  },
+  "ledger": {
+    "supplied": 1489.950520962687,
+    "wiped": 451.7319993991323,
+    "held": 647.9059015044273,
+    "wet": 3.260702183587223,
+    "dry": 387.0519180907327,
+    "picked_up": 239.30188611998034,
+    "displaced": 258.88372027690747,
+    "missed": 0.0,
+    "balance_error": -2.1519256401062012e-07
+  },
+  "pitch": 52.0,
+  "paint_seconds": 868.3350748299999,
+  "total_seconds": 910.5087246399999,
+  "peak_process_mib": 507.0078125
+}
