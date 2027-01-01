@@ -5,8 +5,11 @@ import json
 from pathlib import Path
 from threading import Thread
 import time
+import warnings
+from zipfile import BadZipFile
 
 from . import HERE, Studio, load
+from .field import Field
 from .http import server
 
 
@@ -19,6 +22,7 @@ def main():
     cli.add_argument("--out", type=Path, default=Path("work/voice/sittings"))
     cli.add_argument("--cache-dir", type=Path,
                      help="Save verified wet checkpoints here for faster future starts (can require several GB)")
+    cli.add_argument("--cold", action="store_true", help="Ignore the packaged field and local startup checkpoint")
     cli.add_argument("--scale", type=int, help="Re-simulate the entire painting at this scale before viewing")
     cli.add_argument("--host", default="127.0.0.1")
     cli.add_argument("--port", type=int, default=8723)
@@ -29,6 +33,17 @@ def main():
         cli.error(f"Cannot find {path}. Supply --journal PATH")
     start = time.monotonic()
     logged = -10
+    common = not (args.cold or args.journal or args.scale is not None)
+    portrait = args.scene.resolve() == (HERE/"scene.json").resolve()
+    view = scene.get("field", "portrait.field" if portrait else None)
+    field = None
+    if common and view:
+        try:
+            field = Field(args.scene.parent/view, scene, path)
+        except (ValueError, KeyError, TypeError, BadZipFile, OSError) as exc:
+            warnings.warn(f"Ignoring the stored field ({exc}). Reading the live panel instead", stacklevel=1)
+    checkpoint = Path("work/voice/Before-the-Second-Syllable.wet")
+    use_local = common and portrait and not args.base and not args.cache_dir and checkpoint.is_file()
 
     def progress(label, count=None, total=None):
         nonlocal logged
@@ -41,15 +56,29 @@ def main():
             print(f"{elapsed:6.1f}s  {label}{step}", flush=True)
 
     with server(None, (args.host, args.port)) as httpd:
+        httpd.field = field
         print(f"Opening {path}\nJournals go to {args.out}\n"
               f"http://{args.host}:{httpd.server_port}/", flush=True)
         thread = Thread(target=httpd.serve_forever, daemon=True)
         thread.start()
         panel = None
         try:
-            panel = load(path, args.scale, cache_dir=args.cache_dir, progress=progress, base=args.base)
+            if use_local:
+                try:
+                    panel = load(path, base=checkpoint, progress=progress)
+                except (ValueError, KeyError, RuntimeError, OSError) as exc:
+                    warnings.warn(f"Cannot reuse {checkpoint} ({exc}). Replaying the journal", stacklevel=1)
+            if panel is None:
+                panel = load(path, args.scale, cache_dir=args.cache_dir, progress=progress, base=args.base)
             progress("Reading the oil surface")
-            httpd.studio = Studio(panel, scene, args.out)
+            studio = Studio(panel, scene, args.out)
+            if field:
+                try:
+                    field.verify(studio, progress)
+                except (ValueError, KeyError, BadZipFile, OSError) as exc:
+                    httpd.field = None
+                    warnings.warn(f"Stored field rejected ({exc}). Reload to see the live material", stacklevel=1)
+            httpd.studio = studio
             print(f"Opened {panel.width} × {panel.height} at {panel.pitch_um:g} µm"
                   f" in {time.monotonic()-start:.2f}s", flush=True)
             thread.join()

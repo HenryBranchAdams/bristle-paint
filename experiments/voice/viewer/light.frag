@@ -24,34 +24,35 @@ bool outside(vec2 p) {
 }
 
 #ifdef SKY
-// The sky visibility at each material cell is invariant under the lamp.
-// Cache it and one coloured diffuse bounce for all cameras.
+// Eight horizon directions. Unroll the eight irregular distances to avoid
+// dynamic texture indices on software GPUs. A tap outside the panel never
+// wins. Keep the nearest point when two slopes are exactly equal.
 void main() {
     const ivec2 dirs[8] = ivec2[8](
         ivec2(1, 0), ivec2(1, 1), ivec2(0, 1), ivec2(-1, 1),
         ivec2(-1, 0), ivec2(-1, -1), ivec2(0, -1), ivec2(1, -1));
-    const int steps[8] = int[8](1, 2, 4, 7, 12, 21, 36, 61);
     ivec2 i = ivec2(gl_FragCoord.xy);
     float g = texelFetch(heights, i, 0).r;
     float block = 0.;
     vec3 bounce = vec3(0.);
-    for (int k = 0; k < 8; k++) {
-        float slope = 0.;
-        ivec2 blocker = i;
-        for (int n = 0; n < 8; n++) {
-            ivec2 at = i+dirs[k]*steps[n];
-            if (outside(vec2(at))) break;
-            float m = (texelFetch(heights, at, 0).r-g)/float(steps[n]);
-            if (m > slope) {
-                slope = m;
-                blocker = at;
-            }
-        }
-        float q = sq(slope)/(sq(slope) + float(1 + (k % 2)));
-        block += q;
-        bounce += pigment(blocker)*q;
+    ivec2 reach0=min(i,ivec2(61)), reach1=min(ivec2(panel)-i-1,ivec2(61));
+    for (int k=0;k<8;k++) {
+        ivec2 d=dirs[k];
+        ivec2 available=ivec2(d.x==0?61:(d.x<0?reach0.x:reach1.x),
+                              d.y==0?61:(d.y<0?reach0.y:reach1.y));
+        int reach=min(available.x,available.y);
+        float slope=0.;
+        int offset=0;
+#define CHECK(n) { float delta=texelFetch(heights,i+n*d,0).r-g; \
+    bool better=n<=reach && delta>slope*float(n); \
+    slope=better?delta/float(n):slope; offset=better?n:offset; }
+        CHECK(1) CHECK(2) CHECK(4) CHECK(7) CHECK(12) CHECK(21) CHECK(36) CHECK(61)
+#undef CHECK
+        float q=sq(slope)/(sq(slope)+float(1+(k%2)));
+        block+=q;
+        bounce+=pigment(i+offset*d)*q;
     }
-    outColor = vec4(bounce*(.62/8.), 1.-block/8.);
+    outColor=vec4(bounce*(.62/8.),1.-block/8.);
 }
 #endif
 

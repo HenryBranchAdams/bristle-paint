@@ -4,8 +4,10 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 from threading import RLock
 from urllib.parse import parse_qs, urlsplit
+from zipfile import BadZipFile
 
 from . import HERE, Studio, material
+from .field import Field
 
 FILES = {
     "/": ("index.html", "text/html"),
@@ -20,6 +22,7 @@ FILES = {
 class StudioServer(ThreadingHTTPServer):
     studio: Studio | None
     opening: dict
+    field: Field | None = None
 
 
 def server(studio, address=("127.0.0.1", 8723)):
@@ -50,14 +53,24 @@ def server(studio, address=("127.0.0.1", 8723)):
                 return self.respond((HERE / filename).read_bytes(), mime=mime+"; charset=utf-8")
             q = parse_qs(url.query)
             try:
+                if url.path == "/api/material" and "field" in q:
+                    # Immutable full-width bands, independent of the edit lock.
+                    field = service.field
+                    if not field or int(q["version"][0]) != field.snapshot["version"]:
+                        return self.respond({"error": "Different material. Reload the page"}, 409)
+                    rect = tuple(map(int, q["rect"][0].split(",")))
+                    return self.respond(field.read(rect), mime="application/octet-stream")
                 with lock:
                     studio = service.studio
+                    field = service.field
                     if studio is None:
                         if url.path == "/api/state":
+                            if field:
+                                return self.respond(dict(field.snapshot, replay=service.opening))
                             return self.respond({"opening": service.opening})
                         return self.respond({"error": "The panel is still opening"}, 503)
                     if url.path == "/api/state":
-                        return self.respond(studio.state())
+                        return self.respond(dict(studio.state(), verified=bool(field)))
                     if url.path == "/api/probe":
                         result = studio.probe((float(q["x"][0]), float(q["y"][0])), "original" in q)
                         return self.respond(result)
@@ -73,7 +86,7 @@ def server(studio, address=("127.0.0.1", 8723)):
                     p = studio.origin if "original" in q else studio.live
                     chunk = material(p, rect, studio.tube)
                 return self.respond(chunk, mime="application/octet-stream")
-            except (ValueError, KeyError, TypeError, RuntimeError) as exc:
+            except (ValueError, KeyError, TypeError, RuntimeError, BadZipFile) as exc:
                 self.respond({"error": str(exc)}, 400)
             except (BrokenPipeError, ConnectionResetError):
                 pass

@@ -233,7 +233,7 @@ export class Surface {
         gl.texSubImage2D(gl.TEXTURE_2D,0,...rect,gl.RED,gl.UNSIGNED_BYTE,new Uint8Array(buffer,8*n,n));
         this.cache.patch(rect,z);
     }
-    rebuild(rects) {
+    rebuild(rects, sky=true) {
         if (!rects.length) return;
         const gl = this.gl, {nx,ny,blocks} = this.cache;
         for (const rect of rects) this.cache.build(rect);
@@ -241,12 +241,17 @@ export class Surface {
         this.args.floorZ = this.cache.floor;
         gl.activeTexture(gl.TEXTURE0+this.args.bounds);
         gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,nx,ny,gl.RED,gl.FLOAT,blocks);
+        if (sky) this.illuminate(rects,61);
+        this.check();
+    }
+    illuminate(rects,halo) {
+        const gl=this.gl;
         this.attach('sky',...this.args.panel);
         gl.disable(gl.BLEND);
         this.prepare(this.args);
         gl.enable(gl.SCISSOR_TEST);
         for (const [x,y,w,h] of rects) {
-            gl.scissor(x-61,y-61,w+122,h+122);
+            gl.scissor(x-halo,y-halo,w+2*halo,h+2*halo);
             gl.drawArrays(gl.TRIANGLES,0,3);
         }
         gl.disable(gl.SCISSOR_TEST);
@@ -295,7 +300,8 @@ export class Surface {
     // Use y bands solely to cap HTTP and transient decode memory.
     async fetch(state,initial,progress) {
         const read = async (rect,original) => {
-            const url = 'api/material?rect='+rect.join(',')+'&version='+state.version+(original?'&original=1':'');
+            const url = 'api/material?rect='+rect.join(',')+'&version='+state.version+
+                (original?'&original=1':'')+(state.replay?'&field=1':'');
             const res = await fetch(url);
             if (!res.ok) throw Error((await res.json()).error);
             return res.arrayBuffer();
@@ -303,10 +309,23 @@ export class Surface {
         if (initial) {
             const {width:w,height:h} = state;
             const chunk = floor(state.max_cells/w);
-            for (let y=0;y<h;y+=chunk) {
+            let rows = 0, lit = 0;
+            const band = async y => {
                 const rect = [0,y,w,min(chunk,h-y)];
                 this.upload(rect,await read(rect,false));
-                progress((y+rect[3])/h);
+                rows+=rect[3];
+                progress(rows/h);
+            };
+            // While the next bands travel, integrate the sky over the
+            // rows with complete horizon support, never a clipped edge.
+            for (let y=0;y<h;y+=2*chunk) {
+                await Promise.all(y+chunk<h?[band(y),band(y+chunk)]:[band(y)]);
+                const end = rows===h?h:max(0,rows-61);
+                if (end>lit) {
+                    this.illuminate([[0,lit,w,end-lit]],0);
+                    this.gl.flush();
+                    lit=end;
+                }
             }
         }
         const patches = initial ? state.changed.filter(Boolean) : state.patches;
@@ -317,7 +336,7 @@ export class Surface {
             this.upload(rect,after);
         }
         if (!state.changed.length) this.comparisons.clear();
-        this.rebuild(initial?[this.whole]:rects);
+        this.rebuild(initial?[this.whole]:rects,!initial);
         if (initial) {
             // Finish the one-time sky calculation while the opening status
             // is still visible. Avoid a blank first frame on software GPUs.

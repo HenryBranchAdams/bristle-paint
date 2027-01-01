@@ -123,6 +123,10 @@ h2 { margin: 0 0 .65rem; color: var(--muted); font-weight: 400; font-size: .84re
 aside #tour-note button:enabled:not(.selected,#play) { font-size:.89rem; color:var(--muted); border:0; padding:.25rem 0; }
 #tour-note button:hover:enabled { color:var(--gold); background:none; }
 #tour { border: none; padding-top: .3rem; }
+#replay { margin-top:.95rem; color:var(--muted); font-size:.9rem; }
+#replay progress { margin:.55rem 0; width:100%; }
+body.replaying #tools, body.replaying #history, body.replaying #tour-note,
+body.replaying #impression, body.replaying #reveal-controls { display:none; }
 #play {
     display: flex; align-items: center; justify-content: center; gap: .35rem;
     background: var(--gold);

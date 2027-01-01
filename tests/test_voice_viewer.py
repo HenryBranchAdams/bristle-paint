@@ -126,6 +126,31 @@ class StudioTest(unittest.TestCase):
         self.assertGreater(trace.max(), 10)
         self.assertEqual(p.revision, 3)
 
+    def test_read_only_field_matches_every_cell_and_rejects_an_edited_history(self):
+        from experiments.voice.viewer.field import Field, rearrange, store
+
+        data = os.urandom(8193*9)
+        self.assertEqual(rearrange(rearrange(data), decode=True), data)
+        s = self.studio
+        scene = dict(blade_width=17)
+        journal = s.directory/"journal.json.gz"
+        journal.write_bytes(gzip.compress(json.dumps(s.origin.journal()).encode()))
+        path = s.directory/"surface.field"
+        store(s.origin, scene, path)
+        f = Field(path, scene, journal)
+        f.verify(s)
+        self.assertEqual(f.read(self.box), material(s.origin, self.box, "white"))
+        with self.assertRaises(ValueError):
+            f.read((1, 2, 5, 8))
+        with self.assertRaisesRegex(ValueError, "scene"):
+            Field(path, dict(scene, blade_width=12), journal)
+        self.do("skim", points=self.skim)
+        with self.assertRaisesRegex(ValueError, "surface"):
+            f.verify(s)
+        self.do("save")
+        with self.assertRaisesRegex(ValueError, "journal"):
+            Field(path, scene, s.saved)
+
     def test_clean_knife_restart_and_reuse(self):
         s = self.studio
         original = material(s.origin, self.box, s.tube)
@@ -347,8 +372,23 @@ class StudioTest(unittest.TestCase):
                 self.assertEqual(json.loads(request("/api/state", 200))["opening"], live.opening)
                 request("/api/material?version=0&rect=7,8,17,10", 503)
                 request("/api/edit", 503, json.dumps({"version":0, "op":"fork"}))
+                from experiments.voice.viewer.field import Field, store
+                source = self.studio.directory/"journal.json"
+                self.studio.origin.save(source)
+                path = source.with_suffix(".field")
+                scene = dict(blade_width=17)
+                store(self.studio.origin, scene, path)
+                live.field = Field(path, scene, source)
+                self.assertEqual(json.loads(request("/api/state", 200))["replay"], live.opening)
+                rect = ",".join(str(x) for x in self.box)
+                self.assertEqual(request("/api/material?version=0&field=1&rect="+rect, 200),
+                                 material(self.studio.origin, self.box, "white"))
+                request("/api/material?version=0&field=1&rect=7,8,17,10", 400)
+                request("/api/edit", 503, json.dumps({"version":0, "op":"fork"}))
+                live.field.verify(self.studio)
                 live.studio = self.studio
                 self.assertEqual(json.loads(request("/api/state", 200))["version"], 0)
+                self.assertTrue(json.loads(request("/api/state", 200))["verified"])
                 self.assertEqual(len(request("/api/material?version=0&rect=7,8,17,10", 200)), 9*170)
                 request("/api/material?version=0&rect=7,-8,17,10", 400)
                 gesture = json.dumps({"version":0, "op":"skim", "points":self.skim})
@@ -421,6 +461,49 @@ class FilmTest(unittest.TestCase):
 
 @unittest.skipUnless(os.environ.get("BRISTLE_WEBGL"), "opt-in Playwright/Chromium test")
 class ViewerInteraction(unittest.TestCase):
+    def test_light_is_live_while_material_is_opening(self):
+        from playwright.sync_api import sync_playwright
+        from experiments.voice.viewer.field import Field, store
+
+        scene = dict(title="Still wet", blade_width=12, skim=[[20, 6], [20, 24]], lay=[[59, 38], [56, 51]])
+        with TemporaryDirectory() as out, study() as panel, sync_playwright() as pw:
+            studio = Studio(panel, scene, out)
+            self.addCleanup(studio.close)
+            source, cache = Path(out)/"study.json", Path(out)/"study.field"
+            panel.save(source)
+            store(panel, scene, cache)
+            with server(None, ("127.0.0.1", 0)) as live:
+                live.field = Field(cache, scene, source)
+                task = Thread(target=live.serve_forever, kwargs={"poll_interval": .05})
+                task.start()
+                try:
+                    browser = pw.chromium.launch(executable_path=shutil.which("chromium"),
+                                                 args=["--enable-unsafe-swiftshader"])
+                    page = browser.new_page(viewport={"width": 760, "height": 600})
+                    page.goto(f"http://127.0.0.1:{live.server_port}/?tempo=8")
+                    page.wait_for_selector("body.replaying")
+                    page.wait_for_selector('#panel[aria-busy="false"]')
+                    first = page.locator("#panel").screenshot()
+                    self.assertFalse(page.locator("#tools").is_visible())
+                    page.locator("#graze").click()
+                    page.wait_for_function("document.getElementById('elevation').value==='9'")
+                    page.wait_for_selector('#panel[aria-busy="false"]')
+                    self.assertNotEqual(page.locator("#panel").screenshot(), first)
+                    page.locator("#play").click()
+                    self.assertIn("Cancel", page.locator("#play").inner_text())
+                    self.assertIs(studio.live, panel)
+                    live.field.verify(studio)
+                    live.studio = studio
+                    page.wait_for_selector("#stop", state="visible")
+                    page.wait_for_selector("#stop", state="hidden", timeout=120_000)
+                    self.assertEqual(studio.live.revision, panel.revision+2)
+                    self.assertIsNotNone(studio.saved)
+                    self.assertFalse(page.locator("#error").text_content())
+                    browser.close()
+                finally:
+                    live.shutdown()
+                    task.join()
+
     def test_custom_mark_interrupted_load_and_reciprocal_print(self):
         from playwright.sync_api import sync_playwright
         from experiments.voice.viewer.verify import play, session

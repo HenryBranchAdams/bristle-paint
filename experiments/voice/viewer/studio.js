@@ -292,7 +292,7 @@ async function edit(op, options={}) {
     return next;
 }
 async function action(op, options) {
-    if (lock) return;
+    if (lock || state.replay) return;
     stop();
     busy(true);
     try {
@@ -309,6 +309,7 @@ async function action(op, options) {
     finally { busy(false); }
 }
 function probe(pt) {
+    if (state.replay) return;
     const id = ++probeSeq;
     clearTimeout(probeTimer);
     if (!onPanel(pt)) { $('probe').textContent=''; return; }
@@ -895,6 +896,45 @@ function controls() {
     };
 }
 
+async function waitForOil() {
+    document.body.classList.add('replaying');
+    $('replay').hidden=false;
+    let queued=false;
+    const label = $('play').querySelector('span');
+    label.textContent='Play when ready';
+    $('play').onclick=()=>{
+        queued=!queued;
+        label.textContent=queued?'Cancel queued tour':'Play when ready';
+    };
+    for (;;) {
+        const {label,count,total}=state.replay;
+        $('phase').textContent=total?label+' · '+count.toLocaleString()+' / '+total.toLocaleString():label+'…';
+        if (total) $('loaded').value=count/total;
+        else $('loaded').removeAttribute('value');
+        const now=await request('api/state');
+        if (!now.replay) {
+            if (!now.verified || now.version!==state.version) {
+                $('play').disabled=true;
+                $('loaded').hidden=true;
+                $('phase').textContent='Material changed. Reload to see the live panel.';
+                return;
+            }
+            // The server has regenerated and compared every byte. No
+            // texture replacement or camera reset when the tools unlock.
+            state=now;
+            break;
+        }
+        state=now;
+        await new Promise(resolve=>setTimeout(resolve,950));
+    }
+    $('play').onclick=tour;
+    $('replay').hidden=true;
+    document.body.classList.remove('replaying');
+    routeUI();
+    ledger();
+    if (queued) await tour();
+}
+
 async function open() {
     busy(true);
     const [initial, shader] = await Promise.all([
@@ -937,6 +977,7 @@ async function open() {
     new ResizeObserver(resize).observe($('stage'));
     $('opening').hidden=true;
     busy(false);
+    if (state.replay) await waitForOil();
 }
 open().catch(e=>{
     $('opening').hidden=true;
