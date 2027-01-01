@@ -31,6 +31,32 @@ def study():
     return p
 
 
+class HairTest(unittest.TestCase):
+    def test_a_single_tine_leaves_a_trace_on_the_other_side(self):
+        from experiments.voice.viewer.hair import trace
+
+        rack = {"steel": (21, "blade"), "north-light": (14, "hog")}
+        with TemporaryDirectory() as work, Impasto(96, 96, pitch_um=52, scale=4,
+                brushes=rack, tooth=0, grind_um=0, steps=3, _format="bristle-impasto-v3") as p:
+            brush = "north-light"
+            for a, b, thickness in [(.16, .31, 161), (.37, .47, 147), (.7, .79, 101)]:
+                p.dip({"white": 1}, brush=brush, body=thickness, span=(a, b), yield_pa=580)
+            p.stroke((31, 18), (30, 21), (28, 28), brush=brush, pressure=(.21, .41, .17),
+                     turn=11, lean=.31, ms=93, shear=.22, tack=.37)
+            before = p.field()
+            scene = dict(skim=[[30, 13], [30, 34]], lay=[[63, 65], [67, 71]])
+            out = Path(work)/"single"
+            rows = trace(p, scene, out, proof=False)
+            self.assertEqual(p.field(), before)
+            self.assertGreater(len(rows), 1)
+            self.assertGreater(max(r["on_other_tines"] for r in rows), .01)
+            self.assertGreater(max(r["landed"] for r in rows), .01)
+            with load(out/"blue-cuff.json.gz") as blue, load(out/"white-cuff.json.gz") as white:
+                self.assertEqual(blue.surface(), white.surface())
+                self.assertNotEqual(blue.surface("blue"), white.surface("blue"))
+                self.assertEqual(blue.stats()["supplied"], white.stats()["supplied"])
+
+
 class StudioTest(unittest.TestCase):
     def setUp(self):
         temp = TemporaryDirectory()
