@@ -1,0 +1,11 @@
+{
+    "title": "The First Bell",
+    "journal": "../gallery/The-First-Bell.json.gz",
+    "blade_width": 15,
+    "skim": [[312, 338], [312, 359]],
+    "lay": [[177, 814], [175, 821]],
+    "labels": ["Eye", "Gauntlet"],
+    "lamp": {"azimuth": 183, "elevation": 53, "radius": 35, "fill": 0.77, "gloss": 0.045},
+    "day_samples": 5,
+    "rake": {"azimuth": 203, "elevation": 8, "radius": 3, "fill": 0.5, "gloss": 0.54}
+}
