@@ -196,6 +196,18 @@ int bp_body_edge_observe(Panel *p, int brush, int skim, float x, float y, float 
         return 0;
     }
 }
+int bp_body_roll(Panel *p, int brush, int skim, float x, float y, float u, float v,
+                 const float *pressure, int np, const float *lean, int nl, const float *clearance, int nc,
+                 float ms, int steps, int frames, Panel::Observer observe, double *volume) noexcept {
+    try {
+        Panel::EdgeMotion motion{{pressure, np}, {lean, nl}, {clearance, nc}};
+        *volume = p->edge(p->use(brush), skim, {x, y}, {u, v}, *clearance,
+                          *std::max_element(pressure, pressure + np), *lean, ms, steps, frames, observe, &motion);
+        return 1;
+    } catch (...) {
+        return 0;
+    }
+}
 int bp_body_edge(Panel *p, int brush, int skim, float x, float y, float u, float v, float clearance,
                  float pressure, float lean, float ms, int steps, double *volume) noexcept {
     return bp_body_edge_observe(p, brush, skim, x, y, u, v, clearance, pressure, lean, ms, steps,

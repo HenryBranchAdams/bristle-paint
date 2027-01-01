@@ -26,7 +26,7 @@ from .oil_mixture import TUBES as STUDIO_TUBES, volumes
 from .paint import _travel
 from .plate import Plate
 
-HEADS = ("hog", "filbert", "round", "blade", "mop", "scumble", "badger")
+HEADS = ("hog", "filbert", "round", "blade", "mop", "scumble", "badger", "spring")
 _LEGACY = "bristle-impasto-v1"
 _V2 = "bristle-impasto-v2"
 _V3 = "bristle-impasto-v3"
@@ -85,6 +85,15 @@ def _gesture(positions, ms, pressure, turn, lean, angle, timing):
         pose[4] = _value(wrist, u, angle=True)
         pose[0] = ms * (_value((fractions, elapsed), u) if clock else u)
     return poses
+
+
+def _knife_control(value, name, low, high):
+    if isinstance(value, (tuple, list)):
+        if not 2 <= len(value) <= MAX_PATH_POSES:
+            raise ValueError(f"give one {name} or 2 to {MAX_PATH_POSES} values")
+    else:
+        value = (value,)
+    return (ct.c_float * len(value))(*(number(v, name, low, high) for v in value)), len(value)
 
 
 def _canonical_poses(poses):
@@ -401,11 +410,17 @@ class Impasto(_Resource):
 
     @_locked
     def brush(self, name, width, head="hog"):
-        """Add a dry brush. The same name and seed grow the same tuft."""
+        """Add a dry brush. The same name and seed grow the same tuft.
+
+        The blade and spring heads share their rack geometry. Use skim
+        or lay with the spring to roll a bowed edge over the relief.
+        """
         if self._trying:
             raise RuntimeError("choose brushes before starting a trial")
         if not isinstance(name, str) or not name or name in self._brushes or head not in HEADS:
             raise ValueError("use a new brush name and a known head")
+        if head == "spring" and self._format not in _PHYSICAL:
+            raise ValueError("a spring blade requires v3 or later")
         size = number(width, "width", 0.1, 4096) * self.scale
         if size > 32768:
             raise ValueError("brush too wide")
@@ -551,7 +566,7 @@ class Impasto(_Resource):
     def comb(self, brush=None):
         """Part paired hairs. Split the menisci onto the hairs without wiping off any paint."""
         brush = self._brush(brush)
-        if self._format not in _PHYSICAL or self._setup["brushes"][brush][1] == "blade":
+        if self._format not in _PHYSICAL or self._setup["brushes"][brush][1] in ("blade", "spring"):
             raise ValueError("comb needs a bristle brush (v3 or later)")
         self._changed(self._api.bp_body_comb(self._handle, self._brushes[brush]))
         self._actions.append(dict(op="comb", brush=brush))
@@ -573,9 +588,16 @@ class Impasto(_Resource):
         """Draw a blade upright, collecting wet paint on its edge. Return µL lifted.
 
         The edge is perpendicular to the motion, centred on start and end.
-        Clearance is above the local solid support. At full pressure and zero
-        lean a clean edge cuts to that depth until its face fills. Positive
-        lean presses the right corner when moving along the panel.
+        Positive lean presses the right corner as you move. With head
+        "blade" at full pressure and zero lean, the clean edge cuts down
+        to clearance_um above the local solid support until its face fills.
+
+        Head "spring" rides over high points across its width. Clearance
+        adds to that gap. Pressure, lean and clearance_um may each be a
+        number or a list of values at equal distances along the pull.
+        Some oil can escape past the corners and stay on the panel.
+        Only material actually taken onto the steel counts as lifted.
+
         With frames=N, call observe(1)..observe(N) between complete
         strips along the pull. The final view includes release. Observers
         may only read. If one fails, the stroke still completes first.
@@ -587,14 +609,16 @@ class Impasto(_Resource):
 
         Shares a physical blade with skim, stroke, dip, wipe and the mixing
         board. The last paint gathered reaches the new surface first.
-        frames and observe work as in skim().
+        With head "spring", the bead touches the ridges first. Use a
+        light pressure to skip the hollows. Pressure and lean can vary
+        along the stroke as in skim(). The same frame observers work here.
         """
         return self._edge("lay", start, end, brush, 0, pressure, lean, ms, frames, observe)
 
     @_locked
     def _edge(self, op, start, end, brush, clearance_um, pressure, lean, ms, frames, observe):
         brush = self._brush(brush)
-        if self._format not in _PHYSICAL or self._setup["brushes"][brush][1] != "blade":
+        if self._format not in _PHYSICAL or self._setup["brushes"][brush][1] not in ("blade", "spring"):
             raise ValueError(f"{op} needs a blade (v3 or later)")
         start, end = [
             (number(x, "x", -50000, 50000), number(y, "y", -50000, 50000)) for x, y in (start, end)
@@ -621,16 +645,29 @@ class Impasto(_Resource):
             finally:
                 self._observing = False
 
+        if self._setup["brushes"][brush][1] == "spring":
+            apply = self._api.bp_body_roll
+            controls = (
+                *_knife_control(pressure, "pressure", 0, 1),
+                *_knife_control(lean, "lean", -1, 1),
+                *_knife_control(clearance_um, "clearance", 0, 1e6),
+            )
+            record = deepcopy(record)
+        else:
+            apply = self._api.bp_body_edge_observe
+            controls = (
+                number(clearance_um, "clearance", 0, 1e6),
+                number(pressure, "pressure", 0, 1),
+                number(lean, "lean", -1, 1),
+            )
         volume = ct.c_double()
         self._changed(
-            self._api.bp_body_edge_observe(
+            apply(
                 self._handle,
                 self._brushes[brush],
                 op == "skim",
                 *(x * self.scale for x in (*start, *end)),
-                number(clearance_um, "clearance", 0, 1e6),
-                number(pressure, "pressure", 0, 1),
-                number(lean, "lean", -1, 1),
+                *controls,
                 ms,
                 self.steps,
                 frames,
@@ -768,7 +805,7 @@ class Impasto(_Resource):
         Drops leaving the support appear as missed volume in stats().
         """
         brush = self._brush(brush)
-        if self._setup["brushes"][brush][1] == "blade":
+        if self._setup["brushes"][brush][1] in ("blade", "spring"):
             raise ValueError("flick requires bristles")
         x = number(x, "x", -50000, 50000)
         y = number(y, "y", -50000, 50000)

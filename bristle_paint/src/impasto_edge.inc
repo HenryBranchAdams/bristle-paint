@@ -120,16 +120,20 @@ Oil meter(Tine &a, float length, float slot, float coefficient) const {
     parcel.add(a.foot.take(q - parcel.h()));
     return parcel;
 }
+#include "impasto_spring.inc"
 using Observer = void (*)(int);
 double edge(Brush &b, bool skim, V2 start, V2 end, float clearance, float pressure, float lean,
-            float ms, int steps, int frames, Observer observe) {
+            float ms, int steps, int frames, Observer observe, const EdgeMotion *motion = nullptr) {
     float duration = ms * .001f;
     // Observe only between complete strips. Never break a contact,
     // restart the pressure solve or change the quadrature to take a view.
+    std::unique_ptr<SpringEdge> toe;
     int frame = 1;
     auto progress = [&](double t) {
         while (frame < frames && frame <= t * frames)
             observe(frame++);
+        if (toe && t < 1)
+            toe->station(t);
     };
     dirty = {};
     if (!pressure || (!skim && b.inventory() == 0)) {
@@ -141,6 +145,8 @@ double edge(Brush &b, bool skim, V2 start, V2 end, float clearance, float pressu
     begin_pull(b);
     gathering = tack = 0;
     float speed = (end - start).norm() * pitch / ms;
+    if (b.leaf)
+        toe = std::make_unique<SpringEdge>(*this, b, start, end, pressure, lean, speed, skim, motion);
     float slot = b.spacing;
     float spread = .29f / std::sqrt(1 + viscosity * speed / 4500);
     // A parcel is a lamella running back up the steel. Preserve the order
@@ -151,12 +157,19 @@ double edge(Brush &b, bool skim, V2 start, V2 end, float clearance, float pressu
     double total = 0;
     sweep_edge(start, end, b, [&](int i, float t, int left, int right, std::vector<double> &shares) {
         stroke_time = t * duration;
+        float u = toe ? toe->across(i) : 0;
+        float load = toe ? toe->force(u, t * toe->length) : pressure;
+        if (toe && (!toe->engaged || load <= 0))
+            return;
         if (!skim) {
             Oil coat;
             float area = 0;
             for (int j = left; j < right; ++j) {
                 Tine &a = b.tips[j];
                 float p = clamp(pressure * (1 + a.u * lean));
+                if (toe)
+                    p = load * toe->bridge(static_cast<const Panel &>(*this).bed[i], u,
+                                           knife_load(a) * pitch / slot);
                 float ds = float(shares[j]) * pitch / slot;
                 Oil m = meter(a, ds, slot, spread * p);
                 if (m.h() > 0) {
@@ -167,7 +180,7 @@ double edge(Brush &b, bool skim, V2 start, V2 end, float clearance, float pressu
             if (coat.h() > 0) {
                 if (frames)
                     dirty.include(i % w, i / w);
-                deposit(i, coat, area, pressure, bed[i].height(), left);
+                deposit(i, coat, area, load, bed[i].height(), left);
                 total += coat.h();
             }
             return;
@@ -181,10 +194,15 @@ double edge(Brush &b, bool skim, V2 start, V2 end, float clearance, float pressu
             Tine &a = b.tips[j];
             float p = clamp(pressure * (1 + a.u * lean));
             float gap = std::max(0.f, clearance - .04f * b.width * pitch * a.u * lean);
+            if (toe) {
+                p = load;
+                gap = (motion ? motion->clearance.at(t) : clearance) + toe->gap(bedrock, u);
+            }
             float depth = std::max(0.f, wet - gap);
             float mobility = p == 1 ? 1 : fraction_yielding(bedrock, 4700 * p, speed, depth);
             double space = std::max(0.f, a.capacity * 920 - knife_load(a));
-            shares[j] = std::min(space, shares[j] * depth * p * mix(mobility, 1, p));
+            float contact = toe ? ramp(p / .24f) : p;
+            shares[j] = std::min(space, shares[j] * depth * contact * mix(mobility, 1, p));
             q += shares[j];
         }
         if (q <= 0)
@@ -197,6 +215,8 @@ double edge(Brush &b, bool skim, V2 start, V2 end, float clearance, float pressu
         // cumulative depth undershoots the sum of individual thicknesses.
         Oil lifted = c.strip(store, q >= wet * (1 - 1e-12) ? INFINITY : float(q));
         active[map[i]].area = lifted.h() / wet;
+        if (toe)
+            shoulder(*toe, i, u, load, lifted, frames > 0);
         picked += lifted.h();
         total += lifted.h();
         for (int j = left; j < right; ++j) {

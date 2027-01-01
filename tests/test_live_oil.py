@@ -605,3 +605,81 @@ class ColdStorage(unittest.TestCase):
             with patch.dict(os.environ, BRISTLE_PAINT_SCRATCH=""):
                 with Impasto.replay(journal) as resident:
                     self.assertEqual(field, resident.field())
+
+
+class SpringKnife(unittest.TestCase):
+    def test_rolling_contact_restarts_charged(self):
+        with Impasto(
+            143, 100, pitch_um=42, scale=2, seed=99, steps=2, lateral=0,
+            brushes={"s": (12, "spring"), "flat": 26, "old": (12, "blade")},
+        ) as p, TemporaryDirectory() as t:
+            p.stroke((8, 28), (135, 32), color={"white": 1}, brush="flat", pressure=.93, body=210)
+            initial = volume(p, "white")
+            state = p.field()
+            start = p.stats()
+            pressure = [.28, .99, .87, .52]
+            cut = dict(brush="s", pressure=pressure, lean=(.62, -.57), clearance_um=(10, 3, 7))
+            with self.assertRaises(ValueError):
+                p.skim((1, 2), (3, 4), brush="s", pressure=[1])
+            with self.assertRaises(ValueError):
+                p.lay((1, 2), (3, 4), brush="s", lean=[0, 2])
+            with self.assertRaises(ValueError):
+                p.lay((1, 2), (3, 4), brush="old", pressure=pressure)
+            with p.trial():
+                expected = p.skim((20, 28), (118, 31), **cut)
+                goal = p.field()
+            self.assertEqual(state, p.field())
+            self.assertEqual(p.stats(), start)
+            frames = []
+            got = p.skim((20, 28), (118, 31), **cut, frames=9, observe=frames.append)
+            self.assertEqual(frames, list(range(1, 10)))
+            self.assertEqual(expected, got)
+            self.assertEqual(goal, p.field())
+            self.assertGreater(got, 0)
+            self.assertGreater(p.stats()["displaced"], start["displaced"])
+            self.assertAlmostEqual(got, held(p, "s", None), places=6)
+            self.assertAlmostEqual(initial, volume(p, "white") + held(p, "s", "white"), places=6)
+            pressure[0] = 1
+            self.assertEqual(p.journal()["actions"][-1]["pressure"][0], .28)
+            path = Path(t) / "rolled.wet"
+            p.checkpoint(path)
+            with Impasto.restore(path) as q:
+                for r in (p, q):
+                    laid = r.lay((14, 71), (105, 86), brush="s", pressure=(.6, 1, .84), lean=(-.6, .67))
+                    self.assertGreater(laid, 0)
+                    self.assertEqual(r.stats()["supplied"], start["supplied"])
+                    self.assertAlmostEqual(initial, volume(r, "white") + held(r, "s", "white"), places=6)
+                self.assertEqual(p.field(), q.field())
+                self.assertEqual(p.filaments("s"), q.filaments("s"))
+                with Impasto.replay(json.loads(json.dumps(q.journal()))) as replay:
+                    self.assertEqual(replay.field(), q.field())
+                    self.assertEqual(replay.stats(), q.stats())
+
+    def test_light_knife_rides_the_crests(self):
+        with Impasto(
+            140, 100, pitch_um=40, scale=2, tooth=.54, lateral=0, steps=2,
+            paper="#152a38", seed=629, brushes={"ridge": (6, "filbert")},
+        ) as p:
+            for i, x in enumerate((19, 33, 47, 57, 72, 89, 105, 121)):
+                p.stroke((x + 6, 8), (x - 3, 69), (x - 1, 94), brush="ridge",
+                         color="#344355", pressure=(.52, .9, .67), body=218 + 16 * i, ms=124)
+            p.dry()
+            crop = (58, 20, 164, 156)
+            h = p.surface(crop=crop)
+            high = sorted(h)[3 * len(h) // 4]
+            fractions, stock = [], []
+            for head, pressure in (("blade", .22), ("spring", .22), ("spring", .92)):
+                with p.fork() as q:
+                    q.brush("toe", 82, head)
+                    q.dip({"white": 1}, brush="toe", amount=.016, body=105)
+                    stock.append(held(q, "toe", "white"))
+                    q.lay((70, 10), (70, 88), brush="toe", pressure=pressure, ms=128)
+                    trace = q.surface("white", crop=crop)
+                    crest = fsum(v for v, z in zip(trace, h, strict=True) if z >= high)
+                    fractions.append(crest / fsum(trace))
+            self.assertEqual(stock[0], stock[1])
+            self.assertEqual(stock[1], stock[2])
+            classic, light, hard = fractions
+            self.assertGreater(light, .7)
+            self.assertGreater(light - classic, .35)
+            self.assertGreater(light - hard, .25)

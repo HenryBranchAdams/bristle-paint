@@ -67,7 +67,7 @@ struct Checkpoint {
     void rack(Brush &b) {
         expect(b.seed);
         expect(b.width);
-        expect(uint32_t(b.head));
+        expect(uint32_t(b.leaf ? Head::spring : b.head));
         expect(uint32_t(b.tips.size()));
         for (auto &a : b.tips) {
             // The named tool regenerates its dry geometry. Persist the

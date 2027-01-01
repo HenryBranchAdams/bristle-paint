@@ -148,6 +148,8 @@ def _native(historical=False, fibres=False, swept=False):
         ),
         "body_stroke": (integer, ptr, integer, ptr, integer, real, real, integer, real, real, ptr),
         "body_edge_observe": (integer, ptr, integer, integer, *([real] * 8), integer, integer, _Observer, ptr),
+        "body_roll": (integer, ptr, integer, integer, *([real] * 4), *([ptr, integer] * 3),
+                      real, integer, integer, _Observer, ptr),
         "body_dirty": (integer, ptr, ptr),
         "body_dry": (integer, ptr),
         "body_settle": (integer, ptr, real, integer),

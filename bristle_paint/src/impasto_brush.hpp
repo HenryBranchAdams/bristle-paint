@@ -1,7 +1,7 @@
 // The moving line is sampled in ferrule coordinates. Each small bundle
 // carries a deep charge and a much shorter lived surface film. A load
 // can bury a previous color in the tuft without erasing it.
-enum class Head { hog, filbert, round, blade, mop, scumble, badger };
+enum class Head { hog, filbert, round, blade, mop, scumble, badger, spring };
 // Palette sweeps fold successive parcels into a capillary. A fresh
 // squeeze expresses the nearest packet first, with some bypass from
 // deep oil. Pool the oldest deposits at the root of the tuft.
@@ -88,6 +88,7 @@ struct Tine {
 };
 struct Brush {
     Head head;
+    bool leaf;
     int lanes = 1, columns = 0;
     float width, spacing, pitch;
     uint32_t seed;
@@ -122,7 +123,8 @@ struct Brush {
         }
     }
     Brush(float size, Head type, float pitch_um, uint32_t salt)
-        : head(type), width(size), pitch(pitch_um), seed(salt) {
+        : head(type == Head::spring ? Head::blade : type), leaf(type == Head::spring),
+          width(size), pitch(pitch_um), seed(salt) {
         // Each row is a sheet of deformable hairs, with independent
         // paint, contact and capillary bundles. The drawing weight of
         // a tine is divided by the number of sheets, preserving width.
