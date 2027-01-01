@@ -1,0 +1,48 @@
+{
+  "title": "Vespers",
+  "custom": true,
+  "labels": [
+    "Eye",
+    "Collar"
+  ],
+  "tube": "white",
+  "blade": "foil",
+  "blade_width": 7,
+  "skim": [
+    [
+      231.44532437640805,
+      176.29810947608667
+    ],
+    [
+      231.44532437640805,
+      188.29810947608667
+    ]
+  ],
+  "lay": [
+    [
+      220,
+      313
+    ],
+    [
+      222,
+      318
+    ]
+  ],
+  "lamp": {
+    "azimuth": 333,
+    "elevation": 48,
+    "radius": 39,
+    "gloss": 0.065,
+    "fill": 0.77,
+    "exposure": 0.025
+  },
+  "day_samples": 5,
+  "rake": {
+    "azimuth": 14,
+    "elevation": 9,
+    "radius": 3,
+    "gloss": 0.47,
+    "fill": 0.45
+  },
+  "journal": "tilt.json.gz"
+}
