@@ -54,6 +54,43 @@ class Convergence(unittest.TestCase):
         # A crossing that deposits no oil is also perfectly invariant.
         self.assertAlmostEqual(mean(means[-1]), 39.4, delta=.2)
 
+    def test_starved_scumbles_on_wet_blue(self):
+        # A trace of warm oil may pick up a hundred times its own volume.
+        # Keep the denominator, old blue and spatial residuals separate.
+        from contextlib import redirect_stdout
+        from io import StringIO
+
+        from experiments.voice.metrology import samples
+        from experiments.voice.scumbles import compare
+
+        limits = {
+            # supplied nL, first red+white nL, excursion, L1 on panel and in transverse gate, nL
+            683037362: (.20334, .02926, .0015, .012, .0024),
+            1711725430: (13.995, 1.6232, .065, .43, .034),
+        }
+        found = set()
+        for trial in samples(182770, 63):
+            if trial.seed not in limits:
+                continue
+            found.add(trial.seed)
+            with self.subTest(seed=trial.seed), redirect_stdout(StringIO()):
+                supplied, left, excursion, l1, strip = limits[trial.seed]
+                rows = list(compare(trial, [1, 2, 4, 8, 15]))
+                self.assertAlmostEqual(rows[0]["supply_nl"], supplied, delta=.001)
+                self.assertAlmostEqual(rows[0]["charge_nl"], left, delta=excursion / 10)
+                self.assertLess(spread([q["charge_nl"] for q in rows]), excursion)
+                self.assertLess(spread([q["held_nl"] for q in rows]), 1.9)
+                for row in rows:
+                    self.assertLess(abs(row["balance_nl"]), .002)
+                    self.assertLess(row["charge_l1_nl"], l1)
+                    self.assertLess(row["strip_l1_nl"], strip)
+                    self.assertGreater(row["carried_nl"], .55 * left)
+                    self.assertGreater(row["excavated_nl"], 20)
+                    self.assertLess(row["excavated_nl"], 22.2)
+                    self.assertLess(row["excavated_l1_nl"], 8)
+                    self.assertLess(row["return_blue_l1_nl"], 13.5)
+        self.assertEqual(found, set(limits))
+
     def test_bridge_colour_survives_combing_and_reload(self):
         with Impasto(
             120, 55, pitch_um=120, paper="#645949", brushes={"flat": 15, "cold": 13},

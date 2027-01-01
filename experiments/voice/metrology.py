@@ -73,7 +73,7 @@ class Trial:
     skew: float
     lean: float
 
-    def run(self, scale, version):
+    def run(self, scale, version, observe=None):
         """Cross a known one-tube ground, turn back dirty at a different angle."""
         a = radians(self.angle)
         u, v = cos(a), sin(a)
@@ -91,12 +91,16 @@ class Trial:
             if self.ground:
                 p.stroke(at(-1, -19), at(1, 15), brush="bed", color={"blue": 1},
                          pressure=.74, body=self.ground, ms=105)
+            if observe:
+                observe(p)
             old = p.stats()
             p.stroke(at(-20, 1), at(0, -1.1), at(19, -2), brush="test",
                      pressure=(.39, self.pressure, .67, .25), turn=self.skew, lean=self.lean,
                      color=[{"red": 1}, {"white": 1}], body=self.body, amount=self.amount,
                      ms=4710 / self.speed)
             first = p.stats()
+            if observe:
+                observe(p)
             blue = old["wet"] - volume("blue")
             z = np.array(p.surface("wet_um")).reshape(p.height, p.width)
             red = np.array(p.surface("red")).reshape(z.shape)
@@ -108,6 +112,8 @@ class Trial:
             p.stroke(at(18, 10), at(3, 9), at(-16, 12), brush="test",
                      turn=(-18, 24), pressure=(.23, .81, .63), ms=4210 / self.speed)
             last = p.stats()
+            if observe:
+                observe(p)
             large = first["supplied"] - old["supplied"]
             if large <= 0:
                 raise ValueError("empty challenge load")
@@ -166,13 +172,17 @@ def write(path, rows):
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--legacy", action="store_true")
+    method = cli.add_mutually_exclusive_group()
+    method.add_argument("--legacy", action="store_true")
+    method.add_argument("--version", type=int, choices=(2,3,4))
     cli.add_argument("--out", type=Path, default=Path("work/voice/bench"))
     cli.add_argument("--trials", type=int, default=0)
     cli.add_argument("--seed", type=int, default=72153)
     cli.add_argument("--scales", nargs="+", type=int, default=SCALES)
     args = cli.parse_args()
     v = _V2 if args.legacy else _FORMAT
+    if args.version is not None:
+        v = f"bristle-impasto-v{args.version}"
     rows = []
     if not args.trials:
         for scale in args.scales:
