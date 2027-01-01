@@ -1,0 +1,41 @@
+{
+  "title": "One hair",
+  "journal": "one.json.gz",
+  "blade_width": 21,
+  "skim": [
+    [
+      362,
+      342
+    ],
+    [
+      362,
+      363
+    ]
+  ],
+  "lay": [
+    [
+      513,
+      838
+    ],
+    [
+      517,
+      844
+    ]
+  ],
+  "lamp": {
+    "azimuth": 183,
+    "elevation": 53,
+    "radius": 35,
+    "fill": 0.77,
+    "gloss": 0.045
+  },
+  "day_samples": 5,
+  "rake": {
+    "azimuth": 203,
+    "elevation": 7,
+    "radius": 2,
+    "fill": 0.43,
+    "gloss": 0.37,
+    "exposure": -0.16
+  }
+}
