@@ -1,0 +1,59 @@
+{
+  "title": "Before the Second Syllable",
+  "journal": "original.json.gz",
+  "blade_width": 21,
+  "skim": [
+    [
+      362,
+      342
+    ],
+    [
+      362,
+      363
+    ]
+  ],
+  "lay": [
+    [
+      513,
+      838
+    ],
+    [
+      517,
+      844
+    ]
+  ],
+  "lamp": {
+    "azimuth": 183,
+    "elevation": 53,
+    "radius": 35,
+    "gloss": 0.045,
+    "fill": 0.77,
+    "exposure": 0
+  },
+  "day_samples": 5,
+  "rake": {
+    "azimuth": 203,
+    "elevation": 8,
+    "radius": 3,
+    "gloss": 0.54,
+    "fill": 0.5,
+    "exposure": 0
+  },
+  "tilt": 52,
+  "clearance_um": 0,
+  "first_clearance_um": null,
+  "skim_pressure": 1,
+  "lay_pressure": 1,
+  "labels": [
+    "Eye",
+    "Cuff"
+  ],
+  "print": null,
+  "reveal": null,
+  "transfer": true,
+  "capture": {
+    "width": 768,
+    "fps": 24,
+    "samples": 5
+  }
+}
