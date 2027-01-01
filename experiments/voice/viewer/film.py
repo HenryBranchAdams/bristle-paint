@@ -63,10 +63,11 @@ class Take:
         self.steel = scene.get("blade", "steel")
         default = "lead" if panel.journal()["setup"]["palette"] == "revigo" else "white"
         self.tube = scene.get("tube", default)
+        head = scene.get("head", "blade")
         if self.steel not in panel.brushes:
-            panel.brush(self.steel, scene["blade_width"], "blade")
-        elif panel.journal()["setup"]["brushes"][self.steel] != [scene["blade_width"], "blade"]:
-            raise ValueError("Scene width does not match the named blade")
+            panel.brush(self.steel, scene["blade_width"], head)
+        elif panel.journal()["setup"]["brushes"][self.steel] != [scene["blade_width"], head]:
+            raise ValueError("Scene width or head does not match the named blade")
         if panel.stats()["brushes"][self.steel] > 1e-10:
             raise ValueError("Start with a clean blade")
         self.baseline = panel.stats()

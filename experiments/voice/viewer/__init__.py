@@ -158,9 +158,15 @@ class Studio:
             self.scene["tube"] = self.tube
         self.named = scene.get("blade", "steel")
         blade = rack["brushes"].get(self.named)
-        self.named_width = blade[0] if blade and blade[1] == "blade" else None
+        edges = ("blade", "spring")
+        self.named_width = blade[0] if blade and blade[1] in edges else None
         if not blade and "blade" in scene:
             self.named_width = self.scene["blade_width"]
+        self.head = scene.get("head", blade[1] if self.named_width and blade else "blade")
+        if self.head not in edges or ("head" in scene and blade and self.head != blade[1]):
+            raise ValueError("Choose a matching blade or spring head")
+        if self.head != "blade":
+            self.scene["head"] = self.head
         self.saved = None
         self.route = None
         self.version = 0
@@ -351,7 +357,7 @@ class Studio:
             if math.dist(*points) < 1e-6:
                 raise ValueError("Draw a path for the blade")
             if name not in p.brushes:
-                p.brush(name, width, "blade")
+                p.brush(name, width, self.head if name == self.named else "blade")
             n = int(_check(req.get("frames", 0), 0, 32))
             progress = dict(frames=n, observe=self._observe(name, observations)) if n else {}
             if op == "skim":
@@ -390,6 +396,8 @@ class Studio:
         scene = {**self.scene, **route, "journal": self.route_start.name, "custom": True,
                  "blade": name, "first_clearance_um": None, "labels": ["Source", "Landing"],
                  "print": None, "reveal": None, "transfer": True}
+        if name != self.named:
+            scene.pop("head", None)
         self.route_file = path.with_suffix(".scene.json")
         self.route_file.write_text(json.dumps(scene, indent=2)+"\n")
         self.route = route
