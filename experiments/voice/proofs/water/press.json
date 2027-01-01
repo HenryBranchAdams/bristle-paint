@@ -1,0 +1,11 @@
+{
+    "title": "The Water Before · the print",
+    "journal": "Waterline.json.gz",
+    "blade": "k17",
+    "blade_width": 17,
+    "reveal": {"start": [459, 711], "end": [484, 711], "focus": [472, 711], "clearance_um": 92},
+    "labels": ["Bird", "Pool"],
+    "lamp": {"azimuth": 230, "elevation": 55, "radius": 20, "fill": 0.62, "gloss": 0.28},
+    "day_samples": 5,
+    "print": {"rect": [0, 0, 840, 540], "at": [0, 540], "axis": "y", "pressure": 0.284, "ms": 217, "peel": 90}
+}

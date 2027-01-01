@@ -1,0 +1,12 @@
+{
+    "title": "The Water Before · returning the light",
+    "journal": "Exposed.json.gz",
+    "blade": "k5",
+    "blade_width": 5,
+    "skim": [[472, 707.7], [472, 714.4]],
+    "lay": [[472.5, 366.5], [472.2, 369.4]],
+    "clearance_um": 23,
+    "labels": ["Pool", "Eye"],
+    "lamp": {"azimuth": 230, "elevation": 55, "radius": 20, "fill": 0.62, "gloss": 0.28},
+    "day_samples": 5
+}
