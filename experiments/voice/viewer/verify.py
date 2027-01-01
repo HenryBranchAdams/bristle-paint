@@ -165,10 +165,11 @@ def compare(page, url, studio):
         observe(glint=scene["skim"], sleeve=scene["lay"])
         start = p.stats()
         first = scene.get("first_clearance_um")
+        cut = dict(points=scene["skim"], pressure=scene["skim_pressure"], lean=scene.get("skim_lean", 0))
         if first is not None:
-            command("skim", points=scene["skim"], pressure=scene["skim_pressure"], clearance_um=first)
+            command("skim", **cut, clearance_um=first)
             observe(crest=scene["skim"])
-        command("skim", points=scene["skim"], pressure=scene["skim_pressure"], clearance_um=scene["clearance_um"])
+        command("skim", **cut, clearance_um=scene["clearance_um"])
         held = studio.on_knife
         if held <= 0:
             raise AssertionError("The specified mark had no wet paint")
@@ -177,7 +178,7 @@ def compare(page, url, studio):
         command("reopen")
         if held != studio.on_knife:
             raise AssertionError("Charge changed during restart")
-        command("lay", points=scene["lay"], pressure=scene["lay_pressure"])
+        command("lay", points=scene["lay"], pressure=scene["lay_pressure"], lean=scene.get("lay_lean", 0))
         command("save")
         command("reopen")
         observe(cuff=scene["lay"])

@@ -140,6 +140,14 @@ def _tool(base, width):
     return f"{base} {width:.4f}"
 
 
+def _control(values, low, high):
+    if isinstance(values, (list, tuple)):
+        if not 2 <= len(values) <= 8192:
+            raise ValueError("A spring profile needs two to 8192 samples")
+        return [_check(v, low, high) for v in values]
+    return _check(values, low, high)
+
+
 def echo_path(spec, step_um, position):
     """Two short wrist motions measured from a common centre."""
     x, y = spec["centre"]
@@ -181,6 +189,9 @@ class Studio:
             raise ValueError("Choose a matching blade or spring head")
         if self.head != "blade":
             self.scene["head"] = self.head
+        for key in ("skim_lean", "lay_lean"):
+            if key in scene:
+                self.scene[key] = _control(scene[key], -1, 1)
         self.saved = None
         self.echo_spec = scene.get("echo")
         self.echo_source = None
@@ -409,10 +420,10 @@ class Studio:
         points = [self._point(q) for q in req["points"]]
         if not 2 <= len(points) <= (512 if op == "paint" else 2):
             raise ValueError("Invalid path")
-        pressure = _check(req.get("pressure", 1), .01, 1)
         width = _check(req.get("width", self.scene["blade_width"]), .1, 256)
         width = round(width, 4)
         if op == "paint":
+            pressure = _check(req.get("pressure", 1), .01, 1)
             color = req.get("color")
             if color is not None and not re.fullmatch("#[A-Fa-f0-9]{6}", color):
                 raise ValueError("Choose a brush colour")
@@ -434,11 +445,13 @@ class Studio:
                 p.brush(name, width, self.head if name == self.named else "blade")
             n = int(_check(req.get("frames", 0), 0, 32))
             progress = dict(frames=n, observe=self._observe(name, observations)) if n else {}
+            pressure = _control(req.get("pressure", 1), 0, 1)
+            lean = _control(req.get("lean", 0), -1, 1)
             if op == "skim":
-                gap = _check(req.get("clearance_um", 0), 0, 1000)
-                volume = p.skim(*points, brush=name, pressure=pressure, clearance_um=gap, **progress)
+                gap = _control(req.get("clearance_um", 0), 0, 1000)
+                volume = p.skim(*points, brush=name, pressure=pressure, clearance_um=gap, lean=lean, **progress)
             else:
-                volume = p.lay(*points, brush=name, pressure=pressure, **progress)
+                volume = p.lay(*points, brush=name, pressure=pressure, lean=lean, **progress)
             self.last_move = dict(op=op, volume=volume, start=points[0], end=points[-1])
         rect = p.dirty_rect()
         self.changed.append((rect,) if rect else ())
@@ -455,6 +468,7 @@ class Studio:
         route["clearance_um"] = _check(req["clearance_um"], 0, 1000)
         route["skim_pressure"] = _check(req.get("skim_pressure", 1), .01, 1)
         route["lay_pressure"] = _check(req["pressure"], .01, 1)
+        route["skim_lean"] = route["lay_lean"] = 0
         # Pin the actual wet state where the two gestures were chosen.
         # A newly painted mark need not exist in the original portrait.
         path = self._save()

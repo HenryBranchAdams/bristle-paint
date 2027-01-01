@@ -321,6 +321,32 @@ class StudioTest(unittest.TestCase):
         laid = s.command(dict(version=1, op="lay", points=self.lay))
         self.assertAlmostEqual(cut["tracer"], laid["tracer"]+laid["last"]["volume"])
 
+    def test_named_spring_uses_independent_profiles_through_restart(self):
+        scene = dict(blade="point", blade_width=17, head="spring",
+                     skim=self.skim, lay=self.lay, clearance_um=[4, 1, 0, 3],
+                     skim_pressure=[.7, 1, .9], skim_lean=[-.2, .3],
+                     lay_pressure=[.94, 1, .87], lay_lean=[-.61, .45])
+        for installed in (True, False):
+            panel = self.studio.origin.fork()
+            if installed:
+                panel.brush("point", 17, "spring")
+            s = Studio(panel, scene, self.studio.directory)
+            self.addCleanup(s.close)
+            with panel.fork() as ref:
+                if not installed:
+                    ref.brush("point", 17, "spring")
+                for name in ("skim", "lay"):
+                    opts = dict(pressure=s.scene[name+"_pressure"], lean=s.scene[name+"_lean"])
+                    if name == "skim":
+                        opts["clearance_um"] = s.scene["clearance_um"]
+                    state = s.command(dict(op=name, version=s.version, points=s.scene[name], frames=8, **opts))
+                    self.assertGreater(state["last"]["volume"], 0)
+                    getattr(ref, name)(*s.scene[name], brush="point", **opts)
+                    s.command(dict(op="save", version=s.version))
+                    s.command(dict(op="reopen", version=s.version))
+                    self.assertEqual(ref.field(), s.live.field())
+                    self.assertEqual(ref.filaments("point"), s.live.filaments("point"))
+
     def test_continue_from_verified_prefix_with_new_tools(self):
         s = self.studio
         original = s.directory/"original.wet"

@@ -612,8 +612,11 @@ async function tour() {
         const points = scene[op];
         guide(points,scene.blade_width,0);
         await wait(550);
-        caption(op==='skim'?(clearance?'Skimming at '+format(clearance,1)+' µm':'Skimming'):'Laying down');
+        const depth=Array.isArray(clearance)?
+            format(min(...clearance),1)+'–'+format(max(...clearance),1):format(clearance,1);
+        caption(op==='skim'?(clearance?'Skimming at '+depth+' µm':'Skimming'):'Laying down');
         await edit(op,{points,width:scene.blade_width,clearance_um:clearance,
+            lean:scene[op+'_lean']??0,
             pressure:op==='lay'?scene.lay_pressure:scene.skim_pressure});
         guide();
         if (id!==animation) throw stopped;
@@ -643,7 +646,8 @@ async function tour() {
             await fly(id,tipped,1750);
             await wait(650);
         }
-        const high=!state.route && scene.first_clearance_um>scene.clearance_um;
+        const high=!state.route && scene.first_clearance_um>
+            (Array.isArray(scene.clearance_um)?max(...scene.clearance_um):scene.clearance_um);
         if (high) {
             await fly(id,eye,1250,scene.rake);
             caption('Clean blade  ·  '+mm(scene.blade_width));
@@ -979,7 +983,7 @@ async function open() {
         format(state.height*state.pitch/1000)+' mm  ·  '+format(state.pitch,1)+' µm cells';
     $('width').max=max(75,scene.blade_width);
     $('width').value = scene.blade_width;
-    $('gap').value = scene.clearance_um;
+    $('gap').value = Array.isArray(scene.clearance_um)?scene.clearance_um[0]:scene.clearance_um;
     routeUI();
     $('tube').textContent = state.tube[0].toUpperCase()+state.tube.slice(1);
     const kind=state.tube==='paint'?'paint':state.tube+' tube';

@@ -172,6 +172,7 @@ class Take:
             self.record(f"{name} {index}/{frames}", self.expose(), proof=index == (frames+1)//2)
 
         options = dict(brush=self.steel, pressure=self.scene[name+"_pressure"],
+                       lean=self.scene.get(name+"_lean", 0),
                        frames=frames, observe=observe)
         if name == "skim":
             options["clearance_um"] = self.scene["clearance_um"] if clearance is None else clearance
@@ -234,7 +235,7 @@ class Take:
         self.move(2.1, "Tilt", close("skim", rake, a["tilt"]))
         high = a.get("first_clearance_um")
         if high is not None:
-            if high <= a["clearance_um"]:
+            if high <= np.max(a["clearance_um"]):
                 raise ValueError("First clearance must exceed the final clearance")
             self.move(1.25, "Level", close("skim", rake))
             self.hold(.92, "Clean", "Clean steel")
@@ -248,7 +249,7 @@ class Take:
             self.gesture("skim", "Skimming")
         else:
             self.hold(1.1, "Lower", "Same blade")
-            self.gesture("skim", f"Down to {a['clearance_um']:g} µm")
+            self.gesture("skim", f"Down to {np.min(a['clearance_um']):g} µm")
         self.inventory("Lifted")
         self.hold(1.85, "Exposed", f"{self.tracer:.3f} nL {self.tube}")
         self.reopen("charged")
