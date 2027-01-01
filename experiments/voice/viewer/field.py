@@ -24,7 +24,8 @@ def digest(value):
 
 
 def scene_id(scene):
-    return digest({k: v for k, v in scene.items() if k not in ("field", "journal", "capture")})
+    # The optional Echo gestures become available only after two edits.
+    return digest({k: v for k, v in scene.items() if k not in ("field", "journal", "capture", "echo")})
 
 
 def bands(state):

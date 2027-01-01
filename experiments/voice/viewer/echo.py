@@ -18,7 +18,7 @@ from bristle_paint import Impasto
 from bristle_paint.engine import png
 
 from ..easel import archive
-from . import HERE, load
+from . import HERE, echo_path, load
 from .order import inventory
 
 
@@ -30,10 +30,12 @@ def compare(panel, scene, out):
     if initial <= 0:
         raise ValueError("No white left on the edge")
     rows = []
-    for name, direction in (("in", -1), ("out", 1)):
+    spec = scene.get("echo") or json.loads((HERE/"scene.json").read_text())["echo"]
+    for name in ("in", "out"):
         with panel.fork() as p:
-            x, y = 357+direction*250/step, 351.75
-            moved = p.lay((x-.5, y), (x+.5, y), brush=blade, ms=21)
+            a, b = echo_path(spec, step, name)
+            x, y = (a[0]+b[0])/2, a[1]
+            moved = p.lay(a, b, brush=blade, ms=spec["ms"])
             if moved <= 0 or p.stats()["supplied"] != supplied:
                 raise AssertionError("Unexpected new supply or no transfer")
             left = inventory(p, blade, "white").sum()

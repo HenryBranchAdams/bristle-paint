@@ -68,6 +68,16 @@
          title="Unzip and open the .scene.json with --scene to replay this transfer">↓ Scene</a>
       <button id="reset-route" hidden>Reset</button>
     </div>
+    <div id="echo" hidden>
+      <div id="echo-bar"><span id="echo-title"></span><a id="echo-export" href="api/last.json" download>↓ Journal</a></div>
+      <div class="group">
+        <button data-echo="in">Inward</button>
+        <button data-echo="bare">Bare</button>
+        <button data-echo="out">Outward</button>
+      </div>
+      <div class="subtle" id="echo-help"></div>
+      <div id="remaining" role="status"></div>
+    </div>
   </section>
   <section id="lamp">
     <h2>Light</h2>

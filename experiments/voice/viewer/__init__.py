@@ -134,6 +134,14 @@ def _tool(base, width):
     return f"{base} {width:.4f}"
 
 
+def echo_path(spec, step_um, position):
+    """Two short wrist motions measured from a common centre."""
+    x, y = spec["centre"]
+    x += {"in": -1, "out": 1}[position]*spec["spacing_um"]/(2*step_um)
+    half = spec["length_um"]/(2*step_um)
+    return (x-half, y), (x+half, y)
+
+
 class Studio:
     """Keep an immutable source, one working fork and durable full journals.
 
@@ -168,6 +176,8 @@ class Studio:
         if self.head != "blade":
             self.scene["head"] = self.head
         self.saved = None
+        self.echo_spec = scene.get("echo")
+        self.echo_source = None
         self.route = None
         self.version = 0
         self.changed = []
@@ -252,8 +262,14 @@ class Studio:
 
     def state(self, patches=()):
         p = self.live
+        echo = None
+        if self.echo_source:
+            echo = dict(position=self.echo_position, spacing_um=self.echo_spec["spacing_um"],
+                        source=self.echo_source[0].name, initial=self.echo_source[3],
+                        prediction=self.echo_yields)
         return dict(
-            scene=self.scene, route=self.route, width=p.width, height=p.height, scale=p.scale, pitch=p.pitch_um,
+            scene=self.scene, route=self.route, echo=echo, width=p.width, height=p.height,
+            scale=p.scale, pitch=p.pitch_um,
             version=self.version, revision=p.revision, source=self.origin.revision, printed=self.last_op == "fold",
             fork=p is not self.origin, saved=self.saved.name if self.saved else None,
             ledger={k: v for k, v in self.ledger.items() if k != "brushes"},
@@ -308,6 +324,57 @@ class Studio:
             raise
         self.last_op = journal["actions"][-1]["op"] if journal["actions"] else None
         return self._replace(p, changed)
+
+    def _arm_echo(self):
+        if not (self.saved and self.echo_spec and self.on_knife and self.tracer and self.last_op == "lay" and
+                self.last_move and not self.route):
+            return
+        if [list(self.last_move[k]) for k in ("start", "end")] != self.scene["lay"]:
+            return
+        step = self.live.scale*self.live.pitch_um
+        self.echo_yields = {}
+        for side in ("in", "out"):
+            path = echo_path(self.echo_spec, step, side)
+            for point in path:
+                if not (0 <= point[0] <= self.live.width/self.live.scale and
+                        0 <= point[1] <= self.live.height/self.live.scale):
+                    return
+            # A nonzero residual may be pinned to the tool. Offer the
+            # comparison only when both gestures can actually transfer oil.
+            with self.live.fork() as trial:
+                volume = trial.lay(*path, brush=self.knife, ms=self.echo_spec["ms"])
+            if volume <= 1e-12:
+                return
+            self.echo_yields[side] = volume
+        self.echo_source = self.saved, self.saved_rects, self.saved_last, self.on_knife
+        self.echo_position = "bare"
+
+    def _echo(self, position):
+        # Each alternative starts from the exact saved cuff. No stored eye
+        # image, supplemental charge, or retained copy of a touched panel.
+        if not self.echo_source or position not in ("bare", "in", "out"):
+            raise ValueError("Complete the transfer first")
+        path, changed, last, charge = self.echo_source
+        patches = self._restore(json.loads(path.read_bytes()), changed)
+        self._read_ledger()
+        if self.on_knife != charge:
+            raise ValueError("The saved charge changed")
+        if position == "bare":
+            self.saved, self.saved_rects, self.saved_last = path, changed, last
+            self.last_move = last
+        else:
+            p = self.live
+            a, b = echo_path(self.echo_spec, p.scale*p.pitch_um, position)
+            volume = p.lay(a, b, brush=self.knife, ms=self.echo_spec["ms"])
+            rect = p.dirty_rect()
+            self.changed.append((rect,) if rect else ())
+            if rect:
+                patches.append(rect)
+            self.last_op = "lay"
+            self.last_move = dict(op="lay", start=a, end=b, volume=volume)
+            self._save()
+        self.echo_position = position
+        return patches
 
     def _edit(self, op, req, observations):
         p = self.live
@@ -418,6 +485,10 @@ class Studio:
         patches, observations = [], []
         if op == "save":
             self._save()
+            if req.get("arm_echo"):
+                self._arm_echo()
+        elif op == "echo":
+            patches = self._echo(req["position"])
         elif op == "reopen":
             if self.saved is None:
                 raise ValueError("Save your fork first")
@@ -452,6 +523,8 @@ class Studio:
             self.last_op = op
         else:
             raise ValueError("Unknown action")
+        if op not in ("echo", "save", "reopen"):
+            self.echo_source = None
         self.version += 1
         if op != "save":
             self._read_ledger()

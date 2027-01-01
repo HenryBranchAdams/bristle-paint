@@ -125,6 +125,11 @@ aside #tour-note button:enabled:not(.selected,#play) { font-size:.89rem; color:v
 #tour { border: none; padding-top: .3rem; }
 #replay { margin-top:.95rem; color:var(--muted); font-size:.9rem; }
 #replay progress { margin:.55rem 0; width:100%; }
+#echo { margin-top:.95rem; font-size:.92rem; }
+#echo-bar { display:flex; justify-content:space-between; margin-bottom:.5rem; }
+#echo-export { color:var(--gold); }
+#echo-help { margin:.4rem 0 .15rem; }
+#remaining { color:var(--gold); }
 body.replaying #tools, body.replaying #history, body.replaying #tour-note,
 body.replaying #impression, body.replaying #reveal-controls { display:none; }
 #play {

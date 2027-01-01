@@ -122,7 +122,21 @@ async function showSweep(frames,{points,width}) {
 }
 
 function ledger() {
-    const {knife,tracer,tube,last,ledger:s,changed,saved,fork,revision} = state;
+    const {knife,tracer,tube,last,ledger:s,changed,saved,fork,revision,echo} = state;
+    $('echo').hidden=!echo;
+    if (echo) {
+        $('echo-title').textContent='Echo  ·  '+format(echo.spacing_um/1000)+' mm apart';
+        $('echo-help').textContent='Each touch starts with the same '+volume(echo.initial)+' left after the cuff.';
+        $('remaining').textContent='On steel  ·  '+volume(knife)+' oil  ·  '+volume(tracer)+' '+tube;
+        $('echo-export').download=saved;
+        for (const b of document.querySelectorAll('[data-echo]')) {
+            const selected=b.dataset.echo===echo.position;
+            b.classList.toggle('selected',selected);
+            b.setAttribute('aria-pressed',String(selected));
+            b.title=b.dataset.echo==='bare'?'Reopen the saved cuff and blade':
+                'A trial on a fork laid '+volume(echo.prediction[b.dataset.echo])+' here.';
+        }
+    }
     $('compare').disabled = !changed.length;
     $('reveal-controls').hidden = !state.printed || !scene.reveal;
     $('undo').disabled = !state.edits;
@@ -673,7 +687,7 @@ async function tour() {
         mode=0; syncLamp(); paint();
         caption();
         await fly(id,home,3100,scene.lamp);
-        await edit('save');
+        await edit('save',{arm_echo:!state.route});
         await edit('reopen');
         await wait(3100);
         if (state.route) {
@@ -703,6 +717,11 @@ async function tour() {
 }
 
 function controls() {
+    for (const b of document.querySelectorAll('[data-echo]'))
+        b.onclick=()=>{
+            const position=b.dataset.echo;
+            if (state.echo && state.echo.position!==position) action('echo',{position});
+        };
     $('profile').ontoggle = ()=>{ profileRule(); profile(); };
     $('profile').title = 'Through the centre, parallel to the lamp. Blue shows where the surface blocks its central ray. Dashes mark the original. Distances estimate the change in shadow along the section.';
     $('profile').onpointerenter = ()=>{ hovering=true; profileRule(); };

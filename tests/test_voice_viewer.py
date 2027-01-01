@@ -227,6 +227,54 @@ class StudioTest(unittest.TestCase):
         self.do("reset_route")
         self.assertIsNone(s.route)
 
+    def test_echo_forks_one_saved_heel_and_exports_each_alternative(self):
+        from experiments.voice.viewer import echo_path
+
+        s = self.studio
+        spec = dict(centre=[20, 15], spacing_um=500, length_um=52, ms=21)
+        s.echo_spec, s.scene["lay"] = spec, [[60, 40], [59, 49]]
+        self.do("skim", points=self.skim)
+        self.do("lay", points=s.scene["lay"])
+        self.do("save", arm_echo=True)
+        start = self.do("reopen")
+        self.assertEqual(start["echo"]["position"], "bare")
+        self.assertGreater(start["knife"], 0)
+        source = s.live.field()
+        supplied = s.ledger["supplied"]
+        results = []
+        for side in ("in", "out", "in"):
+            state = self.do("echo", position=side)
+            self.assertEqual(state["echo"]["initial"], start["knife"])
+            self.assertEqual(state["last"]["volume"], start["echo"]["prediction"][side])
+            self.assertLess(state["knife"], start["knife"])
+            self.assertEqual(state["ledger"]["supplied"], supplied)
+            with Impasto.load(s.directory/state["echo"]["source"]) as cold:
+                path = echo_path(spec, cold.scale*cold.pitch_um, side)
+                cold.lay(*path, brush=s.knife, ms=21)
+                self.assertEqual(s.live.field(), cold.field())
+                self.assertEqual(s.live.filaments(s.knife), cold.filaments(s.knife))
+                self.assertEqual(json.dumps(s.live.journal()), json.dumps(cold.journal()))
+            with Impasto.load(s.saved) as export:
+                self.assertEqual(export.field(), s.live.field())
+            results.append(s.live.field())
+        self.assertNotEqual(results[0], results[1])
+        self.assertEqual(results[0], results[2])
+        self.do("echo", position="bare")
+        self.assertEqual(s.live.field(), source)
+        self.assertEqual(s.on_knife, start["knife"])
+        self.do("lay", points=self.lay)
+        with self.assertRaisesRegex(ValueError, "transfer"):
+            self.do("echo", position="out")
+
+    def test_pinned_residue_does_not_offer_empty_touches(self):
+        s = self.studio
+        s.scene["lay"] = self.lay
+        s.echo_spec = dict(centre=[20, 15], spacing_um=500, length_um=52, ms=21)
+        self.do("skim", points=self.skim)
+        self.do("lay", points=self.lay)
+        self.assertGreater(s.on_knife, 0)
+        self.assertIsNone(self.do("save", arm_echo=True)["echo"])
+
     def test_continue_from_verified_prefix_with_new_tools(self):
         s = self.studio
         original = s.directory/"original.wet"
@@ -465,7 +513,8 @@ class ViewerInteraction(unittest.TestCase):
         from playwright.sync_api import sync_playwright
         from experiments.voice.viewer.field import Field, store
 
-        scene = dict(title="Still wet", blade_width=12, skim=[[20, 6], [20, 24]], lay=[[59, 38], [56, 51]])
+        scene = dict(title="Still wet", blade_width=12, skim=[[20, 6], [20, 24]], lay=[[59, 38], [58, 47]],
+                     echo=dict(centre=[20, 15], spacing_um=500, length_um=52, ms=21))
         with TemporaryDirectory() as out, study() as panel, sync_playwright() as pw:
             studio = Studio(panel, scene, out)
             self.addCleanup(studio.close)
@@ -498,6 +547,18 @@ class ViewerInteraction(unittest.TestCase):
                     page.wait_for_selector("#stop", state="hidden", timeout=120_000)
                     self.assertEqual(studio.live.revision, panel.revision+2)
                     self.assertIsNotNone(studio.saved)
+                    self.assertTrue(page.locator("#echo").is_visible())
+                    page.locator('[data-echo="out"]').click()
+                    page.wait_for_selector("body.busy", state="detached")
+                    self.assertEqual(studio.live.revision, panel.revision+3)
+                    with page.expect_download() as export:
+                        page.locator("#echo-export").click()
+                    assert studio.saved is not None
+                    self.assertEqual(export.value.path().read_bytes(), studio.saved.read_bytes())
+                    self.assertIn("white", page.locator("#remaining").inner_text())
+                    page.locator('[data-echo="bare"]').click()
+                    page.wait_for_selector("body.busy", state="detached")
+                    self.assertEqual(studio.live.revision, panel.revision+2)
                     self.assertFalse(page.locator("#error").text_content())
                     browser.close()
                 finally:
