@@ -12,7 +12,7 @@ from math import ceil, dist, remainder
 from pathlib import Path
 import sys
 from types import MappingProxyType
-from typing import NamedTuple
+from typing import Any, NamedTuple
 from zipfile import BadZipFile, ZipFile, ZIP_DEFLATED, ZIP_STORED
 
 from . import pigments
@@ -228,7 +228,7 @@ class Impasto(_Resource):
             thixotropy=number(thixotropy, "yield stress loss", 0, 1),
             recovery_s=number(recovery_s, "recovery time", 0.001, 1e5),
         )
-        self._setup = dict(
+        self._setup: dict[str, Any] = dict(
             width=width,
             height=height,
             paper=paper,

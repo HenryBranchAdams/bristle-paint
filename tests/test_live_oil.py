@@ -30,7 +30,8 @@ class Edge(unittest.TestCase):
             with p.fork() as q:
                 for op, y in (("skim", 60), ("lay", 75)):
                     frames = []
-                    def witness(index):
+
+                    def witness(index, frames=frames):
                         self.assertEqual(index, len(frames) + 1)
                         self.assertLess(abs(q.stats()["balance_error"]), 1e-6)
                         self.assertEqual(len(q.field()), 5 * q.width * q.height)
@@ -50,6 +51,7 @@ class Edge(unittest.TestCase):
                         with self.assertRaises(RuntimeError), q.trial():
                             pass
                         frames.append((held(q, "k", "white"), q.dirty_rect(), q._view))
+
                     options = dict(start=(51, y), end=(89, y + 2), brush="k", pressure=.86)
                     moved = getattr(q, op)(**options, frames=11, observe=witness)
                     self.assertEqual(moved, getattr(p, op)(**options))
