@@ -153,6 +153,8 @@ def _region(crop, width, height):
 class Impasto(_Resource):
     """Paint in drawing units. Each unit spans pitch_um micrometres.
     The material grid has scale samples per unit along each axis.
+    A physical panel can contain up to 67,108,864 cells. For a large panel
+    request a smaller output size or crop when calling pixels().
 
     studio accepts hexadecimal colors or Winton recipes. revigo accepts
     tube names, recipes in parts by weight or hexadecimal targets which
@@ -205,8 +207,9 @@ class Impasto(_Resource):
         self._format = _format
         self._historical = palette == pigments.REVIGO
         self._scale = number(scale, "scale", 1, 128, True)
-        _dimensions(width, height)
-        w, h = _dimensions(width * scale, height * scale)
+        material = _format in _PHYSICAL
+        _dimensions(width, height, material=material)
+        w, h = _dimensions(width * scale, height * scale, material=material)
         pitch = number(pitch_um, "pitch", 10, 1000) / scale
         if pitch < 0.5:
             raise ValueError("material pitch below 0.5 µm")
@@ -215,8 +218,8 @@ class Impasto(_Resource):
         self._brushes = {}
         self._current = "canvas"
         if board is not None:
-            board = _dimensions(*board)
-            bw, bh = _dimensions(board[0] * scale, board[1] * scale)
+            board = _dimensions(*board, material=material)
+            bw, bh = _dimensions(board[0] * scale, board[1] * scale, material=material)
         if board_tooth != 0 or board_paper != "#756d64":
             if board is None or _format not in _PHYSICAL:
                 raise ValueError("board_paper and board_tooth need a board (v3 or later)")

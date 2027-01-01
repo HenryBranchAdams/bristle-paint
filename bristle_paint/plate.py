@@ -9,6 +9,7 @@ import json
 import math
 from pathlib import Path
 import sys
+import zipfile
 from zipfile import ZipFile, ZIP_DEFLATED
 
 from ._impasto import _Resource, _locked, _readonly, _check, _Light, _Emitter, _Room, _dimensions, _native
@@ -104,6 +105,8 @@ _FORMAT = "bristle-plate-v2"
 class Plate(_Resource):
     """An immutable relief for repeated observations under moving light."""
 
+    _spectral: bool
+    _scattering: bool
     spectral = _readonly("spectral")
     scattering = _readonly("scattering")
 
@@ -271,7 +274,10 @@ class Plate(_Resource):
             stride = 2 if n > 1 else 4
             if loading and archive.getinfo(name).file_size != stride * n * cells:
                 raise ValueError(f"wrong field size for {name}")
-            with archive.open(name, "r" if loading else "w") as f:
+            # At 62 bytes per cell a full fine spectrum can cross the
+            # signed ZIP member size limit. Reserve the larger header.
+            large = not loading and stride * n * cells * 1.05 > zipfile.ZIP64_LIMIT
+            with archive.open(name, "r" if loading else "w", force_zip64=large) as f:
                 block = 262144 // n
                 for i in range(0, cells, block):
                     count = min(block, cells - i)
@@ -318,7 +324,7 @@ class Plate(_Resource):
             header = json.loads(z.read("plate.json"))
             if not isinstance(header, dict) or header.get("format") not in (_FORMAT, "bristle-plate-v1"):
                 raise ValueError("expected a Bristle plate")
-            w, h = _dimensions(header["width"], header["height"])
+            w, h = _dimensions(header["width"], header["height"], material=True)
             pitch = number(header["pitch_um"], "pitch_um", 0.1, 10000)
             spectral = header["spectral"]
             scattering = header.get("scattering", False)

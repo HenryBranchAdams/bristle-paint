@@ -252,11 +252,12 @@ def _check(result):
     return result
 
 
-def _dimensions(w, h):
+def _dimensions(w, h, *, material=False):
     number(w, "width", 1, 16384, True)
     number(h, "height", 1, 16384, True)
-    if w * h > 33554432:
-        raise ValueError("panel exceeds 32 megapixels")
+    limit = 64 if material else 32
+    if w * h > limit * 1024 * 1024:
+        raise ValueError(f"panel exceeds {limit} megapixels")
     return w, h
 
 

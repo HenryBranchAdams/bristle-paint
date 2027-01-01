@@ -5,9 +5,11 @@ from math import fsum
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 from zipfile import ZipFile, ZIP_STORED
 
 from bristle_paint import Impasto
+from bristle_paint.plate import Plate
 
 
 def held(p, brush, tube):
@@ -500,3 +502,37 @@ class Counterproof(unittest.TestCase):
             with Impasto.replay(p.journal()) as replay:
                 self.assertEqual(replay.surface(), p.surface())
                 self.assertEqual(replay.stats(), p.stats())
+
+
+class LargePanel(unittest.TestCase):
+    def test_sparse_panel_above_old_limit(self):
+        with Impasto(800, 1000, scale=8, pitch_um=52, tooth=0, lateral=0,
+                     steps=1, brushes={"s": (3, "round"), "k": (2, "blade")}) as p:
+            self.assertEqual((p.width, p.height, p.pitch_um), (6400, 8000, 6.5))
+            self.assertEqual(p.storage()["wet_pages"], 0)
+            eye = p.window((365, 348, 6, 9))
+            cuff = p.window((511, 842, 9, 7))
+            eye.stroke((-1, 3.7), (7, 5), color={"white": 1}, brush="s", pressure=.8)
+            baseline = eye.field()
+            self.assertGreater(eye.skim((3, -1), (3, 11), brush="k"), 0)
+            self.assertNotEqual(eye.field(), baseline)
+            self.assertGreater(cuff.lay((1, 2), (7, 6), brush="k"), 0)
+            self.assertGreater(sum(cuff.surface("white")), 0)
+            self.assertLess(p.storage()["wet_pages"], 2000)
+        with self.assertRaises(ValueError):
+            Impasto(1025, 1024, scale=8, tooth=0)
+
+    def test_spectral_plate_streams_large_members(self):
+        # Exercise the ZIP64 threshold on a small real archive.
+        with TemporaryDirectory() as scratch, Impasto(41, 32, brushes={"b": 5}) as p:
+            p.stroke((7, 13), (31, 24), color="#922344")
+            with p.plate(spectral=True) as plate:
+                target = Path(scratch) / "spectrum.zip"
+                with patch("zipfile.ZIP64_LIMIT", 16000):
+                    plate.save(target)
+                with ZipFile(target) as archive:
+                    stream = archive.getinfo("spectrum.u16")
+                    self.assertEqual(stream.file_size, 41 * 32 * 62)
+                    self.assertGreaterEqual(stream.extract_version, 45)
+                with Plate.load(target) as reopened:
+                    self.assertEqual(plate.pixels(illuminant=5100), reopened.pixels(illuminant=5100))
