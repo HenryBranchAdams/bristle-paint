@@ -665,8 +665,9 @@ async function tour() {
         await fly(id,cuff,2900,{...scene.rake,azimuth:scene.rake.azimuth+180});
         await wait(1650);
         showProfile(false);
-        caption(state.route||scene.custom?'Relief without pigment colour':'Wet '+state.tube+'  ·  0–300 µm');
-        mode=state.route||scene.custom?2:3; syncLamp(); paint();
+        const relief=(state.route||scene.custom) && !scene.tube;
+        caption(relief?'Relief without pigment colour':'Wet '+state.tube+'  ·  0–300 µm');
+        mode=relief?2:3; syncLamp(); paint();
         await wait(1200);
         mode=0; syncLamp(); paint();
         caption();
@@ -921,6 +922,7 @@ async function open() {
     $('gap').value = scene.clearance_um;
     routeUI();
     $('tube').textContent = state.tube[0].toUpperCase()+state.tube.slice(1);
+    $('tube').title = 'Wet '+state.tube+' tube thickness. Black is 0 µm, white is 300 µm.';
     $('opening-text').textContent = 'Reading the oil surface…';
     $('progress').value = 0;
     surface = new Surface(canvas,shader,state);

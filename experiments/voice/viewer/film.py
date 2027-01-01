@@ -61,7 +61,8 @@ class Take:
             (out/"plates").mkdir()
         self.start = time.monotonic()
         self.steel = scene.get("blade", "steel")
-        self.white = "lead" if panel.journal()["setup"]["palette"] == "revigo" else "white"
+        default = "lead" if panel.journal()["setup"]["palette"] == "revigo" else "white"
+        self.tube = scene.get("tube", default)
         if self.steel not in panel.brushes:
             panel.brush(self.steel, scene["blade_width"], "blade")
         elif panel.journal()["setup"]["brushes"][self.steel] != [scene["blade_width"], "blade"]:
@@ -131,7 +132,7 @@ class Take:
 
     def status(self, label):
         # A separate display below the image. The graph is the inventory
-        # along the actual blade edge. Cream denotes the white tube.
+        # along the actual blade edge. Cream denotes the selected tube.
         self.readout = self.dark
         if not label:
             return
@@ -139,8 +140,8 @@ class Take:
         def contents(tube=None):
             return [sum(q[3:7])*1000 for q in self.p.filaments(self.steel, tube=tube)]
 
-        charge, white = contents(), contents(self.white)
-        self.held, self.tracer = sum(charge), sum(white)
+        charge, dye = contents(), contents(self.tube)
+        self.held, self.tracer = sum(charge), sum(dye)
         self.peak = max(self.peak, max(charge))
         w, h = self.width, self.foot
         strip = Image.new("RGB", (w, h))
@@ -150,7 +151,7 @@ class Take:
         ink.text((w*.97, h*.5), f"{self.held:.3f} nL on blade", font=self.font, anchor="rm", fill=cream)
         left, band = w*.37, w*.26
         if self.held > 1e-7:
-            for i, (v, pigment) in enumerate(zip(charge, white, strict=True)):
+            for i, (v, pigment) in enumerate(zip(charge, dye, strict=True)):
                 x = round(left + i*band/len(charge))
                 r = max(x, round(left+(i+1)*band/len(charge))-2)
                 for color, value in [(amber, v), (cream, pigment)]:
@@ -198,16 +199,16 @@ class Take:
 
     def inventory(self, event):
         q = self.p.stats()
-        trace = np.sum(self.p.surface(self.white), dtype=np.float64)*self.p.pitch_um**2*1e-6
+        trace = np.sum(self.p.surface(self.tube), dtype=np.float64)*self.p.pitch_um**2*1e-6
         self.status(event)
         totals = {key+"_nL": q[key]*1000 for key in (
             "supplied", "wet", "dry", "held", "wiped", "missed", "balance_error")}
         self.masses.append(dict(event=event, revision=self.p.revision, **totals,
-                                knife_nL=self.held, tracer=self.white,
+                                knife_nL=self.held, tracer=self.tube,
                                 tracer_on_panel_nL=trace, tracer_on_knife_nL=self.tracer))
         print(f"{event:12s} {q['supplied']:.9f} µL supplied, {1000*q['wet']:.7f} nL wet,"
               f" {1000*q['balance_error']:+.6g} nL balance error,"
-              f" {trace:.7f}/{self.tracer:.7f} nL wet {self.white} on panel/blade", flush=True)
+              f" {trace:.7f}/{self.tracer:.7f} nL wet {self.tube} on panel/blade", flush=True)
 
     def run(self):
         a = self.scene
@@ -238,7 +239,7 @@ class Take:
             self.gesture("skim", f"Above {high:g} µm", clearance=high)
             self.inventory("Crest")
             self.archive("crest")
-            self.hold(1.65, "Crest", f"{self.tracer:.3f} nL {self.white}")
+            self.hold(1.65, "Crest", f"{self.tracer:.3f} nL {self.tube}")
         self.move(3.2, "Window", close("skim", reverse))
         if high is None:
             self.hold(.92, "Clean", "Clean steel")
@@ -247,7 +248,7 @@ class Take:
             self.hold(1.1, "Lower", "Same blade")
             self.gesture("skim", f"Down to {a['clearance_um']:g} µm")
         self.inventory("Lifted")
-        self.hold(1.85, "Exposed", f"{self.tracer:.3f} nL {self.white}")
+        self.hold(1.85, "Exposed", f"{self.tracer:.3f} nL {self.tube}")
         self.reopen("charged")
         self.hold(1.25, "Restored", "Saved and reopened")
         eye = close("skim", day)
@@ -260,7 +261,7 @@ class Take:
         carried = self.tracer
         self.gesture("lay", "Laying down")
         self.inventory("Transferred")
-        self.hold(1.85, "Rest", f"{carried-self.tracer:.3f} nL {self.white} laid")
+        self.hold(1.85, "Rest", f"{carried-self.tracer:.3f} nL {self.tube} laid")
         self.reopen("transferred")
         self.move(3.1, "Shadow", close("lay", reverse))
         self.hold(1.9, "Ridge")
@@ -269,7 +270,7 @@ class Take:
         with (self.out/"frames.csv").open("w", newline="") as log:
             writer = csv.writer(log)
             writer.writerow(("frame", "event", "revision", "x", "y", "width", "tilt", "azimuth", "elevation",
-                             "knife_nL", "white_on_knife_nL", "height", "radius", "fill", "gloss", "exposure",
+                             "knife_nL", self.tube+"_on_knife_nL", "height", "radius", "fill", "gloss", "exposure",
                              "samples", "aa", "seconds"))
             writer.writerows(self.ledger)
         with (self.out/"mass.csv").open("w", newline="") as log:

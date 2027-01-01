@@ -17,7 +17,7 @@ import zipfile
 
 import numpy as np
 
-from bristle_paint import Impasto
+from bristle_paint import Impasto, pigments
 
 HERE = Path(__file__).parent
 MAX_CELLS = 1_500_000
@@ -129,7 +129,13 @@ class Studio:
         rack = journal["setup"]
         self.initial_op = journal["actions"][-1]["op"] if journal["actions"] else None
         self.last_op = self.initial_op
-        self.tube = "lead" if rack["palette"] == "revigo" else "white"
+        historical = rack["palette"] == "revigo"
+        self.tube = scene.get("tube", "lead" if historical else "white")
+        if "tube" in scene:
+            tubes = pigments.TUBES if historical else ("red", "yellow", "blue", "umber", "white")
+            if self.tube not in tubes:
+                raise ValueError("Choose a tracer tube from this painting's palette")
+            self.scene["tube"] = self.tube
         self.named = scene.get("blade", "steel")
         blade = rack["brushes"].get(self.named)
         self.named_width = blade[0] if blade and blade[1] == "blade" else None

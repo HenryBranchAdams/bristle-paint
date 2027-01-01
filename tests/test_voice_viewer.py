@@ -55,6 +55,14 @@ class HairTest(unittest.TestCase):
                 self.assertEqual(blue.surface(), white.surface())
                 self.assertNotEqual(blue.surface("blue"), white.surface("blue"))
                 self.assertEqual(blue.stats()["supplied"], white.stats()["supplied"])
+                view = json.loads((out/"scene.json").read_text())
+                studio = Studio(load(out/view["journal"]), view, out)
+                self.addCleanup(studio.close)
+                self.assertEqual(studio.tube, "blue")
+                studio.command(dict(op="skim", version=0, points=view["skim"]))
+                self.assertGreater(studio.tracer, 0)
+                studio.command(dict(op="lay", version=1, points=view["lay"]))
+                self.assertEqual(studio.live.journal(), blue.journal())
 
 
 class StudioTest(unittest.TestCase):

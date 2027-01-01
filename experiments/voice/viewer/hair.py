@@ -84,6 +84,10 @@ def trace(panel, scene, out, *, proof=True):
         tag = inventory(q, brush, "blue")
         if list(np.flatnonzero(tag > 1e-9)) != ([] if mark is None else [mark]):
             raise AssertionError("The tracer must start on exactly one hair")
+        charge = inventory(q, brush)
+        if mark is None:
+            fields["charge"] = charge
+        np.testing.assert_array_equal(charge, fields["charge"])
         q.stroke(*points, brush=brush, **stroke)
 
         def read(site):
@@ -95,12 +99,12 @@ def trace(panel, scene, out, *, proof=True):
             if mark is None:
                 fields[key] = a
                 planes[key] = dye
-            # Require identical relief and allow float roundoff in alpha.
-            np.testing.assert_array_equal(a[:, 4], fields[key][:, 4])
-            np.testing.assert_allclose(a[:, 3], fields[key][:, 3], atol=1e-6, rtol=0)
-            return span90(dye-planes[key], path, q.pitch_um)
+            # At nonzero grind, pigment-specific aggregate sizes can
+            # change the relief despite identical volumes at the ferrule.
+            alpha, height = np.abs(a[:, 3:] - fields[key][:, 3:]).max(axis=0)
+            return span90(dye-planes[key], path, q.pitch_um), float(height), float(alpha)
 
-        eye_span = field("eye", eye, points)
+        eye_span, eye_z, eye_a = field("eye", eye, points)
         if name:
             expose(q, name+"-eye", eye)
         remainder = inventory(q, brush, "blue")
@@ -108,13 +112,14 @@ def trace(panel, scene, out, *, proof=True):
         q.skim(*scene["skim"], brush=blade)
         taken = inventory(q, blade, "blue").sum()
         q.lay(*scene["lay"], brush=blade)
-        cuff_span = field("cuff", cuff, scene["lay"])
+        cuff_span, cuff_z, cuff_a = field("cuff", cuff, scene["lay"])
         if name:
             expose(q, name+"-cuff", cuff)
         return remainder, dict(loaded=tag.sum(), on_brush=remainder.sum(), eye=eye_nl,
                                taken=taken, left_in_eye=read(eye), landed=read(cuff),
                                on_blade=inventory(q, blade, "blue").sum(),
-                               eye_span90_um=eye_span, cuff_span90_um=cuff_span)
+                               eye_span90_um=eye_span, cuff_span90_um=cuff_span,
+                               max_eye_dz_um=eye_z, max_cuff_dz_um=cuff_z, max_dalpha=max(eye_a, cuff_a))
 
     with panel.fork() as base:
         # Complete the first transfer, then clean both tools. From here
@@ -149,6 +154,10 @@ def trace(panel, scene, out, *, proof=True):
             _, repeat = run(q, best["tine"], "blue")
             if any(repeat[k]-control[k] != best[k] for k in repeat):
                 raise AssertionError("Repeated transfer changed")
+        width, _ = panel.journal()["setup"]["brushes"][blade]
+        view = dict(scene, title="One blue hair", journal="blue-eye.json.gz", tube="blue",
+                    custom=True, blade_width=width, labels=["Eye", "Cuff"])
+        (out/"scene.json").write_text(json.dumps(view, indent=2)+"\n")
         return rows
 
 
