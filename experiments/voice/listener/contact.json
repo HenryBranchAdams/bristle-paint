@@ -1,0 +1,19 @@
+{
+    "title": "The Name His Mother Used · Before the fold",
+    "journal": "proofs/before-contact.json.gz",
+    "blade": "steel",
+    "blade_width": 21,
+    "labels": ["Water", "Cuff"],
+    "lamp": {"azimuth": 230, "elevation": 55, "radius": 20, "fill": 0.62, "gloss": 0.28},
+    "day_samples": 5,
+    "rake": {"azimuth": 203, "elevation": 10, "radius": 4, "fill": 0.5, "gloss": 0.54},
+    "print": {
+        "rect": [445, 213, 151, 58],
+        "at": [360, 393],
+        "axis": "x",
+        "pressure": 0.42,
+        "ms": 110,
+        "peel": 161,
+        "gap_um": 730
+    }
+}

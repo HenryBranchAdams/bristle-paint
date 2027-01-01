@@ -790,7 +790,35 @@ def _fingers(pull):
     pull("b23", None, 594, 413, 571, 406, 547, 404, pr=(.18, .67, .21), s=.84)
 
 
-def paint(path, *, scale=1, checkpoint=False):
+def _shelter(pull, e, p):
+    # Lay the cool darkness of the jetty over the dried sitting.
+    p.dry()
+    pull("h239", "222532 18232f 282332 221f2d", 56, -92, 88, 115, 84, 273, 59, 534, pr=.79,
+         t=-11, body=108, d=.91, m=.71, s=.17)
+    pull("h217", "322431 232331 2a2730 24202a", 223, -69, 234, 108, 215, 246, 188, 428, 176, 537,
+         pr=.77, t=14, body=103, d=.87, m=.71, s=.19)
+    pull("f168", "282635 272633 303138", 258, -56, 274, 122, 210, 268, 141, 381, body=111, d=.89,
+         m=.73, s=.18, pr=(.54, .81, .73, .31))
+    pull("b123", None, 301, 97, 234, 148, 168, 220, 86, 271, pr=(.34, .81, .73, .21), s=.79,
+         scoop=.41, t=-11)
+
+    # Cover the shadow side a second time before setting its final thickness.
+    pull("f233", "212631 1d1f2a 1f2430", 79, -79, 67, 82, 59, 253, 26, 433, 5, 523, pr=.79,
+         body=163, d=.91, m=.71, s=.17)
+    pull("h189", "192431 1f242f 1f242e", 13, 484, 38, 300, 69, 164, 79, -69, pr=.78, body=124,
+         d=.89, m=.73, s=.16, t=-13)
+
+    # A single long blade tilts so that the glaze comes away on the lit side.
+    edge = e.tool("k780")
+    p.skim((392, -210), (-6, 674), brush=edge, clearance_um=34, lean=-0.126)
+
+    # Lift the dark that has escaped into the top of the sky.
+    pull("b73", None, 367, 101, 348, 59, 336, 12, 346, -22, pr=(.21, .77, .72, .21), s=.91,
+         scoop=.87, f=0)
+    pull("b51", None, 314, 2, 329, 46, 366, 87, pr=(.13, .76, .17), s=.83, scoop=.63, f=0)
+
+
+def paint(path, *, scale=1, checkpoint=False, shelter=False, glint_shift=(0, 0)):
     """Repaint the panel from scratch. The gallery impression uses 44 μm material cells."""
     e = Easel(
         w=596, h=470, pitch=44, scale=scale, seed=76518, paper="19222e",
@@ -815,10 +843,14 @@ def paint(path, *, scale=1, checkpoint=False):
         _salt(pull)
         _counterproof(pull, e, p)
         _fingers(pull)
+        if shelter:
+            _shelter(pull, e, p)
 
         # Allow the dark iris to set before placing the only wet glint.
         p.dry()
-        pull("f3", "eedcb8 f2e5c8", 189, 186, 191, 184, 193, 184, body=175, pr=(.57, .79, .18))
+        dx, dy = glint_shift
+        pull("f3", "eedcb8 f2e5c8", 189 + dx, 186 + dy, 191 + dx, 184 + dy,
+             193 + dx, 184 + dy, body=175, pr=(.57, .79, .18))
         e.proof(path)
         if checkpoint:
             p.checkpoint(str(path) + ".wet")
@@ -829,4 +861,7 @@ if __name__ == "__main__":
     parser.add_argument("path", type=Path, help="output stem for PNG, journal and optional checkpoint")
     parser.add_argument("--scale", type=int, default=1)
     parser.add_argument("--checkpoint", action="store_true")
+    parser.add_argument("--shelter", action="store_true", help="cut a thin indigo glaze across his face")
+    parser.add_argument("--glint-shift", type=int, nargs=2, default=(0, 0), metavar=("X", "Y"),
+                        help="move the final pull in drawing units (44 μm). Compare -6 1 to 5 -1")
     paint(**vars(parser.parse_args()))
