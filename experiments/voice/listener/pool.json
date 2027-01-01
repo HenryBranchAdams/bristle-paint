@@ -1,0 +1,20 @@
+{
+    "title": "The Water Before · The Point",
+    "journal": "pool.json.gz",
+    "custom": true,
+    "tube": "white",
+    "labels": ["Pool", "Eye"],
+    "head": "spring",
+    "blade": "point",
+    "blade_width": 2.6,
+    "skim": [[469.8, 708.5], [472.7, 714.2]],
+    "skim_pressure": [0.6, 1, 0.9],
+    "skim_lean": [-0.42, 0.41],
+    "clearance_um": [14, 5, 18],
+    "lay": [[469.6, 365.1], [471.9, 368.9]],
+    "lay_pressure": [0.88, 1, 0.57],
+    "lay_lean": [-0.69, 0.28],
+    "lamp": {"azimuth": 230, "elevation": 55, "radius": 20, "fill": 0.62, "gloss": 0.28},
+    "day_samples": 5,
+    "rake": {"azimuth": 203, "elevation": 10, "fill": 0.5, "radius": 4, "gloss": 0.54}
+}
